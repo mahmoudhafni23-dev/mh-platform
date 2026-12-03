@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أداة إعداد المكتبة | منصة محمود حفني</title>
+<style>
+:root{--bg:#111;--c:#1C1C1C;--g:#C9A64B;--gl:#E0C477;--gd:#80672F;--t:#F5F2E9;--t2:#b8b8b8;--l:#33311f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.7 Cairo,Tahoma,Arial,sans-serif}
+header{background:#000;border-bottom:2px solid var(--g);padding:14px 18px}header h1{margin:0;font-size:1.2rem;color:var(--gl)}header p{margin:2px 0 0;color:var(--t2);font-size:.88rem}
+main{max-width:980px;margin:0 auto;padding:16px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 16px}.tabs button{background:var(--c);color:var(--t);border:1px solid var(--l);padding:8px 14px;border-radius:10px;cursor:pointer;font:inherit}
+.tabs button.on{background:var(--g);color:#111;font-weight:700}
+.card{background:var(--c);border:1px solid var(--l);border-radius:14px;padding:16px;margin-bottom:14px}
+label{display:block;font-size:.85rem;color:var(--t2);margin:8px 0 2px}
+input,select,textarea{width:100%;background:#111;color:var(--t);border:1px solid #444;border-radius:8px;padding:8px 10px;font:inherit}
+input[type=checkbox]{width:auto}textarea{min-height:70px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+button.b{background:#2a2a2a;color:var(--t);border:1px solid #555;border-radius:10px;padding:8px 14px;cursor:pointer;font:inherit}
+button.p{background:var(--g);color:#111;border:0;font-weight:700}button.d{color:#ff9d8f}
+table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{padding:7px 8px;border-bottom:1px solid var(--l);text-align:start;vertical-align:top}
+.note{background:#241f0c;border:1px solid var(--gd);border-radius:10px;padding:10px 12px;color:var(--gl);font-size:.9rem}
+.err{background:#2a1210;border:1px solid #8a3a30;color:#ffb4a8;border-radius:10px;padding:10px 12px}
+.ok{color:#9fe0a2}small{color:var(--t2)}code{direction:ltr;unicode-bidi:embed;background:#000;padding:1px 5px;border-radius:5px}
+.ltr{direction:ltr;text-align:left}h2{margin:.2rem 0 .6rem;font-size:1.1rem;color:var(--gl)}
+</style>
+</head>
+<body>
+<header><h1>أداة إعداد المكتبة (للمالك)</h1><p>تعمل بالكامل داخل متصفحك. لا يُرفع أي ملف إلى أي مكان. الناتج ملف ZIP تفكّه فوق مجلد الموقع ثم ترفعه إلى GitHub.</p></header>
+<main>
+<div class="note" id="top"></div>
+<div class="tabs" id="tabs"></div>
+<div id="view"></div>
+</main>
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var DEF_ID={name_ar:'منصة محمود حفني',name_en:'Mahmoud Hefny Platform',short:'MH',tagline_ar:'مرجعك الهندسي الشامل للمواصفات والاختبارات وضبط الجودة.',tagline_en:'Your Complete Engineering Reference for Standards, Testing & Quality Control.',desc_ar:'',desc_en:'',official_ar:'',official_en:'',owner_ar:'محمود حفني',owner_en:'Mahmoud Hefny',bio_ar:'',bio_en:'',specialty_ar:'',specialty_en:'',experience:[],certifications:[],email:'',whatsapp:'',linkedin:'',facebook:'',youtube:'',telegram:'',disclaimer_ar:'',disclaimer_en:'',colors:{gold:'#C9A64B',goldLight:'#E0C477',goldDark:'#80672F',bg:'#111111',bg2:'#1C1C1C',text:'#F5F2E9',text2:'#B8B8B8',lightBg:'#F5F2E9',darkText:'#222222'},logo:'',avatar:'',cover:''};
+var DEFAULTS={"categories":[{"kind":"org","key":"ASTM","name_ar":"ASTM","name_en":"ASTM"},{"kind":"org","key":"ACI","name_ar":"ACI","name_en":"ACI"},{"kind":"org","key":"BS","name_ar":"BS","name_en":"BS"},{"kind":"org","key":"AASHTO","name_ar":"AASHTO","name_en":"AASHTO"},{"kind":"org","key":"ISO","name_ar":"ISO","name_en":"ISO"},{"kind":"org","key":"OTHER","name_ar":"معايير أخرى","name_en":"Other Standards"},{"kind":"topic","key":"concrete","name_ar":"الخرسانة","name_en":"Concrete"},{"kind":"topic","key":"soil","name_ar":"التربة","name_en":"Soil"},{"kind":"topic","key":"asphalt","name_ar":"الأسفلت","name_en":"Asphalt"},{"kind":"topic","key":"aggregates","name_ar":"الركام","name_en":"Aggregates"},{"kind":"topic","key":"cement","name_ar":"الأسمنت","name_en":"Cement"},{"kind":"topic","key":"admixtures","name_ar":"الإضافات الكيميائية","name_en":"Admixtures"},{"kind":"topic","key":"pipes","name_ar":"المواسير","name_en":"Pipes"},{"kind":"topic","key":"testing","name_ar":"اختبارات المواد","name_en":"Materials Testing"}],"tools":[{"slug":"lab-suite","title_ar":"معمل الخرسانة والركام","title_en":"Concrete & Aggregate Lab Suite","desc_ar":"حاسبات اختبارات الركام (C136, C127/128, C29, C117, C142, C88, C131, D2419, D4791, C40) ومقاومة الأسطوانات والمكعبات والإحصاء وتصميم الخلطات ACI 211.1 وطريقة BS/DOE وسجل العملاء.","desc_en":"Aggregate test calculators, cylinder and cube strength, statistics, ACI 211.1 and BS/DOE mix design, client log.","url":"tools/lab/index.html","status":"ready"},{"slug":"asphalt","title_ar":"تصميم الخلطة الأسفلتية (مارشال)","title_en":"Asphalt Mix Design (Marshall)","desc_ar":"قيد التطوير.","desc_en":"Planned.","url":"","status":"planned"},{"slug":"soil-class","title_ar":"تصنيف التربة","title_en":"Soil Classification","desc_ar":"قيد التطوير.","desc_en":"Planned.","url":"","status":"planned"},{"slug":"compaction","title_ar":"دمك التربة","title_en":"Soil Compaction","desc_ar":"قيد التطوير.","desc_en":"Planned.","url":"","status":"planned"},{"slug":"plt","title_ar":"اختبار تحميل الألواح","title_en":"Plate Load Test","desc_ar":"قيد التطوير.","desc_en":"Planned.","url":"","status":"planned"}]};
+var LIB={version:1,updated:'',identity:DEF_ID,categories:[],tools:[],news:[],standards:[]};
+var NEWFILES={}; // path -> File (new pdfs / images)
+var ORPHANS=[];  // old paths replaced or removed
+var TAB='std', EDIT=null, LOADED=false;
+var TABS=[['std','المواصفات'],['cat','التصنيفات'],['news','الأخبار'],['id','الهوية والتواصل'],['exp','التصدير']];
+function msg(t,cls){var e=$('#top');e.className=cls||'note';e.textContent=t}
+function init(){
+  msg('ابدأ: إن كانت لديك مكتبة منشورة بالفعل، حمّل ملف library.json الحالي أولاً (من مجلد data في موقعك). وإن كانت أول مرة اتركها فارغة وابدأ بالإضافة.');
+  fetch('../data/library.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j){adopt(j);msg('تم تحميل المكتبة الحالية من الموقع تلقائياً ('+LIB.standards.length+' مواصفة).','note ok')}}).catch(function(){}).then(draw);
+}
+function adopt(j){LIB=j;LIB.identity=Object.assign({},DEF_ID,j.identity||{});LIB.identity.colors=Object.assign({},DEF_ID.colors,(j.identity||{}).colors||{});['categories','tools','news','standards'].forEach(function(k){LIB[k]=LIB[k]||[]});LOADED=true}
+function draw(){
+  $('#tabs').innerHTML=TABS.map(function(t){return '<button class="'+(TAB===t[0]?'on':'')+'" data-t="'+t[0]+'">'+t[1]+'</button>'}).join('');
+  $('#tabs').onclick=function(e){var b=e.target.closest('[data-t]');if(b){TAB=b.dataset.t;EDIT=null;draw()}};
+  var v=$('#view');({std:vStd,cat:vCat,news:vNews,id:vId,exp:vExp})[TAB](v);
+}
+function loadBox(){return '<div class="card"><h2>تحميل مكتبة موجودة (اختياري)</h2><input type="file" id="lj" accept=".json,application/json"><small>اختر library.json الحالي حتى تضيف عليه ولا تبدأ من الصفر. ملفات PDF القديمة تبقى في موقعك كما هي.</small></div>'}
+function wireLoad(){var i=$('#lj');if(i)i.onchange=function(){var f=i.files[0];if(!f)return;f.text().then(function(t){adopt(JSON.parse(t));msg('تم تحميل '+LIB.standards.length+' مواصفة.','note ok');draw()}).catch(function(){msg('الملف ليس library.json صالحاً.','err')})}}
+function catOpts(kind,sel){return LIB.categories.filter(function(c){return c.kind===kind}).map(function(c){return '<option value="'+esc(c.key)+'" '+(c.key===sel?'selected':'')+'>'+esc(c.name_ar+' / '+c.name_en)+'</option>'}).join('')}
+function ensureCats(){
+  if(!LIB.categories.length)LIB.categories=JSON.parse(JSON.stringify(DEFAULTS.categories));
+  if(!LIB.tools.length)LIB.tools=JSON.parse(JSON.stringify(DEFAULTS.tools));
+}
+function slug(s){var r=String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');return r||'std'}
+function nextId(){return LIB.standards.reduce(function(m,s){return Math.max(m,s.id)},0)+1}
+function fmtSize(b){return b>1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB'}
+function vStd(v){
+  ensureCats();
+  if(EDIT!==null){return form(v)}
+  v.innerHTML=(LOADED?'':loadBox())+'<div class="card"><div style="display:flex;gap:8px;align-items:center"><h2 style="flex:1;margin:0">المواصفات ('+LIB.standards.length+')</h2><button class="b p" id="add">+ إضافة مواصفة</button></div>'+
+  (LIB.standards.length?'<div style="overflow:auto"><table><thead><tr><th>الكود</th><th>العنوان</th><th>التصنيف</th><th>PDF</th><th></th></tr></thead><tbody>'+LIB.standards.map(function(s){return '<tr><td class="ltr"><b>'+esc(s.code)+'</b></td><td>'+esc(s.title_ar||s.title_en)+'</td><td>'+esc(s.org+' / '+s.topic)+'</td><td>'+(s.file?'<span class="ok">✓ '+fmtSize(s.file_size||0)+'</span>':'—')+(s.published===false?' <small>(مخفي)</small>':'')+'</td><td style="white-space:nowrap"><button class="b" data-e="'+s.id+'">تعديل</button> <button class="b d" data-x="'+s.id+'">حذف</button></td></tr>'}).join('')+'</tbody></table></div>':'<p><small>لا توجد مواصفات بعد. اضغط «إضافة مواصفة».</small></p>')+'</div>';
+  wireLoad();
+  $('#add').onclick=function(){EDIT=0;draw()};
+  v.onclick=function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.e){EDIT=+b.dataset.e;draw()}if(b.dataset.x){var s=LIB.standards.find(function(x){return x.id==b.dataset.x});if(confirm('حذف '+s.code+'؟ سيُطلب منك حذف ملف PDF القديم من الموقع يدوياً.')){if(s.file)ORPHANS.push(s.file);delete NEWFILES[s.file];LIB.standards=LIB.standards.filter(function(x){return x!==s});draw()}}};
+}
+function form(v){
+  var s=EDIT?LIB.standards.find(function(x){return x.id===EDIT}):{published:true,importance:3};
+  var f=function(k,l,cls,type){return '<div><label>'+l+'</label><input name="'+k+'" value="'+esc(s[k])+'" '+(cls?'class="'+cls+'"':'')+' '+(type?'type="'+type+'"':'')+'></div>'};
+  v.innerHTML='<form class="card" id="f"><h2>'+(EDIT?'تعديل مواصفة':'إضافة مواصفة')+'</h2><div class="row">'+f('code','الكود (مثال: ASTM C94)','ltr')+f('title_ar','العنوان بالعربية')+f('title_en','العنوان بالإنجليزية','ltr')+
+  '<div><label>المنظمة</label><select name="org">'+catOpts('org',s.org)+'</select></div><div><label>التخصص</label><select name="topic">'+catOpts('topic',s.topic)+'</select></div>'+f('pages','عدد الصفحات (يُحسب تلقائياً من الـPDF إن تُرك فارغاً)','','number')+f('importance','الأهمية من 0 إلى 5','','number')+f('keywords','كلمات بحث إضافية')+'</div>'+
+  '<label>وصف بالعربية</label><textarea name="desc_ar">'+esc(s.desc_ar)+'</textarea><label>وصف بالإنجليزية</label><textarea name="desc_en" class="ltr">'+esc(s.desc_en)+'</textarea>'+
+  '<label>ملاحظة المصدر (اختياري، مثل: نسخة مرخصة / مصدر الملف)</label><input name="source_note" value="'+esc(s.source_note)+'">'+
+  '<label>ملف PDF '+(s.file?'(الحالي: <code>'+esc(s.file)+'</code>، اختر ملفاً جديداً لاستبداله)':'')+'</label><input type="file" name="pdf" accept="application/pdf,.pdf">'+
+  '<div class="note" style="margin-top:8px">ارفع فقط ملفات تملك حق نشرها (حقوق ASTM وACI وغيرهما محفوظة لأصحابها). المنصة لا تتحقق من الترخيص عنك.</div>'+
+  (s.file?'<label><input type="checkbox" name="rm"> إزالة الملف (تبقى المواصفة بدون PDF)</label>':'')+
+  '<label><input type="checkbox" name="published" '+(s.published!==false?'checked':'')+'> ظاهرة للزوار</label><div id="fe"></div>'+
+  '<div style="margin-top:12px;display:flex;gap:8px"><button class="b p">حفظ</button><button type="button" class="b" id="cn">إلغاء</button></div></form>';
+  $('#cn').onclick=function(){EDIT=null;draw()};
+  $('#f').onsubmit=function(e){e.preventDefault();save(s,e.target)};
+}
+function countPages(buf){try{var u=new Uint8Array(buf),t='',i,CH=1<<20;for(i=0;i<u.length;i+=CH)t+=String.fromCharCode.apply(null,u.subarray(i,i+CH));var m=t.match(/\/Type\s*\/Page(?![s\w])/g);return m?m.length:null}catch(x){return null}}
+function save(s,fm){
+  var g=function(n){return fm.elements[n]},err=function(t){$('#fe').innerHTML='<div class="err">'+t+'</div>'};
+  var code=g('code').value.trim();if(!code)return err('الكود مطلوب.');
+  if(!g('title_ar').value.trim()&&!g('title_en').value.trim())return err('اكتب عنواناً بالعربية أو الإنجليزية.');
+  var dup=LIB.standards.find(function(x){return x.code.toLowerCase()===code.toLowerCase()&&x!==s});if(dup&&!confirm('الكود موجود بالفعل. المتابعة؟'))return;
+  var file=g('pdf').files[0];
+  var done=function(pages){
+    var isNew=!EDIT,o=isNew?{id:nextId(),created:new Date().toISOString()}:s;
+    ['code','title_ar','title_en','org','topic','desc_ar','desc_en','keywords','source_note'].forEach(function(k){o[k]=g(k).value.trim()});
+    o.importance=Math.max(0,Math.min(5,+g('importance').value||0));o.published=g('published').checked;o.updated=new Date().toISOString();
+    var pg=+g('pages').value||pages||o.pages||null;o.pages=pg;
+    if(file){if(o.file){ORPHANS.push(o.file);delete NEWFILES[o.file]}o.file='pdfs/'+o.id+'-'+slug(code)+'-'+Date.now().toString(36)+'.pdf';o.file_size=file.size;o.file_name=file.name;NEWFILES[o.file]=file}
+    else if(g('rm')&&g('rm').checked&&o.file){ORPHANS.push(o.file);delete NEWFILES[o.file];o.file='';o.file_size=0;o.file_name=''}
+    if(isNew)LIB.standards.push(o);EDIT=null;msg('تم الحفظ في الذاكرة. لا تنسَ التصدير من تبويب «التصدير».','note ok');draw();
+  };
+  if(file){if(!/\.pdf$/i.test(file.name))return err('الملف يجب أن يكون PDF.');
+    file.slice(0,5).text().then(function(h){if(h!=='%PDF-')return err('هذا الملف ليس PDF حقيقياً.');
+      if(file.size>60*1048576)return done(null);file.arrayBuffer().then(function(b){done(countPages(b))})})}
+  else done(null);
+}
+function vCat(v){
+  ensureCats();
+  var sec=function(kind,h){return '<div class="card"><h2>'+h+'</h2><table><tbody>'+LIB.categories.map(function(c,i){return c.kind!==kind?'':'<tr><td class="ltr"><code>'+esc(c.key)+'</code></td><td><input data-i="'+i+'" data-f="name_ar" value="'+esc(c.name_ar)+'"></td><td><input class="ltr" data-i="'+i+'" data-f="name_en" value="'+esc(c.name_en)+'"></td><td><button class="b d" data-d="'+i+'">حذف</button></td></tr>'}).join('')+'</tbody></table>'+
+  '<div class="row" style="margin-top:10px"><input class="ltr" id="k_'+kind+'" placeholder="المفتاح بالإنجليزية (بدون مسافات)"><input id="a_'+kind+'" placeholder="الاسم بالعربية"><input class="ltr" id="e_'+kind+'" placeholder="Name in English"><button class="b p" data-a="'+kind+'">+ إضافة</button></div></div>'};
+  v.innerHTML=sec('org','المنظمات')+sec('topic','التخصصات');
+  v.oninput=function(e){var t=e.target;if(t.dataset.i!=null)LIB.categories[+t.dataset.i][t.dataset.f]=t.value};
+  v.onclick=function(e){var b=e.target.closest('button');if(!b)return;
+    if(b.dataset.d){var c=LIB.categories[+b.dataset.d];var used=LIB.standards.some(function(s){return s[c.kind]===c.key});if(used)return alert('لا يمكن الحذف: توجد مواصفات تستخدم هذا التصنيف.');LIB.categories.splice(+b.dataset.d,1);draw()}
+    if(b.dataset.a){var k=b.dataset.a,key=$('#k_'+k).value.trim(),a=$('#a_'+k).value.trim(),en=$('#e_'+k).value.trim();if(!/^[A-Za-z0-9_-]+$/.test(key)||!a&&!en)return alert('المفتاح حروف إنجليزية وأرقام فقط، والاسم مطلوب.');if(LIB.categories.some(function(c){return c.kind===k&&c.key===key}))return alert('المفتاح موجود.');LIB.categories.push({kind:k,key:key,name_ar:a||en,name_en:en||a});draw()}};
+}
+function vNews(v){
+  v.innerHTML='<div class="card"><h2>إضافة خبر</h2><form id="nf"><div class="row"><div><label>العنوان بالعربية</label><input name="title_ar"></div><div><label>Title (English)</label><input class="ltr" name="title_en"></div></div><label>النص بالعربية</label><textarea name="body_ar"></textarea><label>Text (English)</label><textarea class="ltr" name="body_en"></textarea><p><button class="b p">نشر الخبر</button></p></form></div>'+
+  '<div class="card"><h2>الأخبار ('+LIB.news.length+')</h2>'+LIB.news.map(function(n,i){return '<div style="border-bottom:1px solid var(--l);padding:6px 0"><b>'+esc(n.title_ar||n.title_en)+'</b> <small>'+esc((n.created||'').slice(0,10))+'</small> <button class="b d" data-d="'+i+'">حذف</button></div>'}).join('')+'</div>';
+  $('#nf').onsubmit=function(e){e.preventDefault();var o=Object.fromEntries(new FormData(e.target));if(!o.title_ar.trim()&&!o.title_en.trim())return;LIB.news.unshift({id:Date.now(),title_ar:o.title_ar.trim(),title_en:o.title_en.trim(),body_ar:o.body_ar.trim(),body_en:o.body_en.trim(),published:true,created:new Date().toISOString()});draw()};
+  v.onclick=function(e){var b=e.target.closest('[data-d]');if(b){LIB.news.splice(+b.dataset.d,1);draw()}};
+}
+function vId(v){
+  var I=LIB.identity,f=function(k,l,c){return '<div><label>'+l+'</label><input name="'+k+'" class="'+(c||'')+'" value="'+esc(I[k])+'"></div>'};
+  var lines=function(a){return esc((a||[]).map(function(x){return x.title+(x.detail?' | '+x.detail:'')}).join('\n'))};
+  v.innerHTML='<form class="card" id="idf"><h2>الهوية والتواصل</h2><div class="row">'+f('name_ar','اسم المنصة بالعربية')+f('name_en','اسم المنصة بالإنجليزية','ltr')+f('owner_ar','اسم المالك بالعربية')+f('owner_en','اسم المالك بالإنجليزية','ltr')+f('specialty_ar','التخصص بالعربية')+f('specialty_en','Specialty','ltr')+
+  f('email','البريد الإلكتروني','ltr')+f('whatsapp','رقم واتساب بكود الدولة','ltr')+f('linkedin','رابط LinkedIn','ltr')+f('facebook','رابط Facebook','ltr')+f('youtube','رابط YouTube','ltr')+f('telegram','رابط Telegram','ltr')+'</div>'+
+  '<label>الوصف المختصر بالعربية</label><textarea name="desc_ar">'+esc(I.desc_ar)+'</textarea><label>Short description (English)</label><textarea class="ltr" name="desc_en">'+esc(I.desc_en)+'</textarea>'+
+  '<label>نبذة عنك بالعربية</label><textarea name="bio_ar">'+esc(I.bio_ar)+'</textarea><label>Bio (English)</label><textarea class="ltr" name="bio_en">'+esc(I.bio_en)+'</textarea>'+
+  '<label>الخبرات (سطر لكل خبرة: العنوان | التفاصيل)</label><textarea name="experience">'+lines(I.experience)+'</textarea><label>الشهادات والاعتمادات (سطر لكل شهادة: العنوان | التفاصيل)</label><textarea name="certifications">'+lines(I.certifications)+'</textarea>'+
+  '<div class="row"><div><label>الشعار (PNG/SVG/JPG)</label><input type="file" name="logo" accept="image/*"></div><div><label>الصورة الشخصية</label><input type="file" name="avatar" accept="image/*"></div><div><label>صورة الغلاف</label><input type="file" name="cover" accept="image/*"></div></div>'+
+  '<small>الحالي: '+['logo','avatar','cover'].map(function(k){return k+'='+(I[k]||'الافتراضي')}).join(' ، ')+'</small><p><button class="b p">حفظ الهوية</button></p></form>';
+  $('#idf').onsubmit=function(e){e.preventDefault();var fm=e.target;
+    ['name_ar','name_en','owner_ar','owner_en','specialty_ar','specialty_en','email','whatsapp','linkedin','facebook','youtube','telegram','desc_ar','desc_en','bio_ar','bio_en'].forEach(function(k){I[k]=fm.elements[k].value.trim()});
+    ['experience','certifications'].forEach(function(k){I[k]=fm.elements[k].value.split('\n').map(function(l){var p=l.split('|');return {title:(p[0]||'').trim(),detail:p.slice(1).join('|').trim()}}).filter(function(x){return x.title})});
+    ['logo','avatar','cover'].forEach(function(k){var fl=fm.elements[k].files[0];if(fl){var ext=(fl.name.split('.').pop()||'png').toLowerCase().replace(/[^a-z0-9]/g,'');var p='media/'+k+'-'+Date.now().toString(36)+'.'+ext;NEWFILES[p]=fl;if(I[k])ORPHANS.push('media/'+I[k]);I[k]=p.slice(6)}});
+    msg('تم حفظ الهوية في الذاكرة.','note ok');draw()};
+}
+// ---------- zip (store) ----------
+var CT=(function(){var t=[],n,k,c;for(n=0;n<256;n++){c=n;for(k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc(u){var c=0xFFFFFFFF;for(var i=0;i<u.length;i++)c=CT[(c^u[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
+function le(n,b){var a=[];for(var i=0;i<b;i++)a.push((n>>>(8*i))&255);return new Uint8Array(a)}
+async function makeZip(entries){
+  var parts=[],cen=[],off=0,enc=new TextEncoder(),d=new Date();
+  var dt=((d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1)),dd=(((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate());
+  for(var e of entries){var data=new Uint8Array(await e.blob.arrayBuffer()),nm=enc.encode(e.name),c=crc(data);
+    var lh=[le(0x04034b50,4),le(20,2),le(0x0800,2),le(0,2),le(dt,2),le(dd,2),le(c,4),le(data.length,4),le(data.length,4),le(nm.length,2),le(0,2),nm];
+    parts.push.apply(parts,lh);parts.push(data);
+    cen.push([le(0x02014b50,4),le(20,2),le(20,2),le(0x0800,2),le(0,2),le(dt,2),le(dd,2),le(c,4),le(data.length,4),le(data.length,4),le(nm.length,2),le(0,2),le(0,2),le(0,2),le(0,2),le(0,4),le(off,4),nm]);
+    off+=30+nm.length+data.length}
+  var cs=off,cl=0;cen.forEach(function(r){r.forEach(function(p){parts.push(p);cl+=p.length})});
+  parts.push(le(0x06054b50,4),le(0,2),le(0,2),le(entries.length,2),le(entries.length,2),le(cl,4),le(cs,4),le(0,2));
+  return new Blob(parts,{type:'application/zip'});
+}
+function libJson(){ensureCats();var o=JSON.parse(JSON.stringify(LIB));o.version=1;o.updated=new Date().toISOString();o.tools=o.tools||[];return JSON.stringify(o,null,1)}
+function dl(blob,name){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},2000)}
+function vExp(v){
+  var big=Object.keys(NEWFILES).filter(function(p){return NEWFILES[p].size>25*1048576});
+  var orph=ORPHANS.filter(function(p){return p});
+  v.innerHTML='<div class="card"><h2>التصدير</h2><p>مواصفات: <b>'+LIB.standards.length+'</b> | ملفات جديدة في هذه الجلسة: <b>'+Object.keys(NEWFILES).length+'</b></p>'+
+  (big.length?'<div class="err">تنبيه: هذه الملفات أكبر من 25 MB ولن يقبلها رفع GitHub من المتصفح (تحتاج Git أو GitHub Desktop): '+big.map(esc).join('، ')+'</div>':'')+
+  (orph.length?'<div class="note">بعد الرفع احذف هذه الملفات القديمة من المستودع (لم تعد مستخدمة): <br><code>'+orph.map(esc).join('</code><br><code>')+'</code></div>':'')+
+  '<p><button class="b p" id="z">تنزيل الحزمة (ZIP) للنشر</button> <button class="b" id="j">تنزيل library.json فقط</button></p>'+
+  '<small>الحزمة تحتوي: <code>data/library.json</code> + الملفات الجديدة فقط داخل <code>pdfs/</code> و<code>media/</code>. فكّها فوق مجلد الموقع (ادمج المجلدات) ثم ارفعها إلى GitHub.</small></div>';
+  $('#j').onclick=function(){dl(new Blob([libJson()],{type:'application/json'}),'library.json')};
+  $('#z').onclick=async function(){this.disabled=true;try{var en=[{name:'data/library.json',blob:new Blob([libJson()])}];Object.keys(NEWFILES).forEach(function(p){en.push({name:p,blob:NEWFILES[p]})});dl(await makeZip(en),'mh-library-update.zip');msg('تم تنزيل mh-library-update.zip','note ok')}catch(x){msg('فشل إنشاء الملف: '+x.message,'err')}this.disabled=false};
+}
+window.addEventListener('beforeunload',function(e){if(Object.keys(NEWFILES).length||LIB.standards.length&&!LOADED){e.preventDefault();e.returnValue=''}});
+init();
+})();
+</script>
+</body>
+</html>
