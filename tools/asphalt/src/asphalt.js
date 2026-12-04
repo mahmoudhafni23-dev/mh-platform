@@ -100,3 +100,341 @@ MH.def({id:'gmb',grp:'a_test',std:'ASTM D2726 / AASHTO T166',ed:'T166 (INDOT ful
   R.eq('Gmb = A / (B - C)  (T166 Method A, to 0.001)','absorption % = (B - A)/(B - C) x 100 (limit 2.0 %)','density = Gmb x '+GW+' kg/m3 (water at 25 C)');
   R.src(SRC.gmb)},
  ex:{f:{lmin:'',lmax:''},t:{sp:[{id:'1',A:'1235.2',B:'1241.8',C:'715.6'},{id:'2',A:'1233.9',B:'1240.5',C:'714.2'},{id:'3',A:'1236.0',B:'1242.3',C:'716.0'}]}}});
+
+/* ================= Maximum theoretical specific gravity Gmm (D2041 / T209) ================= */
+MH.def({id:'gmm',grp:'a_test',std:'ASTM D2041 / AASHTO T209',ed:'T209 WAQTC FOP 2025 (WSDOT full text) - equivalent method',
+ verify:['معادلتا الوعاء والمطار القياسي ومثالاهما المحلولان مطابقان للنص الكامل المجاني WAQTC FOP T209 (المكافئ لـ D2041)','Bowl and pycnometer equations and their worked examples checked against the full free WAQTC FOP T209 text (equivalent to D2041)'],
+ name:['الكثافة النوعية القصوى النظرية (رايس)','Maximum theoretical specific gravity (Rice, Gmm)'],
+ desc:['حساب Gmm بطريقة الوعاء في الماء أو بالمطار القياسي بعد التفريغ الهوائي، لعينة واحدة أو عينات مكررة.','Gmm by the water-bowl or pycnometer method after vacuum de-airing, for one or more replicate samples.'],
+ about:['تُفكك العينة وتُفرَّغ هوائياً (ضغط متبقٍ 3.4 kPa) ثم تُوزن: طريقة الوعاء Gmm = A/(A + B − C) حيث B وزن الوعاء المغمور وC وزن الوعاء مع العينة مغمورين؛ للخلطات المحتوية ركاماً غير متغلف تُستخدم كتلة السطح الجاف ASSD بدلاً من A. طريقة المطار Gmm = A/(A + D − E) حيث D كتلة المطار مملوءاً ماء عند 25°م وE كتلته مع العينة. يُسجل Gmm لثلاث خانات والكثافة لأقرب 1 kg/m³.','The sample is separated and vacuum de-aired (3.4 kPa residual), then weighed: bowl method Gmm = A/(A + B - C) with B the submerged bowl mass and C the submerged bowl-plus-sample mass; for mixes with uncoated aggregate the SSD mass ASSD replaces A. Pycnometer method Gmm = A/(A + D - E) with D the flask-plus-water mass at 25 C and E the flask-plus-water-plus-sample mass. Gmm is reported to 0.001 and density to 1 kg/m3.'],
+ steps:[['فكك العينة وجففها أو سجّل كتلة السطح الجاف للركام غير المتغلف','Separate the sample and dry it, or record the SSD mass for uncoated aggregate'],['فرّغ الهواء حتى 3.4 kPa لمدة 15 دقيقة مع الرج','Apply vacuum to 3.4 kPa for 15 min with agitation'],['زن بالوعاء المغمور أو أكمل المطار بالماء وزن عند 25±1°م','Weigh in the submerged bowl, or fill the pycnometer and weigh at 25 +/- 1 C']],
+ fields:[sel('meth',['الطريقة','Method'],[['bowl','وعاء في الماء (عينة جافة)','Bowl in water (dry sample)'],['bowls','وعاء في الماء (سطح جاف SSD، ركام غير متغلف)','Bowl in water (SSD, uncoated aggregate)'],['pyc','مطار/قارورة حجمية (عينة جافة)','Pycnometer / volumetric flask (dry sample)'],['pycs','مطار/قارورة حجمية (SSD)','Pycnometer / volumetric flask (SSD)']])].concat(limF('')),
+ tables:[{id:'sp',title:['العينات','Samples'],cols:[tcol('id',['العينة','Sample']),ncol('A',['كتلة العينة A (أو ASSD)','Sample mass A (or ASSD)'],'g',{min:0}),ncol('B',['الوعاء مغمور B / المطار+ماء D','Bowl in water B / flask+water D'],'g',{min:0}),ncol('C',['الوعاء+العينة مغمورين C / المطار+ماء+عينة E','Bowl+sample in water C / flask+water+sample E'],'g',{min:0})],rows:2}],
+ calc(d,R){
+  const rows=rowsOK(d,'sp',['A','B','C']);if(!rows.length)return R.err('أدخل عينة واحدة على الأقل','Enter at least one sample');
+  const pyc=d.f.meth==='pyc'||d.f.meth==='pycs';
+  const out=[];
+  rows.forEach(r=>{const A=N(r.raw.A),B=N(r.raw.B),C=N(r.raw.C);
+   if(!ok(A)||!ok(B)||!ok(C)){R.err('الصف {row}: أكمل الكتل الثلاث','Row {row}: complete the three masses',{row:r.i+1});return}
+   const den=pyc?A+B-C:A+B-C;
+   if(den<=0)return R.err('الصف {row}: المقام غير موجب؛ راجع الكتل','Row {row}: non-positive denominator; check the masses',{row:r.i+1});
+   const g=A/(A+B-C),dn=g*GW;
+   out.push({id:r.raw.id||r.i+1,g,dn});
+   R.step('Sample '+(r.raw.id||r.i+1)+': Gmm = A/(A + B - C) = '+fmt(A,1)+'/('+fmt(A,1)+' + '+fmt(B,1)+' - '+fmt(C,1)+') = '+fmt(g,4)+' -> '+fmt(g,3)+'; density = '+fmt(dn,1)+' -> '+fmt(MH.round(dn,0),0)+' kg/m3')});
+  if(R.errors.length)return;
+  R.tab('نتائج العينات','Sample results',[['العينة','Sample'],['Gmm','Gmm'],['الكثافة القصوى','Max density']],out.map(o=>[o.id,o.g,o.dn]),[0,3,0]);
+  const m=mean(out.map(o=>o.g));
+  R.kpi('متوسط Gmm','Mean Gmm',m,'',3,1);
+  R.kpi('الكثافة القصوى','Maximum density',MH.round(m*GW,0),'kg/m³',0);
+  if(out.length>1){const rg=Math.max(...out.map(o=>o.g))-Math.min(...out.map(o=>o.g));R.step('Replicate range = '+fmt(rg,4))}
+  R.check('Gmm','Gmm',m,d.f.lmin,d.f.lmax,'',3);
+  R.eq(pyc?'Gmm = A/(A + D - E)  (T209 pycnometer / volumetric flask)':'Gmm = A/(A + B - C)  (T209 bowl in water)','density = Gmm x '+GW+' kg/m3 (water at 25 C), reported to 1 kg/m3');
+  R.src(SRC.gmm)},
+ ex:{f:{meth:'bowl',lmin:'',lmax:''},t:{sp:[{id:'1',A:'1432.7',B:'286.3',C:'1134.9'},{id:'2',A:'1434.2',B:'286.3',C:'1134.9'}]}}});
+
+/* ================= Volumetrics: air voids, VMA, VFA ================= */
+MH.def({id:'vol',grp:'a_test',std:'ASTM D3203 / D6995 (relations)',ed:'McAsphalt manual + Alberta TLT-301 (free texts)',
+ verify:['معادلات Va وVMA وVFA وGsb للمزج مطابقة لدليل McAsphalt المجاني ولـ Alberta TLT-301 (03) 8.2','Va, VMA, VFA and blend-Gsb equations checked against the free McAsphalt manual and Alberta TLT-301 (03) 8.2'],
+ name:['الفراغات الهوائية وVMA وVFA','Air voids, VMA and VFA'],
+ desc:['حساب نسب الفراغات من Gmb وGmm وGsb ونسبة البيتومين، مع دمج كثافات مكونات الركام عند الحاجة.','Void ratios from Gmb, Gmm, Gsb and binder content, with blend-Gsb combining when needed.'],
+ about:['Va = 100×(Gmm−Gmb)/Gmm؛ VMA = 100 − (Gmb×Ps)/Gsb حيث Ps نسبة الركام من كتلة الخلطة الكلية (100 − Pb عندما تكون Pb نسبة من كتلة الخلطة)؛ VFA = 100×(VMA−Va)/VMA. عند اختلاف كثافات مكونات الركام: Gsb = ΣPi / Σ(Pi/Gi).','Va = 100 x (Gmm - Gmb)/Gmm; VMA = 100 - (Gmb x Ps)/Gsb with Ps the aggregate % of total mix mass (100 - Pb when Pb is % of total mix); VFA = 100 x (VMA - Va)/VMA. With different aggregate specific gravities: Gsb = sum(Pi) / sum(Pi/Gi).'],
+ steps:[['حدد Gmb (D2726/T166) وGmm (D2041/T209)','Determine Gmb (D2726/T166) and Gmm (D2041/T209)'],['احسب Gsb لخليط الركام أو أدخله من المعمل','Compute the blend Gsb or enter it from the laboratory'],['أدخل نسبة البيتومين وحدد أساسها (من كتلة الخلطة أو من كتلة الركام)','Enter the binder content and its basis (of total mix or of aggregate)']],
+ fields:[f('Gmb',['Gmb للقالب المدموق','Compacted-specimen Gmb'],'-',{req:1,min:1,max:3.5}),
+  f('Gmm',['Gmm القصوى النظرية','Maximum theoretical Gmm'],'-',{req:1,min:1,max:3.5}),
+  sel('basis',['أساس نسبة البيتومين','Binder content basis'],[['mix','% من كتلة الخلطة الكلية','% of total mix mass'],['agg','% من كتلة الركام','% of aggregate mass']]),
+  f('Pb',['نسبة البيتومين Pb','Binder content Pb'],'%',{req:1,min:0,max:15}),
+  f('Gsb',['Gsb للركام (اتركه فارغاً لحسابه من جدول المكونات)','Aggregate Gsb (leave blank to compute from the blend table)'],'-',{min:1,max:3.5})].concat(limF('%')),
+ tables:[{id:'bl',title:['مكونات الركام (لحساب Gsb عند ترك الحقل فارغاً)','Aggregate fractions (for Gsb when the field is blank)'],cols:[tcol('id',['المكون','Fraction']),ncol('p',['النسبة من الركام','% of aggregate'],'%',{min:0,max:100}),ncol('g',['الكثافة النوعية الحجمية','Bulk SG'],'-',{min:1,max:3.5})],rows:3}],
+ calc(d,R){
+  const Gmb=N(d.f.Gmb),Gmm=N(d.f.Gmm),Pb0=N(d.f.Pb);
+  if(![Gmb,Gmm,Pb0].every(ok))return R.err('أدخل Gmb وGmm ونسبة البيتومين','Enter Gmb, Gmm and the binder content');
+  if(Gmm<Gmb)return R.err('Gmm أقل من Gmb؛ راجع القيم','Gmm is below Gmb; check the values');
+  const Pb=d.f.basis==='agg'?100*Pb0/(100+Pb0):Pb0,Ps=100-Pb;
+  if(d.f.basis==='agg')R.step('Pb as % of total mix = 100 x '+fmt(Pb0,2)+' / (100 + '+fmt(Pb0,2)+') = '+fmt(Pb,3)+' %');
+  let Gsb=N(d.f.Gsb);
+  if(!ok(Gsb)){
+   const rows=rowsOK(d,'bl',['p','g']);
+   if(!rows.length)return R.err('أدخل Gsb أو أكمل جدول المكونات','Enter Gsb or complete the blend table');
+   let sp=0,sg=0;rows.forEach(r=>{const p=N(r.raw.p),g=N(r.raw.g);if(!ok(p)||!ok(g)||g<=0){R.err('الصف {row}: أكمل النسبة والكثافة','Row {row}: complete the % and the SG',{row:r.i+1});return}sp+=p;sg+=p/g});
+   if(R.errors.length)return;
+   if(Math.abs(sp-100)>0.5)R.warn('مجموع نسب المكونات {s}% بعيد عن 100%','The fractions sum to {s} %, away from 100 %',{s:fmt(sp,1)});
+   Gsb=sp/sg;
+   R.step('Gsb = sum(Pi) / sum(Pi/Gi) = '+fmt(sp,1)+' / '+fmt(sg,4)+' = '+fmt(Gsb,4)+' (McAsphalt manual)');
+  }
+  const Va=100*(Gmm-Gmb)/Gmm,VMA=100-(Gmb*Ps)/Gsb,VFA=ok(VMA)&&VMA>0?100*(VMA-Va)/VMA:NaN;
+  R.step('Va = 100 x (Gmm - Gmb)/Gmm = 100 x ('+fmt(Gmm,3)+' - '+fmt(Gmb,3)+')/'+fmt(Gmm,3)+' = '+fmt(Va,2)+' %');
+  R.step('VMA = 100 - (Gmb x Ps)/Gsb = 100 - ('+fmt(Gmb,3)+' x '+fmt(Ps,2)+')/'+fmt(Gsb,3)+' = '+fmt(VMA,2)+' %  (Ps = 100 - Pb = '+fmt(Ps,2)+' %)');
+  R.step('VFA = 100 x (VMA - Va)/VMA = 100 x ('+fmt(VMA,2)+' - '+fmt(Va,2)+')/'+fmt(VMA,2)+' = '+fmt(VFA,1)+' %');
+  R.kpi('الفراغات الهوائية Va','Air voids Va',Va,'%',2,1);
+  R.kpi('فراغات الركام المعدني VMA','Voids in mineral aggregate VMA',VMA,'%',2);
+  R.kpi('الفراغات المملوءة بالأسفلت VFA','Voids filled with asphalt VFA',VFA,'%',1);
+  R.kpi('نسبة الدمك %Gmm','Percent of Gmm',100*Gmb/Gmm,'%',2);
+  R.check('Va','Va',Va,d.f.lmin,d.f.lmax,'%',2);
+  R.eq('Va = 100 x (Gmm - Gmb)/Gmm','VMA = 100 - (Gmb x Ps)/Gsb,  Ps = 100 - Pb (% of total mix)','VFA = 100 x (VMA - Va)/VMA','blend Gsb = sum(Pi) / sum(Pi/Gi)');
+  R.src(SRC.vol)},
+ ex:{f:{Gmb:'2.350',Gmm:'2.450',basis:'mix',Pb:'5.0',Gsb:'2.650',lmin:'3',lmax:'5'},t:{bl:[]}}});
+
+/* ================= Asphalt binder content (ignition T308 / extraction) ================= */
+MH.def({id:'binder',grp:'a_test',std:'AASHTO T308 (ignition)',ed:'T308 WAQTC FOP 2025 (WSDOT full text)',
+ verify:['معادلة الحرق وفحص ثبات الكتلة 0.01% مطابقان للنص الكامل المجاني WAQTC FOP T308؛ وضع الاستخلاص ممارسة عامة بانتظار مراجعة المختص','The ignition equation and the 0.01 % constant-mass check match the full free WAQTC FOP T308 text; the extraction mode is general practice, pending expert review'],
+ name:['محتوى البيتومين في الخلطة','Asphalt binder content'],
+ desc:['نسبة البيتومين بفرن الحرق مع معامل التصحيح وفحص ثبات الكتلة، أو بميزان كتل الاستخلاص.','Binder content by the ignition oven with the correction factor and constant-mass check, or by extraction mass balance.'],
+ about:['فرن الحرق (T308 الطريقة B بميزان خارجي): تُحرق العينة حتى ثبات الكتلة — تغير أقل من 0.01% بين حرقتين متتاليتين (يجوز 0.02% بموافقة الجهة للركام سريع الفقد) — ثم Pb = (Mi − Mf)/Mi × 100 − MC − Cf حيث MC رطوبة العينة المرافقة وCf معامل تصحيح الركام للخلطة. وضع الاستخلاص: Pb = (M1 − M2)/M1 × 100 من كتلتي الخلطة قبل الاستخلاص والركام بعده (شامل الغرامات المستعادة)؛ هذا الوضع ممارسة عامة بانتظار مراجعة المختص لمواصفة مختبرك.','Ignition oven (T308 Method B, external balance): burn to constant mass - change below 0.01 % between successive burns (0.02 % allowed by the agency for loss-prone aggregate) - then Pb = (Mi - Mf)/Mi x 100 - MC - Cf, with MC the companion-sample moisture and Cf the aggregate correction factor for the mix. Extraction mode: Pb = (M1 - M2)/M1 x 100 from the mix mass before extraction and the recovered aggregate mass after it (including recovered fines); this mode is general practice, pending expert review against your laboratory standard.'],
+ steps:[['جفف العينة أو حدد رطوبة عينة مرافقة (T329)','Dry the sample or determine a companion moisture (T329)'],['حدد معامل تصحيح الركام Cf للخلطة بحرق عينات معايرة','Determine the aggregate correction factor Cf for the mix by burning calibration specimens'],['احرق حتى ثبات الكتلة (تغير ≤ 0.01%) ثم احسب Pb','Burn to constant mass (change <= 0.01 %) and compute Pb']],
+ fields:[sel('meth',['الطريقة','Method'],[['ign','فرن الحرق (T308)','Ignition oven (T308)'],['ext','ميزان كتل الاستخلاص (مراجعة مختص)','Extraction mass balance (expert review)']]),
+  f('Mi',['كتلة العينة الابتدائية Mi','Initial sample mass Mi'],'g',{req:1,min:0}),
+  f('Mf',['كتلة العينة بعد الحرق Mf (وضع الحرق)','Sample mass after burn Mf (ignition mode)'],'g',{min:0}),
+  f('MC',['رطوبة العينة المرافقة MC (0 إن جُففت)','Companion moisture MC (0 if oven-dried)'],'%',{min:0,def:'0'}),
+  f('Cf',['معامل تصحيح الركام Cf','Aggregate correction factor Cf'],'%',{def:'0'}),
+  f('M2',['كتلة الركام المستعاد بعد الاستخلاص (وضع الاستخلاص)','Recovered aggregate mass after extraction (extraction mode)'],'g',{min:0})].concat(limF('%')),
+ tables:[{id:'cm',title:['فحص ثبات الكتلة (وضع الحرق): أوزان متتابعة','Constant-mass check (ignition mode): successive masses'],cols:[tcol('id',['القراءة','Reading']),ncol('m',['الكتلة بعد الحرق','Mass after burn'],'g',{min:0})],rows:2}],
+ calc(d,R){
+  const Mi=N(d.f.Mi);
+  if(!ok(Mi)||Mi<=0)return R.err('أدخل الكتلة الابتدائية','Enter the initial mass');
+  let Pb;
+  if(d.f.meth==='ign'){
+   const Mf=N(d.f.Mf),MC=ok(N(d.f.MC))?N(d.f.MC):0,Cf=ok(N(d.f.Cf))?N(d.f.Cf):0;
+   if(!ok(Mf))return R.err('أدخل الكتلة بعد الحرق','Enter the mass after burn');
+   if(Mf>Mi)return R.err('الكتلة بعد الحرق أكبر من الابتدائية؛ راجع القيم','The post-burn mass exceeds the initial mass; check the values');
+   const crows=rowsOK(d,'cm',['m']).map(r=>N(r.raw.m));
+   if(crows.length>=2){const ch=(crows[crows.length-2]-crows[crows.length-1])/crows[crows.length-2]*100;
+    R.step('Constant mass: %change = (Mp - Mn)/Mp x 100 = ('+fmt(crows[crows.length-2],1)+' - '+fmt(crows[crows.length-1],1)+')/'+fmt(crows[crows.length-2],1)+' x 100 = '+fmt(ch,3)+' % (limit 0.01 %)');
+    if(ch>0.01)R.warn('ثبات الكتلة {c}% يتجاوز 0.01%؛ واصل الحرق أو تأكد من سماح الجهة بـ 0.02% (T308 ملاحظة 6)','Constant-mass change {c} % exceeds 0.01 %; continue burning or confirm the agency allows 0.02 % (T308 Note 6)',{c:fmt(ch,3)})}
+   else R.warn('لم تُدخل قراءات ثبات الكتلة؛ T308 يشترط تغيراً ≤ 0.01% بين حرقتين','No constant-mass readings entered; T308 requires a change <= 0.01 % between successive burns');
+   Pb=(Mi-Mf)/Mi*100-MC-Cf;
+   R.step('Pb = (Mi - Mf)/Mi x 100 - MC - Cf = ('+fmt(Mi,1)+' - '+fmt(Mf,1)+')/'+fmt(Mi,1)+' x 100 - '+fmt(MC,2)+' - '+fmt(Cf,2)+' = '+fmt(Pb,2)+' %');
+   R.eq('Pb = (Mi - Mf)/Mi x 100 - MC - Cf  (T308 Method B)','constant mass: %change = (Mp - Mn)/Mp x 100 <= 0.01 % (0.02 % by agency)');
+   R.src(SRC.binder);
+  }else{
+   const M2=N(d.f.M2);
+   if(!ok(M2))return R.err('أدخل كتلة الركام المستعاد','Enter the recovered aggregate mass');
+   if(M2>Mi)return R.err('كتلة الركام أكبر من كتلة الخلطة؛ راجع القيم','The aggregate mass exceeds the mix mass; check the values');
+   Pb=(Mi-M2)/Mi*100;
+   R.step('Pb = (M1 - M2)/M1 x 100 = ('+fmt(Mi,1)+' - '+fmt(M2,1)+')/'+fmt(Mi,1)+' x 100 = '+fmt(Pb,2)+' % (extraction mass balance, general practice)');
+   R.warn('وضع الاستخلاص ممارسة عامة؛ طابق تفاصيل الطريقة (الغرامات المستعادة، التصحيحات) مع مواصفة مختبرك','The extraction mode is general practice; match the method details (recovered fines, corrections) to your laboratory standard');
+   R.eq('Pb = (M1 - M2)/M1 x 100  (extraction mass balance - pending expert review)');
+   R.src(SRC.binder)}
+  R.kpi('نسبة البيتومين Pb','Binder content Pb',Pb,'%',2,1);
+  R.check('Pb','Pb',Pb,d.f.lmin,d.f.lmax,'%',2);
+  },
+ ex:{f:{meth:'ign',Mi:'2361.2',Mf:'2222.7',MC:'0',Cf:'0.30',lmin:'',lmax:''},t:{cm:[{id:'1',m:'2222.9'},{id:'2',m:'2222.7'}]}}});
+
+/* ================= Extracted-aggregate gradation ================= */
+const SIEVES=[[37.5,'37.5'],[25,'25'],[19,'19'],[12.5,'12.5'],[9.5,'9.5'],[4.75,'4.75 (No.4)'],[2.36,'2.36 (No.8)'],[1.18,'1.18 (No.16)'],[0.6,'0.60 (No.30)'],[0.3,'0.30 (No.50)'],[0.15,'0.15 (No.100)'],[0.075,'0.075 (No.200)']];
+MH.def({id:'grad',grp:'a_test',std:'AASHTO T11 / ASTM C136 (math)',ed:'T11 (INDOT full text) + Module 3 sieve math',
+ verify:['حساب النسب المارة مطابق للنمط المدقق في الموديول 3 (C136) وغسل T11 مطابق للنص المجاني الكامل','The passing-percentage math matches the audited Module 3 pattern (C136) and the T11 wash matches the full free text'],
+ name:['التحليل المنخلي للركام المستخلص','Extracted aggregate gradation'],
+ desc:['توزين منخلي للركام بعد الاستخلاص أو الحرق مع منحنى التدرج ومقارنة اختيارية بحدود لكل منخل.','Sieve weighing of the aggregate after extraction or ignition with the gradation curve and optional per-sieve limits.'],
+ about:['تُوزن الكتل المحجوزة على المناخل وتُحسب النسبة المحجوزة والمارة التراكمية؛ يُضاف فقد الغسل (T11) للمار من منخل 0.075 مم. الحدود لكل منخل اختيارية وتُدخل من مواصفة المشروع.','Retained masses are weighed and per-sieve retained and cumulative passing percentages computed; the wash loss (T11) is added to the material passing the 0.075 mm sieve. Per-sieve limits are optional and come from the project specification.'],
+ steps:[['جفف الركام المستخلص وزنه كاملاً','Dry the extracted aggregate and weigh it all'],['اغسل على منخل 0.075 مم عند الحاجة وسجل الفقد (T11)','Wash over the 0.075 mm sieve when required and record the loss (T11)'],['غربل وزن المحجوز على كل منخل','Sieve and weigh the retained mass on each sieve']],
+ fields:[],
+ tables:[{id:'sv',title:['المناخل','Sieves'],cols:[scol('sz',['المنخل (مم)','Sieve (mm)'],SIEVES.map(s=>[String(s[0]),s[1],s[1]])),ncol('ret',['المحجوز','Retained'],'g',{min:0}),ncol('pmin',['حد أدنى مار %','Min passing %'],'%',{min:0,max:100}),ncol('pmax',['حد أقصى مار %','Max passing %'],'%',{min:0,max:100})],rows:10},
+  {id:'aux',title:['قياسات إضافية','Auxiliary'],cols:[tcol('id',['البند','Item']),ncol('v',['القيمة','Value'],'g',{min:0})],rows:2,add:0}],
+ calc(d,R){
+  const rows=rowsOK(d,'sv',['sz','ret']);
+  if(!rows.length)return R.err('أدخل منخلاً واحداً على الأقل','Enter at least one sieve');
+  let wash=0;const ar=rowsOK(d,'aux',['id','v']);ar.forEach(r=>{const id=String(r.raw.id||'').toLowerCase();if(/غسل|wash/.test(id))wash=N(r.raw.v)||0});
+  const tot=rows.reduce((s,r)=>s+N(r.raw.ret),0)+wash;
+  if(tot<=0)return R.err('مجموع الكتل صفر','The masses sum to zero');
+  if(wash>0)R.step('Wash loss added to the 0.075 mm passing: '+fmt(wash,1)+' g (T11)');
+  let cum=0;const out=[];
+  rows.forEach(r=>{const sz=N(r.raw.sz),ret=N(r.raw.ret);
+   if(!ok(sz)||!ok(ret)){R.err('الصف {row}: أكمل المنخل والمحجوز','Row {row}: complete the sieve and retained',{row:r.i+1});return}
+   cum+=ret;const pass=100*(tot-cum)/tot;
+   out.push({sz,ret,pass,pmn:N(r.raw.pmin),pmx:N(r.raw.pmax)})});
+  if(R.errors.length)return;
+  out.sort((a,b)=>b.sz-a.sz);
+  R.tab('النتائج','Results',[['المنخل مم','Sieve mm'],['المحجوز g','Retained g'],['المحجوز %','Retained %'],['المار %','Passing %'],['الحالة','Status']],
+   out.map(o=>{let st='—';if(ok(o.pmn)||ok(o.pmx))st=((!ok(o.pmn)||o.pass>=o.pmn-1e-9)&&(!ok(o.pmx)||o.pass<=o.pmx+1e-9))?'PASS':'FAIL';return [o.sz,o.ret,100*o.ret/tot,o.pass,st]}),[2,1,1,1,0]);
+  const pan=100*(tot-out.reduce((s,o)=>s+o.ret,0))/tot;
+  R.kpi('الكتلة الكلية','Total mass',tot,'g',1);
+  R.kpi('المار من 0.075 مم','Passing 0.075 mm',out.length?out[out.length-1].pass:NaN,'%',1);
+  R.chartXY({type:'grad',series:[{pts:out.map(o=>[o.sz,o.pass]),color:'#C9A64B',dots:1}],tick:SIEVES.map(s=>s[0])});
+  R.eq('passing % = 100 x (total - cumulative retained) / total','wash loss added to the 0.075 mm passing (T11)');
+  R.src(SRC.grad)},
+ ex:{f:{},t:{sv:[{sz:'19',ret:'45'},{sz:'12.5',ret:'180'},{sz:'9.5',ret:'220'},{sz:'4.75',ret:'310'},{sz:'2.36',ret:'260'},{sz:'0.3',ret:'120'},{sz:'0.075',ret:'40'}],aux:[{id:'فقد الغسل',v:'5'}]}}});
+
+/* ================= Moisture susceptibility (T283, TSR) ================= */
+MH.def({id:'tsr',grp:'a_test',std:'AASHTO T283',ed:'T283 (INDOT full text)',
+ verify:['معادلتا القوة وTSR مطابقتان للنص الكامل المجاني لـ INDOT T283: St = 2000P/(πtD) kPa وTSR = S2/S1','Strength and TSR equations checked against the full free INDOT T283 text: St = 2000P/(pi x t x D) kPa and TSR = S2/S1'],
+ name:['الحساسية للرطوبة (نسبة القوة غير المباشرة TSR)','Moisture susceptibility (indirect tensile strength ratio, TSR)'],
+ desc:['قوة الشد غير المباشر لمجموعتين (جافة ومرطبة) ونسبة TSR مع حد قبول اختياري.','Indirect tensile strength of two subsets (dry and conditioned) and the TSR ratio with an optional acceptance limit.'],
+ about:['تُقسم العينات مجموعتين: جافة S1 ومرطبة S2 (إشباع بالتفريغ ثم حمام مائي حسب الطريقة). قوة الشد غير المباشر St = 2000×P/(π×t×D) بوحدة kPa عندما يكون P بالنيوتن والسماكة t والقطر D بالمم (بالوحدات الإنجليزية St = 2P/(πtD) psi). TSR = S2/S1 وتُسجل عادة كنسبة مئوية؛ حدود القبول (مثل 80%) من مواصفة المشروع.','Specimens are split into a dry subset S1 and a conditioned subset S2 (vacuum saturation then water-bath conditioning per the method). Indirect tensile strength St = 2000 x P/(pi x t x D) in kPa when P is in newtons and the thickness t and diameter D in mm (in English units St = 2P/(pi x t x D) psi). TSR = S2/S1, usually reported as a percentage; acceptance limits (such as 80 %) come from the project specification.'],
+ steps:[['اطبع 6 قوالب على الأقل وقسّمها مجموعتين متقاربتين في الفراغات الهوائية','Compact at least 6 specimens and split them into two subsets of similar air voids'],['أشبع المجموعة المرطبة بالتفريغ ثم رطّبها حسب الطريقة','Vacuum-saturate the conditioned subset then condition it per the method'],['اسحق كل عينة قطرياً بمعدل 50 مم/دقيقة وسجل أقصى حمل','Load each specimen diametrally at 50 mm/min and record the peak load']],
+ fields:[f('lmin',['حد أدنى لـ TSR (اختياري، من مواصفة المشروع)','Min TSR (optional, from the project spec)'],'%',{})],
+ tables:[{id:'sp',title:['العينات','Specimens'],cols:[tcol('id',['العينة','Specimen']),scol('sub',['المجموعة','Subset'],[['dry','جافة','Dry'],['wet','مرطبة','Conditioned']]),ncol('P',['أقصى حمل P','Peak load P'],'N',{min:0}),ncol('t',['السماكة t','Thickness t'],'mm',{min:0}),ncol('D',['القطر D','Diameter D'],'mm',{min:0,def:'101.6'})],rows:6}],
+ calc(d,R){
+  const rows=rowsOK(d,'sp',['sub','P','t','D']);
+  if(!rows.length)return R.err('أدخل عينة واحدة على الأقل','Enter at least one specimen');
+  const dry=[],wet=[];
+  rows.forEach(r=>{const P=N(r.raw.P),t=N(r.raw.t),D=ok(N(r.raw.D))?N(r.raw.D):101.6;
+   if(!ok(P)||!ok(t)){R.err('الصف {row}: أكمل الحمل والسماكة','Row {row}: complete the load and thickness',{row:r.i+1});return}
+   const st=2000*P/(Math.PI*t*D);
+   (r.raw.sub==='wet'?wet:dry).push({id:r.raw.id||r.i+1,st});
+   R.step('Specimen '+(r.raw.id||r.i+1)+' ('+(r.raw.sub==='wet'?'conditioned':'dry')+'): St = 2000 x '+fmt(P,0)+' / (pi x '+fmt(t,1)+' x '+fmt(D,1)+') = '+fmt(st,0)+' kPa')});
+  if(R.errors.length)return;
+  if(!dry.length||!wet.length)return R.err('أدخل مجموعة جافة ومجموعة مرطبة','Enter both a dry and a conditioned subset');
+  const S1=mean(dry.map(o=>o.st)),S2=mean(wet.map(o=>o.st)),tsr=100*S2/S1;
+  R.step('S1 (dry mean) = '+fmt(S1,0)+' kPa;  S2 (conditioned mean) = '+fmt(S2,0)+' kPa');
+  R.step('TSR = S2/S1 x 100 = '+fmt(S2,0)+' / '+fmt(S1,0)+' x 100 = '+fmt(tsr,1)+' %');
+  R.tab('النتائج','Results',[['المجموعة','Subset'],['n','n'],['متوسط St','Mean St']],[['جافة / Dry',dry.length,S1],['مرطبة / Conditioned',wet.length,S2]],[0,0,0]);
+  R.kpi('متوسط St الجافة S1','Dry mean S1',S1,'kPa',0);
+  R.kpi('متوسط St المرطبة S2','Conditioned mean S2',S2,'kPa',0);
+  R.kpi('TSR','TSR',tsr,'%',1,1);
+  R.check('TSR','TSR',tsr,d.f.lmin,'','%',1);
+  R.eq('St = 2000 x P / (pi x t x D) kPa  (P in N; t, D in mm)','TSR = S2/S1  (S2 conditioned, S1 dry)');
+  R.src(SRC.tsr)},
+ ex:{f:{lmin:'80'},t:{sp:[{id:'1',sub:'dry',P:'9800',t:'63.5',D:'101.6'},{id:'2',sub:'dry',P:'10100',t:'63.8',D:'101.6'},{id:'3',sub:'dry',P:'9950',t:'63.4',D:'101.6'},{id:'4',sub:'wet',P:'8600',t:'63.6',D:'101.6'},{id:'5',sub:'wet',P:'8750',t:'63.9',D:'101.6'},{id:'6',sub:'wet',P:'8500',t:'63.3',D:'101.6'}]}}});
+
+/* ================= Density and compaction evaluation ================= */
+MH.def({id:'comp',grp:'a_test',std:'AASHTO T166 + project basis',ed:'General relations (project-chosen basis)',
+ verify:['علاقات الدمك والفراغات مطابقة لتعريفات دليل McAsphalt المجاني؛ أساس المقارنة (مارشال مخبري أو Gmm) تختاره مواصفة المشروع','The compaction and air-void relations match the free McAsphalt manual definitions; the comparison basis (lab Marshall or Gmm) is chosen by the project specification'],
+ name:['تقييم كثافة ودمك الموقع','Field density and compaction evaluation'],
+ desc:['حساب Gmb للكورات ونسبة الدمك على أساس مخبري أو نسبة %Gmm مع الفراغات الهوائية، وحدود مشروع اختيارية.','Core Gmb and compaction on a laboratory or %Gmm basis with air voids, and optional project limits.'],
+ about:['تُقاس كثافة الكورات بطريقة T166 ثم تُقارن بالمرجع الذي تحدده مواصفة المشروع: نسبة دمك = 100 × Gmb(كور) / Gmb(مرجع مارشال مخبري)، أو على أساس Gmm حيث %Gmm = 100 × Gmb/Gmm والفراغات الهوائية للكور Va = 100 × (1 − Gmb/Gmm). لا حدود مضمنة؛ تُدخل من مواصفة المشروع.','Core density is measured per T166 and compared with the reference chosen by the project specification: compaction % = 100 x Gmb(core)/Gmb(lab Marshall reference), or on a Gmm basis where %Gmm = 100 x Gmb/Gmm and the core air voids Va = 100 x (1 - Gmb/Gmm). No built-in limits; they are entered from the project specification.'],
+ steps:[['قس Gmb لكل كور بطريقة T166','Measure each core Gmb per T166'],['حدد المرجع المعتمد في المشروع: مارشال مخبري أو Gmm','Set the project reference: laboratory Marshall or Gmm'],['أدخل حدود القبول من مواصفة المشروع','Enter the acceptance limits from the project specification']],
+ fields:[sel('basis',['أساس المقارنة','Comparison basis'],[['lab','نسبة من Gmb مارشال المخبري','% of laboratory Marshall Gmb'],['gmm','نسبة من Gmm (%Gmm)','% of Gmm (%Gmm)']]),
+  f('ref',['قيمة المرجع (Gmb مخبري أو Gmm)','Reference value (lab Gmb or Gmm)'],'-',{req:1,min:1,max:3.5})].concat(limF('%')),
+ tables:[{id:'sp',title:['الكورات','Cores'],cols:[tcol('id',['الكور','Core']),ncol('A',['جافة A','Dry A'],'g',{min:0}),ncol('B',['مشبعة سطحية B','SSD B'],'g',{min:0}),ncol('C',['مغمورة C','In water C'],'g',{min:0})],rows:3}],
+ calc(d,R){
+  const ref=N(d.f.ref);
+  if(!ok(ref))return R.err('أدخل قيمة المرجع','Enter the reference value');
+  const rows=rowsOK(d,'sp',['A','B','C']);if(!rows.length)return R.err('أدخل كوراً واحداً على الأقل','Enter at least one core');
+  const gmm=d.f.basis==='gmm',out=[];
+  rows.forEach(r=>{const A=N(r.raw.A),B=N(r.raw.B),C=N(r.raw.C);
+   if(!ok(A)||!ok(B)||!ok(C)||B<=C){R.err('الصف {row}: أكمل الأوزان وتحقق B أكبر من C','Row {row}: complete the masses with B above C',{row:r.i+1});return}
+   const g=A/(B-C),pc=100*g/ref,va=100*(1-g/ref);
+   out.push({id:r.raw.id||r.i+1,g,pc,va});
+   R.step('Core '+(r.raw.id||r.i+1)+': Gmb = '+fmt(A,1)+'/('+fmt(B,1)+' - '+fmt(C,1)+') = '+fmt(g,3)+(gmm?'; %Gmm = 100 x '+fmt(g,3)+'/'+fmt(ref,3)+' = '+fmt(pc,1)+' %; Va = 100 x (1 - '+fmt(g,3)+'/'+fmt(ref,3)+') = '+fmt(va,1)+' %':'; compaction = 100 x '+fmt(g,3)+'/'+fmt(ref,3)+' = '+fmt(pc,1)+' %'))});
+  if(R.errors.length)return;
+  R.tab('نتائج الكورات','Core results',[['الكور','Core'],['Gmb','Gmb'],gmm?['%Gmm','%Gmm']:['الدمك %','Compaction %'],['Va %','Va %']],
+   out.map(o=>[o.id,o.g,o.pc,gmm?o.va:'—']),[0,3,1,1]);
+  const m=mean(out.map(o=>o.pc));
+  R.kpi(gmm?'متوسط %Gmm':'متوسط الدمك',gmm?'Mean %Gmm':'Mean compaction',m,'%',1,1);
+  if(gmm)R.kpi('متوسط فراغات الكورات','Mean core air voids',mean(out.map(o=>o.va)),'%',1);
+  R.check(gmm?'%Gmm':'الدمك %',gmm?'%Gmm':'Compaction %',m,d.f.lmin,d.f.lmax,'%',1);
+  R.eq('Gmb(core) = A/(B - C)  (T166)','compaction % = 100 x Gmb(core)/Gmb(reference)  or  %Gmm = 100 x Gmb/Gmm','core air voids Va = 100 x (1 - Gmb/Gmm)');
+  R.src(SRC.comp);R.src(SRC.gmb)},
+ ex:{f:{basis:'gmm',ref:'2.450',lmin:'92',lmax:'97'},t:{sp:[{id:'C1',A:'650.2',B:'653.1',C:'372.4'},{id:'C2',A:'648.9',B:'651.7',C:'371.8'},{id:'C3',A:'652.0',B:'654.5',C:'373.0'}]}}});
+
+/* ================= Marshall mix design with OAC ================= */
+const AIC={
+ light:{name:['معهد الأسفلت MS-2: حركة خفيفة (35 طرقة)','Asphalt Institute MS-2: light traffic (35 blows)'],src:SRC.aicrit,smin:3340,fmin:8,fmax:18,vmin:3,vmax:5,vfmin:70,vfmax:80},
+ medium:{name:['معهد الأسفلت MS-2: حركة متوسطة (50 طرقة)','Asphalt Institute MS-2: medium traffic (50 blows)'],src:SRC.aicrit,smin:5340,fmin:8,fmax:16,vmin:3,vmax:5,vfmin:65,vfmax:78},
+ heavy:{name:['معهد الأسفلت MS-2: حركة ثقيلة (75 طرقة)','Asphalt Institute MS-2: heavy traffic (75 blows)'],src:SRC.aicrit,smin:8010,fmin:8,fmax:14,vmin:3,vmax:5,vfmin:65,vfmax:75}};
+MH.PRESETS=MH.PRESETS||{};MH.PRESET_FILL=MH.PRESET_FILL||{};
+MH.PRESETS.design=AIC;
+Object.assign(MH.PRESET_FILL,{design:(k,d)=>{const p=AIC[k];if(p){['smin','fmin','fmax','vmin','vmax','vfmin','vfmax'].forEach(f2=>{d.f[f2]=p[f2]===''?'':String(p[f2])})}}});
+const interpAt=(pts,x)=>{
+ // linear interpolation of pts [[x,y]...] sorted by x; NaN outside
+ if(pts.length<2)return NaN;
+ const p=pts.slice().sort((a,b)=>a[0]-b[0]);
+ if(x<p[0][0]||x>p[p.length-1][0])return NaN;
+ for(let i=0;i<p.length-1;i++){const a=p[i],b=p[i+1];
+  if(x>=a[0]&&x<=b[0]){return b[0]===a[0]?a[1]:a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0])}}
+ return NaN};
+const solveX=(pts,y)=>{
+ // x where curve (linear between points) crosses y
+ const p=pts.slice().sort((a,b)=>a[0]-b[0]);
+ for(let i=0;i<p.length-1;i++){const a=p[i],b=p[i+1];
+  if((a[1]-y)*(b[1]-y)<=0&&a[1]!==b[1])return a[0]+(b[0]-a[0])*(y-a[1])/(b[1]-a[1]);
+  if(a[1]===y)return a[0]}
+ return NaN};
+MH.def({id:'design',grp:'a_design',std:'Marshall (D6927/D2726/D2041) + agency procedure',ed:'PennDOT Pub 27 / WVDOT / McAsphalt / AI MS-2 (free texts)',
+ verify:['إجراء التصميم وطرق OAC الثلاث مطابقة للمصادر الرسمية المجانية (PennDOT Pub 27، WVDOT، McAsphalt، RD/GN/022 لطريقة معهد الأسفلت)؛ معايير AI من إعادة نشر مجانية بانتظار المطابقة مع نسختك من MS-2','The design procedure and the three OAC methods match free official sources (PennDOT Pub 27, WVDOT, McAsphalt, RD/GN/022 for the Asphalt Institute method); the AI criteria come from a free reproduction pending comparison with your MS-2 copy'],
+ name:['تصميم خلطة مارشال مع OAC','Marshall mix design with OAC'],
+ desc:['عينات بعدة نسب بيتومين، حساب الخواص الحجمية لكل نسبة، ست رسوم بيانية، واختيار نسبة البيتومين المثلى حسب المنهج المعتمد.','Specimens at several binder contents, volumetrics per content, six graphs, and optimum binder content by the adopted method.'],
+ about:['تُدخل عينات بعدة نسب بيتومين (يفضل 3 عينات × 5 نسب، PennDOT Pub 27) مع أوزانها وثباتها وسماكتها وانسيابها وGmm؛ تحسب الأداة لكل نسبة متوسط Gmb والثبات المصحح (جدول 1 من D6927) والانسياب وVa وVMA وVFA، وترسم ست منحنيات مقابل نسبة البيتومين، وتختار OAC حسب المنهج: عند 4% فراغات هوائية (McAsphalt/WVDOT)، أو متوسط الثبات الأقصى والكثافة القصوى و4% فراغات (معهد الأسفلت MS-2 حسب RD/GN/022)، أو متوسط الكثافة القصوى و4% فراغات (PennDOT المعدل). معايير القبول حدود قابلة للتعديل تُملأ من حد مسبق بمصدره وتبقى قابلة للتعديل.','Enter specimens at several binder contents (preferably 3 specimens x 5 contents, PennDOT Pub 27) with masses, stability, thickness, flow and Gmm. Per content the tool averages Gmb, corrected stability (D6927 Table 1), flow, Va, VMA and VFA, draws six curves against binder content, and selects the OAC by the adopted method: at 4 % air voids (McAsphalt/WVDOT), the average of maximum stability, maximum density and 4 % air voids (Asphalt Institute MS-2 per RD/GN/022), or the average of maximum density and 4 % air voids (modified PennDOT). Acceptance criteria are editable limits filled from a sourced preset.'],
+ steps:[['اطبع 3 عينات على الأقل لكل نسبة بيتومين (4–5 نسب حول المتوقع)','Compact at least 3 specimens per binder content (4-5 contents around the estimate)'],['قس Gmb لكل قالب وGmm لكل نسبة','Measure Gmb per specimen and Gmm per content'],['اختبر الثبات والانسياب (D6927) وأدخل النتائج','Test stability and flow (D6927) and enter the results'],['راجع المنحنيات الست واختر منهج OAC المعتمد في مشروعك','Review the six curves and select the OAC method your project adopts']],
+ fields:[sel('oacm',['منهج اختيار OAC','OAC selection method'],[['av4','عند فراغات هوائية 4% (McAsphalt / WVDOT)','At 4 % air voids (McAsphalt / WVDOT)'],['ai','معهد الأسفلت: متوسط (أقصى ثبات، أقصى كثافة، 4% فراغات)','Asphalt Institute: average (max stability, max density, 4 % voids)'],['pa','PennDOT المعدل: متوسط (أقصى كثافة، 4% فراغات)','Modified PennDOT: average (max density, 4 % voids)']]),
+  f('vt',['هدف الفراغات الهوائية','Air-voids target'],'%',{min:2,max:6,def:'4.0'}),
+  f('Gsb',['Gsb للركام (أو احسبه من جدول المكونات)','Aggregate Gsb (or compute from the blend table)'],'-',{min:1,max:3.5}),
+  sel('preset',['معايير قبول مسبقة بمصدرها (تملأ الحدود وتبقى قابلة للتعديل)','Sourced criteria preset (fills limits; stays editable)'],[['','بدون (إدخال يدوي)','None (manual)'],['light','AI MS-2 خفيفة','AI MS-2 light'],['medium','AI MS-2 متوسطة','AI MS-2 medium'],['heavy','AI MS-2 ثقيلة','AI MS-2 heavy']]),
+  f('smin',['أدنى ثبات مصحح','Min corrected stability'],'N',{}),
+  f('fmin',['أدنى انسياب','Min flow'],'0.01 in',{}),f('fmax',['أقصى انسياب','Max flow'],'0.01 in',{}),
+  f('vmin',['أدنى Va','Min Va'],'%',{}),f('vmax',['أقصى Va','Max Va'],'%',{}),
+  f('vfmin',['أدنى VFA','Min VFA'],'%',{}),f('vfmax',['أقصى VFA','Max VFA'],'%',{}),
+  f('vmmin',['أدنى VMA','Min VMA'],'%',{})],
+ tables:[{id:'bl',title:['مكونات الركام (Gsb)','Aggregate fractions (Gsb)'],cols:[tcol('id',['المكون','Fraction']),ncol('p',['% من الركام','% of aggregate'],'%',{min:0,max:100}),ncol('g',['Gsb','Bulk SG'],'-',{min:1,max:3.5})],rows:3},
+  {id:'gr',title:['تدرج الركام (JMF)','Aggregate gradation (JMF)'],cols:[scol('sz',['المنخل مم','Sieve mm'],SIEVES.map(s=>[String(s[0]),s[1],s[1]])),ncol('pp',['المار %','Passing %'],'%',{min:0,max:100})],rows:6},
+  {id:'sp',title:['العينات','Specimens'],cols:[tcol('id',['العينة','Specimen']),ncol('ac',['نسبة البيتومين (من كتلة الخلطة)','Binder % (of total mix)'],'%',{min:0,max:15}),ncol('A',['جافة A','Dry A'],'g',{min:0}),ncol('B',['مشبعة B','SSD B'],'g',{min:0}),ncol('C',['مغمورة C','Water C'],'g',{min:0}),ncol('Gmm',['Gmm','Gmm'],'-',{min:1,max:3.5}),ncol('st',['الثبات المقاس','Measured stability'],'N',{min:0}),ncol('h',['السماكة','Thickness'],'mm',{min:25.4,max:76.2}),ncol('fl',['الانسياب','Flow'],'0.01 in',{min:0})],rows:15}],
+ calc(d,R){
+  const vt=ok(N(d.f.vt))?N(d.f.vt):4.0;
+  let Gsb=N(d.f.Gsb);
+  if(!ok(Gsb)){
+   const rows=rowsOK(d,'bl',['p','g']);
+   if(rows.length){let sp=0,sg=0;rows.forEach(r=>{const p=N(r.raw.p),g=N(r.raw.g);if(ok(p)&&ok(g)&&g>0){sp+=p;sg+=p/g}});
+    if(sp>0&&sg>0){Gsb=sp/sg;R.step('Blend Gsb = sum(Pi)/sum(Pi/Gi) = '+fmt(Gsb,4)+' (McAsphalt manual)')}}
+   if(!ok(Gsb))return R.err('أدخل Gsb أو أكمل جدول المكونات','Enter Gsb or complete the blend table');}
+  const rows=rowsOK(d,'sp',['ac','A','B','C','st','h']);
+  if(rows.length<2)return R.err('أدخل عينتين على الأقل','Enter at least two specimens');
+  const spec=[];
+  rows.forEach(r=>{const ac=N(r.raw.ac),A=N(r.raw.A),B=N(r.raw.B),C=N(r.raw.C),st=N(r.raw.st),h=N(r.raw.h),Gmm=N(r.raw.Gmm),fl=N(r.raw.fl);
+   if(![ac,A,B,C,st,h].every(ok)){R.err('الصف {row}: أكمل نسبة البيتومين والأوزان والثبات والسماكة','Row {row}: complete binder %, masses, stability and thickness',{row:r.i+1});return}
+   if(B<=C){R.err('الصف {row}: يجب B أكبر من C','Row {row}: B must exceed C',{row:r.i+1});return}
+   const ratio=ratioOf(h);
+   if(!ok(ratio)){R.err('الصف {row}: السماكة خارج جدول 1','Row {row}: thickness outside Table 1',{row:r.i+1});return}
+   spec.push({id:r.raw.id||r.i+1,ac,g:A/(B-C),st:st*ratio,fl:ok(fl)?fl:NaN,Gmm:ok(Gmm)?Gmm:NaN})});
+  if(R.errors.length)return;
+  const acs=[...new Set(spec.map(s=>s.ac))].sort((a,b)=>a-b);
+  if(acs.length<2)return R.err('أدخل نسبتي بيتومين مختلفتين على الأقل','Enter at least two different binder contents');
+  const G=acs.map(ac=>{const ss=spec.filter(s=>s.ac===ac);
+   const o={ac,n:ss.length,g:mean(ss.map(s=>s.g)),st:mean(ss.map(s=>s.st))};
+   const fls=ss.map(s=>s.fl).filter(ok);o.fl=fls.length?mean(fls):NaN;
+   const gm=ss.map(s=>s.Gmm).filter(ok);o.Gmm=gm.length?mean(gm):NaN;
+   o.den=o.g*GW;o.Ps=100-ac;
+   if(ok(o.Gmm)){o.Va=100*(o.Gmm-o.g)/o.Gmm;o.VMA=100-(o.g*o.Ps)/Gsb;o.VFA=o.VMA>0?100*(o.VMA-o.Va)/o.VMA:NaN}
+   return o});
+  G.forEach(o=>{const ss=spec.filter(s=>s.ac===o.ac);const gs=ss.map(s=>s.g);
+   const rg=Math.max(...gs)-Math.min(...gs);
+   if(ss.length>1&&rg>0.040)R.warn('النسبة {a}%: مدى Gmb بين العينات {r} يتجاوز 0.020 حول المتوسط (D6927/D6926)','At {a} %: the Gmb range {r} exceeds 0.020 about the mean (D6927/D6926)',{a:fmt(o.ac,1),r:fmt(rg,4)})});
+  R.tab('النتائج لكل نسبة بيتومين','Results per binder content',[['البيتومين %','Binder %'],['n','n'],['Gmb','Gmb'],['الكثافة','Density'],['الثبات المصحح N','Corr. stability N'],['الانسياب','Flow'],['Va %','Va %'],['VMA %','VMA %'],['VFA %','VFA %']],
+   G.map(o=>[o.ac,o.n,o.g,o.den,o.st,ok(o.fl)?o.fl:'—',ok(o.Va)?o.Va:'—',ok(o.VMA)?o.VMA:'—',ok(o.VFA)?o.VFA:'—']),[2,0,3,0,0,1,2,2,1]);
+  const withV=G.filter(o=>ok(o.Va));
+  let OAC=NaN,detail='';
+  const acAtVa=withV.length>=2?solveX(withV.map(o=>[o.ac,o.Va]),vt):NaN;
+  const maxSt=G.reduce((m,o)=>o.st>m.st?o:m,G[0]),maxDen=G.reduce((m,o)=>o.den>m.den?o:m,G[0]);
+  if(d.f.oacm==='av4'){OAC=acAtVa;detail='OAC = binder content at '+fmt(vt,1)+' % air voids (McAsphalt / WVDOT)'}
+  else if(d.f.oacm==='ai'){if(ok(acAtVa)){OAC=mean([maxSt.ac,maxDen.ac,acAtVa]);detail='OAC = mean of binder at max stability ('+fmt(maxSt.ac,2)+' %), max density ('+fmt(maxDen.ac,2)+' %) and '+fmt(vt,1)+' % air voids ('+fmt(acAtVa,2)+' %) (AI MS-2 per RD/GN/022)'}}
+  else{if(ok(acAtVa)){OAC=mean([maxDen.ac,acAtVa]);detail='OAC = mean of binder at max density ('+fmt(maxDen.ac,2)+' %) and '+fmt(vt,1)+' % air voids ('+fmt(acAtVa,2)+' %) (modified PennDOT)'}}
+  if(!ok(acAtVa))R.warn('منحنى الفراغات الهوائية لا يعبر {v}% ضمن النسب المدخلة؛ وسّع مدى النسب','The air-voids curve does not cross {v} % within the entered contents; widen the range',{v:fmt(vt,1)});
+  const list=[{t:['الكثافة × نسبة البيتومين','Density vs binder'],y:G.map(o=>[o.ac,o.den]),yl:['الكثافة kg/m³','Density kg/m³'],col:'#C9A64B'},
+   {t:['الثبات × نسبة البيتومين','Stability vs binder'],y:G.map(o=>[o.ac,o.st]),yl:['الثبات N','Stability N'],col:'#35d07f'},
+   {t:['الانسياب × نسبة البيتومين','Flow vs binder'],y:G.filter(o=>ok(o.fl)).map(o=>[o.ac,o.fl]),yl:['الانسياب 0.01in','Flow 0.01 in'],col:'#F5F2E9'},
+   {t:['Va × نسبة البيتومين','Va vs binder'],y:withV.map(o=>[o.ac,o.Va]),yl:['Va %','Va %'],col:'#7ab3ff'},
+   {t:['VMA × نسبة البيتومين','VMA vs binder'],y:withV.map(o=>[o.ac,o.VMA]),yl:['VMA %','VMA %'],col:'#ff9d5d'},
+   {t:['VFA × نسبة البيتومين','VFA vs binder'],y:withV.filter(o=>ok(o.VFA)).map(o=>[o.ac,o.VFA]),yl:['VFA %','VFA %'],col:'#d17aff'}];
+  R.chart={type:'xymulti',list:list.filter(c=>c.y.length>=2).map(c=>({title:MH.L(c.t[0],c.t[1]),xl:MH.L('نسبة البيتومين %','Binder %'),yl:MH.L(c.yl[0],c.yl[1]),series:[{pts:c.y,color:c.col,dots:1}]}))};
+  if(ok(OAC)){
+   R.kpi('نسبة البيتومين المثلى OAC','Optimum binder content OAC',OAC,'%',2,1);
+   R.step(detail+' -> OAC = '+fmt(OAC,2)+' %');
+   const atO={st:interpAt(G.map(o=>[o.ac,o.st]),OAC),den:interpAt(G.map(o=>[o.ac,o.den]),OAC),
+    fl:G.filter(o=>ok(o.fl)).length>=2?interpAt(G.filter(o=>ok(o.fl)).map(o=>[o.ac,o.fl]),OAC):NaN,
+    Va:withV.length>=2?interpAt(withV.map(o=>[o.ac,o.Va]),OAC):NaN,
+    VMA:withV.length>=2?interpAt(withV.map(o=>[o.ac,o.VMA]),OAC):NaN,
+    VFA:withV.filter(o=>ok(o.VFA)).length>=2?interpAt(withV.filter(o=>ok(o.VFA)).map(o=>[o.ac,o.VFA]),OAC):NaN};
+   R.tab('الخواص عند OAC (استكمال خطي)','Properties at OAC (linear interpolation)',[['الخاصية','Property'],['القيمة','Value']],
+    [['الثبات المصحح N / Corrected stability N',ok(atO.st)?atO.st.toFixed(0):'—'],['الكثافة kg/m³ / Density',ok(atO.den)?atO.den.toFixed(0):'—'],['الانسياب 0.01in / Flow',ok(atO.fl)?atO.fl.toFixed(1):'—'],['Va %',ok(atO.Va)?atO.Va.toFixed(2):'—'],['VMA %',ok(atO.VMA)?atO.VMA.toFixed(2):'—'],['VFA %',ok(atO.VFA)?atO.VFA.toFixed(1):'—']]);
+   const p=d.f.preset&&AIC[d.f.preset];
+   if(p)R.step('Criteria preset: '+MH.MHI.tr('en',p.name)+' (values below are the typed, editable ones)');
+   R.check('الثبات عند OAC','Stability at OAC',atO.st,d.f.smin,'','N',0);
+   R.check('الانسياب عند OAC','Flow at OAC',atO.fl,d.f.fmin,d.f.fmax,'0.01 in',1);
+   R.check('Va عند OAC','Va at OAC',atO.Va,d.f.vmin,d.f.vmax,'%',2);
+   R.check('VMA عند OAC','VMA at OAC',atO.VMA,d.f.vmmin,'','%',2);
+   R.check('VFA عند OAC','VFA at OAC',atO.VFA,d.f.vfmin,d.f.vfmax,'%',1);
+  }
+  R.assumeT('القيم عند OAC وبين النقاط تُستكمل خطياً بين متوسطات النسب المدخلة؛ المواصفات الأصلية ترسم منحنيات ملساء وتُقرأ منها','Values at the OAC and between points are linearly interpolated between the entered content averages; the reference procedures draw smooth curves and read from them');
+  R.assumeT('نسبة البيتومين مدخلة كنسبة من كتلة الخلطة الكلية؛ Ps = 100 − Pb','Binder content is entered as % of total mix mass; Ps = 100 - Pb');
+  R.eq('per content: mean Gmb, corrected stability (D6927 Table 1), flow; Va/VMA/VFA as the volumetrics tool','OAC by the selected method: 4% air voids / AI average / modified PennDOT average');
+  R.src(SRC.design);if(d.f.preset&&AIC[d.f.preset])R.src(SRC.aicrit)},
+ ex:{f:{oacm:'ai',vt:'4.0',Gsb:'2.650',preset:'heavy',smin:'8010',fmin:'8',fmax:'14',vmin:'3',vmax:'5',vfmin:'65',vfmax:'75',vmmin:''},
+  t:{bl:[],gr:[{sz:'19',pp:'100'},{sz:'12.5',pp:'90'},{sz:'4.75',pp:'55'},{sz:'0.075',pp:'6'}],
+   sp:[{id:'1',ac:'4.0',A:'1230',B:'1236',C:'702',st:'9800',h:'63.5',fl:'10',Gmm:'2.510'},
+       {id:'2',ac:'4.0',A:'1231',B:'1237',C:'703',st:'9900',h:'63.5',fl:'10',Gmm:'2.508'},
+       {id:'3',ac:'4.5',A:'1235',B:'1240',C:'712',st:'10900',h:'63.5',fl:'11',Gmm:'2.480'},
+       {id:'4',ac:'4.5',A:'1236',B:'1241',C:'713',st:'11000',h:'63.5',fl:'12',Gmm:'2.482'},
+       {id:'5',ac:'5.0',A:'1240',B:'1244',C:'721',st:'10500',h:'63.5',fl:'13',Gmm:'2.455'},
+       {id:'6',ac:'5.0',A:'1241',B:'1245',C:'722',st:'10400',h:'63.5',fl:'13',Gmm:'2.453'},
+       {id:'7',ac:'5.5',A:'1244',B:'1247',C:'729',st:'9100',h:'63.5',fl:'15',Gmm:'2.430'},
+       {id:'8',ac:'5.5',A:'1245',B:'1248',C:'730',st:'9000',h:'63.5',fl:'15',Gmm:'2.428'}]}}});
+})(typeof window!=='undefined'?window:globalThis);

@@ -1,117 +1,117 @@
-/* Independent reference checks for Module 5 (water & admixtures). Expected values are hand-worked here from the cited
-   texts (D1293-18 preview, D512-89(1999), EPA 375.4, C1603-05a, C1602-06, C494-08a, ACI PRC-211.1-22), not by calling the tool helpers. */
-const MH=require('./eng.js');require('./water.js');require('./inventory.js');
+/* Independent reference checks for Module 6 (asphalt). Expected values are hand-worked here from the cited
+   texts (D6927-22 Table 1, AASHTO T166, T209 WAQTC, T308 WAQTC, T283, McAsphalt manual, Alberta TLT-301,
+   PennDOT Pub 27, WVDOT, AI MS-2 reproduction), not by calling the tool helpers. */
+const MH=require('./eng.js');require('./asphalt.js');require('./inventory.js');
 const results={};let P=0,F=0;
 const near=(id,name,got,exp,tol)=>{const okk=typeof got==='number'&&Math.abs(got-exp)<=(tol==null?1e-6:tol);(results[id]=results[id]||{pass:0,fail:0});results[id].pass+=okk?1:0;results[id].fail+=okk?0:1;okk?P++:F++;if(!okk)console.log('FAIL '+id+' '+name+': got '+got+' expected '+exp)};
 const eq=(id,name,got,exp)=>near(id,name,got?1:0,exp?1:0,0);
 const clone=o=>JSON.parse(JSON.stringify(o));
 const run=(id,x)=>MH.run(id,x||MH.tests[id].ex,{});
 const kp=(R,en)=>{const k=R.kpis.find(k=>MH.MHI.tr('en',k.k).startsWith(en));return k?(k.txt!=null?k.txt:k.v):undefined};
+const ratioOf=h=>{const T=[[25.4,5.56],[27.0,5.00],[28.6,4.55],[30.2,4.17],[31.8,3.85],[33.3,3.57],[34.9,3.33],[36.5,3.03],[38.1,2.78],[39.7,2.50],[41.3,2.27],[42.9,2.08],[44.4,1.92],[46.0,1.79],[47.6,1.67],[49.2,1.56],[50.8,1.47],[52.4,1.39],[54.0,1.32],[55.6,1.25],[57.2,1.19],[58.7,1.14],[60.3,1.09],[61.9,1.04],[63.5,1.00],[65.1,0.96],[66.7,0.93],[68.3,0.89],[69.8,0.86],[71.4,0.83],[73.0,0.81],[74.6,0.78],[76.2,0.76]];for(let i=0;i<T.length-1;i++){const a=T[i],b=T[i+1];if(h>=a[0]&&h<=b[0])return a[1]+(b[1]-a[1])*(h-a[0])/(b[0]-a[0])}return NaN};
 let R;
 
-/* ---- pH: readings 7.21/7.24/7.22 at 23.5 C -> mean 7.22333; slope at 23.5 = 58.17 + 0.7 x 0.99 = 58.863 ---- */
-{R=run('ph');eq('ph','no errors',!R.errors.length,true);
- near('ph','mean pH',kp(R,'Mean pH'),(7.21+7.24+7.22)/3,1e-9);
- near('ph','slope at mean T 23.533 C',kp(R,'Electrode slope'),58.17+(59.16-58.17)*((23.5+23.6+23.5)/3-20)/5,1e-9);
- eq('ph','6-9 preset passes',R.checks.length===1&&R.checks[0][5]==='PASS',true);
- const x=clone(MH.tests.ph.ex);x.f.lmax='7.0';R=run('ph',x);eq('ph','7.22 > 7.0 flagged',R.checks[0][5]==='FAIL',true);
- x.f.lmin='';x.f.lmax='';R=run('ph',x);eq('ph','no limits -> no status',R.checks[0][5]==='—',true);
- const y=clone(MH.tests.ph.ex);y.t.rd=[{id:'1',ph:'7.2',T:''}];R=run('ph',y);eq('ph','missing temperature warns',R.warns.length>=1,true);}
+/* ---- marshall: 63.2mm -> ratio 1.0075, corr 11586.25; 64.1 -> 0.985, 11623; 63.7 -> 0.995, 11591.75; mean 11600.33 -> 11600 ---- */
+{R=run('marshall');eq('marshall','no errors',!R.errors.length,true);
+ const c1=11500*ratioOf(63.2),c2=11800*ratioOf(64.1),c3=11650*ratioOf(63.7);
+ near('marshall','ratio 63.2',ratioOf(63.2),1.0075,1e-12);
+ near('marshall','corr specimen 1',c1,11586.25,1e-6);
+ near('marshall','corr specimen 2',c2,11623,1e-6);
+ near('marshall','mean reported to 50 N',kp(R,'Mean corrected stability'),11600,1e-9);
+ near('marshall','mean flow',kp(R,'Mean flow'),34/3,1e-9);
+ eq('marshall','5340 N limit passes',R.checks.some(c=>c[5]==='PASS'),true);
+ const x=clone(MH.tests.marshall.ex);x.t.sp[0].h='70.0';R=run('marshall',x);
+ eq('marshall','63.5+/-2.5 thickness warns',R.warns.some(w=>/63\.5/.test(MH.MHI.tr('en',w.k))),true);
+ x.t.sp[0].h='80';R=run('marshall',x);eq('marshall','outside Table 1 rejected',R.errors.length>0,true);}
 
-/* ---- chloride: Method B (1.70 mL net) and Method A (3.40 mL net) both give 60.2701 mg/L on 50 mL at 0.025 N ---- */
-{R=run('cl');eq('cl','no errors',!R.errors.length,true);
- near('cl','B: 1.7 x 0.025 x 70906 / 50',kp(R,'Chloride concentration'),1.70*0.025*70906/50,1e-9);
- near('cl','mg in specimen',kp(R,'Chloride in the titrated specimen'),1.70*0.025*70906/1000,1e-9);
- eq('cl','500 ppm preset passes',R.checks[0][5]==='PASS',true);
- const x=clone(MH.tests.cl.ex);x.f.meth='A';x.f.V1='3.45';x.f.V2='0.05';R=run('cl',x);
- near('cl','A: 3.40 x 0.025 x 35453 / 50 = same 60.27',kp(R,'Chloride concentration'),3.40*0.025*35453/50,1e-9);
- near('cl','A equals B value',1.70*0.025*70906/50,3.40*0.025*35453/50,1e-9);
- x.f.V2='9';R=run('cl',x);eq('cl','V2 > V1 warns',R.warns.length>=1,true);
- const y=clone(MH.tests.cl.ex);y.f.V1='0.10';y.f.V2='0';R=run('cl',y);
- eq('cl','specimen below 0.25 mg warns (0.177 mg)',R.warns.some(w=>/0\.25-20 mg/.test(MH.MHI.tr('en',w.k))),true);}
+/* ---- gmb: s1 Gmb = 1235.2/526.2 ---- */
+{R=run('gmb');eq('gmb','no errors',!R.errors.length,true);
+ const g1=1235.2/(1241.8-715.6),g2=1233.9/(1240.5-714.2),g3=1236.0/(1242.3-716.0);
+ near('gmb','mean Gmb',kp(R,'Mean Gmb'),(g1+g2+g3)/3,1e-9);
+ near('gmb','mean density',kp(R,'Mean density'),(g1+g2+g3)/3*997.0,1e-6);
+ eq('gmb','absorption 1.25% no warn',!R.warns.some(w=>/exceeds 2/.test(MH.MHI.tr('en',w.k))),true);
+ const x=clone(MH.tests.gmb.ex);x.t.sp[0].A='1230.0';R=run('gmb',x);
+ eq('gmb','absorption >2% warns',R.warns.some(w=>/exceeds 2/.test(MH.MHI.tr('en',w.k))),true);
+ const y=clone(MH.tests.gmb.ex);y.t.sp[1].C='1241.0';R=run('gmb',y);eq('gmb','B<=C rejected',R.errors.length>0,true);}
 
-/* ---- sulfate: regression of (1,0.06)(2,0.12)(4,0.24)(8,0.47); sample 0.30; direct mode 3 mg ---- */
-{R=run('so4');eq('so4','no errors',!R.errors.length,true);
- const mx=(1+2+4+8)/4,my=(0.06+0.12+0.24+0.47)/4;
- let sxy=0,sxx=0;[[1,0.06],[2,0.12],[4,0.24],[8,0.47]].forEach(p=>{sxy+=(p[0]-mx)*(p[1]-my);sxx+=(p[0]-mx)**2});
- const b=sxy/sxx,a=my-b*mx,mg=(0.30-a)/b;
- near('so4','calibration b',b,1.6825/28.75,1e-12);near('so4','calibration a',a,0.2225-1.6825/28.75*3.75,1e-12);
- near('so4','sample mg SO4',mg,5.074293,1e-5);
- near('so4','SO4 mg/L = mg x 1000 / 50',kp(R,'Sulfate concentration'),mg*1000/50,1e-6);
- eq('so4','3000 ppm preset passes',R.checks[0][5]==='PASS',true);
- const x=clone(MH.tests.so4.ex);x.f.mode='dir';x.f.mg='3';x.f.S='50';x.f.DF='2';R=run('so4',x);
- near('so4','direct 3 mg, DF 2 -> 120 mg/L',kp(R,'Sulfate concentration'),120,1e-9);
- const y=clone(MH.tests.so4.ex);y.t.cal[3].ab='0.20';R=run('so4',y);
- eq('so4','sample outside calibration range warns',R.warns.some(w=>/outside the calibration range/.test(MH.MHI.tr('en',w.k))),true);}
+/* ---- gmm: WSDOT example 1432.7/(1432.7+286.3-1134.9) = 2.453 ---- */
+{R=run('gmm');eq('gmm','no errors',!R.errors.length,true);
+ near('gmm','WSDOT worked example 2.453',1432.7/(1432.7+286.3-1134.9),2.453,5e-4);
+ near('gmm','mean Gmm',kp(R,'Mean Gmm'),(1432.7/(1432.7+286.3-1134.9)+1434.2/(1434.2+286.3-1134.9))/2,1e-9);
+ const x=clone(MH.tests.gmm.ex);x.f.meth='pyc';R=run('gmm',x);
+ eq('gmm','pycnometer mode runs',!R.errors.length,true);
+ x.t.sp[0].C='2000';R=run('gmm',x);eq('gmm','negative denominator rejected',R.errors.length>0,true);}
 
-/* ---- total solids: 0.2 g in 100 g -> 0.2 % = 2000 ppm; density 1.005 -> estimate 1,625,000 x (1 - 1/1.005) ---- */
-{R=run('tds');eq('tds','no errors',!R.errors.length,true);
- near('tds','reported ppm (nearest 1000)',kp(R,'Total solids (reported)'),2000,0);
- near('tds','solids % (0.1)',kp(R,'Total solids %'),0.2,1e-9);
- near('tds','density 201/200',kp(R,'Water density'),1.005,1e-9);
- near('tds','density estimate Eq 6',kp(R,'Solids estimated from density'),1625000*(1-1/1.005),1e-6);
- eq('tds','50000 ppm preset passes',R.checks[0][5]==='PASS',true);
- const x=clone(MH.tests.tds.ex);x.f.m1='40';R=run('tds',x);eq('tds','sample below dish rejected',R.errors.length>0,true);}
+/* ---- vol: Gmb 2.350 Gmm 2.450 Pb 5 Gsb 2.650 -> Va 4.0816, VMA 15.7547, VFA 74.09 ---- */
+{R=run('vol');eq('vol','no errors',!R.errors.length,true);
+ const Va=100*(2.450-2.350)/2.450,VMA=100-(2.350*95)/2.650,VFA=100*(VMA-Va)/VMA;
+ near('vol','Va',kp(R,'Air voids'),Va,1e-9);near('vol','VMA',kp(R,'Voids in mineral aggregate'),VMA,1e-9);
+ near('vol','VFA',kp(R,'Voids filled'),VFA,1e-9);near('vol','%Gmm',kp(R,'Percent of Gmm'),100*2.350/2.450,1e-9);
+ eq('vol','Va in 3-5 passes',R.checks[0][5]==='PASS',true);
+ const x=clone(MH.tests.vol.ex);x.f.basis='agg';x.f.Pb='5.2632';R=run('vol',x);
+ near('vol','agg-basis 5.2632% = mix 5.0%',kp(R,'Air voids'),Va,1e-3);
+ x.f.Gsb='';x.t.bl=[{id:'c',p:'55',g:'2.70'},{id:'f',p:'45',g:'2.60'}];R=run('vol',x);
+ near('vol','blend Gsb',100/(55/2.70+45/2.60),2.6539,1e-3);
+ eq('vol','blend mode runs',!R.errors.length,true);}
 
-/* ---- admixture SG: 1.108 vs initial 1.100 -> tol 0.010, diff 0.008 PASS; 1.112 FAIL; pycnometer 54.4/50 = 1.088 ---- */
-{R=run('adens');eq('adens','no errors',!R.errors.length,true);
- near('adens','SG read',kp(R,'Admixture specific gravity'),1.108,1e-9);
- eq('adens','uniformity diff 0.008 PASS',R.checks[0][5]==='PASS',true);near('adens','uniformity tol 0.01',R.checks[0][3],0.01,1e-12);
- const x=clone(MH.tests.adens.ex);x.f.sg='1.112';R=run('adens',x);eq('adens','diff 0.012 > 0.01 FAIL',R.checks[0][5]==='FAIL',true);
- x.f.sg='1.108';x.f.sgi='1.05';R=run('adens',x);
- eq('adens','initial 1.05 -> tol floor 0.01, diff 0.058 FAIL',R.checks[0][5]==='FAIL',true);near('adens','floor tol 0.01',R.checks[0][3],0.01,1e-12);
- const y={f:{meth:'pyc',T:'25',m0:'25.0',mw:'75.0',ma:'79.4'},t:{}};R=run('adens',y);
- near('adens','pycnometer 54.4/50',kp(R,'Admixture specific gravity'),1.088,1e-9);
- y.f.T='30';R=run('adens',y);eq('adens','T 30 outside 25 +/- 1 warns',R.warns.length>=1,true);}
+/* ---- binder: WAQTC example masses -> 5.87 - 0.30 = 5.57; constant mass 0.009% ---- */
+{R=run('binder');eq('binder','no errors',!R.errors.length,true);
+ near('binder','Pb',kp(R,'Binder content'),(2361.2-2222.7)/2361.2*100-0.30,1e-9);
+ eq('binder','constant mass ok, no warn',!R.warns.some(w=>/0\.01/.test(MH.MHI.tr('en',w.k))),true);
+ const x=clone(MH.tests.binder.ex);x.t.cm=[{id:'1',m:'2230.0'},{id:'2',m:'2222.7'}];R=run('binder',x);
+ eq('binder','change 0.33% warns',R.warns.some(w=>/0\.01/.test(MH.MHI.tr('en',w.k))),true);
+ x.f.meth='ext';x.f.M2='2222.7';R=run('binder',x);
+ near('binder','extraction Pb',kp(R,'Binder content'),(2361.2-2222.7)/2361.2*100,1e-9);
+ eq('binder','extraction pending warn',R.warns.some(w=>/general practice/.test(MH.MHI.tr('en',w.k))),true);}
 
-/* ---- dosage: 1.2 % on 350 kg -> 4.2 kg, 3.8889 L, 1111.1 mL/100kg; reverse forms ---- */
-{R=run('dose');eq('dose','no errors',!R.errors.length,true);
- near('dose','kg',kp(R,'Quantity by mass'),4.2,1e-9);
- near('dose','L',kp(R,'Quantity by volume'),4.2/1.08,1e-9);
- near('dose','mL/100kg',kp(R,'Equivalent'),1.2*1000/1.08,1e-6);
- const x={f:{mode:'l100',dv:'1.111',cem:'350',den:'1.08'},t:{}};R=run('dose',x);
- near('dose','L/100kg -> %',kp(R,'Dosage'),1.111*1.08/10,1e-9);
- const y={f:{mode:'ml100',dv:'1111',cem:'350',den:'1.08'},t:{}};R=run('dose',y);
- near('dose','mL/100kg -> %',kp(R,'Dosage'),1111*1.08/1000,1e-9);}
+/* ---- grad: total 1180 g; passing 19mm = 96.186 ---- */
+{R=run('grad');eq('grad','no errors',!R.errors.length,true);
+ near('grad','total mass',kp(R,'Total mass'),1180,1e-9);
+ near('grad','passing 0.075',kp(R,'Passing 0.075'),100*5/1180,1e-9);
+ const t=R.tables[0];
+ near('grad','passing at 19mm',t.rows.find(r=>r[0]===19)[3],100*(1180-45)/1180,1e-9);
+ eq('grad','no limits -> dash',t.rows.every(r=>r[4]==='—'),true);}
 
-/* ---- consumption: 40 m3 x 350 x 1.2 % -> 168 kg, 155.556 L; 9 m3 trucks -> 37.8 kg each ---- */
-{R=run('acons');eq('acons','no errors',!R.errors.length,true);
- near('acons','total kg',kp(R,'Total admixture'),168,1e-9);
- const L=168/1.08,n=40/9;
- eq('acons','trucks',kp(R,'Number of trucks'),n,1e-9);
- near('acons','per truck kg',168/n,37.8,1e-9);
- near('acons','per truck L',L/n,35,1e-9);}
+/* ---- tsr: S1 980.77, S2 848.89 -> TSR 86.55 ---- */
+{R=run('tsr');eq('tsr','no errors',!R.errors.length,true);
+ const st=(P,t,D)=>2000*P/(Math.PI*t*D);
+ const S1=(st(9800,63.5,101.6)+st(10100,63.8,101.6)+st(9950,63.4,101.6))/3;
+ const S2=(st(8600,63.6,101.6)+st(8750,63.9,101.6)+st(8500,63.3,101.6))/3;
+ near('tsr','S1',kp(R,'Dry mean'),S1,1e-9);near('tsr','S2',kp(R,'Conditioned mean'),S2,1e-9);
+ near('tsr','TSR',kp(R,'TSR'),100*S2/S1,1e-9);
+ eq('tsr','TSR >= 80 passes',R.checks[0][5]==='PASS',true);
+ const x=clone(MH.tests.tsr.ex);x.t.sp=x.t.sp.filter(r=>r.sub==='dry');R=run('tsr',x);
+ eq('tsr','missing conditioned subset rejected',R.errors.length>0,true);}
 
-/* ---- w/c: 180/360 = 0.5; scm 40 -> 0.45; reverse modes ---- */
-{R=run('wc');eq('wc','no errors',!R.errors.length,true);
- near('wc','w/c',kp(R,'w/c'),0.5,1e-9);
- const x=clone(MH.tests.wc.ex);x.f.scm='40';R=run('wc',x);near('wc','w/cm',kp(R,'w/cm'),0.45,1e-9);
- const y={f:{mode:'w',r:'0.5',c:'360'},t:{}};R=run('wc',y);near('wc','water from ratio',kp(R,'Required mixing water'),180,1e-9);
- const z={f:{mode:'c',r:'0.5',w:'180'},t:{}};R=run('wc',z);near('wc','cement from ratio',kp(R,'Required cementitious'),360,1e-9);}
+/* ---- comp: %Gmm basis ---- */
+{R=run('comp');eq('comp','no errors',!R.errors.length,true);
+ const g1=650.2/(653.1-372.4),g2=648.9/(651.7-371.8),g3=652.0/(654.5-373.0);
+ const mp=mean0=(g1+g2+g3)/3/2.450*100;
+ near('comp','mean %Gmm',kp(R,'Mean %Gmm'),mp,1e-9);
+ near('comp','mean Va',kp(R,'Mean core air voids'),100-mp,1e-9);
+ eq('comp','92-97 passes',R.checks[0][5]==='PASS',true);
+ const x=clone(MH.tests.comp.ex);x.f.basis='lab';x.f.ref='2.360';R=run('comp',x);
+ near('comp','lab basis',kp(R,'Mean compaction'),(g1+g2+g3)/3/2.360*100,1e-9);}
 
-/* ---- water correction: sand 700/6/1.5 + gravel 1100/1/0.5, design 180 ---- */
-{R=run('wcorr');eq('wcorr','no errors',!R.errors.length,true);
- near('wcorr','conv batch water 180 - 37',kp(R,'Corrected batch water'),143,1e-9);
- near('wcorr','conv free water 31.5 + 5.5',kp(R,'Total free water'),37,1e-9);
- const x=clone(MH.tests.wcorr.ex);x.f.meth='theo';R=run('wcorr',x);
- const sfw=700/1.015*0.045,gfw=1100/1.005*0.005;
- near('wcorr','theo free water',kp(R,'Total free water'),sfw+gfw,1e-6);
- near('wcorr','theo batch water',kp(R,'Corrected batch water'),180-sfw-gfw,1e-6);
- const y=clone(MH.tests.wcorr.ex);y.f.dw='30';R=run('wcorr',y);
- eq('wcorr','negative batch water warns',R.warns.length>=1,true);
- const z=clone(MH.tests.wcorr.ex);z.t.ag[0].ab='7';R=run('wcorr',z); // absorption above total moisture: free water negative -> water added
- eq('wcorr','below-SSD aggregate adds water',kp(R,'Corrected batch water')>180,true);}
-
-/* ---- presets and inventory ---- */
-{eq('presets','cl 500/1000',MH.PRESETS.cl.c1602pre.max===500&&MH.PRESETS.cl.c1602oth.max===1000,true);
- eq('presets','so4 3000 / tds 50000',MH.PRESETS.so4.c1602.max===3000&&MH.PRESETS.tds.c1602.max===50000,true);
- eq('presets','ph 6-9 informational',MH.PRESETS.ph.nat.min===6&&MH.PRESETS.ph.nat.max===9,true);
- const d={f:{}};MH.PRESET_FILL.cl('c1602pre',d);eq('presets','fill cl',d.f.lmax==='500',true);
- const inv=MH.inventory,m5=inv.find(x=>x.m==='5'),m4=inv.find(x=>x.m==='4');
- eq('inventory','module 5 = 9 built tools',m5&&m5.items.length===9&&m5.items.every(i=>i.id&&MH.tests[i.id]),true);
- eq('inventory','module 4 linked as existing',m4&&m4.items[0].s==='exist'&&/cement/.test(m4.items[0].link),true);
- eq('inventory','nine tools with examples',['ph','cl','so4','tds','adens','dose','acons','wc','wcorr'].every(i=>MH.tests[i]&&MH.tests[i].ex),true);}
+/* ---- design: ai OAC = mean(4.5, 5.5, 4.86014) = 4.95338 ---- */
+{R=run('design');eq('design','no errors',!R.errors.length,true);
+ const g40=(1230/534+1231/534)/2,g45=(1235/528+1236/528)/2,g50=(1240/523+1241/523)/2,g55=(1244/518+1245/518)/2;
+ const va=a=>{const g=a===4?g40:a===4.5?g45:a===5?g50:g55;const gm=a===4?2.509:a===4.5?2.481:a===5?2.454:2.429;return 100*(gm-g)/gm};
+ const acAt=4.5+0.5*(va(4.5)-4)/(va(4.5)-va(5));
+ near('design','Va at 4.0%',va(4),100*(2.509-g40)/2.509,1e-9);
+ near('design','binder at 4% Va',acAt,4.5+0.5*(va(4.5)-4)/(va(4.5)-va(5)),1e-9);
+ const oac=(4.5+5.5+acAt)/3;
+ near('design','AI OAC',kp(R,'Optimum binder content'),oac,1e-9);
+ const stO=10950+(10450-10950)*(oac-4.5)/0.5;
+ near('design','stability at OAC ~10497',stO,10496.6,1e-1);
+ const t=R.tables.find(tb=>tb.rows[0]&&String(tb.rows[0][0]).indexOf('Corrected stability')>-1);
+ near('design','stability at OAC in table',+t.rows[0][1],stO,0.6);
+ const x=clone(MH.tests.design.ex);x.f.oacm='av4';R=run('design',x);
+ near('design','av4 OAC',kp(R,'Optimum binder content'),acAt,1e-9);
+ x.f.oacm='pa';R=run('design',x);
+ near('design','PennDOT OAC',kp(R,'Optimum binder content'),(5.5+acAt)/2,1e-9);
+ eq('design','six charts present',R.chart&&R.chart.list&&R.chart.list.length===6,true);}
 
 console.log('PASS '+P+' FAIL '+F);
-require('fs').writeFileSync(process.argv[2]||'/tmp/water_results.json',JSON.stringify(results));
+require('fs').writeFileSync(process.argv[2]||'/tmp/asphalt_results.json',JSON.stringify({at:new Date().toISOString(),pass:P,fail:F,results},null,1));
 process.exit(F?1:0);

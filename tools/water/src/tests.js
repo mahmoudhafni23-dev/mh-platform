@@ -9,14 +9,29 @@ const run=(id,x)=>MH.run(id,x||MH.tests[id].ex,{});
 const kp=(R,en)=>{const k=R.kpis.find(k=>MH.MHI.tr('en',k.k).startsWith(en));return k?(k.txt!=null?k.txt:k.v):undefined};
 let R;
 
-/* ---- pH: readings 7.21/7.24/7.22 at 23.5 C -> mean 7.22333; slope at 23.5 = 58.17 + 0.7 x 0.99 = 58.863 ---- */
+/* ---- pH D1293-12: readings 7.21/7.24/7.22 at 23.5 C -> mean 7.22333, reported (A) 7.22; slope 58.863 ---- */
 {R=run('ph');eq('ph','no errors',!R.errors.length,true);
  near('ph','mean pH',kp(R,'Mean pH'),(7.21+7.24+7.22)/3,1e-9);
+ near('ph','reported pH (A, 0.01)',kp(R,'Reported pH'),7.22,1e-9);
  near('ph','slope at mean T 23.533 C',kp(R,'Electrode slope'),58.17+(59.16-58.17)*((23.5+23.6+23.5)/3-20)/5,1e-9);
+ near('ph','reported temperature',kp(R,'Measurement temperature'),24,1e-9);
  eq('ph','6-9 preset passes',R.checks.length===1&&R.checks[0][5]==='PASS',true);
+ eq('ph','adjacent 0.03 within tolerance, no agreement warn',!R.warns.some(w=>/differ by/.test(MH.MHI.tr('en',w.k))),true);
  const x=clone(MH.tests.ph.ex);x.f.lmax='7.0';R=run('ph',x);eq('ph','7.22 > 7.0 flagged',R.checks[0][5]==='FAIL',true);
  x.f.lmin='';x.f.lmax='';R=run('ph',x);eq('ph','no limits -> no status',R.checks[0][5]==='—',true);
- const y=clone(MH.tests.ph.ex);y.t.rd=[{id:'1',ph:'7.2',T:''}];R=run('ph',y);eq('ph','missing temperature warns',R.warns.length>=1,true);}
+ const y=clone(MH.tests.ph.ex);y.t.rd=[{id:'1',ph:'7.2',T:''}];R=run('ph',y);
+ eq('ph','missing temperature warns',R.warns.some(w=>/temperature/.test(MH.MHI.tr('en',w.k))),true);
+ eq('ph','single portion warns',R.warns.some(w=>/Only one reading/.test(MH.MHI.tr('en',w.k))),true);
+ y.t.rd=[{id:'1',ph:'7.21',T:'23.5'},{id:'2',ph:'7.26',T:'23.5'}];R=run('ph',y);
+ eq('ph','diff 0.05 > 0.03 warns (well-buffered)',R.warns.some(w=>/differ by/.test(MH.MHI.tr('en',w.k))),true);
+ y.f.buf='slight';R=run('ph',y);eq('ph','diff 0.05 ok slightly buffered',!R.warns.some(w=>/differ by/.test(MH.MHI.tr('en',w.k))),true);
+ y.t.rd=[{id:'1',ph:'7.21',T:'23.5'},{id:'2',ph:'7.33',T:'23.5'}];R=run('ph',y);
+ eq('ph','diff 0.12 > 0.1 warns (slightly buffered)',R.warns.some(w=>/differ by/.test(MH.MHI.tr('en',w.k))),true);
+ const z=clone(MH.tests.ph.ex);z.f.meth='B';R=run('ph',z);
+ near('ph','reported pH (B, 0.1)',kp(R,'Reported pH'),7.2,1e-9);
+ z.t.rd=[{id:'1',ph:'12.55',T:'23.5'},{id:'2',ph:'12.58',T:'23.5'}];z.f.meth='A';R=run('ph',z);
+ near('ph','outside 1-12 reported 0.1',kp(R,'Reported pH'),12.6,1e-9);
+ eq('ph','buffer pHs shown',R.steps.some(s=>/Borax.*9\.2|pHs = 9\.19/.test(s)),true);}
 
 /* ---- chloride: Method B (1.70 mL net) and Method A (3.40 mL net) both give 60.2701 mg/L on 50 mL at 0.025 N ---- */
 {R=run('cl');eq('cl','no errors',!R.errors.length,true);

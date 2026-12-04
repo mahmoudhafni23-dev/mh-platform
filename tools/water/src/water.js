@@ -8,7 +8,7 @@ MH.group('w_adm',['الإضافات الكيميائية','Chemical admixtures']
 MH.group('w_calc',['حاسبات ماء الخلطة','Mix water calculators'],5);
 const MIR='https://dl.azmanco.com/standards/ASTM-C/ASTM-C-Series-Full/C/';
 const SRC={
- ph:'ASTM D1293-18 (free preview: full scope, Table 1, 5.1): glass-electrode pH; natural uncontaminated waters typically pH 6-9 (5.1, informational, not an acceptance limit); electrode slope vs temperature Table 1; sampling D3370; temperature compensation corrects the electrode slope only (5.1). https://www.normsplash.com/Samples/ASTM/148197251/ASTM-D1293-18-en.pdf',
+ ph:'ASTM D1293-12 (text supplied by the user, pages 1-10): 1.1 Method A sections 8-15, Method B 16-24; Table 1 slope factors 0-95 C; Table 2 buffer pHs vs temperature; 12.5/12.6 standardization to +/-0.02 pH, second buffer within 0.05 of pHs (12.7/12.8); 13.4 successive portions within +/-0.03 pH; 13.6 slightly buffered within 0.1 pH; 14.1/23.1 temperature to nearest 1 C; 14.2 Method A report 0.01 for pH 1.0-12.0 else 0.1 (14.3); 23.2 Method B report 0.1; 5.1 natural uncontaminated waters typically pH 6-9 (informational). User-supplied D1293-12 pages.',
  cl:'ASTM D512-89 (reapproved 1999), full free text (archive.org gov.law): Test Method A (mercurimetric) 13.1 Cl mg/L = (V1 - V2) x N x 35453 / S; Test Method B (silver nitrate) 20.1 Cl mg/L = (V1 - V2) x N x 70906 / S; 19.1 sample 0.25-20 mg Cl, pH 8.3, K2CrO4 indicator, brick-red end point. https://archive.org/details/gov.law.astm.d512.1999',
  so4:'ASTM D516-22 (text supplied by the user): 1.1 turbidimetric, range 5-40 mg/L; 10.2 standards 0, 5, 10, 15, 20, 30, 40 mg/L (dilutions of the 0.100 mg/mL standard to 100 mL); 11.1 filter if turbid, 15-30 C; 11.2 sample portion containing 0.5-4 mg SO4 diluted to 100 mL + 5.0 mL conditioning reagent; 11.2.1 below about 5 mg/L add 5 mL standard (0.5 mg SO4) and subtract it; 11.4-11.6 0.3 g BaCl2, stir exactly 1.0 min, record the maximum reading within 4 min at 30-s intervals; 11.7 sample blank without BaCl2; 12.1 read mg/L from the Section 10 curve; 14.2.1 r >= 0.990; 14.4 LCS within +/-15 %; 14.5 blank < 0.5 x lowest standard; 14.6.3 spike recovery P = [A(Vs + V) - B Vs]/C V. User-supplied pages 1-5 of D516-22.',
  tds:'ASTM C1603-05a full free text: 5.3 Eq 1 density DW = MW / V to 0.001 g/mL; 6.5 Eq 2 S% = MS / MW x 100 to 0.1 % and Eq 3 ppm = S% x 10000 to the nearest 1000; 7.2.1 Eq 6 density-to-solids with DS assumed 2.6 g/mL: ppm = 1,625,000 x (1 - 1/DW). '+MIR+'C1603.pdf',
@@ -39,40 +39,64 @@ const fmt=(x,n)=>ok(x)?(+x).toFixed(n==null?2:n):'—';
 const r2=(x,n)=>MH.round(x,n);
 const rowsOK=(d,id,cols)=>rowsOf(d,id,cols).filter(r=>!r.empty);
 
-/* ================= pH of water (D1293) ================= */
-/* D1293-18 Table 1 (verified from the free preview): electrode slope mV per pH unit */
+/* ================= pH of water (ASTM D1293-12) ================= */
+/* D1293-12 Table 1 (verified against the user-supplied pages): electrode slope mV per pH unit */
 const SLOPE=[[0,54.20],[5,55.19],[10,56.18],[15,57.17],[20,58.17],[25,59.16],[30,60.15],[35,61.14],[40,62.13],[45,63.13],[50,64.12],[55,65.11],[60,66.10],[65,67.09],[70,68.09],[75,69.08],[80,70.07],[85,71.06],[90,72.05],[95,73.05]];
-MH.def({id:'ph',grp:'w_qual',std:'ASTM D1293',ed:'D1293-18 preview (verify against your copy)',
- verify:['النطاق وجدول ميل القطب (جدول 1) وعبارة 6–9 في 5.1 مطابقة لمعاينة D1293-18 المجانية؛ باقي تفاصيل الإجراء بانتظار مراجعة النص الكامل','Scope, electrode-slope Table 1 and the 6-9 statement in 5.1 checked against the free D1293-18 preview; the remaining procedure details are pending review of the full text'],
+/* D1293-12 Table 2 (user-supplied pages): approximate pHs of the reference buffer solutions vs temperature */
+const BUF={
+ tetrox:{n:['تيتروكسالات (pHs 1.68 عند 25°م)','Tetroxalate (pHs 1.68 at 25 C)'],t:[[0,1.67],[5,1.67],[10,1.67],[15,1.67],[20,1.68],[25,1.68],[30,1.68],[35,1.69],[40,1.69],[45,1.70],[50,1.71],[55,1.72],[60,1.72],[70,1.74],[80,1.77],[90,1.79],[95,1.81]]},
+ tart:{n:['طرطرات (pHs 3.56 عند 25°م)','Tartrate (pHs 3.56 at 25 C)'],t:[[25,3.56],[30,3.55],[35,3.55],[40,3.55],[45,3.55],[50,3.55],[55,3.55],[60,3.56],[70,3.58],[80,3.61],[90,3.65],[95,3.67]]},
+ phth:{n:['فثالات (pHs 4.00 عند 25°م)','Phthalate (pHs 4.00 at 25 C)'],t:[[0,4.00],[5,4.00],[10,4.00],[15,4.00],[20,4.00],[25,4.00],[30,4.01],[35,4.02],[40,4.03],[45,4.04],[50,4.06],[55,4.07],[60,4.09],[70,4.12],[80,4.16],[90,4.19],[95,4.21]]},
+ phos:{n:['فوسفات (pHs 6.86 عند 25°م)','Phosphate (pHs 6.86 at 25 C)'],t:[[0,6.98],[5,6.95],[10,6.92],[15,6.90],[20,6.88],[25,6.86],[30,6.85],[35,6.84],[40,6.84],[45,6.83],[50,6.83],[55,6.83],[60,6.84],[70,6.85],[80,6.86],[90,6.88],[95,6.89]]},
+ borax:{n:['بوراكس (pHs 9.18 عند 25°م)','Borax (pHs 9.18 at 25 C)'],t:[[0,9.46],[5,9.39],[10,9.33],[15,9.28],[20,9.23],[25,9.18],[30,9.14],[35,9.11],[40,9.07],[45,9.04],[50,9.02],[55,8.99],[60,8.96],[70,8.92],[80,8.89],[90,8.85],[95,8.83]]},
+ bicarb:{n:['بيكربونات-كربونات (pHs 10.01 عند 25°م)','Bicarbonate-carbonate (pHs 10.01 at 25 C)'],t:[[0,10.32],[5,10.25],[10,10.18],[15,10.12],[20,10.06],[25,10.01],[30,9.97],[35,9.93],[40,9.89],[45,9.86],[50,9.83]]},
+ caoh:{n:['هيدروكسيد كالسيوم (pHs 12.45 عند 25°م)','Calcium hydroxide (pHs 12.45 at 25 C)'],t:[[0,13.42],[5,13.21],[10,13.00],[15,12.81],[20,12.63],[25,12.45],[30,12.29],[35,12.13],[40,11.98],[45,11.84],[50,11.71],[55,11.57],[60,11.45]]}};
+const bufOpts=[['','غير محدد','Not specified']].concat(Object.keys(BUF).map(k=>[k,MH.MHI.tr('ar',BUF[k].n),MH.MHI.tr('en',BUF[k].n)]));
+MH.def({id:'ph',grp:'w_qual',std:'ASTM D1293',ed:'D1293-12 (checked against your copy)',
+ verify:['النطاق وجدولا 1 و2 ومتطلبا الاتفاق بين الأجزاء (13.4/13.6/22.3) وقواعد التقرير (14/23) مطابقة لنص D1293-12 الذي أرسلته؛ جدول 1 في نسختك -12 مطابق تماماً لمعاينة -18 التي بُنيت عليها الأداة','Scope, Tables 1 and 2, the portion-agreement requirements (13.4/13.6/22.3) and the reporting rules (14/23) checked against the D1293-12 text you sent; Table 1 in your -12 matches the -18 preview the tool was built on exactly'],
  name:['قياس pH لمياه الخلط','pH of mixing water'],
- desc:['تسجيل قراءات pH بقطب زجاجي مع الحرارة والمقارنة بحدود المشروع.','Record glass-electrode pH readings with temperature and compare with project limits.'],
- about:['يُقاس pH الماء بقطب زجاجي بعد معايرة الجهاز بمحلولين قياسيين على الأقل يحيطان بالقراءة المتوقعة (D1293). المواصفة لا تضع حد قبول؛ الحدود تُدخل من مواصفة المشروع. عبارة D1293 5.1 أن معظم المياه الطبيعية غير الملوثة بين 6 و9 معلومة عامة وليست حداً.','Water pH is measured with a glass electrode after standardizing the meter with at least two buffers bracketing the expected reading (D1293). The standard sets no acceptance limit; limits come from the project specification. The D1293 5.1 statement that most natural uncontaminated waters range pH 6-9 is general information, not a limit.'],
- steps:[['اخزن العينة واختبرها سريعاً لتجنب تغير pH (D3370)','Store the sample and test it promptly to avoid pH change (D3370)'],['عايِر الجهاز بمحلولين قياسيين يحيطان بالقراءة المتوقعة','Standardize the meter with two buffers bracketing the expected reading'],['اغسل القطب وسجّل القراءة بعد الثبات مع حرارة العينة','Rinse the electrode and record the stabilized reading with the sample temperature']],
- fields:[sel('meth',['طريقة القياس','Measurement method'],[['A','الطريقة A: قياس مخبري دقيق','Method A: precise laboratory measurement'],['B','الطريقة B: قياس روتيني / مستمر','Method B: routine or continuous measurement']]),
+ desc:['تسجيل قراءات pH متتابعة بقطب زجاجي مع فحص اتفاق الأجزاء حسب الطريقة (A أو B) وقواعد التقرير الصحيحة للإصدار.','Record successive glass-electrode pH readings with the portion-agreement check for the method (A or B) and the edition-correct reporting rules.'],
+ about:['الطريقة A (قياس مخبري دقيق): معايرة بمحلولين قياسيين يحيطان بالقراءة حتى يتفق جزآن متتابعان مع pHs ضمن ±0.02 (12.5/12.6)، ثم تُقاس أجزاء العينة حتى يختلف جزآن متتابعان بما لا يزيد عن ±0.03 pH (13.4) — أو 0.1 للمياه ضعيفة التخزين (13.6). الطريقة B (روتيني/مستمر): نفس اتفاق ±0.03 (22.3). التقرير: الطريقة A ‏pH لأقرب 0.01 بين 1.0 و12.0 وإلا 0.1 (14.2/14.3)؛ الطريقة B لأقرب 0.1 (23.2)؛ الحرارة لأقرب 1°م (14.1/23.1). عبارة 5.1 أن معظم المياه الطبيعية غير الملوثة بين 6 و9 معلومة عامة وليست حد قبول.','Method A (precise laboratory): standardize with two bracketing buffers until successive portions agree with pHs within +/-0.02 (12.5/12.6), then measure sample portions until two successive portions differ by no more than +/-0.03 pH (13.4) - or 0.1 for slightly buffered waters (13.6). Method B (routine/continuous): the same +/-0.03 agreement (22.3). Reporting: Method A pH to the nearest 0.01 between 1.0 and 12.0, otherwise 0.1 (14.2/14.3); Method B to 0.1 (23.2); temperature to the nearest 1 C (14.1/23.1). The 5.1 statement that most natural uncontaminated waters range pH 6-9 is general information, not an acceptance limit.'],
+ steps:[['اخزن العينة واختبرها سريعاً (D3370/D1066) وعدّل حرارة المحاليل والعينة ضمن 2°م','Store and test the sample promptly (D3370/D1066); bring buffers and sample within 2 C of each other'],['عايِر بمحلولين قياسيين حتى اتفاق ±0.02 ثم تحقق من الثاني ضمن 0.05 من pHs (12.5–12.7)','Standardize with two buffers to +/-0.02 agreement, then verify the second within 0.05 of pHs (12.5-12.7)'],['قس أجزاء متتابعة حتى الاتفاق: ±0.03 (13.4/22.3) أو 0.1 للضعيفة التخزين (13.6)، وسجل الحرارة','Measure successive portions to agreement: +/-0.03 (13.4/22.3) or 0.1 for slightly buffered (13.6), and record the temperature']],
+ fields:[sel('meth',['طريقة القياس','Measurement method'],[['A','الطريقة A: قياس مخبري دقيق (تقرير 0.01)','Method A: precise laboratory (report 0.01)'],['B','الطريقة B: قياس روتيني / مستمر (تقرير 0.1)','Method B: routine or continuous (report 0.1)']]),
+  sel('buf',['تخزين العينة','Sample buffering'],[['well','جيدة التخزين (حد الاتفاق 0.03)','Well-buffered (agreement 0.03)'],['slight','ضعيفة التخزين (حد الاتفاق 0.1، 13.6)','Slightly buffered (agreement 0.1, 13.6)']]),
+  sel('b1',['المحلول القياسي الأول (معلومة، جدول 2)','First standardization buffer (information, Table 2)'],bufOpts),
+  sel('b2',['المحلول القياسي الثاني (معلومة، جدول 2)','Second standardization buffer (information, Table 2)'],bufOpts),
   presetSel('ph',[['nat','إرشادي D1293 5.1 (6–9، معلومة وليست حداً)','D1293 5.1 guidance (6-9, information not a limit)']])].concat(limF('pH')),
- tables:[{id:'rd',title:['قراءات pH','pH readings'],cols:[tcol('id',['القراءة','Reading']),ncol('ph',['pH','pH'],'pH',{min:0,max:14}),ncol('T',['حرارة العينة','Sample temperature'],'°C',{min:0,max:95})],rows:3}],
+ tables:[{id:'rd',title:['قراءات الأجزاء المتتابعة','Successive-portion readings'],cols:[tcol('id',['الجزء','Portion']),ncol('ph',['pH','pH'],'pH',{min:0,max:14}),ncol('T',['حرارة العينة','Sample temperature'],'°C',{min:0,max:95})],rows:3}],
  calc(d,R){
   const rows=rowsOK(d,'rd',['ph','T']);if(!rows.length)return R.err('أدخل قراءة واحدة على الأقل','Enter at least one reading');
   const vals=[];
   rows.forEach(r=>{const ph=N(r.raw.ph),T=N(r.raw.T);if(!ok(ph)){R.err('الصف {row}: أدخل pH','Row {row}: enter pH',{row:r.i+1});return}
    vals.push({id:r.raw.id||r.i+1,ph,T:ok(T)?T:NaN});
-   R.step('Reading '+(r.raw.id||r.i+1)+': pH = '+fmt(ph,2)+(ok(T)?' at '+fmt(T,1)+' C':' (no temperature recorded)'))});
+   R.step('Portion '+(r.raw.id||r.i+1)+': pH = '+fmt(ph,2)+(ok(T)?' at '+fmt(T,1)+' C':' (no temperature recorded)'))});
   if(R.errors.length)return;
+  const tol=d.f.buf==='slight'?0.1:0.03;
+  for(let i=1;i<vals.length;i++){const df=Math.abs(vals[i].ph-vals[i-1].ph);
+   if(df>tol+1e-9)R.warn('الجزآن {a} و{b} يختلفان {d} — أكثر من ±{t} (الاتفاق المطلوب: {s})','Portions {a} and {b} differ by {d} - more than +/-{t} (required agreement: {s})',{a:vals[i-1].id,b:vals[i].id,d:fmt(df,3),t:fmt(tol,2),s:d.f.buf==='slight'?'13.6':'13.4/22.3'})}
+  if(vals.length<2)R.warn('قراءة واحدة فقط؛ الطريقة تتطلب أجزاء متتابعة حتى الاتفاق (±{t})','Only one reading; the method needs successive portions to agreement (+/-{t})',{t:fmt(tol,2)});
   const m=mean(vals.map(v=>v.ph));
   R.step('Mean pH = sum of readings / n = '+vals.map(v=>fmt(v.ph,2)).join(' + ')+' / '+vals.length+' = '+fmt(m,3));
   const Ts=vals.map(v=>v.T).filter(ok);
-  if(Ts.length){const mt=mean(Ts);
-   if(mt>=0&&mt<=95){const sl=MH.lin(SLOPE,mt);
-    if(ok(sl))R.step('Electrode slope at '+fmt(mt,1)+' C (D1293 Table 1, interpolated) = '+fmt(sl,2)+' mV per pH unit');
-    R.kpi('ميل القطب عند حرارة القياس','Electrode slope at measurement temperature',sl,'mV/pH',2)}}
-  else R.warn('لم تُسجل حرارة العينة؛ عوّض حرارة الجهاز أو سجلها مع القراءة (D1293 5.1: التعويض يصحح ميل القطب فقط)','No sample temperature recorded; use the meter temperature compensation or record it (D1293 5.1: compensation corrects the electrode slope only)');
-  R.kpi('متوسط pH','Mean pH',m,'pH',3,1);
-  R.kpi('عدد القراءات','Number of readings',vals.length,'',0);
+  const mt=Ts.length?mean(Ts):NaN;
+  if(ok(mt)){const sl=MH.lin(SLOPE,mt);
+   if(ok(sl))R.step('Electrode slope at '+fmt(mt,1)+' C (D1293 Table 1, interpolated) = '+fmt(sl,2)+' mV per pH unit');
+   R.kpi('ميل القطب عند حرارة القياس','Electrode slope at measurement temperature',sl,'mV/pH',2);
+   R.kpi('حرارة القياس (تقرير لأقرب 1°م)','Measurement temperature (reported to 1 C)',MH.round(mt,0),'°C',0);
+   ['b1','b2'].forEach(k=>{const bk=d.f[k];if(bk&&BUF[bk]){const pv=MH.lin(BUF[bk].t,mt);
+    if(ok(pv))R.step('Buffer '+MH.MHI.tr('en',BUF[bk].n)+' at '+fmt(mt,1)+' C: pHs = '+fmt(pv,2)+' (Table 2, interpolated)');
+    else R.warn('حرارة القياس خارج مدى جدول 2 للمحلول المختار','The measurement temperature is outside the Table 2 range for the selected buffer')}})}
+  else R.warn('لم تُسجل حرارة العينة؛ عوّض حرارة الجهاز أو سجلها مع القراءة (9.3: التعويض يصحح ميل القطب فقط)','No sample temperature recorded; use the meter temperature compensation or record it (9.3: compensation corrects the electrode slope only)');
+  const rep=d.f.meth==='B'?MH.round(m,1):(m>=1&&m<=12?MH.round(m,2):MH.round(m,1));
+  R.step('Reported pH = '+fmt(rep,d.f.meth==='B'?1:2)+' ('+(d.f.meth==='B'?'Method B: nearest 0.1 (23.2)':(m>=1&&m<=12?'Method A: nearest 0.01 within pH 1.0-12.0 (14.2)':'Method A: nearest 0.1 outside pH 1.0-12.0 (14.3)'))+')');
+  R.kpi('pH المُبلَّغ','Reported pH',rep,'pH',d.f.meth==='B'?1:(m>=1&&m<=12?2:1),1);
+  R.kpi('متوسط pH (غير مقرب)','Mean pH (unrounded)',m,'pH',3);
+  R.kpi('عدد الأجزاء','Number of portions',vals.length,'',0);
   presetNote('ph',d,R);
   R.check('pH', 'pH',m,d.f.lmin,d.f.lmax,'pH',2);
-  R.eq('pH = mean of the stabilized readings (D1293)','slope(T) from D1293-18 Table 1 (interpolation between listed temperatures)');
+  R.eq('pH = successive portions to agreement: +/-0.03 (13.4/22.3) or 0.1 slightly buffered (13.6)','report: Method A 0.01 within pH 1.0-12.0 else 0.1 (14.2/14.3); Method B 0.1 (23.2); temperature nearest 1 C (14.1/23.1)','slope(T) and buffer pHs(T) from D1293-12 Tables 1 and 2 (interpolation between listed temperatures)');
   R.src(SRC.ph)},
- ex:{f:{meth:'A',preset:'nat',lmin:'6',lmax:'9'},t:{rd:[{id:'1',ph:'7.21',T:'23.5'},{id:'2',ph:'7.24',T:'23.6'},{id:'3',ph:'7.22',T:'23.5'}]}}});
+ ex:{f:{meth:'A',buf:'well',b1:'phos',b2:'borax',preset:'nat',lmin:'6',lmax:'9'},t:{rd:[{id:'1',ph:'7.21',T:'23.5'},{id:'2',ph:'7.24',T:'23.6'},{id:'3',ph:'7.22',T:'23.5'}]}}});
 
 /* ================= Chloride in water (D512) ================= */
 MH.def({id:'cl',grp:'w_qual',std:'ASTM D512',ed:'D512-89 (reapproved 1999) (verify against your copy)',
