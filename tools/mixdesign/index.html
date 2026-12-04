@@ -385,9 +385,18 @@ MH.def({id:'aggsg',grp:'m_moist',std:'ASTM C127 / C128',ed:'C127-24 / C128-22 (v
  ex:{f:{},t:{c:[{id:'CA-1',A:'2000',B:'2018',C:'1260'}],f:[{id:'FA-1',S:'500',A:'490.5',B:'670',C:'977'}]}}});
 
 /* ================= TOOL: tgt ================= */
-function fcrOf(fc,s){ // ACI 318-19 Table 26.4.3.1
-  if(ok(s)){ if(fc<=35)return {v:Math.max(fc+1.34*s,fc+2.33*s-3.5),a:fc+1.34*s,b:fc+2.33*s-3.5,eq:'a'}; return {v:Math.max(fc+1.34*s,0.9*fc+2.33*s),a:fc+1.34*s,b:0.9*fc+2.33*s,eq:'b'}}
-  if(fc<21)return {v:fc+7.0,eq:'n1'};if(fc<=35)return {v:fc+8.3,eq:'n2'};return {v:1.1*fc+5.0,eq:'n3'};
+/* ACI 318-19 Table 26.4.3.2 modification factor for s when fewer than 30 tests (318-11 Table 5.3.2.1 footnote; precast.org table): 15->1.16, 20->1.08, 25->1.03, 30+->1.00, linear interpolation between */
+function kfac(n){if(n>=30)return 1;const P=[[15,1.16],[20,1.08],[25,1.03],[30,1.0]];for(let i=0;i<3;i++){const[x0,k0]=P[i],[x1,k1]=P[i+1];if(n>=x0&&n<=x1)return k0+(n-x0)*(k1-k0)/(x1-x0)}return 1}
+MH.fn.kfac=kfac;
+function fcrOf(fc,s,n){ // ACI 318-19 Table 26.4.3.1; n = number of tests in the record (optional)
+  const norec=()=>fc<21?{v:fc+7.0,eq:'n1'}:fc<=35?{v:fc+8.3,eq:'n2'}:{v:1.1*fc+5.0,eq:'n3'};
+  if(ok(s)){
+    if(ok(n)&&n<15){const r=norec();r.few=n;return r} // ACI: fewer than 15 tests -> use the no-record margins
+    const k=ok(n)?kfac(n):1,se=s*k;
+    if(fc<=35)return {v:Math.max(fc+1.34*se,fc+2.33*se-3.5),a:fc+1.34*se,b:fc+2.33*se-3.5,eq:'a',k,se,n:ok(n)?n:null};
+    return {v:Math.max(fc+1.34*se,0.9*fc+2.33*se),a:fc+1.34*se,b:0.9*fc+2.33*se,eq:'b',k,se,n:ok(n)?n:null};
+  }
+  return norec();
 }
 MH.fn.fcrOf=fcrOf;
 MH.def({id:'tgt',grp:'m_mix',std:'ACI 318-19 Table 26.4.3.1',ed:'ACI 318-19 (verify against your copy)',
@@ -395,20 +404,24 @@ MH.def({id:'tgt',grp:'m_mix',std:'ACI 318-19 Table 26.4.3.1',ed:'ACI 318-19 (ver
  name:['المقاومة المتوسطة المطلوبة f′cr','Required average strength f′cr'],
  desc:['من المقاومة المحددة f′c والانحراف المعياري للمصنع أو بدونه.','From specified strength f′c with plant standard deviation, or without records.'],
  about:['تُصمَّم الخلطة لمتوسط أعلى من f′c. مع سجل اختبارات يُستخدم الانحراف المعياري s (مصحَّح لعدد الاختبارات من قِبلك). بدون سجل تُستخدم الزيادات الثابتة.','The mix is proportioned for an average above f′c. With a test record the standard deviation s is used (corrected by you for the number of tests). Without records the fixed margins apply.'],
- steps:[['أدخل f′c من مواصفة المشروع','Enter f′c from the project specification'],['أدخل s إن وُجد سجل اختبارات للمصنع (30 اختباراً أو أكثر)','Enter s if the plant has a test record (30 tests or more)'],['إن تُرك s فارغاً تُطبَّق قواعد عدم وجود سجل','Leave s blank to apply the no-record margins']],
- fields:[f('fc',['المقاومة المحددة f′c','Specified strength f′c'],'MPa',{req:1,min:5,max:100}),f('s',['الانحراف المعياري s (اختياري)','Standard deviation s (optional)'],'MPa',{min:0})],tables:[],
+ steps:[['أدخل f′c من مواصفة المشروع','Enter f′c from the project specification'],['أدخل s وعدد اختبارات السجل n إن وُجدا؛ البرنامج يطبق معامل التصحيح تلقائياً عند n أقل من 30','Enter s and the record size n if available; the program applies the modification factor automatically when n is below 30'],['إن تُرك s فارغاً تُطبَّق قواعد عدم وجود سجل','Leave s blank to apply the no-record margins']],
+ fields:[f('fc',['المقاومة المحددة f′c','Specified strength f′c'],'MPa',{req:1,min:5,max:100}),f('s',['الانحراف المعياري s (اختياري)','Standard deviation s (optional)'],'MPa',{min:0}),f('n',['عدد الاختبارات في السجل n (اختياري)','Number of tests in the record n (optional)'],'',{min:1,max:10000,dec:0})],tables:[],
  calc(d,R){
-  const fc=N(d.f.fc),s=N(d.f.s);const r=fcrOf(fc,ok(s)?s:NaN);
-  if(ok(s)){R.step('s = '+fmt(s,2)+' MPa, f′c = '+fmt(fc,1)+' MPa ('+(fc<=35?'f′c ≤ 35 MPa':'f′c > 35 MPa')+')');
-   R.step('(a) f′cr = f′c + 1.34 s = '+fmt(fc,1)+' + 1.34 x '+fmt(s,2)+' = '+fmt(r.a,2)+' MPa');
-   R.step('(b) f′cr = '+(fc<=35?'f′c + 2.33 s - 3.5 = '+fmt(fc,1)+' + 2.33 x '+fmt(s,2)+' - 3.5':'0.90 f′c + 2.33 s = 0.90 x '+fmt(fc,1)+' + 2.33 x '+fmt(s,2))+' = '+fmt(r.b,2)+' MPa');
+  const fc=N(d.f.fc),s=N(d.f.s),n=N(d.f.n);const r=fcrOf(fc,ok(s)?s:NaN,ok(n)?n:NaN);
+  if(r.few){R.step('n = '+r.few+' < 15 tests: ACI 318 does not allow s from fewer than 15 tests; the no-record margins below apply (Table 26.4.3.3 / 318-11 Table 5.3.2.2)')}
+  if(ok(s)&&!r.few){R.step('s = '+fmt(s,2)+' MPa, f′c = '+fmt(fc,1)+' MPa ('+(fc<=35?'f′c ≤ 35 MPa':'f′c > 35 MPa')+')');
+   if(ok(n)){R.step('n = '+fmt(n,0)+' tests -> modification factor k = '+fmt(r.k,4)+' (Table 26.4.3.2: 15->1.16, 20->1.08, 25->1.03, 30+->1.00, interpolated)');
+    if(r.k>1)R.step('s (modified) = k x s = '+fmt(r.k,4)+' x '+fmt(s,2)+' = '+fmt(r.se,3)+' MPa')}
+   else R.step('No test count entered: s used as entered (assumes a record of 30 tests or more, k = 1.00)');
+   R.step('(a) f′cr = f′c + 1.34 s = '+fmt(fc,1)+' + 1.34 x '+fmt(r.se,3)+' = '+fmt(r.a,2)+' MPa');
+   R.step('(b) f′cr = '+(fc<=35?'f′c + 2.33 s - 3.5 = '+fmt(fc,1)+' + 2.33 x '+fmt(r.se,3)+' - 3.5':'0.90 f′c + 2.33 s = 0.90 x '+fmt(fc,1)+' + 2.33 x '+fmt(r.se,3))+' = '+fmt(r.b,2)+' MPa');
    R.step('f′cr = larger of (a) and (b) = '+fmt(r.v,2)+' MPa');
    R.eq('f′c ≤ 35: f′cr = max( f′c + 1.34 s ; f′c + 2.33 s - 3.5 )','f′c > 35: f′cr = max( f′c + 1.34 s ; 0.90 f′c + 2.33 s )')}
-  else{const tx={n1:'f′c < 21: f′cr = f′c + 7.0 = '+fmt(fc,1)+' + 7.0',n2:'21 ≤ f′c ≤ 35: f′cr = f′c + 8.3 = '+fmt(fc,1)+' + 8.3',n3:'f′c > 35: f′cr = 1.10 f′c + 5.0 = 1.10 x '+fmt(fc,1)+' + 5.0'};
+  if(!ok(s)||r.few){const tx={n1:'f′c < 21: f′cr = f′c + 7.0 = '+fmt(fc,1)+' + 7.0',n2:'21 ≤ f′c ≤ 35: f′cr = f′c + 8.3 = '+fmt(fc,1)+' + 8.3',n3:'f′c > 35: f′cr = 1.10 f′c + 5.0 = 1.10 x '+fmt(fc,1)+' + 5.0'};
    R.step('No test record: '+tx[r.eq]+' = '+fmt(r.v,2)+' MPa');R.eq('No record: f′c < 21: f′c + 7.0 ; 21 to 35: f′c + 8.3 ; > 35: 1.10 f′c + 5.0')}
   R.kpi('f′c','Specified f′c',fc,'MPa',1).kpi('f′cr المطلوبة','Required f′cr',r.v,'MPa',2,1).kpi('الزيادة','Margin',r.v-fc,'MPa',2);
   R.src(SRC.c318);
-  R.assumeT('الوحدات MPa. الانحراف المعياري s يُدخل بعد تطبيق معامل عدد الاختبارات إن لزم (لا يطبقه البرنامج).','Units MPa. s is entered after applying any number-of-tests factor yourself (not applied here).');
+  R.assumeT('الوحدات MPa. عند إدخال n يطبَّق معامل ACI 318-19 جدول 26.4.3.2 تلقائياً (15-29 اختباراً، بالاستكمال الخطي). بدون n يُفترض سجل من 30 اختباراً أو أكثر (k = 1). أقل من 15 اختباراً: تُطبق زيادات عدم وجود سجل.','Units MPa. When n is entered, the ACI 318-19 Table 26.4.3.2 factor is applied automatically (15-29 tests, linear interpolation). Without n, a record of 30+ tests is assumed (k = 1). Fewer than 15 tests: the no-record margins apply.');
   R.assumeT('3.5 MPa هي قيمة ACI 318-19 (الإصدارات الأقدم 3.45). راجع نسختك المعتمدة.','3.5 MPa is the ACI 318-19 value (older editions used 3.45). Check your approved copy.');
   R.note('نتيجة حساب لقيمة التصميم، لا تعني قبول الخرسانة. معايير القبول الفعلية من مواصفة المشروع.','This is a design-value calculation, not concrete acceptance. Acceptance criteria come from the project specification.');
   R.sum={fcr:r.v};
@@ -424,7 +437,10 @@ function aciCalc(d,R){
   if(sizeI<0)return R.err('حجم الركام الاسمي غير موجود في جدول ACI','Nominal maximum size not in the ACI table');
   let fcr;
   if(d.f.fcrm==='direct'){fcr=N(d.f.fcr);if(!ok(fcr)){return R.err('أدخل f′cr','Enter f′cr')}R.step('Step 1: f′cr entered directly = '+fmt(fcr,2)+' MPa')}
-  else{const s=N(d.f.s);const r=fcrOf(fc,ok(s)?s:NaN);fcr=r.v;R.step('Step 1: f′cr from f′c = '+fmt(fc,1)+' MPa'+(ok(s)?' and s = '+fmt(s,2)+' MPa':' (no test record)')+' -> '+fmt(fcr,2)+' MPa (ACI 318-19 Table 26.4.3.1)')}
+  else{const s=N(d.f.s),nn=N(d.f.n);const r=fcrOf(fc,ok(s)?s:NaN,ok(nn)?nn:NaN);fcr=r.v;
+  if(ok(nn)&&r.few)R.step('Step 1: n = '+fmt(nn,0)+' < 15 tests -> no-record margins apply');
+  else if(ok(nn)&&ok(s))R.step('Step 1: n = '+fmt(nn,0)+' tests -> k = '+fmt(r.k,4)+', s (modified) = '+fmt(r.se,3)+' MPa');
+  R.step('Step 1: f′cr from f′c = '+fmt(fc,1)+' MPa'+(ok(s)&&!r.few?' and s = '+fmt(ok(nn)?r.se:s,2)+' MPa'+(ok(nn)?' (after the n factor)':''):' (no test record)')+' -> '+fmt(fcr,2)+' MPa (ACI 318-19 Table 26.4.3.1)')}
   const col=ae==='none'?'ne':'ae',W0=WATER[col][sl][sizeI],air=AIR[ae][sizeI];
   const wr=ok(N(d.f.wr))?N(d.f.wr):0,W=W0*(1-wr/100);
   R.step('Step 2: Table 6.3.3 (SI): nominal max '+SIZES[sizeI]+' mm, slump band starting '+sl+' mm, '+(ae==='none'?'non-air-entrained':'air-entrained, '+ae+' exposure')+' -> water = '+W0+' kg/m3, air = '+air+' %');
@@ -488,7 +504,7 @@ MH.fn.aciCalc=aciCalc;
 const ACIF=[
  f('fc',['المقاومة المحددة f′c','Specified strength f′c'],'MPa',{req:1,min:5,max:100}),
  sel('fcrm',['مصدر f′cr','Source of f′cr'],[['calc','حساب من f′c (ACI 318-19)','Calculate from f′c (ACI 318-19)'],['direct','إدخال f′cr مباشرة','Enter f′cr directly']]),
- f('s',['الانحراف المعياري s (اختياري)','Standard deviation s (optional)'],'MPa',{min:0}),f('fcr',['f′cr المُدخلة (عند الاختيار)','Entered f′cr (if selected)'],'MPa',{min:5}),
+ f('s',['الانحراف المعياري s (اختياري)','Standard deviation s (optional)'],'MPa',{min:0}),f('n',['عدد الاختبارات n (اختياري)','Number of tests n (optional)'],'',{min:1,max:10000,dec:0}),f('fcr',['f′cr المُدخلة (عند الاختيار)','Entered f′cr (if selected)'],'MPa',{min:5}),
  sel('slump',['هبوط الخلطة (فئة جدول ACI)','Slump (ACI table band)'],SLUMP),sel('nms',['المقاس الاسمي الأقصى للركام','Nominal maximum aggregate size'],SZOPT,{def:'19'}),sel('ae',['الهواء المحبوس / التعرض','Air entrainment / exposure'],AEOPT),
  f('wr',['خفض الماء بالملدّن (مُدخل، اختياري)','Water reduction by admixture (entered, optional)'],'%',{min:0,max:40,def:'0'}),
  f('wmax',['أقصى w/cm للمتانة (من المواصفة، اختياري)','Max w/cm for durability (from spec, optional)'],'-',{min:0.2,max:1}),f('cmin',['أدنى مواد أسمنتية (من المواصفة، اختياري)','Min cementitious (from spec, optional)'],'kg/m³',{min:0}),
@@ -699,7 +715,7 @@ MH.inventory=[
 {m:'11',name:['الموديول 11: الدقة الفنية','Module 11: Technical accuracy'],items:[x(['فصل الحساب عن القبول، الإصدار في التقرير، خطوات وافتراضات ظاهرة، مصادر لكل معادلة، حالات اختبار مستقلة','Calculation separated from acceptance, edition in report, steps and assumptions shown, sources per equation, independent test cases'],'-','impl',{tested:['مطبق على أدوات الموديول 2','Applied to Module 2 tools'],ver:['—','—']})]}
 ];
 })(typeof window!=='undefined'?window:globalThis);
-</script><script>MH.testResults={"moist":{"pass":12,"fail":0},"aggsg":{"pass":7,"fail":0},"tgt":{"pass":8,"fail":0},"aci":{"pass":35,"fail":0},"trial":{"pass":10,"fail":0},"batch":{"pass":9,"fail":0},"stat":{"pass":27,"fail":0}};</script><script>/* MH Materials Platform - UI, storage, charts, reports, backup */
+</script><script>MH.testResults={"moist":{"pass":12,"fail":0},"aggsg":{"pass":7,"fail":0},"tgt":{"pass":13,"fail":0},"kfac":{"pass":7,"fail":0},"aci":{"pass":36,"fail":0},"trial":{"pass":10,"fail":0},"batch":{"pass":9,"fail":0},"stat":{"pass":27,"fail":0}};</script><script>/* MH Materials Platform - UI, storage, charts, reports, backup */
 (function(){
 'use strict';
 const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];

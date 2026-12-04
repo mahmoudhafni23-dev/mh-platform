@@ -59,6 +59,23 @@ R=run('tgt',{f:{fc:'50'},t:{}});near('tgt','no rec 50',kp(R,'Required f′cr'),1
 R=run('tgt',{f:{fc:'40'},t:{}});near('tgt','no rec 40 = 49.0 (KFUPM worked example)',kp(R,'Required f′cr'),49.0,1e-9);
 R=run('tgt',{f:{fc:'30',s:'4'},t:{}});near('tgt','fc30 s4 eq b governs',kp(R,'Required f′cr'),35.82,1e-9);
 R=run('tgt',{f:{fc:'40',s:'5'},t:{}});near('tgt','fc40 s5 eq b governs',kp(R,'Required f′cr'),0.9*40+2.33*5,1e-9);
+/* n modification factor (ACI 318-19 Table 26.4.3.2; precast.org table 15/20/25/30 = 1.16/1.08/1.03/1.00) */
+near('kfac','n15',MH.fn.kfac(15),1.16,1e-12);near('kfac','n20',MH.fn.kfac(20),1.08,1e-12);
+near('kfac','n25',MH.fn.kfac(25),1.03,1e-12);near('kfac','n30',MH.fn.kfac(30),1.0,1e-12);
+near('kfac','n100',MH.fn.kfac(100),1.0,1e-12);
+near('kfac','n17 interp',MH.fn.kfac(17),1.16+(17-15)*(1.08-1.16)/5,1e-12); // 1.128
+near('kfac','n22 interp',MH.fn.kfac(22),1.08+(22-20)*(1.03-1.08)/5,1e-12); // 1.060
+/* worked example: fc=30, s=3.5, n=17 -> k=1.128, s_eff=3.948, a=35.29, b=35.70 */
+R=run('tgt',{f:{fc:'30',s:'3.5',n:'17'},t:{}});
+near('tgt','n17 k',MH.fn.kfac(17)*3.5,3.948,1e-9);
+near('tgt','n17 fcr',kp(R,'Required f′cr'),Math.max(30+1.34*3.948,30+2.33*3.948-3.5),1e-9);
+{const txt=R.steps.map(x=>x.t||x).join(' ');eq('tgt','n17 steps show k',/k = 1\.1280/.test(txt),true)}
+R=run('tgt',{f:{fc:'30',s:'3.5',n:'30'},t:{}});near('tgt','n30 k=1 same as no n',kp(R,'Required f′cr'),Math.max(30+1.34*3.5,30+2.33*3.5-3.5),1e-9);
+/* fewer than 15 tests -> no-record margins despite s */
+R=run('tgt',{f:{fc:'30',s:'3.5',n:'12'},t:{}});near('tgt','n12 falls back to no-record 38.3',kp(R,'Required f′cr'),38.3,1e-9);
+/* aci passes n through (smoke): same fcr as tgt n17 */
+R=run('aci',{f:{fc:'30',s:'3.5',n:'17',nms:'19',slump:'75',ae:'none',fm:'2.6',drc:'1600',sgg:'2.68',sgs:'2.65',abg:'1',abs:'1.5',sgc_cem:'3.15'},t:{}});
+near('aci','n17 fcr passthrough',kp(R,'f′cr'),Math.max(30+1.34*3.948,30+2.33*3.948-3.5),1e-9);
 
 /* ---- aci ---- */
 { // example, hand-worked: fcr=38.3 (no record), W0=205 (19 mm, 75 slump band, non-AE), air=2
