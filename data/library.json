@@ -1,180 +1,180 @@
 {
- "version": 1,
- "updated": "",
- "identity": {
-  "name_ar": "منصة محمود حفني",
-  "name_en": "Mahmoud Hefny Platform",
-  "short": "MH",
-  "tagline_ar": "مرجعك الهندسي الشامل للمواصفات والاختبارات وضبط الجودة.",
-  "tagline_en": "Your Complete Engineering Reference for Standards, Testing & Quality Control.",
-  "desc_ar": "منصة متخصصة تجمع المواصفات الهندسية والأكواد القياسية والمراجع الفنية والأدوات العملية لدعم مهندسي الجودة والمختبرات وقطاع التشييد.",
-  "desc_en": "A specialized platform bringing together engineering standards, technical references, and practical tools to support quality engineers, laboratories, and construction professionals.",
-  "official_ar": "منصة هندسية متخصصة في توفير المواصفات والأكواد القياسية والمراجع الفنية والأدوات المساعدة في مجالات الخرسانة ومواد البناء وضبط الجودة والاختبارات المعملية.",
-  "official_en": "A professional engineering knowledge platform providing technical standards, specifications, references, and engineering tools for concrete technology, construction materials, quality control, and laboratory testing.",
-  "owner_ar": "محمود حفني",
-  "owner_en": "Mahmoud Hefny",
-  "bio_ar": "",
-  "bio_en": "",
-  "specialty_ar": "",
-  "specialty_en": "",
-  "experience": [],
-  "certifications": [],
-  "email": "",
-  "whatsapp": "",
-  "linkedin": "",
-  "facebook": "",
-  "youtube": "",
-  "telegram": "",
-  "disclaimer_ar": "الملفات والمراجع المعروضة للاستخدام التعليمي والفني. المرجع الرسمي والملزم هو النسخة الأصلية الصادرة عن الجهة المصدرة للمواصفة.",
-  "disclaimer_en": "Files and references are provided for educational and technical use. The official and binding reference is the original edition issued by the standards body.",
-  "colors": {
-   "gold": "#C9A64B",
-   "goldLight": "#E0C477",
-   "goldDark": "#80672F",
-   "bg": "#111111",
-   "bg2": "#1C1C1C",
-   "text": "#F5F2E9",
-   "text2": "#B8B8B8",
-   "lightBg": "#F5F2E9",
-   "darkText": "#222222"
+  "version": 1,
+  "updated": "",
+  "identity": {
+    "name_ar": "منصة محمود حفني",
+    "name_en": "Mahmoud Hefny Platform",
+    "short": "MH",
+    "tagline_ar": "مرجعك الهندسي الشامل للمواصفات والاختبارات وضبط الجودة.",
+    "tagline_en": "Your Complete Engineering Reference for Standards, Testing & Quality Control.",
+    "desc_ar": "منصة متخصصة تجمع المواصفات الهندسية والأكواد القياسية والمراجع الفنية والأدوات العملية لدعم مهندسي الجودة والمختبرات وقطاع التشييد.",
+    "desc_en": "A specialized platform bringing together engineering standards, technical references, and practical tools to support quality engineers, laboratories, and construction professionals.",
+    "official_ar": "منصة هندسية متخصصة في توفير المواصفات والأكواد القياسية والمراجع الفنية والأدوات المساعدة في مجالات الخرسانة ومواد البناء وضبط الجودة والاختبارات المعملية.",
+    "official_en": "A professional engineering knowledge platform providing technical standards, specifications, references, and engineering tools for concrete technology, construction materials, quality control, and laboratory testing.",
+    "owner_ar": "محمود حفني",
+    "owner_en": "Mahmoud Hefny",
+    "bio_ar": "",
+    "bio_en": "",
+    "specialty_ar": "",
+    "specialty_en": "",
+    "experience": [],
+    "certifications": [],
+    "email": "",
+    "whatsapp": "",
+    "linkedin": "",
+    "facebook": "",
+    "youtube": "",
+    "telegram": "",
+    "disclaimer_ar": "الملفات والمراجع المعروضة للاستخدام التعليمي والفني. المرجع الرسمي والملزم هو النسخة الأصلية الصادرة عن الجهة المصدرة للمواصفة.",
+    "disclaimer_en": "Files and references are provided for educational and technical use. The official and binding reference is the original edition issued by the standards body.",
+    "colors": {
+      "gold": "#C9A64B",
+      "goldLight": "#E0C477",
+      "goldDark": "#80672F",
+      "bg": "#111111",
+      "bg2": "#1C1C1C",
+      "text": "#F5F2E9",
+      "text2": "#B8B8B8",
+      "lightBg": "#F5F2E9",
+      "darkText": "#222222"
+    },
+    "logo": "logo.jpg",
+    "avatar": "avatar.jpg",
+    "cover": "cover.jpg"
   },
-  "logo": "",
-  "avatar": "",
-  "cover": ""
- },
- "categories": [
-  {
-   "kind": "org",
-   "key": "ASTM",
-   "name_ar": "ASTM",
-   "name_en": "ASTM"
-  },
-  {
-   "kind": "org",
-   "key": "ACI",
-   "name_ar": "ACI",
-   "name_en": "ACI"
-  },
-  {
-   "kind": "org",
-   "key": "BS",
-   "name_ar": "BS",
-   "name_en": "BS"
-  },
-  {
-   "kind": "org",
-   "key": "AASHTO",
-   "name_ar": "AASHTO",
-   "name_en": "AASHTO"
-  },
-  {
-   "kind": "org",
-   "key": "ISO",
-   "name_ar": "ISO",
-   "name_en": "ISO"
-  },
-  {
-   "kind": "org",
-   "key": "OTHER",
-   "name_ar": "معايير أخرى",
-   "name_en": "Other Standards"
-  },
-  {
-   "kind": "topic",
-   "key": "concrete",
-   "name_ar": "الخرسانة",
-   "name_en": "Concrete"
-  },
-  {
-   "kind": "topic",
-   "key": "soil",
-   "name_ar": "التربة",
-   "name_en": "Soil"
-  },
-  {
-   "kind": "topic",
-   "key": "asphalt",
-   "name_ar": "الأسفلت",
-   "name_en": "Asphalt"
-  },
-  {
-   "kind": "topic",
-   "key": "aggregates",
-   "name_ar": "الركام",
-   "name_en": "Aggregates"
-  },
-  {
-   "kind": "topic",
-   "key": "cement",
-   "name_ar": "الأسمنت",
-   "name_en": "Cement"
-  },
-  {
-   "kind": "topic",
-   "key": "admixtures",
-   "name_ar": "الإضافات الكيميائية",
-   "name_en": "Admixtures"
-  },
-  {
-   "kind": "topic",
-   "key": "pipes",
-   "name_ar": "المواسير",
-   "name_en": "Pipes"
-  },
-  {
-   "kind": "topic",
-   "key": "testing",
-   "name_ar": "اختبارات المواد",
-   "name_en": "Materials Testing"
-  }
- ],
- "tools": [
-  {
-   "slug": "lab-suite",
-   "title_ar": "معمل الخرسانة والركام",
-   "title_en": "Concrete & Aggregate Lab Suite",
-   "desc_ar": "حاسبات اختبارات الركام (C136, C127/128, C29, C117, C142, C88, C131, D2419, D4791, C40) ومقاومة الأسطوانات والمكعبات والإحصاء وتصميم الخلطات ACI 211.1 وطريقة BS/DOE وسجل العملاء.",
-   "desc_en": "Aggregate test calculators, cylinder and cube strength, statistics, ACI 211.1 and BS/DOE mix design, client log.",
-   "url": "tools/lab/index.html",
-   "status": "ready"
-  },
-  {
-   "slug": "asphalt",
-   "title_ar": "تصميم الخلطة الأسفلتية (مارشال)",
-   "title_en": "Asphalt Mix Design (Marshall)",
-   "desc_ar": "قيد التطوير.",
-   "desc_en": "Planned.",
-   "url": "",
-   "status": "planned"
-  },
-  {
-   "slug": "soil-class",
-   "title_ar": "تصنيف التربة",
-   "title_en": "Soil Classification",
-   "desc_ar": "قيد التطوير.",
-   "desc_en": "Planned.",
-   "url": "",
-   "status": "planned"
-  },
-  {
-   "slug": "compaction",
-   "title_ar": "دمك التربة",
-   "title_en": "Soil Compaction",
-   "desc_ar": "قيد التطوير.",
-   "desc_en": "Planned.",
-   "url": "",
-   "status": "planned"
-  },
-  {
-   "slug": "plt",
-   "title_ar": "اختبار تحميل الألواح",
-   "title_en": "Plate Load Test",
-   "desc_ar": "قيد التطوير.",
-   "desc_en": "Planned.",
-   "url": "",
-   "status": "planned"
-  }
- ],
- "news": [],
- "standards": []
+  "categories": [
+    {
+      "kind": "org",
+      "key": "ASTM",
+      "name_ar": "ASTM",
+      "name_en": "ASTM"
+    },
+    {
+      "kind": "org",
+      "key": "ACI",
+      "name_ar": "ACI",
+      "name_en": "ACI"
+    },
+    {
+      "kind": "org",
+      "key": "BS",
+      "name_ar": "BS",
+      "name_en": "BS"
+    },
+    {
+      "kind": "org",
+      "key": "AASHTO",
+      "name_ar": "AASHTO",
+      "name_en": "AASHTO"
+    },
+    {
+      "kind": "org",
+      "key": "ISO",
+      "name_ar": "ISO",
+      "name_en": "ISO"
+    },
+    {
+      "kind": "org",
+      "key": "OTHER",
+      "name_ar": "معايير أخرى",
+      "name_en": "Other Standards"
+    },
+    {
+      "kind": "topic",
+      "key": "concrete",
+      "name_ar": "الخرسانة",
+      "name_en": "Concrete"
+    },
+    {
+      "kind": "topic",
+      "key": "soil",
+      "name_ar": "التربة",
+      "name_en": "Soil"
+    },
+    {
+      "kind": "topic",
+      "key": "asphalt",
+      "name_ar": "الأسفلت",
+      "name_en": "Asphalt"
+    },
+    {
+      "kind": "topic",
+      "key": "aggregates",
+      "name_ar": "الركام",
+      "name_en": "Aggregates"
+    },
+    {
+      "kind": "topic",
+      "key": "cement",
+      "name_ar": "الأسمنت",
+      "name_en": "Cement"
+    },
+    {
+      "kind": "topic",
+      "key": "admixtures",
+      "name_ar": "الإضافات الكيميائية",
+      "name_en": "Admixtures"
+    },
+    {
+      "kind": "topic",
+      "key": "pipes",
+      "name_ar": "المواسير",
+      "name_en": "Pipes"
+    },
+    {
+      "kind": "topic",
+      "key": "testing",
+      "name_ar": "اختبارات المواد",
+      "name_en": "Materials Testing"
+    }
+  ],
+  "tools": [
+    {
+      "slug": "lab-suite",
+      "title_ar": "معمل الخرسانة والركام",
+      "title_en": "Concrete & Aggregate Lab Suite",
+      "desc_ar": "حاسبات اختبارات الركام (C136, C127/128, C29, C117, C142, C88, C131, D2419, D4791, C40) ومقاومة الأسطوانات والمكعبات والإحصاء وتصميم الخلطات ACI 211.1 وطريقة BS/DOE وسجل العملاء.",
+      "desc_en": "Aggregate test calculators, cylinder and cube strength, statistics, ACI 211.1 and BS/DOE mix design, client log.",
+      "url": "tools/lab/index.html",
+      "status": "ready"
+    },
+    {
+      "slug": "asphalt",
+      "title_ar": "تصميم الخلطة الأسفلتية (مارشال)",
+      "title_en": "Asphalt Mix Design (Marshall)",
+      "desc_ar": "قيد التطوير.",
+      "desc_en": "Planned.",
+      "url": "",
+      "status": "planned"
+    },
+    {
+      "slug": "soil-class",
+      "title_ar": "تصنيف التربة",
+      "title_en": "Soil Classification",
+      "desc_ar": "قيد التطوير.",
+      "desc_en": "Planned.",
+      "url": "",
+      "status": "planned"
+    },
+    {
+      "slug": "compaction",
+      "title_ar": "دمك التربة",
+      "title_en": "Soil Compaction",
+      "desc_ar": "قيد التطوير.",
+      "desc_en": "Planned.",
+      "url": "",
+      "status": "planned"
+    },
+    {
+      "slug": "plt",
+      "title_ar": "اختبار تحميل الألواح",
+      "title_en": "Plate Load Test",
+      "desc_ar": "قيد التطوير.",
+      "desc_en": "Planned.",
+      "url": "",
+      "status": "planned"
+    }
+  ],
+  "news": [],
+  "standards": []
 }
