@@ -304,6 +304,8 @@ eq('c40','equal verdict documented',String(kp(R,'Qualitative verdict')).length>1
   eq('presets2','tables exist',!!(P.se&&P.c127&&P.c128&&P.c29&&P.c40),true);
   near('presets2','se hi70',P.se.hi70.lim,70,0);near('presets2','se fhwa80',P.se.fhwa80.lim,80,0);
   near('presets2','se tn65',P.se.tn65.lim,65,0);
+  near('presets2','se mh75 (Mahmoud own spec)',P.se.mh75.lim,75,0);
+  eq('presets2','se mh75 src says own spec',/Mahmoud/.test(P.se.mh75.src)&&/no external source/.test(P.se.mh75.src),true);
   near('presets2','c127 hi6',P.c127.hi6.lim,6,0);near('presets2','c127 tn5',P.c127.tn5.lim,5,0);
   near('presets2','c128 hi5hma',P.c128.hi5hma.lim,5,0);
   near('presets2','c29 fine',P.c29.c330f.lim,1120,0);near('presets2','c29 coarse',P.c29.c330c.lim,880,0);
@@ -316,6 +318,10 @@ eq('c40','equal verdict documented',String(kp(R,'Qualitative verdict')).length>1
   eq('presets2','se preset source step',R.steps.some(s=>s.indexOf('Hawaii DOT')>=0),true);
   R=run('se',{f:{cr:'100',sr:'70',preset:'fhwa80'},t:{}});
   eq('presets2','se preset upper (70<80 FAIL)',R.checks[0][5]==='FAIL'&&R.checks[0][2]===80,true);
+  R=run('se',{f:{cr:'100',sr:'74',preset:'mh75'},t:{}});
+  eq('presets2','se mh75 (74<75 FAIL)',R.checks[0][5]==='FAIL'&&R.checks[0][2]===75,true);
+  R=run('se',{f:{cr:'100',sr:'75',preset:'mh75'},t:{}});
+  eq('presets2','se mh75 (75>=75 PASS)',R.checks[0][5]==='PASS',true);
 }
 { // SE manual limit wins over preset
   R=run('se',{f:{cr:'100',sr:'70',preset:'fhwa80',lim:'60'},t:{}});

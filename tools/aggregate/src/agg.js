@@ -53,6 +53,7 @@ MH.PRESETS={
  },
  se:{
   'hi70':{name:['حد أدنى 70 — HIDOT 703.01 ركام ناعم لخرسانة الأسمنت (AASHTO T 176)؛ FHWA: الولايات التي تشترط الاختبار تستخدم 70–80','Min 70, HIDOT 703.01 PCC fine aggregate (AASHTO T 176); FHWA: states that specify SE use 70-80'],lim:70,src:'Hawaii DOT Standard Specs 703.01 Table 703.01-1 (min 70, waived if passing No. 200 <= 5 %); FHWA-RD-97-148: states specify min SE 70-80 for PCC'},
+  'mh75':{name:['حد أدنى 75 — مواصفة محمود الخاصة (مدخل من المستخدم، بلا مصدر خارجي)','Min 75, per Mahmoud’s specification (user-supplied, no external source claimed)'],lim:75,src:'Mahmoud’s own specification, entered at his request; no external source claimed'},
   'fhwa80':{name:['حد أدنى 80 — الطرف الأعلى لمدى FHWA لمواصفات الولايات (70–80)','Min 80, upper end of the FHWA state-spec range (70-80)'],lim:80,src:'FHWA-RD-97-148: states specify min SE 70-80 for PCC; Hawaii DOT 703.01 uses the lower bound 70'},
   'tn65':{name:['حد أدنى 65 — TDOT 903.11 ركام الخلطات الإسفلتية (T 176)','Min 65, TDOT 903 asphalt-mix aggregate (T 176)'],lim:65,src:'TDOT Standard Specs 903 (min 65, AASHTO T 176); FHWA-RD-97-148 state range 70-80 for PCC is stricter'}
  },
@@ -376,7 +377,7 @@ MH.def({id:'se',grp:'m_dur',std:'ASTM D2419 · AASHTO T 176',ed:'D2419-22 (verif
  about:['قراءة الطين: قمة الطين المعلق بعد الترسيب. قراءة الرمل: قراءة ثقل القدم ناقص 254 مم (10 بوصة) — أو أدخل قراءة الرمل مباشرة.','Clay reading: top of the suspended clay after settling. Sand reading: weighted-foot reading minus 254 mm (10 in) — or enter the sand reading directly.'],
  steps:[['أدخل العينة ومحلول العمل في المخبار واخفق','Place the sample and working solution in the cylinder and shake'],['اتركها 20 دقيقة ثم اقرأ قمة الطين (قراءة الطين)','Let stand 20 min, read the clay top (clay reading)'],['أنزل ثقل القدم واقرأ قمته؛ قراءة الرمل = القراءة − 254 مم','Lower the weighted foot and read it; sand reading = reading - 254 mm']],
  fields:[f('cr',['قراءة الطين','Clay reading'],'mm',{req:1,min:1}),f('sr',['قراءة الرمل (مباشرة)','Sand reading (direct)'],'mm',{min:0}),f('foot',['أو قراءة ثقل القدم (تُطرح منها 254)','Or weighted-foot reading (minus 254)'],'mm',{min:254}),
-  sel('preset',['حد مسبق من المواصفة (يملأ الحد الأدنى ويبقى قابلاً للتعديل)','Preset specification limit (fills the min; stays editable)'],[['','بدون (إدخال يدوي)','None (manual entry)'],['hi70','HIDOT 703.01 خرسانة: ≥70','HIDOT 703.01 PCC: min 70'],['fhwa80','FHWA مدى الولايات — الطرف الأعلى: ≥80','FHWA state range, upper end: min 80'],['tn65','TDOT 903 إسفلت: ≥65','TDOT 903 asphalt: min 65']]),
+  sel('preset',['حد مسبق من المواصفة (يملأ الحد الأدنى ويبقى قابلاً للتعديل)','Preset specification limit (fills the min; stays editable)'],[['','بدون (إدخال يدوي)','None (manual entry)'],['hi70','HIDOT 703.01 خرسانة: ≥70','HIDOT 703.01 PCC: min 70'],['mh75','مواصفة محمود: ≥75 (خاصة)','Mahmoud’s spec: min 75 (own)'],['fhwa80','FHWA مدى الولايات — الطرف الأعلى: ≥80','FHWA state range, upper end: min 80'],['tn65','TDOT 903 إسفلت: ≥65','TDOT 903 asphalt: min 65']]),
   f('lim',['الحد الأدنى لمعادل الرمل % (اختياري)','Min sand equivalent % (optional)'],'%',{min:0,max:100})],
  tables:[],
  calc(d,R){
