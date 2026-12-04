@@ -69,7 +69,7 @@ export async function home(el) {
   $('#hs', el).addEventListener('submit', e => { e.preventDefault(); location.hash = '#/library?q=' + encodeURIComponent($('input', e.target).value); });
 }
 export const toolCard = tl => `<article class="card"><div class="badge ${tl.status === 'ready' ? 'gold' : ''}">${t('tool_' + tl.status)}</div><h3 style="margin:.5rem 0">${esc(L(tl, 'title'))}</h3><p style="color:var(--tx2);margin:0 0 12px;font-size:.9rem">${esc(L(tl, 'desc'))}</p>
- ${tl.status === 'ready' ? `<a class="btn pri sm" href="#/tools/${esc(tl.slug)}">${t('open_tool')}</a>` : ''}</article>`;
+ ${tl.status === 'ready' ? `<a class="btn pri sm" href="#/tools/${esc(tl.slug)}">${esc(L(tl, 'btn') || t('open_tool'))}</a>` : ''}</article>`;
 
 export async function library(el, q) {
   const st = { q: q.get('q') || '', org: q.get('org') || '', topic: q.get('topic') || '', sort: q.get('sort') || 'newest', page: 1 };

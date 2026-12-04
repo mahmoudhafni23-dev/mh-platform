@@ -186,21 +186,14 @@
    "status": "planned"
   },
   {
-   "slug": "soil-class",
-   "title_ar": "معمل التربة: تصنيف التربة",
-   "title_en": "Soil Lab: Classification",
-   "desc_ar": "التحليل المنخلي، حدود أتربرج، التصنيف الموحد USCS وتصنيف AASHTO مع مخطط اللدونة ومنحنى التدرج.",
-   "desc_en": "Sieve analysis, Atterberg limits, USCS and AASHTO classification with plasticity chart and grading curve.",
+   "slug": "soil-platform",
+   "title_ar": "منصة اختبارات التربة",
+   "title_en": "Soil Testing Platform",
+   "desc_ar": "سبعة اختبارات معملية للتربة: التحليل الحبيبي D6913، البروكتور D698/D1557، CBR D1883، المخروط الرملي D1556، حدود أتربرج D4318، الهيدروميتر D7928، الكثافة النوعية D854. مع المعادلات والجداول والرسوم والتقارير وإدارة المشاريع والعينات.",
+   "desc_en": "Seven soil lab tests: sieve D6913, Proctor D698/D1557, CBR D1883, sand cone D1556, Atterberg D4318, hydrometer D7928, specific gravity D854. With equations, tables, charts, reports and project/sample management.",
+   "btn_ar": "دخول للمنصة ←",
+   "btn_en": "Enter the platform →",
    "url": "tools/soil/index.html",
-   "status": "ready"
-  },
-  {
-   "slug": "compaction",
-   "title_ar": "معمل التربة: الدمك",
-   "title_en": "Soil Lab: Compaction",
-   "desc_ar": "اختبار بروكتور القياسي والمعدل (OMC و MDD) وخط الفراغات الصفرية، وكثافة الموقع بمخروط الرمل ونسبة الدمك.",
-   "desc_en": "Standard and modified Proctor (OMC, MDD) with ZAV line, and sand cone field density with relative compaction.",
-   "url": "tools/soil/index.html#p=proctor",
    "status": "ready"
   },
   {
