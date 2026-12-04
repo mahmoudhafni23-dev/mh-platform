@@ -184,48 +184,145 @@ MH.def({id:'sampl',grp:'c_fresh',std:'ASTM C172/C172M',ed:'C172/C172M-17 (verify
  ex:{f:{tk:'T-101',mix:'C30-S100',sup:'Plant A',loc:'Slab L2',src:'truck',tb:'07:45',t1:'08:20',t2:'08:28',tc:'08:32',tt:'08:35',tm:'08:44',p1:'25',p2:'70',vol:'35',x1:'15',x2:'5',x3:'15'},t:{}}});
 
 /* ---------- 7. Compressive strength C39 ---------- */
-const FT=[['1','نوع 1 مخروطي','Type 1 cone'],['2','نوع 2','Type 2'],['3','نوع 3','Type 3'],['4','نوع 4','Type 4'],['5','نوع 5','Type 5'],['6','نوع 6','Type 6']];
+const FT=[['1','نوع 1','Type 1 (Fig. 2)'],['2','نوع 2','Type 2 (Fig. 2)'],['3','نوع 3','Type 3 (Fig. 2)'],['4','نوع 4','Type 4 (Fig. 2)'],['5','نوع 5','Type 5 (Fig. 2)'],['6','نوع 6','Type 6 (Fig. 2)'],['x','نمط آخر (ارسم وصف في الملاحظات)','Other (sketch and describe in notes)']];
+const CAPS=[['','غير مسجل','Not recorded'],['gr','نهايات مسوّاة بالقطع أو الجلخ','Ends sawed or ground'],['nc','طبقة عجينة أسمنت (C617)','Neat cement paste cap (C617)'],['gy','جبس عالي المقاومة (C617)','High-strength gypsum cap (C617)'],['su','ملاط كبريت (C617)','Sulfur mortar cap (C617)'],['ub','غطاء غير ملتصق نيوبرين (C1231)','Unbonded neoprene cap (C1231)'],['no','بدون تهيئة (كما صُبّت)','None (as molded)']];
 const LDT=[[1.0,0.87],[1.25,0.93],[1.5,0.96],[1.75,0.98]];
 MH.LDfactor=ld=>{if(ld>1.75)return 1;if(ld<1.0)return NaN;return MH.lin(LDT,ld)};
-MH.def({id:'comp',grp:'c_hard',std:'ASTM C39/C39M',ed:'C39/C39M-24 (verify against your copy)',
- name:['مقاومة الضغط للأسطوانات والمكعبات','Compressive strength, cylinders and cubes'],desc:['مقاومة الضغط MPa مع نظامين منفصلين (أسطوانة / مكعب) وتتبع 7 و28 يوماً.','Compressive strength in MPa with separate cylinder and cube systems and 7/28-day tracking.'],
- about:['f = P / A. الأسطوانة A = π d²/4 مع معامل L/D عندما L/D ≤ 1.75. المكعب A = ضلع × ضلع. الأسطوانة والمكعب نظامان مختلفان ولا يوجد معامل تحويل في C39. إذا كانت مقاومة المواصفة بنظام مختلف أدخل معامل التحويل الذي تحدده مواصفة المشروع.','f = P / A. Cylinder A = pi d²/4 with the L/D correction when L/D <= 1.75. Cube A = side x side. Cylinder and cube are different systems and C39 gives no conversion factor. If the specified strength is on the other basis, enter the conversion factor given by your project specification.'],
- steps:[['اختبر ضمن زمن العمر المسموح (24 ساعة ±0.5، 3 أيام ±2، 7 أيام ±6 ساعات، 28 يوم ±20 ساعة)','Test within the permissible age tolerance (24 h ±0.5, 3 d ±2 h, 7 d ±6 h, 28 d ±20 h)'],['قس القطر (أو الضلعين) واحسب المساحة','Measure diameter (or sides) and compute area'],['حمّل بمعدل مناسب حتى الكسر وسجل أقصى حمل ونوع الكسر','Load at the specified rate to failure, record peak load and fracture type'],['f = P/A وطبق معامل L/D إن لزم','f = P/A, apply the L/D factor if needed']],
- fields:[sel('shape',['نظام العينة','Specimen system'],[['cyl','أسطوانة','Cylinder'],['cube','مكعب','Cube']]),f('fc',['المقاومة المحددة بالمواصفة (اختياري)','Specified strength (optional)'],'MPa',{min:0}),sel('sb',['نظام مقاومة المواصفة','Basis of specified strength'],[['same','نفس نظام العينة','Same as specimen'],['cyl','أسطوانة','Cylinder'],['cube','مكعب','Cube']]),f('k',['معامل تحويل أسطوانة/مكعب (من مواصفة المشروع)','Cylinder/cube factor (from project spec)'],'-',{min:0.3,max:1.5})],
- tables:[{id:'r',title:['العينات','Specimens'],cols:[tcol('id',['رقم العينة','Specimen ID']),{id:'cd',type:'date',label:MH.L('تاريخ الصب','Cast date')},{id:'td',type:'date',label:MH.L('تاريخ الاختبار','Test date')},ncol('age',['العمر (أيام) إن لم تُدخل التواريخ','Age (days) if no dates'],'d',{min:0}),ncol('d1',['القطر أو الضلع 1','Diameter or side 1'],'mm',{min:1}),ncol('d2',['القطر أو الضلع 2','Diameter or side 2'],'mm',{min:1}),ncol('L',['الطول (أسطوانة)','Length (cylinder)'],'mm',{min:1}),ncol('P',['أقصى حمل','Max load'],'kN',{min:0}),scol('ft',['نوع الكسر','Fracture type'],FT)],rows:3}],
+// C39-05e2 7.3: nominal age, tolerance in hours
+const AGES=[{h:24,t:0.5,ar:'24 ساعة',en:'24 h'},{h:72,t:2,ar:'3 أيام',en:'3 d'},{h:168,t:6,ar:'7 أيام',en:'7 d'},{h:672,t:20,ar:'28 يوماً',en:'28 d'},{h:2160,t:48,ar:'90 يوماً',en:'90 d'}];
+// C39-05e2 10.1.1: acceptable range of individual cylinder strengths, % of mean
+const RNG={'150':{lab:{2:6.6,3:7.8},fld:{2:8.0,3:9.5}},'100':{lab:{2:9.0,3:10.6}}};
+// C1231-09 Table 1: allowed Shore A durometer by cylinder strength (MPa)
+const duroOK=(du,s)=>(du===50&&s>=10&&s<=40)||(du===60&&s>=17&&s<=50)||(du===70&&((s>=28&&s<=50)||(s>50&&s<=80)));
+const num=x=>{const v=N(x);return ok(v)?v:NaN};
+MH.def({id:'comp',grp:'c_hard',std:'ASTM C39/C39M',ed:'C39/C39M-05e2 checked; C617; C1231-09; ACI 318M-19 26.12',
+ name:['مقاومة الضغط للأسطوانات والمكعبات','Compressive strength, cylinders and cubes'],desc:['مقاومة الضغط MPa مع تهيئة الأطراف ومعامل L/D والعمر ومعدل التحميل ونوع الكسر والدقة والقبول.','Compressive strength in MPa with end preparation, L/D factor, age tolerance, loading rate, fracture type, precision and acceptance.'],
+ about:['f = P / A. الأسطوانة: القطر المستخدم هو متوسط قطرين متعامدين مقرّباً لأقرب 0.25 مم (C39 6.2)، ولا تُختبر العينة إذا اختلف قطران أكثر من 2 % (6.1). معامل L/D عندما L/D ≤ 1.75 (8.2، استيفاء). إذا كان L/D بين 1.8 و2.2 لا حاجة لقياس الطول (6.5). النتيجة لأقرب 0.1 MPa (8.1). المكعب A = ضلع × ضلع وهو خارج C39 ولا يوجد معامل تحويل في C39، فإن كانت المقاومة المحددة بنظام آخر أدخل معامل مواصفة المشروع. التهيئة: C617 للطبقات الملتصقة وC1231 للغطاء غير الملتصق. القبول الإحصائي ACI 318 اختياري ويُطبَّق فقط إذا نصّت عليه مواصفة المشروع.','f = P / A. Cylinder: the diameter used is the mean of two perpendicular diameters rounded to 0.25 mm (C39 6.2); do not test if two diameters differ by more than 2 % (6.1). L/D factor when L/D <= 1.75 (8.2, interpolated). If L/D is 1.8 to 2.2 the length need not be measured (6.5). Result to the nearest 0.1 MPa (8.1). Cube A = side x side is outside C39 and C39 gives no conversion factor, so if the specified strength is on the other basis enter the factor from the project specification. End preparation: C617 for bonded caps and C1231 for unbonded caps. ACI 318 statistical acceptance is optional and applies only if the project specification calls for it.'],
+ steps:[['اختبر ضمن زمن العمر المسموح (24 ساعة ±0.5، 3 أيام ±2 ساعة، 7 أيام ±6 ساعات، 28 يوماً ±20 ساعة، 90 يوماً ±2 يوم) (7.3)','Test within the permissible age tolerance (24 h ±0.5 h, 3 d ±2 h, 7 d ±6 h, 28 d ±20 h, 90 d ±2 d) (7.3)'],['تأكد أن النهايتان مستويتان ضمن 0.050 مم وعموديتان على المحور بزاوية لا تتجاوز 0.5° وإلا قطع أو جلخ أو تغطية (6.2)','Ends plane within 0.050 mm and square to the axis within 0.5°, otherwise saw, grind or cap (6.2)'],['قس قطرين متعامدين عند منتصف الارتفاع لأقرب 0.25 مم، والفرق ≤ 2 % (6.1، 6.2)','Measure two perpendicular diameters at mid-height to 0.25 mm, difference <= 2 % (6.1, 6.2)'],['حمّل باستمرار وبدون صدمة بمعدل إجهاد 0.25 ±0.05 MPa/s (7.5.1) حتى انخفاض الحمل بثبات ونمط كسر واضح (7.6)','Load continuously without shock at a stress rate of 0.25 ±0.05 MPa/s (7.5.1) until the load drops steadily and a well-defined fracture appears (7.6)'],['سجل أقصى حمل ونوع الكسر (Fig. 2) وصف النمط إن لم يكن من الأنماط المعتادة (7.6، 9.1.6)','Record peak load and fracture type (Fig. 2); sketch and describe if not a typical pattern (7.6, 9.1.6)'],['f = P/A وطبق معامل L/D إن لزم، وقرّب لأقرب 0.1 MPa (8.1، 8.2)','f = P/A, apply the L/D factor if needed, report to the nearest 0.1 MPa (8.1, 8.2)']],
+ fields:[sel('shape',['نظام العينة','Specimen system'],[['cyl','أسطوانة','Cylinder'],['cube','مكعب','Cube']]),sel('cond',['ظروف الدقة (C39 10.1.1)','Precision conditions (C39 10.1.1)'],[['lab','ظروف المعمل','Laboratory conditions'],['fld','ظروف الموقع','Field conditions']]),f('fc',['المقاومة المحددة بالمواصفة (اختياري)','Specified strength (optional)'],'MPa',{min:0}),sel('sb',['نظام مقاومة المواصفة','Basis of specified strength'],[['same','نفس نظام العينة','Same as specimen'],['cyl','أسطوانة','Cylinder'],['cube','مكعب','Cube']]),f('k',['معامل تحويل أسطوانة/مكعب (من مواصفة المشروع)','Cylinder/cube factor (from project spec)'],'-',{min:0.3,max:1.5}),sel('crit',['معيار القبول (اختياري)','Acceptance criterion (optional)'],[['none','بدون','None'],['aci','ACI 318M-19 26.12.3.1(a): متوسط كل ثلاث نتائج متتالية ≥ f\'c ولا نتيجة أقل من f\'c بأكثر من 3.5 MPa (أو 0.10 f\'c إذا f\'c > 35)',"ACI 318M-19 26.12.3.1(a): every average of 3 consecutive tests >= f'c and no test below f'c by more than 3.5 MPa (0.10 f'c if f'c > 35)"]]),f('acage',['العمر المحدد لـ f\'c','Age designated for f\'c'],'d',{def:'28',min:1})],
+ tables:[{id:'r',title:['العينات','Specimens'],cols:[tcol('id',['رقم العينة','Specimen ID']),tcol('smp',['رقم العينة الخرسانية (للمجموعة)','Concrete sample no. (groups cylinders)']),{id:'cd',type:'date',label:MH.L('تاريخ الصب','Cast date')},{id:'ct',type:'time',label:MH.L('وقت الصب','Cast time')},{id:'td',type:'date',label:MH.L('تاريخ الاختبار','Test date')},{id:'tt',type:'time',label:MH.L('وقت الاختبار','Test time')},ncol('age',['العمر (أيام) إن لم تُدخل التواريخ','Age (days) if no dates'],'d',{min:0}),ncol('d1',['القطر أو الضلع 1','Diameter or side 1'],'mm',{min:1}),ncol('d2',['القطر أو الضلع 2','Diameter or side 2'],'mm',{min:1}),ncol('L',['الطول (أسطوانة)','Length (cylinder)'],'mm',{min:1}),ncol('P',['أقصى حمل','Max load'],'kN',{min:0}),ncol('rate',['معدل الإجهاد المقاس','Measured stress rate'],'MPa/s',{min:0}),ncol('lr',['أو معدل الحمل','or load rate'],'kN/s',{min:0}),scol('cap',['تهيئة الأطراف','End preparation'],CAPS),ncol('perp',['انحراف النهاية عن التعامد','End out-of-square'],'°',{min:0}),ncol('capt',['أقصى سماك للغطاء (أي جزء)','Max cap thickness (any part)'],'mm',{min:0}),ncol('caps',['مقاومة مادة الغطاء','Cap material strength'],'MPa',{min:0}),ncol('duro',['صلادة الوسادة Shore A','Pad Shore A hardness'],'',{min:0}),ncol('uses',['عدد استخدامات الوسادة السابقة','Previous pad uses'],'',{min:0}),scol('ft',['نوع الكسر','Fracture type'],FT),ncol('mass',['الكتلة (اختياري، للكثافة)','Mass (optional, for density)'],'kg',{min:0}),tcol('dfx',['عيوب في العينة أو الغطاء / ملاحظات','Defects in specimen or cap / notes'])],rows:3}],
  calc(d,R){
-  const cyl=d.f.shape!=='cube',rows=rowsOK(d,'r',['id','P','d1']),tab=[],all=[];
+  const cyl=d.f.shape!=='cube',rows=rowsOK(d,'r',['id','P','d1']),tab=[],all=[],chk0=R.checks.length;
   if(!rows.length)return R.err('أدخل عينة واحدة على الأقل','Enter at least one specimen');
-  rows.forEach(r=>{const d1=N(r.raw.d1),d2=ok(N(r.raw.d2))?N(r.raw.d2):d1,P=N(r.raw.P),L=N(r.raw.L);
+  const pend=[];let noRate=0,noCap=0,assumedLD=0;
+  rows.forEach(r=>{const w=r.raw,n=r.raw.id||('#'+(r.i+1));const d1=N(w.d1),d2=ok(N(w.d2))?N(w.d2):d1,P=N(w.P),L=N(w.L);
    if(!(d1>0)||!ok(P)){bad(R,r);return}
-   let A,fac=1,note='';
-   if(cyl){const dm=(d1+d2)/2;A=Math.PI/4*dm*dm;if(ok(L)&&L>0){const ld=L/dm;fac=MH.LDfactor(ld);if(!ok(fac)){R.err('الصف {row}: L/D أقل من 1.0','Row {row}: L/D below 1.0',{row:r.i+1});return}if(ld<=1.75){note='L/D '+ld.toFixed(2);R.step('Row '+(r.i+1)+': L/D = '+ld.toFixed(2)+' → factor '+fac.toFixed(3))}}}
-   else A=d1*d2;
+   let A,fac=1,dm=NaN,ld=NaN,excl='',lenRep=false;
+   if(cyl){
+    const dd=100*(Math.max(d1,d2)/Math.min(d1,d2)-1);
+    if(dd>2+1e-9){excl=dd.toFixed(1);}
+    dm=MH.roundTo((d1+d2)/2,0.25);A=Math.PI/4*dm*dm;
+    if(ok(L)&&L>0){ld=L/dm;fac=MH.LDfactor(ld);if(!ok(fac)){R.err('الصف {row}: L/D أقل من 1.0 (لا يوجد معامل في C39 8.2)','Row {row}: L/D below 1.0 (no factor in C39 8.2)',{row:r.i+1});return}lenRep=ld<1.8||ld>2.2}
+    else{ld=2;assumedLD++}
+   }else A=d1*(ok(N(w.d2))?N(w.d2):d1);
    const raw=P*1000/A,fv=raw*fac;
-   let age=NaN;const cd=pdate(r.raw.cd),td=pdate(r.raw.td);if(ok(cd)&&ok(td))age=Math.round((td-cd)/DAY);else if(ok(N(r.raw.age)))age=N(r.raw.age);
-   R.step((r.raw.id||('#'+(r.i+1)))+': f = '+P+' kN × 1000 / '+A.toFixed(1)+' mm² = '+raw.toFixed(2)+' MPa'+(fac!==1?' × '+fac.toFixed(3)+' = '+fv.toFixed(2):''));
-   all.push({age,f:fv,id:r.raw.id||r.i+1});tab.push([r.raw.id||r.i+1,ok(age)?age:'—',A,P,raw,fac,fv,MH.roundTo(fv,0.1),r.raw.ft||'—']);});
+   // age in hours
+   let hrs=NaN,hasT=false;const cd=pdate(w.cd),td=pdate(w.td);
+   if(ok(cd)&&ok(td)){hrs=(td-cd)/DAY*24;const ct=MH.ptime(w.ct),tt=MH.ptime(w.tt);if(ok(ct)&&ok(tt)){hrs+=(tt-ct)/60;hasT=true}}
+   else if(ok(N(w.age)))hrs=N(w.age)*24;
+   const age=ok(hrs)?Math.round(hrs/24):NaN;
+   // dates only: use the rounded day count as before
+   R.step(n+': f = '+P+' kN × 1000 / '+A.toFixed(1)+' mm² = '+raw.toFixed(2)+' MPa'+(fac!==1?' × '+fac.toFixed(3)+' = '+fv.toFixed(2):'')+(cyl?' (d = '+dm.toFixed(2)+' mm, L/D = '+ld.toFixed(2)+(ok(L)?'':' assumed')+')':''));
+   const ftv=w.ft||'';
+   let dens=NaN;if(cyl&&ok(N(w.mass))&&ok(L)&&L>0)dens=MH.roundTo(N(w.mass)/(A*L*1e-9),10);
+   const row=[n,ok(age)?age:'—',A,P,raw,fac,fv,MH.roundTo(fv,0.1),ftv?(ftv==='x'?'other':ftv):'—',excl?('EXCLUDED, diameters differ '+excl+' %'):'ok',ok(dens)?dens:'—',w.dfx||''];
+   tab.push(row);
+   const rec={age:excl?NaN:age,f:fv,id:n,hrs,hasT,smp:(w.smp||'').trim(),cd,dm,i:r.i,ok:!excl};
+   if(!excl)all.push(rec);
+   pend.push({r,w,n,A,fv,hrs,hasT,excl,dm,ld,lenRep,cyl,ftv,cap:w.cap||'',rec});
+  });
   if(R.errors.length)return;
-  R.tab('نتائج العينات','Specimen results',['#',['العمر','Age','d'],['المساحة','Area','mm²'],['الحمل','Load','kN'],['الإجهاد الخام','Raw stress','MPa'],['معامل L/D','L/D factor'],['المقاومة','Strength','MPa'],['المُبلَّغة (0.1)','Reported (0.1)','MPa'],['الكسر','Fracture']],tab,[0,0,1,1,2,3,2,1,0]);
-  const ages=[...new Set(all.map(a=>ok(a.age)?a.age:-1))].sort((a,b)=>a-b),grp=[];
-  ages.forEach(ag=>{const v=all.filter(a=>(ok(a.age)?a.age:-1)===ag).map(a=>a.f);grp.push({ag,n:v.length,m:mean(v),s:sd(v),rg:spread(v),mn:Math.min(...v)})});
-  R.tab('الملخص حسب العمر','Summary by age',[['العمر','Age','d'],['العدد','n'],['المتوسط','Mean','MPa'],['الانحراف المعياري','SD','MPa'],['المدى % من المتوسط','Range % of mean'],['الأدنى','Min','MPa']],grp.map(g=>[g.ag<0?'—':g.ag,g.n,g.m,ok(g.s)?g.s:'—',ok(g.rg)?100*g.rg/g.m:'—',g.mn]),[0,0,2,2,1,2]);
-  R.eq(cyl?'A = π d² / 4 ,  f = P / A':'A = a × b ,  f = P / A','f(corrected) = f × factor(L/D)  for L/D ≤ 1.75 (interpolated: 1.00→0.87, 1.25→0.93, 1.50→0.96, 1.75→0.98)');
-  R.kpi('عدد العينات','Specimens',all.length,'',0);
+  // specified-strength comparison goes first so the first check row is the spec check
+  const valid=all;
+  if(!valid.length){R.warn('كل العينات مستبعدة لأن فرق القطرين أكبر من 2 % (C39 6.1)','All specimens are excluded because the two diameters differ by more than 2 % (C39 6.1)');}
+  const ages=[...new Set(valid.map(a=>ok(a.age)?a.age:-1))].sort((a,b)=>a-b),grp=[];
+  ages.forEach(ag=>{const v=valid.filter(a=>(ok(a.age)?a.age:-1)===ag).map(a=>a.f);grp.push({ag,n:v.length,m:mean(v),s:sd(v),rg:(v.length>1?Math.max(...v)-Math.min(...v):NaN),mn:Math.min(...v)})});
   const g28=grp.find(g=>g.ag===28),g7=grp.find(g=>g.ag===7);
-  if(g7)R.kpi('متوسط 7 أيام','7-day mean',g7.m,'MPa',1,1);if(g28)R.kpi('متوسط 28 يوماً','28-day mean',g28.m,'MPa',1,1);
-  if(g7&&g28){R.kpi('نسبة 7/28','7/28 ratio',100*g7.m/g28.m,'%',0);R.sum.r728=g7.m/g28.m}
-  if(!g7&&!g28)R.kpi('متوسط الكل','Overall mean',mean(all.map(a=>a.f)),'MPa',1,1);
-  // comparison with the specified strength (information, not acceptance by ACI statistics)
-  const fc=N(d.f.fc);
-  if(ok(fc)){let eq=fc,ar='',en='';
+  const fc=N(d.f.fc);let eqfc=NaN;
+  if(ok(fc)&&valid.length){let eq=fc,ar='',en='';
    if(d.f.sb!=='same'&&((d.f.sb==='cyl')!==cyl)){const k=N(d.f.k);if(!(k>0)){R.err('المقاومة المحددة بنظام مختلف: أدخل معامل التحويل من مواصفة المشروع','Specified strength is on the other basis: enter the conversion factor from the project specification');return}
      eq=cyl?fc*k:fc/k;ar='محوّلة بالمعامل '+k;en='converted with factor '+k;R.assumeT('تحويل أسطوانة/مكعب بمعامل مُدخل من المستخدم ({k}). ليس من C39.','Cylinder/cube conversion uses the user-entered factor ({k}). It is not from C39.',{k:k})}
-   const target=g28?g28.m:mean(all.map(a=>a.f));R.check('متوسط '+(g28?'28 يوماً':'العينات')+' مقابل المقاومة المحددة '+ar,(g28?'28-day mean':'Mean')+' vs specified '+en,target,eq,'','MPa',1);
-   R.note('هذه مقارنة المتوسط بالحد المُدخل فقط. معايير القبول الإحصائية (ACI 318) في قسم أدوات ضبط الجودة.','This compares the mean with the entered value only. Statistical acceptance (ACI 318) belongs to the QC tools section.')}
-  R.sum={mean:mean(all.map(a=>a.f)),g28:g28?g28.m:NaN};
-  R.chartXY({title:MH.L('المقاومة مقابل العمر','Strength vs age'),xl:MH.L('العمر (يوم)','Age (days)'),yl:MH.L('المقاومة (MPa)','Strength (MPa)'),series:[{pts:all.filter(a=>ok(a.age)).map(a=>[a.age,a.f]),color:'#F5F2E9',dots:1,line:false},{pts:grp.filter(g=>g.ag>=0).map(g=>[g.ag,g.m]),color:'#C9A64B',dots:1}],hlines:ok(fc)?[{y:fc,color:'#35d07f',dash:'6 4'}]:[]})},
- ex:{f:{shape:'cyl',fc:'30',sb:'same'},t:{r:[{id:'A1',cd:'2026-11-01',td:'2026-11-08',d1:'150',d2:'150',L:'300',P:'470',ft:'1'},{id:'A2',cd:'2026-11-01',td:'2026-11-08',d1:'150.2',d2:'149.8',L:'300',P:'482',ft:'1'},{id:'B1',cd:'2026-11-01',td:'2026-11-29',d1:'150',d2:'150',L:'300',P:'655',ft:'1'},{id:'B2',cd:'2026-11-01',td:'2026-11-29',d1:'150',d2:'150',L:'300',P:'668',ft:'2'}]}}});
+   eqfc=eq;const target=g28?g28.m:mean(valid.map(a=>a.f));R.check('متوسط '+(g28?'28 يوماً':'العينات')+' مقابل المقاومة المحددة '+ar,(g28?'28-day mean':'Mean')+' vs specified '+en,target,eq,'','MPa',1);
+   R.note('هذه مقارنة المتوسط بالحد المُدخل فقط وليست قبولاً إحصائياً.','This compares the mean with the entered value only. It is not statistical acceptance.')}
+  // per-specimen checks
+  pend.forEach(p=>{const n=p.n,w=p.w;
+   if(p.excl){R.warn('{n}: القطران يختلفان أكثر من 2 % ولا تُختبر العينة (C39 6.1). استُبعدت من المتوسطات','{n}: the two diameters differ by more than 2 %; the specimen shall not be tested (C39 6.1). Excluded from the averages',{n});return}
+   if(p.cyl&&p.lenRep)R.note('{n}: L/D = {ld}، خارج 1.8 إلى 2.2 فيجب تسجيل الطول في التقرير (9.1.2)','{n}: L/D = {ld} is outside 1.8 to 2.2, so the length must be reported (9.1.2)',{n,ld:p.ld.toFixed(2)});
+   // age
+   if(ok(p.hrs)){let best=null;AGES.forEach(a=>{if(!best||Math.abs(p.hrs-a.h)<Math.abs(p.hrs-best.h))best=a});
+    if(best&&Math.abs(p.hrs-best.h)<=best.h*0.25){R.check(n+': انحراف العمر عن '+best.ar+(p.hasT?'':' (تواريخ فقط)'),n+': age deviation from '+best.en+(p.hasT?'':' (dates only, hours not verified)'),p.hrs-best.h,-best.t,best.t,'h',1)}
+    else R.warn('{n}: العمر لا يطابق أحد الأعمار القياسية في 7.3 فلا يمكن فحص التفاوت','{n}: age is not near a standard test age in 7.3, so the tolerance cannot be checked',{n})}
+   else R.warn('{n}: العمر غير معروف فلا يمكن فحص تفاوت العمر (7.3)','{n}: age unknown, tolerance (7.3) cannot be checked',{n});
+   if(p.cyl){const d1=N(w.d1),d2=ok(N(w.d2))?N(w.d2):d1;R.check(n+': فرق القطرين %',n+': diameter difference',100*(Math.max(d1,d2)/Math.min(d1,d2)-1),'',2,'%',2)}
+   // rate
+   const rt=ok(N(w.rate))?N(w.rate):(ok(N(w.lr))?N(w.lr)*1000/p.A:NaN);
+   if(ok(rt))R.check(n+': معدل الإجهاد',n+': stress rate',rt,0.20,0.30,'MPa/s',3);else noRate++;
+   // end preparation
+   const cap=p.cap;
+   if(!cap)noCap++;
+   if(ok(N(w.perp)))R.check(n+': انحراف النهاية عن التعامد',n+': end out-of-square',N(w.perp),'',0.5,'°',2);
+   if(cap==='no')R.warn('{n}: بدون تهيئة. النهايتان يجب أن تكونا مستويتين ضمن 0.050 مم وإلا تُقطع أو تُجلخ أو تُغطى (6.2)','{n}: no end preparation. Ends must be plane within 0.050 mm, otherwise sawed, ground or capped (6.2)',{n});
+   if(cap==='nc'||cap==='gy'||cap==='su'){
+    const hs=p.fv>50,mx=hs?5:8,ma=hs?3:6;
+    if(ok(N(w.capt)))R.check(n+': سماك الغطاء الأقصى (C617 جدول 1)',n+': max cap thickness (C617 Table 1)',N(w.capt),'',mx,'mm',1);else R.warn('{n}: سماك الغطاء غير مسجل (الحد الأقصى لأي جزء {mx} مم والمتوسط {ma} مم، C617 جدول 1)','{n}: cap thickness not recorded (limit any part {mx} mm, average {ma} mm, C617 Table 1)',{n,mx,ma});
+    const need=hs?p.fv:Math.max(35,p.fv);
+    if(ok(N(w.caps)))R.check(n+': مقاومة مادة الغطاء (C617 جدول 1)',n+': cap material strength (C617 Table 1)',N(w.caps),need,'','MPa',1);else R.warn('{n}: مقاومة مادة الغطاء غير مسجلة (المطلوب ≥ {need} MPa، C617 جدول 1)','{n}: cap material strength not recorded (required >= {need} MPa, C617 Table 1)',{n,need:need.toFixed(1)})}
+   if(cap==='ub'){
+    const s=p.fv,du=N(w.duro),us=N(w.uses);
+    if(s<10||s>80)R.check(n+': الغطاء غير الملتصق غير مسموح عند هذه المقاومة (C1231 جدول 1: 10 إلى 80 MPa)',n+': unbonded caps not permitted at this strength (C1231 Table 1: 10 to 80 MPa)',s,10,80,'MPa',1);
+    if(ok(du)){R.check(n+': صلادة الوسادة مسموحة لهذه المقاومة (C1231 جدول 1)',n+': pad hardness allowed for this strength (C1231 Table 1)',duroOK(du,s)?1:0,1,'','',0)}
+    else R.warn('{n}: صلادة الوسادة غير مسجلة (C1231 5.2.4)','{n}: pad Shore A hardness not recorded (C1231 5.2.4)',{n});
+    const mxu=s>50?50:100;
+    if(ok(us))R.check(n+': عدد استخدامات الوسادة (C1231 جدول 1، قد يكون الأقل عند التلف)',n+': pad uses (C1231 Table 1, fewer if worn)',us,'',mxu,'',0);else R.warn('{n}: عدد استخدامات الوسادة غير مسجل (C1231 5.2.5)','{n}: previous pad uses not recorded (C1231 5.2.5)',{n});
+    if(s>50)R.warn('{n}: فوق 50 MPa يلزم إثبات تأهيل الغطاء غير الملتصق (C1231 القسم 8)','{n}: above 50 MPa the unbonded cap system must be qualified (C1231 section 8)',{n})}
+   // fracture
+   if(p.ftv==='5'||p.ftv==='6'||p.ftv==='x'){
+    R.warn('{n}: نمط الكسر ليس من الأنماط 1 إلى 4 المحددة جيداً. تأكد من إعداد الأطراف وابحث عن فراغات أو انعزال (7.6)'+(cap==='ub'&&p.ftv!=='x'?' ومع الغطاء غير الملتصق قد يحدث كسر ركني قبل السعة القصوى فواصل التحميل حتى التأكد':''),'{n}: fracture is not one of the well-defined Types 1 to 4. Verify end preparation and look for large voids or segregation (7.6)'+(cap==='ub'&&p.ftv!=='x'?'. With unbonded caps a corner fracture can occur before ultimate capacity, so continue loading until sure':''),{n})}
+   if(p.ftv==='x')R.warn('{n}: وصف النمط مطلوب في التقرير (9.1.6)','{n}: describe the fracture pattern in the report (9.1.6)',{n});
+  });
+  if(noRate)R.warn('معدل الإجهاد غير مسجل لـ {c} عينة. المطلوب 0.25 ±0.05 MPa/s (7.5.1)','Stress rate not recorded for {c} specimen(s). Required 0.25 ±0.05 MPa/s (7.5.1)',{c:noRate});
+  if(noCap)R.warn('تهيئة الأطراف غير مسجلة لـ {c} عينة (C39 6.2)','End preparation not recorded for {c} specimen(s) (C39 6.2)',{c:noCap});
+  if(assumedLD&&cyl)R.assumeT('الطول غير مُدخل لـ {c} عينة، فافتُرض L/D = 2 بدون معامل (6.5 يسمح بعدم قياسه عند 1.8 إلى 2.2)','Length not entered for {c} specimen(s), so L/D = 2 with no factor is assumed (6.5 allows skipping the length measurement when L/D is 1.8 to 2.2)',{c:assumedLD});
+  R.assumeT('القطر مقرّب لأقرب 0.25 مم (6.2) والنتيجة لأقرب 0.1 MPa (8.1). القبول يستخدم القيم غير المقرّبة','Diameter rounded to 0.25 mm (6.2) and result reported to 0.1 MPa (8.1). Acceptance uses the unrounded values');
+  R.tab('نتائج العينات','Specimen results',['#',['العمر','Age','d'],['المساحة','Area','mm²'],['الحمل','Load','kN'],['الإجهاد الخام','Raw stress','MPa'],['معامل L/D','L/D factor'],['المقاومة','Strength','MPa'],['المُبلَّغة (0.1)','Reported (0.1)','MPa'],['الكسر','Fracture'],['حالة القطر','Diameter status'],['الكثافة','Density','kg/m³'],['ملاحظات','Notes']],tab,[0,0,1,1,2,3,2,1,0,0,0,0]);
+  R.tab('الملخص حسب العمر','Summary by age',[['العمر','Age','d'],['العدد','n'],['المتوسط','Mean','MPa'],['الانحراف المعياري','SD','MPa'],['المدى % من المتوسط','Range % of mean'],['الأدنى','Min','MPa']],grp.map(g=>[g.ag<0?'—':g.ag,g.n,g.m,ok(g.s)?g.s:'—',ok(g.rg)?100*g.rg/g.m:'—',g.mn]),[0,0,2,2,1,2]);
+  // strength tests: cylinders of the same concrete sample and age
+  const tests=[];
+  valid.forEach(a=>{if(!a.smp)return;const key=a.smp+'|'+(ok(a.age)?a.age:-1);let t=tests.find(x=>x.key===key);if(!t){t={key,smp:a.smp,age:a.age,v:[],dm:[],cd:a.cd,i:a.i};tests.push(t)}t.v.push(a.f);t.dm.push(a.dm)});
+  const noSmp=valid.some(a=>!a.smp);
+  if(tests.length){
+   tests.forEach(t=>{t.m=mean(t.v);t.n=t.v.length;const dmm=mean(t.dm.filter(ok));t.size=cyl&&ok(dmm)?(Math.abs(dmm-150)<=5?'150':(Math.abs(dmm-100)<=5?'100':'')):'';t.rg=t.n>1?100*(Math.max(...t.v)-Math.min(...t.v))/t.m:NaN;
+    t.minN=t.size==='100'?3:2;t.okN=!cyl||!t.size||t.n>=t.minN;
+    const lim=t.size&&RNG[t.size]?RNG[t.size][d.f.cond==='fld'?'fld':'lab'][t.n]:undefined;
+    if(cyl&&t.n>=2&&t.n<=3&&ok(t.rg)){if(lim!=null)R.check('عينة '+t.smp+': مدى المقاومات الفردية (C39 10.1.1)','Sample '+t.smp+': range of individual cylinders (C39 10.1.1)',t.rg,'',lim,'%',1);else R.note('عينة {s}: لا يوجد مدى مقبول في C39 10.1.1 لهذا المقاس أو الظروف','Sample {s}: C39 10.1.1 gives no acceptable range for this size or condition',{s:t.smp})}
+    if(cyl&&!t.okN)R.warn('عينة {s}: عدد الأسطوانات {n} أقل من الحد الأدنى لاختبار مقاومة (ACI 318M-19 26.12.1.1(a): اثنتان 150×300 أو ثلاث 100×200)','Sample {s}: {n} cylinder(s) is below the minimum for a strength test (ACI 318M-19 26.12.1.1(a): two 150x300 or three 100x200)',{s:t.smp,n:t.n})});
+   R.tab('اختبارات المقاومة (عينة وعمر)','Strength tests (sample and age)',[['العينة','Sample'],['العمر','Age','d'],['العدد','n'],['المتوسط','Mean','MPa'],['المدى %','Range %']],tests.map(t=>[t.smp,ok(t.age)?t.age:'—',t.n,t.m,ok(t.rg)?t.rg:'—']),[0,0,0,2,1])}
+  else if(noSmp&&valid.length>1)R.note('أدخل رقم العينة الخرسانية لكل أسطوانة لتجميع الأسطوانات في اختبارات مقاومة وفحص المدى المقبول والقبول الإحصائي','Enter the concrete sample number on each cylinder to group them into strength tests for the range check and statistical acceptance');
+  // acceptance
+  if(d.f.crit==='aci'){
+   if(!ok(fc)){R.err('أدخل f\'c لتطبيق معيار ACI 318','Enter f\'c to apply the ACI 318 criterion');return}
+   if(!cyl&&!(d.f.sb!=='same'&&ok(eqfc)))R.warn('المكعب: ACI 318 مكتوب لأسطوانات. المقارنة تستخدم f\'c المحوّلة بمعاملك','Cube: ACI 318 is written for cylinders. The comparison uses f\'c converted with your factor');
+   const ac=+(d.f.acage||28),T=tests.filter(t=>t.age===ac&&t.okN).sort((a,b)=>(ok(a.cd)&&ok(b.cd)&&a.cd!==b.cd)?a.cd-b.cd:a.i-b.i);
+   const base=ok(eqfc)?eqfc:fc;
+   if(!tests.length)R.warn('القبول: لا توجد اختبارات مقاومة معرّفة. أدخل رقم العينة الخرسانية','Acceptance: no strength tests defined. Enter the concrete sample number',{});
+   else if(!T.length)R.warn('القبول: لا توجد اختبارات صالحة عند عمر {a} يوماً','Acceptance: no valid strength tests at {a} days',{a:ac});
+   else{
+    const lo=base<=35?base-3.5:base-0.10*base;
+    T.forEach(t=>R.check('اختبار '+t.smp+': لا يقل عن f\'c بأكثر من '+(base<=35?'3.5 MPa':'0.10 f\'c')+' (26.12.3.1(a)(2))','Test '+t.smp+': not below f\'c by more than '+(base<=35?'3.5 MPa':'0.10 f\'c')+' (26.12.3.1(a)(2))',t.m,lo,'','MPa',1));
+    if(T.length>=3){for(let i=0;i+2<T.length;i++){const a=(T[i].m+T[i+1].m+T[i+2].m)/3;R.check('متوسط '+T[i].smp+'، '+T[i+1].smp+'، '+T[i+2].smp+' ≥ f\'c (26.12.3.1(a)(1))','Average of '+T[i].smp+', '+T[i+1].smp+', '+T[i+2].smp+' >= f\'c (26.12.3.1(a)(1))',a,base,'','MPa',1)}}
+    else R.warn('القبول: يلزم ثلاثة اختبارات مقاومة متتالية على الأقل للمتوسط (لديك {n}). فُحصت النتائج الفردية فقط','Acceptance: at least 3 consecutive strength tests are needed for the 3-test average (you have {n}). Only the individual-test limit was checked',{n:T.length});
+    R.assumeT('القبول بحسب ACI 318M-19 26.12.3.1(a) ويُطبَّق فقط إذا نصّت مواصفة المشروع على ACI 318. الاختبارات مرتبة بتاريخ الصب ثم ترتيب الإدخال','Acceptance per ACI 318M-19 26.12.3.1(a), valid only if the project specification calls for ACI 318. Tests ordered by cast date, then entry order')}}
+  else R.note('لا يوجد معيار قبول إحصائي مختار. اختر ACI 318 وأدخل f\'c إذا نصّت عليه مواصفة المشروع.','No statistical acceptance criterion selected. Choose ACI 318 and enter f\'c if your project specification calls for it.');
+  R.eq(cyl?'A = π d² / 4 ,  d = mean of two diameters, rounded to 0.25 mm ,  f = P / A':'A = a × b ,  f = P / A','f(corrected) = f × factor(L/D)  for L/D ≤ 1.75 (interpolated: 1.00→0.87, 1.25→0.93, 1.50→0.96, 1.75→0.98)');
+  R.kpi('عدد العينات','Specimens',all.length,'',0);
+  if(g7)R.kpi('متوسط 7 أيام','7-day mean',g7.m,'MPa',1,1);if(g28)R.kpi('متوسط 28 يوماً','28-day mean',g28.m,'MPa',1,1);
+  if(g7&&g28){R.kpi('نسبة 7/28','7/28 ratio',100*g7.m/g28.m,'%',0);R.sum.r728=g7.m/g28.m}
+  if(!g7&&!g28&&valid.length)R.kpi('متوسط الكل','Overall mean',mean(valid.map(a=>a.f)),'MPa',1,1);
+  const nf=R.checks.slice(chk0).filter(c=>c[5]==='FAIL').length;
+  R.kpi('فحوص راسبة','Checks failed',nf,'',0,nf?1:0);
+  R.sum={mean:valid.length?mean(valid.map(a=>a.f)):NaN,g28:g28?g28.m:NaN,r728:R.sum.r728};
+  R.chartXY({title:MH.L('المقاومة مقابل العمر','Strength vs age'),xl:MH.L('العمر (يوم)','Age (days)'),yl:MH.L('المقاومة (MPa)','Strength (MPa)'),series:[{pts:valid.filter(a=>ok(a.age)).map(a=>[a.age,a.f]),color:'#F5F2E9',dots:1,line:false},{pts:grp.filter(g=>g.ag>=0).map(g=>[g.ag,g.m]),color:'#C9A64B',dots:1}],hlines:ok(fc)?[{y:fc,color:'#35d07f',dash:'6 4'}]:[]})},
+ ex:{f:{shape:'cyl',cond:'lab',fc:'30',sb:'same',crit:'aci',acage:'28'},t:{r:[{id:'A1',smp:'S1',cd:'2026-11-01',ct:'09:00',td:'2026-11-08',tt:'10:30',d1:'150',d2:'150',L:'300',P:'470',rate:'0.26',cap:'nc',perp:'0.3',capt:'4',caps:'40',ft:'1'},{id:'A2',smp:'S1',cd:'2026-11-01',ct:'09:00',td:'2026-11-08',tt:'10:30',d1:'150.2',d2:'149.8',L:'300',P:'482',lr:'4.5',cap:'nc',perp:'0.2',capt:'5',caps:'40',ft:'1'},{id:'B1',smp:'S1',cd:'2026-11-01',ct:'09:00',td:'2026-11-29',tt:'09:30',d1:'150',d2:'150',L:'300',P:'655',rate:'0.24',cap:'ub',duro:'60',uses:'12',ft:'1'},{id:'B2',smp:'S1',cd:'2026-11-01',ct:'09:00',td:'2026-11-29',tt:'09:30',d1:'150',d2:'150',L:'300',P:'668',rate:'0.25',cap:'ub',duro:'60',uses:'13',ft:'2'}]}}});
 
 /* ---------- 8. Specimens C31 ---------- */
 const MOLD=[['c150','أسطوانة 150×300','Cylinder 150x300'],['c100','أسطوانة 100×200','Cylinder 100x200'],['cu150','مكعب 150','Cube 150'],['bm','منشور 150×150×530','Beam 150x150x530']];

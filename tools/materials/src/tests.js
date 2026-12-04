@@ -54,6 +54,68 @@ R=run('split');near('split','S1',R.tables[0].rows[0][4],2*185000/(Math.PI*300*15
 // core
 R=run('core');const Ac=Math.PI/4*94*94;near('core','K1 factor',R.tables[0].rows[0][6],0.93+0.03*(140/94-1.25)/0.25,1e-9);near('core','K1 corrected',R.tables[0].rows[0][7],168000/Ac*(0.93+0.03*(140/94-1.25)/0.25),1e-6);near('core','K2 no corr',R.tables[0].rows[1][7],178000/Ac,1e-6);eq('core','ACI checks present',R.checks.length===2,true);
 R=run('core',{f:{},t:{r:[{id:'x',d:'94',L:'80',P:'100'}]}});eq('core','L/D<1 error',R.errors.length>0,true);
+// C39 upgrade (C39-05e2, C617, C1231-09, ACI 318M-19 26.12)
+{const Ac=Math.PI/4*150*150,kN=f=>String(f*Ac/1000);
+const chk=(R,sub)=>{const t=R.tables.find(t=>t.checks);return t?t.rows.filter(r=>MH.MHI.tr('en',r[0]).includes(sub)):[]};
+const base=(x,o)=>Object.assign({id:'x',smp:'S1',d1:'150',d2:'150',L:'300',P:kN(30),cap:'gr'},x||{},o||{});
+const go=(rows,f)=>run('comp',{f:Object.assign({shape:'cyl'},f||{}),t:{r:rows}});
+let R2=run('comp');eq('comp','example no errors',!R2.errors.length,true);eq('comp','example age 7 dev check passes',chk(R2,'age deviation from 7 d')[0][5]==='PASS',true);eq('comp','example rate from kN/s passes',chk(R2,'stress rate').every(r=>r[5]==='PASS'),true);eq('comp','example unbonded pad ok',chk(R2,'pad hardness')[0][5]==='PASS',true);
+// 6.1 two diameters 2 %
+R2=go([base({d1:'150',d2:'154'})]);eq('comp','diam diff >2% excluded',R2.tables[0].rows[0][9].indexOf('EXCLUDED')===0,true);eq('comp','diam excluded warns',R2.warns.length>=1,true);
+R2=go([base({d1:'150',d2:'153'}),base({id:'y',d1:'150',d2:'150'})]);eq('comp','diam diff 2% allowed',R2.tables[0].rows[0][9]==='ok',true);
+// 6.2 average diameter to 0.25 mm
+R2=go([base({d1:'150.1',d2:'150.2',P:'500'})]);near('comp','area uses d rounded to 150.25',R2.tables[0].rows[0][2],Math.PI/4*150.25*150.25,1e-6);
+// 6.5 no length: L/D 2, factor 1; L/D 1.9 report length
+R2=go([base({L:''})]);near('comp','no length factor 1',R2.tables[0].rows[0][5],1,0);eq('comp','no length assumption listed',R2.assume.length>=2,true);
+R2=go([base({L:'285'})]);eq('comp','L/D 1.9 factor 1',R2.tables[0].rows[0][5]===1,true);
+R2=go([base({L:'330'})]);eq('comp','L/D 2.2 factor 1 no length note',R2.tables[0].rows[0][5]===1,true);
+// 8.1 rounding
+R2=go([base({P:'530'})]);near('comp','reported 0.1 MPa',R2.tables[0].rows[0][7],Math.round(530000/Ac*10)/10,1e-9);
+// 7.3 age tolerance
+R2=go([base({cd:'2026-11-01',ct:'09:00',td:'2026-11-29',tt:'05:00'})]);eq('comp','28 d -4 h passes',chk(R2,'age deviation')[0][5]==='PASS',true);
+R2=go([base({cd:'2026-11-01',ct:'09:00',td:'2026-11-30',tt:'09:30'})]);eq('comp','28 d +24.5 h fails',chk(R2,'age deviation')[0][5]==='FAIL',true);
+R2=go([base({cd:'2026-11-01',ct:'09:00',td:'2026-11-02',tt:'10:00'})]);eq('comp','24 h +1 h fails (0.5 h)',chk(R2,'age deviation from 24 h')[0][5]==='FAIL',true);
+R2=go([base({cd:'2026-11-01',ct:'09:00',td:'2026-11-02',tt:'09:30'})]);eq('comp','24 h +0.5 h passes',chk(R2,'age deviation from 24 h')[0][5]==='PASS',true);
+R2=go([base({cd:'2026-11-01',ct:'09:00',td:'2026-11-04',tt:'11:00'})]);eq('comp','3 d +2 h passes',chk(R2,'age deviation from 3 d')[0][5]==='PASS',true);
+R2=go([base({cd:'2026-11-01',td:'2026-11-29'})]);eq('comp','dates only labelled',chk(R2,'dates only').length===1,true);
+// 7.5.1 rate
+R2=go([base({rate:'0.40'})]);eq('comp','rate 0.40 fails',chk(R2,'stress rate')[0][5]==='FAIL',true);
+R2=go([base({rate:'0.30'})]);eq('comp','rate 0.30 passes',chk(R2,'stress rate')[0][5]==='PASS',true);
+R2=go([base({lr:'3.5',P:kN(30)})]);near('comp','load rate kN/s to MPa/s',+chk(R2,'stress rate')[0][1],3500/Ac,0.001);
+// C617 caps
+R2=go([base({cap:'nc',capt:'9',caps:'40'})]);eq('comp','cap thickness 9 > 8 fails',chk(R2,'cap thickness')[0][5]==='FAIL',true);
+R2=go([base({cap:'su',capt:'8',caps:'34'})]);eq('comp','cap strength < 35 fails',chk(R2,'cap material')[0][5]==='FAIL',true);
+R2=go([base({cap:'nc',P:kN(60),capt:'6',caps:'70'})]);eq('comp','>50 MPa cap limit 5 mm fails 6',chk(R2,'cap thickness')[0][5]==='FAIL',true);
+R2=go([base({cap:'nc',P:kN(60),capt:'5',caps:'55'})]);eq('comp','>50 MPa cap strength >= cyl strength fails',chk(R2,'cap material')[0][5]==='FAIL',true);
+R2=go([base({cap:'no'})]);eq('comp','no end prep warns',R2.warns.length>=1,true);
+R2=go([base({perp:'0.6'})]);eq('comp','perpendicularity 0.6 fails',chk(R2,'out-of-square')[0][5]==='FAIL',true);
+// C1231 pads
+R2=go([base({cap:'ub',duro:'50',uses:'10'})]);eq('comp','Shore 50 at 30 MPa ok',chk(R2,'pad hardness')[0][5]==='PASS',true);
+R2=go([base({cap:'ub',duro:'50',uses:'10',P:kN(45)})]);eq('comp','Shore 50 at 45 MPa not allowed',chk(R2,'pad hardness')[0][5]==='FAIL',true);
+R2=go([base({cap:'ub',duro:'70',uses:'101'})]);eq('comp','101 uses fails',chk(R2,'pad uses')[0][5]==='FAIL',true);
+R2=go([base({cap:'ub',duro:'70',uses:'51',P:kN(60)})]);eq('comp','>50 MPa max 50 uses fails 51',chk(R2,'pad uses')[0][5]==='FAIL',true);
+R2=go([base({cap:'ub',duro:'60',uses:'1',P:kN(8)})]);eq('comp','<10 MPa unbonded not permitted',chk(R2,'not permitted')[0][5]==='FAIL',true);
+// fracture
+R2=go([base({ft:'5'})]);eq('comp','type 5 warns',R2.warns.length>=1,true);
+R2=go([base({ft:'x'})]);eq('comp','other pattern needs description',R2.warns.length>=2,true);
+// 10.1.1 range check, lab 150: 2 cyl 6.6 %
+R2=go([base({id:'a',P:kN(30)}),base({id:'b',P:kN(33)})]);eq('comp','range 9.5% > 6.6 fails',chk(R2,'range of individual')[0][5]==='FAIL',true);near('comp','range value',+chk(R2,'range of individual')[0][1],100*3/31.5,0.06);
+R2=go([base({id:'a',P:kN(30)}),base({id:'b',P:kN(31.5)})]);eq('comp','range 4.8% passes',chk(R2,'range of individual')[0][5]==='PASS',true);
+R2=go([base({id:'a',P:kN(30)}),base({id:'b',P:kN(32.4)})],{cond:'fld'});eq('comp','field limit 8.0 passes 7.7%',chk(R2,'range of individual')[0][5]==='PASS',true);
+// ACI 318M-19 26.12.3.1(a)
+const T=(m,k)=>[base({id:'t'+k+'a',smp:'S'+k,cd:'2026-11-0'+k,age:'28',P:kN(m)}),base({id:'t'+k+'b',smp:'S'+k,cd:'2026-11-0'+k,age:'28',P:kN(m)})];
+R2=go([T(31,1),T(29,2),T(32,3)].flat(),{fc:'30',crit:'aci'});eq('comp','ACI avg 30.67 passes',chk(R2,'Average of')[0][5]==='PASS',true);eq('comp','ACI individual 29 passes',chk(R2,'not below').every(r=>r[5]==='PASS'),true);
+R2=go([T(28,1),T(29,2),T(30,3)].flat(),{fc:'30',crit:'aci'});eq('comp','ACI avg 29 fails',chk(R2,'Average of')[0][5]==='FAIL',true);
+R2=go([T(40,1),T(26,2),T(40,3)].flat(),{fc:'30',crit:'aci'});eq('comp','ACI individual 26 < 26.5 fails',chk(R2,'not below').some(r=>r[5]==='FAIL'),true);eq('comp','ACI avg 35.3 passes though individual fails',chk(R2,'Average of')[0][5]==='PASS',true);
+R2=go([T(41,1),T(37,2),T(38,3)].flat(),{fc:'40',crit:'aci'});eq('comp','ACI f\'c>35: limit 0.9 fc=36: 37 passes',chk(R2,'not below').every(r=>r[5]==='PASS'),true);
+R2=go([T(41,1),T(35,2),T(38,3)].flat(),{fc:'40',crit:'aci'});eq('comp','ACI f\'c>35: 35 < 36 fails',chk(R2,'not below').some(r=>r[5]==='FAIL'),true);
+R2=go([T(31,1),T(32,2),T(33,3),T(27,4)].flat(),{fc:'30',crit:'aci'});eq('comp','ACI rolling averages: 2 windows',chk(R2,'Average of').length,2);eq('comp','ACI second window (32,33,27)=30.67 passes',chk(R2,'Average of')[1][5]==='PASS',true);
+R2=go([T(31,1),T(32,2)].flat(),{fc:'30',crit:'aci'});eq('comp','ACI <3 tests warns, no average',chk(R2,'Average of').length===0&&R2.warns.length>=1,true);
+R2=go([T(31,1)].flat(),{fc:'30',crit:'aci'});R2=go([base({P:kN(30),age:'28'})],{fc:'30',crit:'aci'});eq('comp','ACI without sample numbers: no tests warn',R2.warns.length>=1,true);
+R2=go([base({smp:'S1',age:'28',id:'a'})],{fc:'30',crit:'aci'});eq('comp','one 150 cylinder is below minimum test',R2.warns.some(w=>w.p&&w.p.s==='S1'&&w.p.n===1),true);
+// excluded specimen not in mean
+R2=go([base({id:'a',d2:'155',P:kN(100),age:'28'}),base({id:'b',age:'28'})]);near('comp','excluded not in 28d mean',kp(R2,'28-day mean'),30,1e-6);
+}
 console.log('PASS '+P+' FAIL '+F);
 require('fs').writeFileSync(process.argv[2]||'/tmp/mat_results.json',JSON.stringify(results));
 process.exit(F?1:0);
