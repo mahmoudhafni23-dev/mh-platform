@@ -159,10 +159,10 @@ R=run('aci',{f:{fc:'30',fcrm:'calc',slump:'75',nms:'19',ae:'none',wr:'0',sgc_cem
 eq('aci','SCM>100% error',R.errors.length>0,true);
 
 /* ---- trial ---- */
-{ // example: M=108.6, Vy=M/2380, per-m3, wcm, dS=(80-60)/10*2=4, dA=(1.5-2)*3=-1.5
+{ // example: M=108.6, Vy=M/2380, per-m3, wcm, dS=(80-60)*5.93/25=4.744, dA=(1.5-2)*2.97=-1.485
   const M=14+7.2+36.4+51,Vy=M/2380;
   const C=14/Vy,W=7.2/Vy,CA=51/Vy,FA=36.4/Vy,wcm=W/C;
-  const W2=W+4-1.5,cm2=C*(W2/W),k=cm2/C;
+  const W2=W+20*5.93/25-0.5*2.97,cm2=C*(W2/W),k=cm2/C;
   const Vf=1-(W2/1000+cm2/3150+CA/2650+0.02),FA2=Vf*2620;
   R=run('trial');
   eq('trial','no errors',!R.errors.length,true);
