@@ -311,6 +311,9 @@ eq('c40','equal verdict documented',String(kp(R,'Qualitative verdict')).length>1
   near('presets2','c29 fine',P.c29.c330f.lim,1120,0);near('presets2','c29 coarse',P.c29.c330c.lim,880,0);
   near('presets2','c29 combined',P.c29.c330comb.lim,1040,0);
   eq('presets2','c40 rule preset',P.c40.c33.rule,1);
+  eq('presets2','se DOT presets labeled non-ASTM',/non-ASTM/.test(P.se.hi70.name[1])&&/non-ASTM/.test(P.se.fhwa80.name[1])&&/non-ASTM/.test(P.se.tn65.name[1]),true);
+  eq('presets2','absorption presets labeled non-ASTM',/non-ASTM/.test(P.c127.hi6.name[1])&&/non-ASTM/.test(P.c127.tn5.name[1])&&/non-ASTM/.test(P.c128.hi5hma.name[1]),true);
+  eq('presets2','mh75 not labeled non-ASTM (own spec)',!/non-ASTM/.test(P.se.mh75.name[1]),true);
 }
 { // SE preset: example 80/100 -> SE 80 vs min 70 PASS; vs min 80 edge PASS (80>=80)
   R=run('se',{f:{cr:'100',sr:'80',preset:'hi70'},t:{}});
