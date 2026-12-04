@@ -164,6 +164,8 @@ MH.def({id:'c109',grp:'c_phys',std:'ASTM C109/C109M',ed:'C109/C109M-08 text; -01
   const rt=N(d.f.rate);if(ok(rt)&&(rt<900||rt>1800))R.warn('معدل التحميل خارج 900–1800 نيوتن/ث (C109 10.6.3).','Load rate is outside 900-1800 N/s (C109 10.6.3).');
   const cubes=[];let bad=0;
   rows.forEach(r=>{const age=N(r.raw.age),P=N(r.raw.P)*1000;let a=N(r.raw.a),b=N(r.raw.b);if(!ok(a))a=50;if(!ok(b))b=50;
+   if(!(a>0&&b>0)){R.err('الصف {row}: أبعاد المكعب يجب أن تكون أكبر من صفر','Row {row}: cube dimensions must be greater than zero',{row:r.i+1});bad=1;return}
+   if(ok(age)&&age<=0){R.err('الصف {row}: العمر يجب أن يكون أكبر من صفر','Row {row}: age must be greater than zero',{row:r.i+1});bad=1;return}
    if(!ok(age)||!ok(P)||P<=0){R.err('الصف {row}: العمر والحمل مطلوبان','Row {row}: age and load are required',{row:r.i+1});bad=1;return}
    const A=a*b,dev=Math.abs(A-2500)/2500*100,Au=dev>1.5?A:2500,fm=P/Au;
    cubes.push({id:r.raw.id||r.i+1,age,A,Au,fm,dev,P});

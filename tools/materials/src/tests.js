@@ -54,6 +54,7 @@ R=run('split');near('split','S1',R.tables[0].rows[0][4],2*185000/(Math.PI*300*15
 // core
 R=run('core');const Ac=Math.PI/4*94*94;near('core','K1 factor',R.tables[0].rows[0][6],0.93+0.03*(140/94-1.25)/0.25,1e-9);near('core','K1 corrected',R.tables[0].rows[0][7],168000/Ac*(0.93+0.03*(140/94-1.25)/0.25),1e-6);near('core','K2 no corr',R.tables[0].rows[1][7],178000/Ac,1e-6);eq('core','ACI checks present',R.checks.length===2,true);
 R=run('core',{f:{},t:{r:[{id:'x',d:'94',L:'80',P:'100'}]}});eq('core','L/D<1 error',R.errors.length>0,true);
+R=run('core',{f:{},t:{r:[{id:'x',d:'75',L:'140',P:'100'}]}});eq('core','dia<94 warns (C42 7.1)',R.warns.length>=1&&!R.errors.length,true);R=run('core',{f:{},t:{r:[{id:'x',d:'94',L:'140',P:'100'}]}});eq('core','dia=94 no dia warn',R.warns.length===0,true);
 // C39 upgrade (C39-05e2, C617, C1231-09, ACI 318M-19 26.12)
 {const Ac=Math.PI/4*150*150,kN=f=>String(f*Ac/1000);
 const chk=(R,sub)=>{const t=R.tables.find(t=>t.checks);return t?t.rows.filter(r=>MH.MHI.tr('en',r[0]).includes(sub)):[]};

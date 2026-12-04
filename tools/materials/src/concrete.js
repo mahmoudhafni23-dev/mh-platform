@@ -420,6 +420,7 @@ MH.def({id:'core',grp:'c_hard',std:'ASTM C42/C42M',ed:'C42/C42M-20 (verify again
   rows.forEach(r=>{const dd=N(r.raw.d),L=N(r.raw.L),P=N(r.raw.P);if(!(dd>0&&L>0)||!ok(P)){bad(R,r);return}
    const ld=L/dd;if(ld<1){R.err('الصف {row}: L/D أقل من 1.0 غير مسموح','Row {row}: L/D below 1.0 is not permitted',{row:r.i+1});return}
    if(ld>2.1)R.warn('الصف {row}: L/D أكبر من 2.1. يلزم قص الكور حسب المواصفة.','Row {row}: L/D above 2.1. The core should be trimmed per the standard.',{row:r.i+1});
+   if(dd<94)R.warn('الصف {row}: القطر أقل من 94 مم. C42 بند 7.1 يتطلب 94 مم على الأقل للأعضاء الحاملة.','Row {row}: diameter is below 94 mm. C42 7.1 requires at least 94 mm for load-bearing members.',{row:r.i+1});
    if(ok(dmax)&&dmax>0&&dd<2*dmax)R.warn('الصف {row}: القطر أقل من ضعف المقاس الأقصى للركام','Row {row}: diameter is less than twice the maximum aggregate size',{row:r.i+1});
    if(r.raw.st==='yes')R.warn('الصف {row}: وجود حديد. قيّم النتيجة هندسياً قبل استخدامها.','Row {row}: steel present. Evaluate the result by an engineer before use.',{row:r.i+1});
    const A=Math.PI/4*dd*dd,raw=P*1000/A,fac=MH.LDfactor(ld),fv=raw*fac;vals.push(fv);

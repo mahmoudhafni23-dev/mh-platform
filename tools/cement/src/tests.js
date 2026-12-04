@@ -35,6 +35,8 @@ let R;
  x.f.lmax='80';R=run('c191',x);eq('c191','84 > 80 max flagged',R.checks.some(c=>c[c.length-1]==='FAIL'),true);}
 
 /* ---- C109: 500 g cement, 242 g water -> 0.484; 3 d loads 30.0/30.5/31.0 kN on 2500 mm2 = 12.0/12.2/12.4 MPa ---- */
+{const ex=JSON.parse(JSON.stringify(MH.tests.c109.ex));ex.t.c[0].a='0';let Z=MH.run('c109',ex,{});eq('c109','zero side rejected',Z.errors.length>0,true);
+ const ex2=JSON.parse(JSON.stringify(MH.tests.c109.ex));ex2.t.c[0].age='0';Z=MH.run('c109',ex2,{});eq('c109','zero age rejected',Z.errors.length>0,true);}
 {R=run('c109');eq('c109','no errors',!R.errors.length,true);
  near('c109','w/c 242/500',kp(R,'w/c'),0.484,1e-9);
  const m3=(30000/2500+30500/2500+31000/2500)/3;near('c109','mean 3 d = 12.2',kp(R,'Mean 3 d'),Math.round(m3*10)/10,1e-9);
