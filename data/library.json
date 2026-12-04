@@ -237,6 +237,17 @@
       "btn_en": "Enter the platform →",
       "url": "tools/aggregate/index.html",
       "status": "ready"
+    },
+    {
+      "slug": "cement-testing",
+      "title_ar": "منصة اختبارات الأسمنت (الموديول 4)",
+      "title_en": "Cement Testing Platform (Module 4)",
+      "desc_ar": "ست حاسبات اختبارات أسمنت بخطوات شفافة: القوام القياسي C187، زمن الشك (فيكات) C191، مقاومة الضغط لمكعبات المونة C109، النعومة بطريقة بلين C204، تمدد الأوتوكلاف C151، التحليل الكيميائي والمركبات C114، مع حدود C150-07 المسبقة الاختيارية (بمصدر كل قيمة وقابلة للتعديل) وتقارير وحفظ تلقائي ونسخ احتياطي.",
+      "desc_en": "Six cement test calculators with transparent steps: normal consistency C187, time of setting (Vicat) C191, mortar cube compressive strength C109, Blaine fineness C204, autoclave expansion C151, chemical analysis and potential phases C114, with optional C150-07 preset limits (each sourced and editable), reports, autosave and backup.",
+      "btn_ar": "دخول للمنصة ←",
+      "btn_en": "Enter the platform →",
+      "url": "tools/cement/index.html",
+      "status": "ready"
     }
   ],
   "news": [],
