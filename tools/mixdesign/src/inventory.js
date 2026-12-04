@@ -14,7 +14,7 @@ MH.inventory=[
  x(['معمل الخرسانة والركام (منخلي، كثافة، وزن حجمي، خلطة ACI أولية)','Concrete & aggregate lab (sieve, SG, bulk density, basic ACI mix)'],'ASTM / ACI 211.1','exist',{link:LAB,tested:labT})]},
 {m:'1',name:['الموديول 1: اختبارات الخرسانة (معتمد ومنشور)','Module 1: Concrete testing (approved, live)'],items:[
  x(['11 أداة: هبوط، حرارة، وزن حجمي، هواء ضغط وحجمي، أخذ عينات، ضغط، عينات ومعالجة، ثني، شق، كورات','11 tools: slump, temperature, unit weight, pressure & volumetric air, sampling, compression, specimens & curing, flexure, splitting, cores'],'ASTM C143/C138/C231/C173/C172/C39/C31/C78/C496/C42','exist',{link:MAT,tested:matT,ver:['معادلات مطابقة لمصادر مجانية مذكورة في صفحة الموديول 1','Equations matched to the free sources listed on the Module 1 page']})]},
-{m:'2',name:['الموديول 2: تصميم الخلطات الخرسانية','Module 2: Concrete mix design'],items:['moist','aggsg','tgt','aci','trial','batch'].map(I).concat([
+{m:'2',name:['الموديول 2: تصميم الخلطات الخرسانية','Module 2: Concrete mix design'],items:['moist','aggsg','tgt','aci','trial','batch','stat'].map(I).concat([
  x(['تصدير PDF للتقارير','PDF report export'],'-','impl',{tested:['يعتمد طباعة المتصفح؛ فحص الحوار الأصلي بجهاز المستخدم','Uses the browser print dialog; native dialog check pending on the user device'],ver:['—','—']}),
  x(['حفظ الخلطات واستعادتها (مكتبة الخلطات + نسخ JSON/Excel)','Mix save and restore (mix library + JSON/Excel backups)'],'-','impl',{tested:['اختُبر في المتصفح','Browser tested'],ver:['—','—']}),
  x(['فتح النسخة الاحتياطية في Microsoft Excel الحقيقي','Opening the Excel backup in real Microsoft Excel'],'-','pend',{ver:['ينتظر الفحص على جهاز المستخدم','Pending check on the user device']}),

@@ -258,13 +258,16 @@ const MH=root.MH||require('./eng.js');
 const {f,sel,txt,tcol,ncol,scol,N,ok,blank,mean,rowsOf}=MH;
 MH.group('m_moist',['تصحيح رطوبة الركام والكثافة النوعية','Aggregate moisture correction & specific gravity'],2);
 MH.group('m_mix',['تصميم الخلطات الخرسانية','Concrete mix design'],2);
+MH.group('m_qc',['إحصاء المقاومة وضبط الجودة','Strength statistics & QC'],2);
 const SRC={
  aci:'ACI 211.1-91 (Reapproved 2009) Ch. 6 and Appendix 1 (SI). SI tables read from PCA EB001 Tables 9-3 and 9-5 as reproduced at https://calcengineer.com/construction/concrete-mix-calculator/ ; inch values cross-checked with the ACI 211.1-91 text https://kashanu.ac.ir/Files/aci%20211_1_91.pdf and https://pavementinteractive.org/reference-desk/design/mix-design/aci-mix-design/ ; coarse aggregate table also in the VDOT Concrete Mix Design Manual (Table A1.5.3.6) https://www.vdot.virginia.gov',
  c318:'ACI 318-19 Table 19.2.1.1 as reproduced in secondary sources (UMSS ACI 211 tables, mixdesigncalc.xyz). The original code text was not available free: PENDING expert check against your copy',
  c127:'ASTM C127 / AASHTO T 85 formulas (FHWA mixture manual https://www.fhwa.dot.gov/publications/research/infrastructure/pavements/asphalt/mixture.pdf)',
  c128:'ASTM C128 / AASHTO T 84 formulas (ITD FOP for AASHTO T 84 https://apps.itd.idaho.gov/apps/manuals/LabOperations/Tests/FOP%20for%20AASHTO%20T%2084-CK.pdf ; FDOT FM 1-T084)',
  mois:'Definitions: moisture content MC = (W-D)/D x 100 (ASTM C566), absorption Abs = (SSD-OD)/OD x 100 (ASTM C127/C128). Equations derived algebraically from those definitions (water balance shown step by step). Practice: ACI 211.1-91 section 6.3.8, https://pavementinteractive.org/reference-desk/design/mix-design/aci-mix-design/',
- trial:'ACI 211.1-91 section 6.3.9 trial batch adjustments. SI factors: 2 kg/m3 water per 10 mm slump (quoted from ACI 211.1-91 in https://ijtech.eng.ui.ac.id/download/article/3355) and 3 kg/m3 per 1 % air (SI equivalent of 5 lb/yd3 per 1 %, US Navy https://www.tpub.com/inteng/17c.htm and WVDOH PCC manual). Yield per ASTM C138'
+ trial:'ACI 211.1-91 section 6.3.9 trial batch adjustments. SI factors: 2 kg/m3 water per 10 mm slump (quoted from ACI 211.1-91 in https://ijtech.eng.ui.ac.id/download/article/3355) and 3 kg/m3 per 1 % air (SI equivalent of 5 lb/yd3 per 1 %, US Navy https://www.tpub.com/inteng/17c.htm and WVDOH PCC manual). Yield per ASTM C138',
+ c214:'ACI 214R-11 Guide to Evaluation of Strength Test Results of Concrete: Table 4.1 (d2 = 1.128 / 1.693 / 2.059 for n = 2 / 3 / 4), Eq. (4-5) s1 = R-bar/d2, Eq. (4-6) V1 = s1/x-bar x 100, and the Tables 4.3/4.4 control-level thresholds. Values cross-checked cell by cell against the user\'s reference workbook (Mahmoud\'s Excel, received 2026-12-04), which cites the same tables',
+ c318a:'ACI 318 strength acceptance (318-19 section 26.12.3.1): average of 3 consecutive tests >= f\'c, and no test below f\'c - 3.5 (f\'c <= 35 MPa) or below 0.90 f\'c (f\'c > 35 MPa). As implemented in the user\'s reference workbook; the 3.5 MPa constant corroborates the tgt tool rule'
 };
 MH.SRC=SRC;
 const lin1=(x0,y0,x1,y1,x)=>y0+(y1-y0)*(x-x0)/(x1-x0);
@@ -388,7 +391,7 @@ function fcrOf(fc,s){ // ACI 318-19 Table 19.2.1.1
 }
 MH.fn.fcrOf=fcrOf;
 MH.def({id:'tgt',grp:'m_mix',std:'ACI 318-19 Table 19.2.1.1',ed:'ACI 318-19 (verify against your copy)',
- verify:['بانتظار المراجعة المتخصصة: النص الأصلي غير متاح مجاناً؛ القواعد من مصادر ثانوية (جدولا UMSS ومixdesigncalc)','PENDING expert review: the primary text is not free; rules from secondary sources (UMSS tables, mixdesigncalc)'],
+ verify:['حدود f′cr من مصادر ثانوية بانتظار مراجعة المختص. ثابت 3.5 MPa أكّده مرجع المستخدم (ملف ACI 214/318، 2026-12-04) المطابق لـ 318-19 §26.12','The f′cr margin factors (1.34 / 2.33) are from secondary sources pending expert review. The 3.5 MPa constant is corroborated by the user\'s reference workbook (ACI 214/318 Excel, 2026-12-04) matching 318-19 §26.12'],
  name:['المقاومة المتوسطة المطلوبة f′cr','Required average strength f′cr'],
  desc:['من المقاومة المحددة f′c والانحراف المعياري للمصنع أو بدونه.','From specified strength f′c with plant standard deviation, or without records.'],
  about:['تُصمَّم الخلطة لمتوسط أعلى من f′c. مع سجل اختبارات يُستخدم الانحراف المعياري s (مصحَّح لعدد الاختبارات من قِبلك). بدون سجل تُستخدم الزيادات الثابتة.','The mix is proportioned for an average above f′c. With a test record the standard deviation s is used (corrected by you for the number of tests). Without records the fixed margins apply.'],
@@ -587,6 +590,74 @@ MH.def({id:'batch',grp:'m_mix',std:'ACI 211.1 §6.3.8 · ASTM C94 practice',ed:'
   R.sum={Vb,add,CM};
  },
  ex:{f:{Wd:'175',V:'6',waste:'2',cap:'8'},t:{c:[{name:'Cement',m:'350'}],x:[{name:'Superplasticizer',dose:'0.8',den:'1.08',wp:'70'}],a:[{name:'Sand',basis:'ssd',mass:'760',abs:'1.2',mc:'4.5'},{name:'Gravel 20 mm',basis:'ssd',mass:'1050',abs:'0.8',mc:'1.5'}]}}});
+/* ================= TOOL: stat (ACI 214R / 318 strength statistics) ================= */
+const D2={'2':1.128,'3':1.693,'4':2.059};
+const RATE=[['ممتاز','Excellent'],['جيد جدًا','Very good'],['جيد','Good'],['مقبول','Acceptable'],['ضعيف','Poor']];
+const rate=(v,th)=>{for(let i=0;i<4;i++)if(v<th[i])return RATE[i];return RATE[4]};
+const RTH={v1:{field:[3,4,5,6],lab:[2,3,4,5]},s:{field:[2.8,3.4,4.1,4.8],lab:[1.4,1.7,2.1,2.4]},V:{field:[7,9,11,14],lab:[3.5,4.5,5,7]}};
+MH.def({id:'stat',grp:'m_qc',std:'ACI 214R-11 / ACI 318-19 §26.12.3',ed:'ACI 214R-11 / ACI 318-19 (verify against your copy)',
+ name:['التحليل الإحصائي لمقاومة الخرسانة','Concrete strength statistical analysis'],
+ desc:['x̄ وs وV وR̄، الانحراف داخل الشحنة s1 وV1، تقييم المختبر والعملية (جداول 4.3/4.4)، وقبول ACI 318 لكل اختبار.','x̄, s, V, R̄, within-batch s1 and V1, lab and overall control ratings (Tables 4.3/4.4), and ACI 318 acceptance per test.'],
+ about:['أدخل نتائج كسر العينات لكل اختبار (حتى 4 عينات). يُحسب متوسط الاختبار والمدى ومتوسط آخر 3 اختبارات، ثم الإحصائيات الكلية والتقييم حسب ACI 214R-11 وقبول ACI 318. الحدود ثابتة من الجداول الرسمية وليست حدود قبول مشروع.','Enter the specimen results for each test (up to 4 specimens). The test average, range and moving 3-test average are computed, then overall statistics, ACI 214R-11 ratings and ACI 318 acceptance. The rating thresholds are fixed from the standard tables, not project acceptance limits.'],
+ steps:[['سجّل نتائج الكسر بـ MPa لكل اختبار مع تاريخ الصب','Record the specimen results in MPa for each test with the cast date'],['اختر نوع العملية: إنتاج فعلي أو خلطة تجريبية معملية (يغيّر حدود التقييم)','Choose the process type: field production or lab trial batches (changes the rating thresholds)'],['اختر عدد العينات في الاختبار ليُختار d2 الصحيح','Choose the number of specimens per test so the correct d2 is used'],['راجع التقييم والقبول والملاحظات التلقائية','Review the ratings, acceptance and automatic notes']],
+ fields:[f('fc',['المقاومة المحددة f′c','Specified strength f′c'],'MPa',{req:1,min:5,max:120}),
+  sel('proc',['نوع العملية (تصنيف ACI 214R)','Process type (ACI 214R class)'],[['field','إنتاج فعلي (موقع/محطة)','Field production (plant/site)'],['lab','خلطة تجريبية (معمل)','Laboratory trial batches']]),
+  sel('ns',['عدد العينات بالاختبار (لاختيار d2)','Specimens per test (selects d2)'],[['2','2','2'],['3','3','3'],['4','4','4']])],
+ tables:[{id:'t',title:['نتائج الاختبارات','Test results'],cols:[tcol('d',['تاريخ الصب','Cast date']),ncol('a',['عينة 1','Specimen 1'],'MPa',{min:1}),ncol('b',['عينة 2','Specimen 2'],'MPa',{min:1}),ncol('c',['عينة 3','Specimen 3'],'MPa',{min:1}),ncol('e',['عينة 4','Specimen 4'],'MPa',{min:1})],rows:8}],
+ calc(d,R){
+  const fc=N(d.f.fc),proc=d.f.proc||'field',ns=d.f.ns||'2',d2v=D2[ns]||1.128;
+  const raw=rowsOf(d,'t',['d','a','b','c','e']);
+  const tests=[];
+  raw.forEach(r=>{const v=['a','b','c','e'].map(k=>N(r.raw[k])).filter(ok);if(!v.length)return;
+   const E=mean(v),Rg=v.length>=2?Math.max(...v)-Math.min(...v):null;
+   tests.push({date:r.raw.d||'',n:v.length,E,Rg,row:r.i})});
+  if(tests.length<1)return R.err('أدخل اختباراً واحداً على الأقل بنتيجة واحدة على الأقل','Enter at least one test with at least one result');
+  const fcmin=fc<=35?fc-3.5:0.9*fc;
+  R.step('ACI 318 single-test limit: f′c = '+fmt(fc,1)+' MPa '+(fc<=35?'≤ 35 -> f′c - 3.5 = '+fmt(fcmin,2):'> 35 -> 0.90 f′c = '+fmt(fcmin,2))+' MPa');
+  tests.forEach((t,i)=>{t.G=null;
+   if(i>=2){const w=[tests[i-2],tests[i-1],tests[i]];if(w.every(x=>x.E!=null)&&w[0].row+1===w[1].row&&w[1].row+1===w[2].row)t.G=(w[0].E+w[1].E+w[2].E)/3}
+   t.okSingle=t.E>=fcmin;t.okAvg=t.G==null||t.G>=fc;t.pass=t.okSingle&&t.okAvg});
+  const Es=tests.map(t=>t.E),n=Es.length,xb=mean(Es);
+  const sd=n>=2?Math.sqrt(Es.reduce((s,x)=>s+(x-xb)*(x-xb),0)/(n-1)):NaN;
+  const V=ok(sd)?sd/xb*100:NaN;
+  const Rs=tests.filter(t=>t.Rg!=null).map(t=>t.Rg),Rb=Rs.length?mean(Rs):NaN;
+  const s1=ok(Rb)?Rb/d2v:NaN,V1=ok(s1)?s1/xb*100:NaN;
+  R.step('Test count n = '+n+'; overall mean x̄ = (Σ test averages)/n = '+fmt(xb,3)+' MPa');
+  if(ok(sd))R.step('Sample SD s = sqrt( Σ(x - x̄)² / (n-1) ) = '+fmt(sd,3)+' MPa ; V = s/x̄ x 100 = '+fmt(V,2)+' %');
+  if(ok(Rb))R.step('R̄ = mean of test ranges = '+fmt(Rb,3)+' MPa ; d2 (n='+ns+') = '+d2v+' ; s1 = R̄/d2 = '+fmt(s1,3)+' MPa ; V1 = s1/x̄ x 100 = '+fmt(V1,2)+' %');
+  const rows=tests.map((t,i)=>[t.date||i+1,t.E,t.Rg==null?'—':t.Rg,t.G==null?'—':t.G,t.okSingle?'PASS':'FAIL',t.G==null?'—':(t.okAvg?'PASS':'FAIL'),t.pass?'PASS':'FAIL']);
+  R.tab('نتائج كل اختبار وقبول ACI 318','Per-test results and ACI 318 acceptance',['#',['متوسط الاختبار','Test average','MPa'],['المدى R','Range R','MPa'],['متوسط 3 اختبارات','3-test average','MPa'],['القيمة المنفردة (الحد '+fmt(fcmin,1)+')','Single test (limit '+fmt(fcmin,1)+')'],['متوسط 3 اختبارات (الحد f′c)','3-test average (limit f′c)'],['النتيجة','Verdict']],rows,[0,2,2,2,0,0,0]);
+  const npass=tests.filter(t=>t.pass).length;
+  R.kpi('عدد الاختبارات','Test count',n,'',0).kpi('المتوسط الكلي x̄','Overall mean x̄',xb,'MPa',2,1).kpi('الانحراف المعياري s','Standard deviation s',sd,'MPa',3,1).kpi('معامل الاختلاف V','Coefficient of variation V',V,'%',2);
+  R.kpi('متوسط المدى R̄','Mean range R̄',Rb,'MPa',3).kpi('داخل الشحنة s1','Within-batch s1',s1,'MPa',3,1).kpi('داخل الشحنة V1','Within-batch V1',V1,'%',2,1);
+  R.kpiT('قبول ACI 318','ACI 318 acceptance',npass+' / '+n+(npass===n?' ✓':' ✗'),npass===n?1:0);
+  let rLab=null,rAll=null;
+  if(ok(V1)){rLab=rate(V1,RTH.v1[proc]);R.step('Within-batch rating (V1 = '+fmt(V1,2)+' %, '+(proc==='field'?'field':'lab trial')+' thresholds '+RTH.v1[proc].join(' / ')+') -> '+rLab[1]);
+   R.kpiT('تقييم المختبر (داخل الشحنة)','Lab control rating (within-batch)',rLab[1]+' / '+rLab[0],rLab[0]==='ممتاز'||rLab[0]==='جيد جدًا'?1:0)}
+  if(fc<=35&&ok(sd)){rAll=rate(sd,RTH.s[proc]);R.step('Overall rating by s = '+fmt(sd,2)+' MPa (f′c ≤ 35), thresholds '+RTH.s[proc].join(' / ')+' -> '+rAll[1])}
+  else if(fc>35&&ok(V)){rAll=rate(V,RTH.V[proc]);R.step('Overall rating by V = '+fmt(V,2)+' % (f′c > 35), thresholds '+RTH.V[proc].join(' / ')+' -> '+rAll[1])}
+  if(rAll)R.kpiT('تقييم العملية الإجمالية','Overall control rating',rAll[1]+' / '+rAll[0],rAll[0]==='ممتاز'||rAll[0]==='جيد جدًا'?1:0);
+  const rtab=(title,th,u)=>R.tab(title[0],title[1],[['النوع','Type'],['ممتاز','Excellent'],['جيد جدًا','Very good'],['جيد','Good'],['مقبول','Acceptable'],['ضعيف','Poor']],[[proc==='field'?'إنتاج فعلي (موقع/محطة)':'خلطة تجريبية (معمل)','< '+th[0],th[0]+' – '+th[1],th[1]+' – '+th[2],th[2]+' – '+th[3],'> '+th[3]]],[0,0,0,0,0,0]);
+  rtab(['حدود تقييم المختبر المطبقة (V1 %) — ACI 214R Table 4.3','Applied lab-control thresholds (V1 %) — ACI 214R Table 4.3'],RTH.v1[proc]);
+  if(fc<=35)rtab(['حدود التقييم الإجمالي المطبقة (s, MPa) — ACI 214R Table 4.3','Applied overall thresholds (s, MPa) — ACI 214R Table 4.3'],RTH.s[proc]);
+  else rtab(['حدود التقييم الإجمالي المطبقة (V %) — ACI 214R Table 4.4','Applied overall thresholds (V %) — ACI 214R Table 4.4'],RTH.V[proc]);
+  if(rLab&&rLab[0]==='ضعيف')R.warn('التذبذب داخل الشحنة مرتفع: غالباً خلل في إجراءات المختبر (أخذ العينات، المعالجة، الكسر) وليس بالضرورة في جودة الخرسانة.','Within-batch variation is high: likely a lab procedure issue (sampling, curing, testing), not necessarily concrete quality.');
+  if(rAll&&rAll[0]==='ضعيف')R.warn('تذبذب كبير في جودة الخرسانة المنتجة: راجع ضبط الخلطة ودقة الموازين ورطوبة الركام.','Overall variation is high: review mix control, scale accuracy and aggregate moisture.');
+  if(n>=6){const h=Math.floor(n/2),f1=mean(Es.slice(0,n-h)),f2=mean(Es.slice(n-h));
+   R.step('Trend: second-half average '+fmt(f2,2)+' vs first-half '+fmt(f1,2)+' MPa (3 % threshold)');
+   if(f2<f1*0.97)R.warn('النتائج تنحدر مع الوقت ('+fmt(f2,1)+' مقابل '+fmt(f1,1)+' MPa): راجع الخامات والتحكم في الخلطة مؤخراً.','Results are trending down ('+fmt(f2,1)+' vs '+fmt(f1,1)+' MPa): review materials and mix control recently.');
+   else R.note('لا يوجد انحدار واضح في اتجاه النتائج.','No clear downward trend in results.')}
+  else R.note('عدد الاختبارات غير كافٍ لتحليل الاتجاه (يلزم 6 على الأقل).','Not enough tests for trend analysis (need at least 6).');
+  if(n<30)R.note('عدد الاختبارات أقل من 30: الإحصائيات أولية ويُفضَّل استكمال 30 اختباراً قبل الحكم على العملية.','Fewer than 30 tests: statistics are preliminary; complete 30 tests before judging the process.');
+  R.eq('Test average E = mean of specimens ; Range R = max - min','3-test moving average from the 3rd consecutive test','x̄ = ΣE/n ; s = sqrt( Σ(E - x̄)² / (n-1) ) ; V = s/x̄ x 100','R̄ = mean of ranges ; s1 = R̄/d2 (d2 = 1.128 / 1.693 / 2.059 for n = 2 / 3 / 4)','V1 = s1/x̄ x 100','Ratings: ACI 214R-11 Tables 4.3 & 4.4 (fixed thresholds shown above)','ACI 318 acceptance: 3-test average ≥ f′c AND single test ≥ f′c - 3.5 (f′c ≤ 35) or ≥ 0.90 f′c (f′c > 35)');
+  R.src(SRC.c214,'ACI 214R-11');R.src(SRC.c318a,'ACI 318');
+  R.assumeT('متوسط الـ 3 اختبارات يتطلب 3 صفوف متتالية ممتلئة في الجدول (مثل ملف Excel المرجعي).','The 3-test average requires 3 consecutive filled table rows (like the reference workbook).');
+  R.assumeT('s هو انحراف معياري العينة (مقسوم على n-1) مثل Excel STDEV.','s is the sample standard deviation (divided by n-1), like Excel STDEV.');
+  R.assumeT('تحليل الاتجاه يقارن النصف الأخير بالنصف الأول من الاختبارات المُدخلة بحد 3%.','The trend check compares the last half of the entered tests with the first half at a 3 % threshold.');
+  R.note('تقييمات ACI 214R مستويات ضبط وليست قبولاً أو رفضاً للخرسانة. قبول ACI 318 يعتمد f′c المُدخلة.','ACI 214R ratings are control levels, not concrete acceptance. ACI 318 acceptance uses the entered f′c.');
+  R.sum={n,xb,sd,V,Rb,d2:d2v,s1,V1,npass,nfail:n-npass};
+ },
+ ex:{f:{fc:'30',proc:'field',ns:'2'},t:{t:[{d:'2026-11-01',a:'31.0',b:'32.0'},{d:'2026-11-03',a:'30.5',b:'31.5'},{d:'2026-11-06',a:'32.0',b:'33.0'},{d:'2026-11-09',a:'29.0',b:'30.0'},{d:'2026-11-12',a:'31.0',b:'31.0'},{d:'2026-11-15',a:'32.0',b:'33.0'}]}}});
 if(typeof module!=='undefined')module.exports=MH;
 })(typeof window!=='undefined'?window:globalThis);
 </script><script>/* Inventory of every tool requested in the master spec, as of Module 2. Status: impl (built here), exist (already live), part (exists, to be extended), pend, na. */
@@ -605,7 +676,7 @@ MH.inventory=[
  x(['معمل الخرسانة والركام (منخلي، كثافة، وزن حجمي، خلطة ACI أولية)','Concrete & aggregate lab (sieve, SG, bulk density, basic ACI mix)'],'ASTM / ACI 211.1','exist',{link:LAB,tested:labT})]},
 {m:'1',name:['الموديول 1: اختبارات الخرسانة (معتمد ومنشور)','Module 1: Concrete testing (approved, live)'],items:[
  x(['11 أداة: هبوط، حرارة، وزن حجمي، هواء ضغط وحجمي، أخذ عينات، ضغط، عينات ومعالجة، ثني، شق، كورات','11 tools: slump, temperature, unit weight, pressure & volumetric air, sampling, compression, specimens & curing, flexure, splitting, cores'],'ASTM C143/C138/C231/C173/C172/C39/C31/C78/C496/C42','exist',{link:MAT,tested:matT,ver:['معادلات مطابقة لمصادر مجانية مذكورة في صفحة الموديول 1','Equations matched to the free sources listed on the Module 1 page']})]},
-{m:'2',name:['الموديول 2: تصميم الخلطات الخرسانية','Module 2: Concrete mix design'],items:['moist','aggsg','tgt','aci','trial','batch'].map(I).concat([
+{m:'2',name:['الموديول 2: تصميم الخلطات الخرسانية','Module 2: Concrete mix design'],items:['moist','aggsg','tgt','aci','trial','batch','stat'].map(I).concat([
  x(['تصدير PDF للتقارير','PDF report export'],'-','impl',{tested:['يعتمد طباعة المتصفح؛ فحص الحوار الأصلي بجهاز المستخدم','Uses the browser print dialog; native dialog check pending on the user device'],ver:['—','—']}),
  x(['حفظ الخلطات واستعادتها (مكتبة الخلطات + نسخ JSON/Excel)','Mix save and restore (mix library + JSON/Excel backups)'],'-','impl',{tested:['اختُبر في المتصفح','Browser tested'],ver:['—','—']}),
  x(['فتح النسخة الاحتياطية في Microsoft Excel الحقيقي','Opening the Excel backup in real Microsoft Excel'],'-','pend',{ver:['ينتظر الفحص على جهاز المستخدم','Pending check on the user device']}),
@@ -628,7 +699,7 @@ MH.inventory=[
 {m:'11',name:['الموديول 11: الدقة الفنية','Module 11: Technical accuracy'],items:[x(['فصل الحساب عن القبول، الإصدار في التقرير، خطوات وافتراضات ظاهرة، مصادر لكل معادلة، حالات اختبار مستقلة','Calculation separated from acceptance, edition in report, steps and assumptions shown, sources per equation, independent test cases'],'-','impl',{tested:['مطبق على أدوات الموديول 2','Applied to Module 2 tools'],ver:['—','—']})]}
 ];
 })(typeof window!=='undefined'?window:globalThis);
-</script><script>MH.testResults={"moist":{"pass":12,"fail":0},"aggsg":{"pass":7,"fail":0},"tgt":{"pass":5,"fail":0},"aci":{"pass":35,"fail":0},"trial":{"pass":10,"fail":0},"batch":{"pass":9,"fail":0}};</script><script>/* MH Materials Platform - UI, storage, charts, reports, backup */
+</script><script>MH.testResults={"moist":{"pass":12,"fail":0},"aggsg":{"pass":7,"fail":0},"tgt":{"pass":5,"fail":0},"aci":{"pass":35,"fail":0},"trial":{"pass":10,"fail":0},"batch":{"pass":9,"fail":0},"stat":{"pass":27,"fail":0}};</script><script>/* MH Materials Platform - UI, storage, charts, reports, backup */
 (function(){
 'use strict';
 const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];

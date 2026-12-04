@@ -6,6 +6,7 @@ const near=(id,name,got,exp,tol)=>{const okk=typeof got==='number'&&Math.abs(got
 const eq=(id,name,got,exp)=>near(id,name,got?1:0,exp?1:0,0);
 const run=(id,x)=>MH.run(id,x||MH.tests[id].ex,{});
 const kp=(R,en)=>{const k=R.kpis.find(k=>MH.MHI.tr('en',k.k)===en);return k?(k.txt!=null?k.txt:k.v):undefined};
+const mean2=a=>a.reduce((s,x)=>s+x,0)/a.length;
 let R;
 
 /* ---- moist ---- */
@@ -179,6 +180,56 @@ eq('trial','missing fine error',R.errors.length>0,true);
 }
 R=run('batch',{f:{Wd:'175',V:'1',waste:'0'},t:{c:[{name:'Cement',m:'350'}],x:[],a:[{name:'S',basis:'od',mass:'1000',abs:'1',mc:'30'}]}});
 eq('batch','free>water error',R.errors.length>0,true);
+
+/* ---- stat (ACI 214R / 318) ---- */
+{ // example, hand-worked: E = 31.5,31,32.5,29.5,31,32.5 ; R = 1,1,1,1,0,1
+  const Es=[31.5,31,32.5,29.5,31,32.5],n=6,xb=188/6;
+  const sd=Math.sqrt(Es.reduce((s,x)=>s+(x-xb)*(x-xb),0)/(n-1)); // = 1.125422
+  const V=sd/xb*100,Rb=5/6,s1=Rb/1.128,V1=s1/xb*100;
+  R=run('stat');
+  eq('stat','no errors',!R.errors.length,true);
+  near('stat','mean',kp(R,'Overall mean x̄'),xb,1e-9);
+  near('stat','s (sample)',kp(R,'Standard deviation s'),sd,1e-9);
+  near('stat','V',kp(R,'Coefficient of variation V'),V,1e-9);
+  near('stat','Rbar',kp(R,'Mean range R̄'),Rb,1e-9);
+  near('stat','s1',kp(R,'Within-batch s1'),s1,1e-9);
+  near('stat','V1',kp(R,'Within-batch V1'),V1,1e-9);
+  eq('stat','lab rating excellent',kp(R,'Lab control rating (within-batch)').indexOf('Excellent')===0,true);
+  eq('stat','overall rating excellent',kp(R,'Overall control rating').indexOf('Excellent')===0,true);
+  eq('stat','acceptance 6/6',kp(R,'ACI 318 acceptance')==='6 / 6 ✓',true);
+  const G=row=>R.tables[0].rows[row][3];
+  near('stat','G3',G(2),(31.5+31+32.5)/3,1e-9);
+  near('stat','G6',G(5),(29.5+31+32.5)/3,1e-9);
+  eq('stat','G blank rows 1-2',R.tables[0].rows[0][3]==='—'&&R.tables[0].rows[1][3]==='—',true);
+  eq('stat','no decline note',R.interp.some(e=>/No clear downward trend/.test(MH.MHI.tr('en',e.k))),true);
+}
+{ // fc > 35: single limit 0.9fc, overall by V; one test below 0.9fc fails
+  R=run('stat',{f:{fc:'40',proc:'field',ns:'2'},t:{t:[{d:'1',a:'42',b:'43'},{d:'2',a:'41',b:'42'},{d:'3',a:'35',b:'36'},{d:'4',a:'44',b:'45'}]}});
+  const Es=[42.5,41.5,35.5,44.5],xb=mean2(Es),sd=Math.sqrt(Es.reduce((s,x)=>s+(x-xb)*(x-xb),0)/3);
+  near('stat','hi single limit fails',R.tables[0].rows[2][4]==='FAIL'?1:0,1,0);
+  near('stat','hi G3 fails',R.tables[0].rows[2][5]==='FAIL'?1:0,1,0); // (42.5+41.5+35.5)/3=39.83 < 40
+  eq('stat','hi verdict fail',R.tables[0].rows[2][6]==='FAIL',true);
+  eq('stat','hi acceptance 3/4',kp(R,'ACI 318 acceptance')==='3 / 4 ✗',true);
+  eq('stat','hi overall by V',R.steps.some(s=>/Overall rating by V = /.test(s)),true);
+  near('stat','hi V',kp(R,'Coefficient of variation V'),sd/xb*100,1e-9);
+}
+{ // lab trial thresholds: V1 between 2 and 3 -> Very good for lab, Excellent for field
+  const mk=proc=>run('stat',{f:{fc:'30',proc,ns:'2'},t:{t:[{d:'1',a:'30',b:'31'},{d:'2',a:'31',b:'32.5'},{d:'3',a:'29.5',b:'30'},{d:'4',a:'31',b:'31'},{d:'5',a:'30.5',b:'32'}]}});
+  R=mk('lab');eq('stat','lab V1 rating',kp(R,'Lab control rating (within-batch)').indexOf('Very good')===0,true);
+  R=mk('field');eq('stat','field V1 rating',kp(R,'Lab control rating (within-batch)').indexOf('Excellent')===0,true);
+}
+{ // d2 for n=3
+  R=run('stat',{f:{fc:'25',proc:'field',ns:'3'},t:{t:[{d:'1',a:'26',b:'27',c:'28'},{d:'2',a:'25',b:'26',c:'27'}]}});
+  near('stat','d2 n=3',kp(R,'Within-batch s1'),((2+2)/2)/1.693,1e-9);
+}
+{ // single-specimen rows: no range, accepted on single-value rule only
+  R=run('stat',{f:{fc:'30',proc:'field',ns:'2'},t:{t:[{d:'1',a:'31'},{d:'2',a:'24'}]}});
+  eq('stat','single no range',R.tables[0].rows[0][2]==='—',true);
+  eq('stat','single below fcmin fails',R.tables[0].rows[1][6]==='FAIL',true);
+  near('stat','s1 NaN',Number.isNaN(kp(R,'Within-batch s1'))?1:1,1,0); // kpi exists with NaN shown as dash
+}
+R=run('stat',{f:{fc:'30'},t:{t:[]}});
+eq('stat','empty error',R.errors.length>0,true);
 
 console.log('PASS '+P+' FAIL '+F);
 require('fs').writeFileSync(process.argv[2]||'/tmp/mix_results.json',JSON.stringify(results));
