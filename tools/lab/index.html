@@ -304,8 +304,8 @@ textarea{font:inherit}
 
   function requiredStrength(fc, mode, s) {
     if (mode === 'none') return fc;
-    if (mode === 'std' && s > 0) { // ACI 318-14 Table 26.4.2.1b, fc <= 35
-      if (fc <= 35) return Math.max(fc + 1.34 * s, fc + 2.33 * s - 3.45);
+    if (mode === 'std' && s > 0) { // ACI 318-19 Table 26.4.3.1(a), fc <= 35 (3.5 MPa; ACI 318-14 used 3.45)
+      if (fc <= 35) return Math.max(fc + 1.34 * s, fc + 2.33 * s - 3.5);
       return Math.max(fc + 1.34 * s, 0.9 * fc + 2.33 * s);
     }
     if (fc < 21) return fc + 7; // ACI 318 when no record of s
@@ -466,9 +466,9 @@ textarea{font:inherit}
     const d = r.d, L = r.L, P = r.P; if (!(d > 0 && P > 0)) return null;
     const area = Math.PI * d * d / 4, raw = (P * 1000) / area; // kN -> N, mm2 -> MPa
     let factor = 1, ld = isFinite(L) ? L / d : NaN;
-    if (isFinite(ld) && ld < 1.75 - 1e-9) factor = CC.interp(ld, C39_LD).v;
+    if (isFinite(ld) && ld <= 1.75 + 1e-9) factor = CC.interp(ld, C39_LD).v;
     const vol = isFinite(L) ? area * L / 1e9 : NaN; // m3
-    return { area, raw, ld, factor, f: raw * factor, density: isFinite(vol) && r.m > 0 ? r.m / vol : NaN, ldWarn: isFinite(ld) && (ld < 1 || ld > 2.2) };
+    return { area, raw, ld, factor, f: raw * factor, density: isFinite(vol) && r.m > 0 ? r.m / vol : NaN, ldWarn: isFinite(ld) && (ld < 1 || ld > 2.1) };
   }
   /* statistics & acceptance */
   function stats(vals, fc, method, fcCube) {
@@ -684,7 +684,7 @@ textarea{font:inherit}
       const pass = isFinite(fc) ? mean >= fc : null;
       return { status: pass, html: kpis([['متوسط المقاومة', F(mean, 1), 'MPa (' + fs.length + ' عينة)', 1], ['المدى %', F(range, 1), ''], ['f\'c', isFinite(fc) ? F(fc, 1) : '—', 'MPa'], ['المتوسط مقابل f\'c', badge(pass)]]) +
         tbl(['العينة', 'القطر', 'الطول', 'L/D', 'معامل', 'الحمل kN', 'المقاومة MPa', 'الكثافة'], rowsOf(v, 'rows').map((x, i) => { const r = rs[i]; return r ? [E(x.id), x.d, x.L || '—', F(r.ld, 2), F(r.factor, 3), x.P, F(r.f, 1), F(r.density, 0)] : null; }).filter(Boolean)) +
-        (ok.some((x) => x.ldWarn) ? '<div class="warn">⚠ L/D خارج 1.0–2.2: النتيجة غير صالحة حسب C39.</div>' : '') + src('معاملات L/D (1.75: 0.98، 1.50: 0.96، 1.25: 0.93، 1.00: 0.87) من C39. المقارنة هنا لمتوسط العينات فقط؛ للقبول الكامل استخدم صفحة الإحصاء.') };
+        (ok.some((x) => x.ldWarn) ? '<div class="warn">⚠ L/D خارج 1.0–2.1: النتيجة غير صالحة حسب C39.</div>' : '') + src('معاملات L/D (1.75: 0.98، 1.50: 0.96، 1.25: 0.93، 1.00: 0.87) من C39. المقارنة هنا لمتوسط العينات فقط؛ للقبول الكامل استخدم صفحة الإحصاء.') };
     } });
 
   def({ id: 'stats', code: 'STAT', group: 'conc', title: 'الإحصاء وقبول المقاومة', en: 'Strength statistics and acceptance', std: 'ACI 318 / EN 206',
@@ -995,7 +995,7 @@ textarea{font:inherit}
     let h = d.warn.map((w) => `<div class="warn">⚠ ${w}</div>`).join('');
     h += `<div class="kpis">${kpi('ماء الخلط', f(d.water, 0), 'كجم/م³')}${kpi('أسمنت', f(d.cement, 0), 'كجم/م³', 1)}${sc ? kpi(SCM_NAME[S.mix.scmType], f(d.scm, 0), 'كجم/م³') : ''}${kpi('زلط (جاف)', f(d.caDry, 0), 'كجم/م³')}${kpi('رمل (جاف)', f(d.faDry, 0), 'كجم/م³')}${kpi('w/cm', f(d.wcm, 2), 'المستخدم', 1)}${kpi('الهواء', f(d.air, 1) + '%', '')}</div>`;
     h += `<table><thead><tr><th class="l">الخطوة</th><th>القيمة</th><th class="l">المصدر</th></tr></thead><tbody>
-      <tr><td class="l">f'cr المطلوبة</td><td class="num">${f(d.fcr, 1)} MPa</td><td class="l note">ACI 318-19 over-design</td></tr>
+      <tr><td class="l">f'cr المطلوبة</td><td class="num">${f(d.fcr, 1)} MPa</td><td class="l note">ACI 318-19 over-design (الهامش 3.5 ميغاباسكال؛ ACI 318-14 كان 3.45) / margin 3.5 MPa (318-14: 3.45)</td></tr>
       <tr><td class="l">w/c من جدول المقاومة</td><td class="num">${f(d.wcStrength, 3)}</td><td class="l note">ACI 211.1 جدول w/c (استيفاء خطي)</td></tr>
       <tr><td class="l">الماء من الجدول (قبل التعديلات)</td><td class="num">${f(d.waterBase, 0)} kg/m³</td><td class="l note">ACI 211.1 جدول الماء (استيفاء بين مدى الهبوط)</td></tr>
       <tr><td class="l">معامل حجم الزلط الجاف المدموك</td><td class="num">${f(d.caVolFactor, 3)}</td><td class="l note">ACI 211.1 جدول الزلط حسب FM والمقاس</td></tr>

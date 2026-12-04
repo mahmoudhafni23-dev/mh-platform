@@ -113,6 +113,7 @@ MH.tests.proctor={id:'proctor',std:'ASTM D698 / D1557',edition:'D698-12 (2021) �
   if(R.errors.length)return R;
   if(pts.length<3){R.errors.push(E('err.min3pts'));return R}
   if(pts.length<4)R.warns.push(E('warn.fewPts'));
+  {const exp=d.f.meth==='C'?2124:944;if(ok(V)&&Math.abs(V-exp)/exp>0.015)R.warns.push(E('warn.moldMethod',{v:V,m:d.f.meth||'A',e:exp}))}
   R.tables.push({k:'tb.proctor',head:['#',['c.wetSoil','g'],['c.wetDens','Mg/m³'],['c.w','%'],['c.dryDens','Mg/m³'],['c.dryDensK','kN/m³'],['c.dryDensP','pcf']],rows:tab,dec:[0,1,3,2,3,2,1]});
   const c=polyfit2(pts);let omc=NaN,mdd=NaN,fit=[];
   const xs=pts.map(p=>p[0]),mn=Math.min(...xs),mx=Math.max(...xs);

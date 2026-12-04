@@ -11,6 +11,8 @@ near('sieve D30',r.sum.D30,Math.pow(10,Math.log10(0.425)-(20/30)*(Math.log10(0.4
 // ---- Proctor: exact parabola rho_d=1.80-0.0009*(w-14)^2 (omc 14, mdd 1.80)
 const V=944,Mm=4000,pts=[8,11,14,17,20].map(w=>{const rd=1.8-0.0009*(w-14)**2,rw=rd*(1+w/100);return {mw:String(Mm+rw*V),can:'20',cw:String(20+100*(1+w/100)),cd:'120'}});
 r=T('proctor',{V:'944',Mm:'4000',Gs:'2.70'},{p:pts});near('proctor OMC',r.sum.OMC,14,1e-6);near('proctor MDD',r.sum.MDD,1.8,1e-6);
+{const w1=T('proctor',{V:'944',Mm:'4000',Gs:'2.70',meth:'A'},{p:pts}),w2=T('proctor',{V:'944',Mm:'4000',Gs:'2.70',meth:'C'},{p:pts}),w3=T('proctor',{V:'2124',Mm:'4000',Gs:'2.70',meth:'C'},{p:pts.map(q=>Object.assign({},q,{mw:String(4000+(+q.mw-4000)*2124/944)}))});
+ const has=x=>x.warns.some(w=>w.k==='warn.moldMethod');near('proctor mold A/944 no warn',has(w1)?1:0,0,0);near('proctor mold C/944 warns',has(w2)?1:0,1,0);near('proctor mold C/2124 no warn',has(w3)?1:0,0,0);}
 // moisture: wet 20+108=128 dry 120 can 20 -> w=8%
 near('proctor w first',r.tables[0].rows[0][3],8,1e-9);
 // ---- CBR: construct load curve with offset. true curve load = 0.0125*x^2... use linear after toe: load=6*(x-0.5) for x>=0.5 , small below
