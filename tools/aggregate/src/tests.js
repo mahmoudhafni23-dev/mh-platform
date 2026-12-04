@@ -298,6 +298,65 @@ eq('c40','equal verdict documented',String(kp(R,'Qualitative verdict')).length>1
   R=run('clay',{f:{preset:'ca-2'},t:{r:[{fr:'x',P:'100',m1:'100',m2:'97.6'}]}});
   eq('presets','clay preset (2.4>2 FAIL)',R.checks[0][5]==='FAIL'&&R.checks[0][3]===2,true);
 }
+/* ---- presets batch 2: SE / absorption / bulk density / organic impurities ---- */
+{ // verified values: HIDOT 703, TDOT 903, FHWA-RD-97-148, ASTM C330-05 (=C330-04), C33 7.2
+  const P=MH.PRESETS;
+  eq('presets2','tables exist',!!(P.se&&P.c127&&P.c128&&P.c29&&P.c40),true);
+  near('presets2','se hi70',P.se.hi70.lim,70,0);near('presets2','se fhwa80',P.se.fhwa80.lim,80,0);
+  near('presets2','se tn65',P.se.tn65.lim,65,0);
+  near('presets2','c127 hi6',P.c127.hi6.lim,6,0);near('presets2','c127 tn5',P.c127.tn5.lim,5,0);
+  near('presets2','c128 hi5hma',P.c128.hi5hma.lim,5,0);
+  near('presets2','c29 fine',P.c29.c330f.lim,1120,0);near('presets2','c29 coarse',P.c29.c330c.lim,880,0);
+  near('presets2','c29 combined',P.c29.c330comb.lim,1040,0);
+  eq('presets2','c40 rule preset',P.c40.c33.rule,1);
+}
+{ // SE preset: example 80/100 -> SE 80 vs min 70 PASS; vs min 80 edge PASS (80>=80)
+  R=run('se',{f:{cr:'100',sr:'80',preset:'hi70'},t:{}});
+  eq('presets2','se preset applied (80>=70 PASS)',R.checks[0][5]==='PASS'&&R.checks[0][2]===70,true);
+  eq('presets2','se preset source step',R.steps.some(s=>s.indexOf('Hawaii DOT')>=0),true);
+  R=run('se',{f:{cr:'100',sr:'70',preset:'fhwa80'},t:{}});
+  eq('presets2','se preset upper (70<80 FAIL)',R.checks[0][5]==='FAIL'&&R.checks[0][2]===80,true);
+}
+{ // SE manual limit wins over preset
+  R=run('se',{f:{cr:'100',sr:'70',preset:'fhwa80',lim:'60'},t:{}});
+  eq('presets2','se manual limit wins (70>=60 PASS)',R.checks[0][5]==='PASS'&&R.checks[0][2]===60,true);
+}
+{ // c127 absorption preset: ex example abs ~0.9% vs 6 PASS; manual wins
+  R=run('c127',{f:{preset:'hi6'},t:{c:[{id:'CA-1',A:'2000',B:'2018',C:'1260'}]}});
+  const ck=R.checks.find(c=>/absorption/i.test(MH.MHI.tr('en',c[0])));
+  eq('presets2','c127 preset applied',ck&&ck[3]===6&&ck[5]==='PASS',true);
+  eq('presets2','c127 preset source step',R.steps.some(s=>s.indexOf('Hawaii DOT')>=0),true);
+  R=run('c127',{f:{preset:'hi6',abmax:'0.5'},t:{c:[{id:'CA-1',A:'2000',B:'2018',C:'1260'}]}});
+  const ck2=R.checks.find(c=>/absorption/i.test(MH.MHI.tr('en',c[0])));
+  eq('presets2','c127 manual wins (0.9>0.5 FAIL)',ck2&&ck2[3]===0.5&&ck2[5]==='FAIL',true);
+}
+{ // c128 absorption preset fill + calc
+  const d={f:{},t:{}};MH.PRESET_FILL.c128('hi5hma',d);
+  eq('presets2','c128 fill',d.f.abmax==='5',true);
+  R=run('c128',{f:{preset:'hi5hma'},t:{f2:[{id:'FA-1',S:'500',A:'490.5',B:'670',C:'977'}]}});
+  const ck=R.checks.find(c=>/absorption/i.test(MH.MHI.tr('en',c[0])));
+  eq('presets2','c128 preset applied (1.94<5 PASS)',ck&&ck[3]===5&&ck[5]==='PASS',true);
+}
+{ // c29 lightweight max: 1585 kg/m3 vs C330 fine 1120 FAIL; fill helper
+  const d={f:{},t:{}};MH.PRESET_FILL.c29('c330c',d);
+  eq('presets2','c29 fill',d.f.limhi==='880',true);
+  R=run('c29',{f:{G:'24.85',T:'9.00',V:'10',preset:'c330f'},t:{}});
+  const mx=R.checks.find(c=>/max limit/i.test(MH.MHI.tr('en',c[0])));
+  eq('presets2','c29 preset max (1585>1120 FAIL)',mx&&mx[3]===1120&&mx[5]==='FAIL',true);
+  eq('presets2','c29 preset source step',R.steps.some(s=>s.indexOf('C330')>=0),true);
+  R=run('c29',{f:{G:'17.0',T:'9.00',V:'10',preset:'c330f'},t:{}});
+  const mx2=R.checks.find(c=>/max limit/i.test(MH.MHI.tr('en',c[0])));
+  eq('presets2','c29 within max (800<=1120 PASS)',mx2&&mx2[5]==='PASS',true);
+}
+{ // c40 rule preset: note shown only with darker + preset; source step present
+  R=run('c40',{f:{obs:'darker',preset:'c33'},t:{}});
+  eq('presets2','c40 C33 rejection rule note',R.interp.length,2);
+  eq('presets2','c40 preset source step',R.steps.some(s=>s.indexOf('C330-05 4.1.1')>=0),true);
+  R=run('c40',{f:{obs:'lighter',preset:'c33'},t:{}});
+  eq('presets2','c40 no rejection note when lighter',R.interp.length,1);
+  R=run('c40',{f:{obs:'darker'},t:{}});
+  eq('presets2','c40 no preset = no rule note',R.interp.length,1);
+}
 
 /* ---- inventory sanity ---- */
 {

@@ -304,6 +304,26 @@ MH.PRESETS={
   'ca-na':{name:['C33 خشن — كبريتات الصوديوم: 12%','C33 coarse, sodium sulfate: 12 %'],lim:12},
   'ca-mg':{name:['C33 خشن — كبريتات المغنيسيوم: 18%','C33 coarse, magnesium sulfate: 18 %'],lim:18}
  },
+ se:{
+  'hi70':{name:['حد أدنى 70 — HIDOT 703.01 ركام ناعم لخرسانة الأسمنت (AASHTO T 176)؛ FHWA: الولايات التي تشترط الاختبار تستخدم 70–80','Min 70, HIDOT 703.01 PCC fine aggregate (AASHTO T 176); FHWA: states that specify SE use 70-80'],lim:70,src:'Hawaii DOT Standard Specs 703.01 Table 703.01-1 (min 70, waived if passing No. 200 <= 5 %); FHWA-RD-97-148: states specify min SE 70-80 for PCC'},
+  'fhwa80':{name:['حد أدنى 80 — الطرف الأعلى لمدى FHWA لمواصفات الولايات (70–80)','Min 80, upper end of the FHWA state-spec range (70-80)'],lim:80,src:'FHWA-RD-97-148: states specify min SE 70-80 for PCC; Hawaii DOT 703.01 uses the lower bound 70'},
+  'tn65':{name:['حد أدنى 65 — TDOT 903.11 ركام الخلطات الإسفلتية (T 176)','Min 65, TDOT 903 asphalt-mix aggregate (T 176)'],lim:65,src:'TDOT Standard Specs 903 (min 65, AASHTO T 176); FHWA-RD-97-148 state range 70-80 for PCC is stricter'}
+ },
+ c127:{
+  'hi6':{name:['امتصاص ≤ 6% — HIDOT 703.02 ركام خشن لخرسانة الأسمنت (AASHTO T 85)','Absorption max 6 %, HIDOT 703.02 PCC coarse aggregate (AASHTO T 85)'],lim:6,src:'Hawaii DOT Standard Specs 703 coarse-aggregate table (absorption max 6 %, T 85); TDOT 903 crushed gravel max 5 % (T 85) is a stricter DOT value'},
+  'tn5':{name:['امتصاص ≤ 5% — TDOT 903 حصى مجروش للخرسانة (AASHTO T 85)','Absorption max 5 %, TDOT 903 crushed gravel for concrete (AASHTO T 85)'],lim:5,src:'TDOT Standard Specs 903 (crushed gravel absorption max 5 %, T 85); Hawaii DOT 703 max 6 % (T 85)'}
+ },
+ c128:{
+  'hi5hma':{name:['امتصاص ≤ 5% — HIDOT 703 ركام ناعم للخلطات الإسفلتية (AASHTO T 84) — وُجد مصدر حر وحيد، لا حد في C33','Absorption max 5 %, HIDOT 703 HMA fine aggregate (AASHTO T 84) - single free source found; C33 has no limit'],lim:5,src:'Hawaii DOT Standard Specs 703 (HMA fine aggregate absorption max 5 %, T 84); only free official source found - ASTM C33 sets no absorption limit'}
+ },
+ c29:{
+  'c330f':{name:['C330 جدول 2 — ركام خفيف ناعم: أقصى كثافة ظاهرية سائبة جافة 1120 كجم/م³ (70 رطل/قدم³)','C330 Table 2, lightweight fine: max dry loose bulk density 1120 kg/m3 (70 lb/ft3)'],lim:1120,src:'ASTM C330-05 Table 2; C330-04 edition (identical limits)'},
+  'c330c':{name:['C330 جدول 2 — ركام خفيف خشن: 880 كجم/م³ (55 رطل/قدم³)','C330 Table 2, lightweight coarse: 880 kg/m3 (55 lb/ft3)'],lim:880,src:'ASTM C330-05 Table 2; C330-04 edition (identical limits)'},
+  'c330comb':{name:['C330 جدول 2 — ركام خفيف مدمج (ناعم+خشن): 1040 كجم/م³ (65 رطل/قدم³)','C330 Table 2, lightweight combined: 1040 kg/m3 (65 lb/ft3)'],lim:1040,src:'ASTM C330-05 Table 2; C330-04 edition (identical limits)'}
+ },
+ c40:{
+  'c33':{name:['C33 §7.2 + C330 §4.1.1: لون أغمق من القياسي = مرفوض، إلا إذا كانت المقاومة النسبية عند 7 أيام ≥ 95% (C87) — قاعدة قبول لا رقم','C33 7.2 + C330 4.1.1: darker than the standard = reject unless 7-day relative strength >= 95 % (C87) - acceptance rule, not a number'],rule:1,src:'ASTM C33/C33M-08 7.2 (= C33-03 7.2); PCA EB001 15th ed ch.18; ASTM C330-05 4.1.1'}
+ },
  clay:{
   'fa':{name:['C33 ناعم: 3%','C33 fine: 3 %'],lim:3},
   'ca-2':{name:['C33 خشن فئة 5S: 2%','C33 coarse class 5S: 2 %'],lim:2},
@@ -318,10 +338,14 @@ MH.PRESET_FILL={
  c117:(k,d)=>{const p=MH.PRESETS.c117[k];if(p)d.f.lim=String(p.lim)},
  la:(k,d)=>{const p=MH.PRESETS.la[k];if(p)d.f.lim=String(p.lim)},
  sound:(k,d)=>{const p=MH.PRESETS.sound[k];if(p)d.f.lim=String(p.lim)},
- clay:(k,d)=>{const p=MH.PRESETS.clay[k];if(p)d.f.lim=String(p.lim)}
+ clay:(k,d)=>{const p=MH.PRESETS.clay[k];if(p)d.f.lim=String(p.lim)},
+ se:(k,d)=>{const p=MH.PRESETS.se[k];if(p)d.f.lim=String(p.lim)},
+ c127:(k,d)=>{const p=MH.PRESETS.c127[k];if(p)d.f.abmax=String(p.lim)},
+ c128:(k,d)=>{const p=MH.PRESETS.c128[k];if(p)d.f.abmax=String(p.lim)},
+ c29:(k,d)=>{const p=MH.PRESETS.c29[k];if(p)d.f.limhi=String(p.lim)}
 };
 const presetNote=(tool,d,R)=>{const k=d.f.preset;const p=k&&MH.PRESETS[tool]&&MH.PRESETS[tool][k];if(!p)return null;
- R.step('Preset limits: '+MH.MHI.tr('en',p.name)+' / '+MH.MHI.tr('ar',p.name)+' ('+PSRC+')');return p};
+ R.step('Preset limits: '+MH.MHI.tr('en',p.name)+' / '+MH.MHI.tr('ar',p.name)+' ('+(p.src||PSRC)+')');return p};
 const fmt=(x,n)=>ok(x)?(+x).toFixed(n==null?2:n):'—';
 const rowsOK=(d,id,cols)=>rowsOf(d,id,cols).filter(r=>!r.empty);
 
@@ -411,7 +435,7 @@ MH.def({id:'c117',grp:'m_grad',std:'ASTM C117 · AASHTO T 11',ed:'C117-17 (verif
  ex:{f:{w1:'5168.7',w2:'4911.3'},t:{}}});
 
 /* ================= TOOL: c127 (coarse SG) ================= */
-function sgCalc(kind,d,R){
+function sgCalc(kind,d,R,ps){
   const isC=kind==='c';
   const rows=rowsOK(d,kind,isC?['A','B','C']:['S','A','B','C']);
   if(!rows.length)return R.err('أدخل قراءات عينة واحدة على الأقل','Enter at least one sample row');
@@ -426,7 +450,7 @@ function sgCalc(kind,d,R){
   if(R.errors.length)return;
   R.tab('النتائج','Results',[['العينة','Sample'],['SG جاف OD','SG OD'],['SG مشبع SSD','SG SSD'],['SG ظاهري','Apparent'],['الامتصاص','Absorption','%']],out,[0,3,3,3,2]);
   R.kpi('متوسط SG الجاف','Mean SG (OD)',mean(out.map(r=>r[1])),'',3,1).kpi('متوسط SG المشبع','Mean SG (SSD)',mean(out.map(r=>r[2])),'',3).kpi('متوسط الامتصاص','Mean absorption',mean(out.map(r=>r[4])),'%',2,1);
-  const mx=N(d.f.abmax);
+  const mx=ok(N(d.f.abmax))?N(d.f.abmax):(ps?ps.lim:NaN);
   if(ok(mx))R.check('متوسط الامتصاص مقابل الحد الأقصى','Mean absorption vs max limit',mean(out.map(r=>r[4])),'',mx,'%',2);
   if(isC)R.eq('SG_OD = A/(B-C);  SG_SSD = B/(B-C);  SG_app = A/(A-C);  Abs = (B-A)/A x 100');
   else R.eq('SG_OD = A/(B+S-C);  SG_SSD = S/(B+S-C);  SG_app = A/(B+A-C);  Abs = (S-A)/A x 100');
@@ -441,9 +465,10 @@ MH.def({id:'c127',grp:'m_sg',std:'ASTM C127 · AASHTO T 85',ed:'C127-24 (verify 
  desc:['SG الجاف والمشبع والظاهري ونسبة الامتصاص للركام الخشن.','OD, SSD, apparent SG and absorption of coarse aggregate.'],
  about:['A: كتلة جافة بالفرن. B: كتلة مشبعة جافة السطح في الهواء. C: كتلة ظاهرية مغمورة في الماء.','A: oven-dry mass. B: SSD mass in air. C: apparent mass immersed in water.'],
  steps:[['اغمر 24 ساعة ± 4','Soak for 24 ± 4 h'],['جفف السطح وزِن B، ثم زن مغموراً C','Surface-dry, weigh B, then weigh immersed C'],['جفف في الفرن وزِن A','Oven-dry and weigh A']],
- fields:[f('abmax',['الحد الأقصى للامتصاص % (اختياري)','Max absorption % (optional)'],'%',{min:0})],
+ fields:[sel('preset',['حد مسبق من المواصفة (يملأ الحد الأقصى ويبقى قابلاً للتعديل)','Preset specification limit (fills the max; stays editable)'],[['','بدون (إدخال يدوي)','None (manual entry)'],['hi6','HIDOT 703.02 خرسانة: ≤6% (T85)','HIDOT 703.02 PCC: max 6 % (T85)'],['tn5','TDOT 903 حصى مجروش: ≤5% (T85)','TDOT 903 crushed gravel: max 5 % (T85)']]),
+ f('abmax',['الحد الأقصى للامتصاص % (اختياري)','Max absorption % (optional)'],'%',{min:0})],
  tables:[{id:'c',title:['قراءات العينات','Sample readings'],cols:[tcol('id',['العينة','Sample']),ncol('A',['A جافة','A dry'],'g',{min:0}),ncol('B',['B مشبعة جافة السطح','B SSD'],'g',{min:0}),ncol('C',['C مغمورة','C immersed'],'g',{min:0})],rows:2}],
- calc(d,R){sgCalc('c',d,R)},
+ calc(d,R){const ps=presetNote('c127',d,R);sgCalc('c',d,R,ps)},
  ex:{f:{},t:{c:[{id:'CA-1',A:'2000',B:'2018',C:'1260'},{id:'CA-2',A:'2050',B:'2068',C:'1292'}]}}});
 
 /* ================= TOOL: c128 (fine SG) ================= */
@@ -453,9 +478,10 @@ MH.def({id:'c128',grp:'m_sg',std:'ASTM C128 · AASHTO T 84',ed:'C128-22 (verify 
  desc:['SG الجاف والمشبع والظاهري ونسبة الامتصاص للركام الناعم بطريقة البكنومتر.','OD, SSD, apparent SG and absorption of fine aggregate by pycnometer.'],
  about:['S: كتلة مشبعة جافة السطح (500 غ عادة). A: كتلة جافة بالفرن. B: كتلة البكنومتر مملوءاً بالماء. C: كتلة البكنومتر مع العينة والماء.','S: SSD mass (usually 500 g). A: oven-dry mass. B: pycnometer filled with water. C: pycnometer with sample and water.'],
  steps:[['أشبع العينة 24 ساعة ثم جفف السطح حتى اختبار المخروط، زِن S','Soak 24 h, surface-dry to the cone test, weigh S'],['ضعها في البكنومتر مع الماء، أخرج الهواء، زِن C','Place in the pycnometer with water, remove air, weigh C'],['جفف العينة وزِن A','Dry the sample and weigh A']],
- fields:[f('abmax',['الحد الأقصى للامتصاص % (اختياري)','Max absorption % (optional)'],'%',{min:0})],
+ fields:[sel('preset',['حد مسبق من المواصفة (يملأ الحد الأقصى ويبقى قابلاً للتعديل)','Preset specification limit (fills the max; stays editable)'],[['','بدون (إدخال يدوي)','None (manual entry)'],['hi5hma','HIDOT 703 إسفلت: ≤5% (T84) — مصدر حر وحيد','HIDOT 703 HMA: max 5 % (T84), single free source found']]),
+ f('abmax',['الحد الأقصى للامتصاص % (اختياري)','Max absorption % (optional)'],'%',{min:0})],
  tables:[{id:'f2',title:['قراءات العينات','Sample readings'],cols:[tcol('id',['العينة','Sample']),ncol('S',['S مشبعة جافة السطح','S SSD'],'g',{min:0}),ncol('A',['A جافة','A dry'],'g',{min:0}),ncol('B',['B بكنومتر + ماء','B pyc + water'],'g',{min:0}),ncol('C',['C بكنومتر + عينة + ماء','C pyc + sample + water'],'g',{min:0})],rows:2}],
- calc(d,R){sgCalc('f2',d,R)},
+ calc(d,R){const ps=presetNote('c128',d,R);sgCalc('f2',d,R,ps)},
  ex:{f:{},t:{f2:[{id:'FA-1',S:'500',A:'490.5',B:'670',C:'977'}]}}});
 
 /* ================= TOOL: c29 (bulk density) ================= */
@@ -468,7 +494,9 @@ MH.def({id:'c29',grp:'m_sg',std:'ASTM C29/C29M',ed:'C29/C29M-23 (verify against 
  fields:[sel('meth',['طريقة الدمك','Compaction method'],[['rod','بالقضيب (25 مرة × 3 طبقات)','Rodding (25 x 3 layers)'],['jig','بالاهتزاز','Jigging'],['shov','بالجرف','Shoveling']]),
   f('G',['كتلة المكيال + الركام G','Mass of measure + aggregate G'],'kg',{req:1,min:0}),f('T',['كتلة المكيال فارغاً T','Mass of empty measure T'],'kg',{req:1,min:0}),
   f('V',['حجم المكيال V','Measure volume V'],'L',{req:1,min:0.1}),f('S',['الكثافة النوعية الجافة S (اختياري، من C127/C128)','Bulk dry SG S (optional, from C127/C128)'],'-',{min:1,max:4}),
-  f('limlo',['حد أدنى للوزن الحجمي (اختياري)','Min bulk density (optional)'],'kg/m³',{min:0})],
+  f('limlo',['حد أدنى للوزن الحجمي (اختياري)','Min bulk density (optional)'],'kg/m³',{min:0}),
+  sel('preset',['حد مسبق من المواصفة (يملأ الحد الأقصى ويبقى قابلاً للتعديل)','Preset specification limit (fills the max; stays editable)'],[['','بدون (إدخال يدوي)','None (manual entry)'],['c330f','C330 خفيف ناعم: ≤1120','C330 LW fine: max 1120'],['c330c','C330 خفيف خشن: ≤880','C330 LW coarse: max 880'],['c330comb','C330 خفيف مدمج: ≤1040','C330 LW combined: max 1040']]),
+  f('limhi',['حد أقصى للوزن الحجمي (اختياري)','Max bulk density (optional)'],'kg/m³',{min:0})],
  tables:[],
  calc(d,R){
   const G=N(d.f.G),T=N(d.f.T),V=N(d.f.V),S=N(d.f.S);
@@ -480,7 +508,9 @@ MH.def({id:'c29',grp:'m_sg',std:'ASTM C29/C29M',ed:'C29/C29M-23 (verify against 
   if(ok(S)){const vd=100*((S*998)-M)/(S*998);
    R.step('Voids = 100 x [(S x 998) - M]/(S x 998) = 100 x ('+fmt(S*998,1)+' - '+fmt(M,1)+')/'+fmt(S*998,1)+' = '+fmt(vd,1)+' %');
    R.kpi('نسبة الفراغات','Void content',vd,'%',1,1)}
+  const ps=presetNote('c29',d,R);
   R.check('الوزن الحجمي مقابل الحد الأدنى','Bulk density vs min limit',M,ok(N(d.f.limlo))?N(d.f.limlo):'','','kg/m³',1);
+  R.check('الوزن الحجمي مقابل الحد الأقصى','Bulk density vs max limit',M,'',ok(N(d.f.limhi))?N(d.f.limhi):(ps?ps.lim:''),'kg/m³',1);
   R.eq('Bulk density M = (G - T) / V','Voids % = 100 x [(S x W) - M] / (S x W), W = 998 kg/m3');
   R.src(SRC.c29);
   R.assumeT('كثافة الماء 998 كجم/م³ كما في نص C29. الكثافة على أساس جاف.','Water density 998 kg/m3 per the C29 text. Density on a dry basis.');
@@ -599,6 +629,7 @@ MH.def({id:'se',grp:'m_dur',std:'ASTM D2419 · AASHTO T 176',ed:'D2419-22 (verif
  about:['قراءة الطين: قمة الطين المعلق بعد الترسيب. قراءة الرمل: قراءة ثقل القدم ناقص 254 مم (10 بوصة) — أو أدخل قراءة الرمل مباشرة.','Clay reading: top of the suspended clay after settling. Sand reading: weighted-foot reading minus 254 mm (10 in) — or enter the sand reading directly.'],
  steps:[['أدخل العينة ومحلول العمل في المخبار واخفق','Place the sample and working solution in the cylinder and shake'],['اتركها 20 دقيقة ثم اقرأ قمة الطين (قراءة الطين)','Let stand 20 min, read the clay top (clay reading)'],['أنزل ثقل القدم واقرأ قمته؛ قراءة الرمل = القراءة − 254 مم','Lower the weighted foot and read it; sand reading = reading - 254 mm']],
  fields:[f('cr',['قراءة الطين','Clay reading'],'mm',{req:1,min:1}),f('sr',['قراءة الرمل (مباشرة)','Sand reading (direct)'],'mm',{min:0}),f('foot',['أو قراءة ثقل القدم (تُطرح منها 254)','Or weighted-foot reading (minus 254)'],'mm',{min:254}),
+  sel('preset',['حد مسبق من المواصفة (يملأ الحد الأدنى ويبقى قابلاً للتعديل)','Preset specification limit (fills the min; stays editable)'],[['','بدون (إدخال يدوي)','None (manual entry)'],['hi70','HIDOT 703.01 خرسانة: ≥70','HIDOT 703.01 PCC: min 70'],['fhwa80','FHWA مدى الولايات — الطرف الأعلى: ≥80','FHWA state range, upper end: min 80'],['tn65','TDOT 903 إسفلت: ≥65','TDOT 903 asphalt: min 65']]),
   f('lim',['الحد الأدنى لمعادل الرمل % (اختياري)','Min sand equivalent % (optional)'],'%',{min:0,max:100})],
  tables:[],
  calc(d,R){
@@ -611,7 +642,8 @@ MH.def({id:'se',grp:'m_dur',std:'ASTM D2419 · AASHTO T 176',ed:'D2419-22 (verif
   R.step('SE = sand reading / clay reading x 100 = '+fmt(sr,1)+' / '+fmt(cr,1)+' x 100 = '+fmt(se,1)+' %');
   R.step('Reported SE (rounded UP to the next whole number) = '+rep+' %');
   R.kpi('معادل الرمل المحسوب','Computed SE',se,'%',1,1).kpi('معادل الرمل المُقرَّر','Reported SE',rep,'%',0,1);
-  R.check('المعادل المُقرَّر مقابل الحد الأدنى','Reported SE vs min limit',rep,ok(N(d.f.lim))?N(d.f.lim):'','','%',0);
+  const ps=presetNote('se',d,R);
+  R.check('المعادل المُقرَّر مقابل الحد الأدنى','Reported SE vs min limit',rep,ok(N(d.f.lim))?N(d.f.lim):(ps?ps.lim:''),'','%',0);
   R.eq('SE = sand reading / clay reading x 100 (to 0.1); reported rounded up to the next whole number');
   R.src(SRC.d2419);
   R.note('نتيجة حساب فقط؛ الحد الأدنى من مواصفة المشروع.','Calculation only; the minimum comes from the project specification.');
@@ -626,7 +658,8 @@ MH.def({id:'c40',grp:'m_dur',std:'ASTM C40/C40M',ed:'C40/C40M-20 (verify against
  desc:['مقارنة لون محلول هيدروكسيد الصوديوم باللون القياسي (توثيق نوعي بلا حساب رقمي).','Colour comparison of the sodium hydroxide solution against the standard (qualitative record, no numeric calculation).'],
  about:['اختبار لوني تقريبي: يُقارن لون المحلول فوق العينة بعد 24 ساعة بالمحلول القياسي. لا تعطي الطريقة رقماً، والنتيجة توثق كمقارنة لون فقط.','An approximate colour test: the solution above the sample after 24 h is compared with the standard solution. The method gives no number; the result is a colour comparison only.'],
  steps:[['ضع العينة مع محلول NaOH 3% في الزجاجة','Place the sample with 3 % NaOH solution in the bottle'],['اخفق واتركها 24 ساعة','Shake and let stand 24 h'],['قارن اللون بالمحلول القياسي وسجل الملاحظة','Compare the colour with the standard solution and record it']],
- fields:[sel('obs',['اللون الملاحظ مقارنة بالقياسي','Observed colour vs standard'],[['lighter','أفتح من القياسي','Lighter than the standard'],['equal','مساوٍ للقياسي','Equal to the standard'],['darker','أغمق من القياسي','Darker than the standard']]),
+ fields:[sel('preset',['قاعدة قبول مسبقة من المواصفة (تُظهر القاعدة مع النتيجة)','Preset specification acceptance rule (shows the rule with the result)'],[['','بدون (توثيق فقط)','None (documentation only)'],['c33','C33 §7.2: أغمق = مرفوض إلا بمقاومة ≥95% (C87)','C33 7.2: darker = reject unless strength >= 95 % (C87)']]),
+  sel('obs',['اللون الملاحظ مقارنة بالقياسي','Observed colour vs standard'],[['lighter','أفتح من القياسي','Lighter than the standard'],['equal','مساوٍ للقياسي','Equal to the standard'],['darker','أغمق من القياسي','Darker than the standard']]),
   txt('det',['وصف اللون / ملاحظات المعمل','Colour description / lab notes'],{}),f('sdate',['تاريخ تحضير المحلول القياسي','Standard solution preparation date'],'',{type:'date'})],
  tables:[],
  calc(d,R){
@@ -634,6 +667,8 @@ MH.def({id:'c40',grp:'m_dur',std:'ASTM C40/C40M',ed:'C40/C40M-20 (verify against
   const verdict=obs==='lighter'?['لا توجد شوائب عضوية ضارة ظاهرة (لون أفتح من القياسي)','No appreciable injurious organic material (colour lighter than standard)']
    :obs==='equal'?['لون مساوٍ للقياسي: تُوثق وتُقرر حسب متطلبات المشروع؛ الأصل إجراء اختبارات إضافية عند الشك','Colour equal to the standard: document it; project requirements decide, additional testing is the default when in doubt']
    :['لون أغمق من القياسي: الركام قد يحوي شوائب عضوية ضارة؛ يلزم اختبار تأثيرها على المقاومة (مثل C87) قبل الاستخدام','Colour darker than the standard: the aggregate may contain injurious organics; a strength-effect test (e.g. C87) is required before use'];
+  const ps=presetNote('c40',d,R);
+  if(ps&&obs==='darker')R.note('وفق C33 §7.2: يُرفض الركام، ولا يُستخدم إلا إذا كانت المقاومة النسبية للملاط عند 7 أيام ≥ 95% (اختبار C87).','Per C33 7.2: the aggregate is rejected, and may be used only if 7-day relative mortar strength >= 95 % (C87 test).');
   R.kpiT('الحكم النوعي','Qualitative verdict',verdict[0]+' / '+verdict[1],1);
   R.note(verdict[0],verdict[1]);
   R.step('Observed colour: '+obs+(d.f.det?'; notes: '+d.f.det:''));
