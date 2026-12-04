@@ -49,12 +49,16 @@ eq('moist','empty agg error',R.errors.length>0,true);
 R=run('aggsg',{f:{},t:{c:[{id:'x',A:'1000',B:'900',C:'600'}],f:[]}});
 eq('aggsg','illogical readings error',R.errors.length>0,true);
 
-/* ---- tgt (ACI 318-19 Table 19.2.1.1) ---- */
+/* ---- tgt (ACI 318-19 Table 26.4.3.1) ---- */
 R=run('tgt');near('tgt','fc30 s3.5',kp(R,'Required f′cr'),Math.max(30+1.34*3.5,30+2.33*3.5-3.5),1e-9);
 R=run('tgt',{f:{fc:'40',s:'4'},t:{}});near('tgt','fc40 s4',kp(R,'Required f′cr'),Math.max(40+1.34*4,0.9*40+2.33*4),1e-9);
 R=run('tgt',{f:{fc:'17'},t:{}});near('tgt','no rec 17',kp(R,'Required f′cr'),24,1e-9);
 R=run('tgt',{f:{fc:'30'},t:{}});near('tgt','no rec 30',kp(R,'Required f′cr'),38.3,1e-9);
 R=run('tgt',{f:{fc:'50'},t:{}});near('tgt','no rec 50',kp(R,'Required f′cr'),1.1*50+5,1e-9);
+/* source worked examples: KFUPM/PCA table 9-11 metric (1.10x40+5.0=49.0); precast.org logic fc4000 s626 -> eq b governs */
+R=run('tgt',{f:{fc:'40'},t:{}});near('tgt','no rec 40 = 49.0 (KFUPM worked example)',kp(R,'Required f′cr'),49.0,1e-9);
+R=run('tgt',{f:{fc:'30',s:'4'},t:{}});near('tgt','fc30 s4 eq b governs',kp(R,'Required f′cr'),35.82,1e-9);
+R=run('tgt',{f:{fc:'40',s:'5'},t:{}});near('tgt','fc40 s5 eq b governs',kp(R,'Required f′cr'),0.9*40+2.33*5,1e-9);
 
 /* ---- aci ---- */
 { // example, hand-worked: fcr=38.3 (no record), W0=205 (19 mm, 75 slump band, non-AE), air=2

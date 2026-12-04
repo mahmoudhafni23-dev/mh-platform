@@ -8,13 +8,13 @@ MH.group('m_mix',['تصميم الخلطات الخرسانية','Concrete mix d
 MH.group('m_qc',['إحصاء المقاومة وضبط الجودة','Strength statistics & QC'],2);
 const SRC={
  aci:'ACI 211.1-91 (Reapproved 2009) Ch. 6 and Appendix 1 (SI). SI tables read from PCA EB001 Tables 9-3 and 9-5 as reproduced at https://calcengineer.com/construction/concrete-mix-calculator/ ; inch values cross-checked with the ACI 211.1-91 text https://kashanu.ac.ir/Files/aci%20211_1_91.pdf and https://pavementinteractive.org/reference-desk/design/mix-design/aci-mix-design/ ; coarse aggregate table also in the VDOT Concrete Mix Design Manual (Table A1.5.3.6) https://www.vdot.virginia.gov',
- c318:'ACI 318-19 Table 19.2.1.1 as reproduced in secondary sources (UMSS ACI 211 tables, mixdesigncalc.xyz). The original code text was not available free: PENDING expert check against your copy',
+ c318:'ACI 318-19 Table 26.4.3.1 (required average strength f\'cr; same rules as 318-11 Table 5.3.2.1/5.3.2.2 and ACI 301-16). VERIFIED 2026-12-04 against: PCI Journal paper reproducing the ACI 301-16 table (pci.org), precast.org worked example, ACI-hosted webinar text (concrete.org) for acceptance 26.12.3.1, PCA EB001 metric Table 9-11 via KFUPM faculty page, and the user\'s reference workbook. Note: PCA metric table writes +8.5 MPa for the 21-35 no-record band; the ACI 318M value +8.3 MPa (= 1200 psi) is used. URLs: https://www.concrete.org/portals/0/files/pdf/webinars/ws_S23_Connolly.pdf , https://faculty.kfupm.edu.sa/ce/sud/Teaching/Solutions/Mix%20proportioning-HW3.htm , https://precast.org/wp-content/uploads/092823_magazine_Inc-May-June-2013.pdf , https://www.pci.org/Common/Uploaded%20files/PCI/Publications/PCI%20Journal/2022/May-June/20-0040_Mante_MJ22.pdf',
  c127:'ASTM C127 / AASHTO T 85 formulas (FHWA mixture manual https://www.fhwa.dot.gov/publications/research/infrastructure/pavements/asphalt/mixture.pdf)',
  c128:'ASTM C128 / AASHTO T 84 formulas (ITD FOP for AASHTO T 84 https://apps.itd.idaho.gov/apps/manuals/LabOperations/Tests/FOP%20for%20AASHTO%20T%2084-CK.pdf ; FDOT FM 1-T084)',
  mois:'Definitions: moisture content MC = (W-D)/D x 100 (ASTM C566), absorption Abs = (SSD-OD)/OD x 100 (ASTM C127/C128). Equations derived algebraically from those definitions (water balance shown step by step). Practice: ACI 211.1-91 section 6.3.8, https://pavementinteractive.org/reference-desk/design/mix-design/aci-mix-design/',
  trial:'ACI 211.1-91 section 6.3.9 trial batch adjustments. SI factors: 2 kg/m3 water per 10 mm slump (quoted from ACI 211.1-91 in https://ijtech.eng.ui.ac.id/download/article/3355) and 3 kg/m3 per 1 % air (SI equivalent of 5 lb/yd3 per 1 %, US Navy https://www.tpub.com/inteng/17c.htm and WVDOH PCC manual). Yield per ASTM C138',
  c214:'ACI 214R-11 Guide to Evaluation of Strength Test Results of Concrete: Table 4.1 (d2 = 1.128 / 1.693 / 2.059 for n = 2 / 3 / 4), Eq. (4-5) s1 = R-bar/d2, Eq. (4-6) V1 = s1/x-bar x 100, and the Tables 4.3/4.4 control-level thresholds. Values cross-checked cell by cell against the user\'s reference workbook (Mahmoud\'s Excel, received 2026-12-04), which cites the same tables',
- c318a:'ACI 318 strength acceptance (318-19 section 26.12.3.1): average of 3 consecutive tests >= f\'c, and no test below f\'c - 3.5 (f\'c <= 35 MPa) or below 0.90 f\'c (f\'c > 35 MPa). As implemented in the user\'s reference workbook; the 3.5 MPa constant corroborates the tgt tool rule'
+ c318a:'ACI 318-19 section 26.12.3.1 strength acceptance: average of 3 consecutive tests >= f\'c, and no test below f\'c - 3.5 MPa (f\'c <= 35 MPa) or below 0.90 f\'c (f\'c > 35 MPa). VERIFIED 2026-12-04: matches the user\'s reference workbook cell-for-cell and the ACI-hosted webinar text (concrete.org: 500 psi = 3.5 MPa, 0.9 f\'c above 5000 psi)',
 };
 MH.SRC=SRC;
 const lin1=(x0,y0,x1,y1,x)=>y0+(y1-y0)*(x-x0)/(x1-x0);
@@ -132,13 +132,13 @@ MH.def({id:'aggsg',grp:'m_moist',std:'ASTM C127 / C128',ed:'C127-24 / C128-22 (v
  ex:{f:{},t:{c:[{id:'CA-1',A:'2000',B:'2018',C:'1260'}],f:[{id:'FA-1',S:'500',A:'490.5',B:'670',C:'977'}]}}});
 
 /* ================= TOOL: tgt ================= */
-function fcrOf(fc,s){ // ACI 318-19 Table 19.2.1.1
+function fcrOf(fc,s){ // ACI 318-19 Table 26.4.3.1
   if(ok(s)){ if(fc<=35)return {v:Math.max(fc+1.34*s,fc+2.33*s-3.5),a:fc+1.34*s,b:fc+2.33*s-3.5,eq:'a'}; return {v:Math.max(fc+1.34*s,0.9*fc+2.33*s),a:fc+1.34*s,b:0.9*fc+2.33*s,eq:'b'}}
   if(fc<21)return {v:fc+7.0,eq:'n1'};if(fc<=35)return {v:fc+8.3,eq:'n2'};return {v:1.1*fc+5.0,eq:'n3'};
 }
 MH.fn.fcrOf=fcrOf;
-MH.def({id:'tgt',grp:'m_mix',std:'ACI 318-19 Table 19.2.1.1',ed:'ACI 318-19 (verify against your copy)',
- verify:['حدود f′cr من مصادر ثانوية بانتظار مراجعة المختص. ثابت 3.5 MPa أكّده مرجع المستخدم (ملف ACI 214/318، 2026-12-04) المطابق لـ 318-19 §26.12','The f′cr margin factors (1.34 / 2.33) are from secondary sources pending expert review. The 3.5 MPa constant is corroborated by the user\'s reference workbook (ACI 214/318 Excel, 2026-12-04) matching 318-19 §26.12'],
+MH.def({id:'tgt',grp:'m_mix',std:'ACI 318-19 Table 26.4.3.1',ed:'ACI 318-19 (verify against your copy)',
+ verify:['معادلات f′cr موثَّقة مقابل مصادر حرة متعددة مطابقة لـ ACI 318-19 جدول 26.4.3.1 وACI 301-16 (PCI Journal، precast.org، PCA EB001 metric جدول 9-11، مرجع المستخدم). ثابت 3.5 MPa يطابق §26.12.3.1. ملاحظة: جدول PCA المترى يطبع 8.5 بدلاً من 8.3 MPa للنطاق 21-35 بدون سجل؛ المستخدم هنا 8.3 (1200 psi =) وفق ACI 318M','f′cr equations verified against multiple free sources matching ACI 318-19 Table 26.4.3.1 and ACI 301-16 (PCI Journal, precast.org, PCA EB001 metric Table 9-11, the user\'s workbook). The 3.5 MPa constant matches §26.12.3.1. Note: the PCA metric table prints 8.5 instead of 8.3 MPa for the 21-35 no-record band; 8.3 (= 1200 psi) per ACI 318M is used here'],
  name:['المقاومة المتوسطة المطلوبة f′cr','Required average strength f′cr'],
  desc:['من المقاومة المحددة f′c والانحراف المعياري للمصنع أو بدونه.','From specified strength f′c with plant standard deviation, or without records.'],
  about:['تُصمَّم الخلطة لمتوسط أعلى من f′c. مع سجل اختبارات يُستخدم الانحراف المعياري s (مصحَّح لعدد الاختبارات من قِبلك). بدون سجل تُستخدم الزيادات الثابتة.','The mix is proportioned for an average above f′c. With a test record the standard deviation s is used (corrected by you for the number of tests). Without records the fixed margins apply.'],
@@ -171,7 +171,7 @@ function aciCalc(d,R){
   if(sizeI<0)return R.err('حجم الركام الاسمي غير موجود في جدول ACI','Nominal maximum size not in the ACI table');
   let fcr;
   if(d.f.fcrm==='direct'){fcr=N(d.f.fcr);if(!ok(fcr)){return R.err('أدخل f′cr','Enter f′cr')}R.step('Step 1: f′cr entered directly = '+fmt(fcr,2)+' MPa')}
-  else{const s=N(d.f.s);const r=fcrOf(fc,ok(s)?s:NaN);fcr=r.v;R.step('Step 1: f′cr from f′c = '+fmt(fc,1)+' MPa'+(ok(s)?' and s = '+fmt(s,2)+' MPa':' (no test record)')+' -> '+fmt(fcr,2)+' MPa (ACI 318-19 Table 19.2.1.1)')}
+  else{const s=N(d.f.s);const r=fcrOf(fc,ok(s)?s:NaN);fcr=r.v;R.step('Step 1: f′cr from f′c = '+fmt(fc,1)+' MPa'+(ok(s)?' and s = '+fmt(s,2)+' MPa':' (no test record)')+' -> '+fmt(fcr,2)+' MPa (ACI 318-19 Table 26.4.3.1)')}
   const col=ae==='none'?'ne':'ae',W0=WATER[col][sl][sizeI],air=AIR[ae][sizeI];
   const wr=ok(N(d.f.wr))?N(d.f.wr):0,W=W0*(1-wr/100);
   R.step('Step 2: Table 6.3.3 (SI): nominal max '+SIZES[sizeI]+' mm, slump band starting '+sl+' mm, '+(ae==='none'?'non-air-entrained':'air-entrained, '+ae+' exposure')+' -> water = '+W0+' kg/m3, air = '+air+' %');
@@ -249,7 +249,7 @@ const ACIF=[
  f('mcg',['رطوبة الخشن الحالية (اختياري)','Current coarse moisture (optional)'],'%',{min:0}),f('mcs',['رطوبة الناعم الحالية (اختياري)','Current fine moisture (optional)'],'%',{min:0})];
 const ADMT={id:'x',title:['الإضافات الكيميائية (سائلة)','Chemical admixtures (liquid)'],cols:[tcol('name',['الإضافة','Admixture']),ncol('dose',['الجرعة','Dosage'],'L/100 kg cm',{min:0}),ncol('den',['الكثافة','Density'],'kg/L',{min:0.5,max:2}),ncol('wp',['نسبة الماء في السائل','Water share of liquid'],'%',{min:0,max:100})],rows:2};
 MH.def({id:'aci',grp:'m_mix',std:'ACI 211.1-91 (SI)',ed:'ACI 211.1-91 (R2009) / PRC-211.1-22 (verify against your copy)',
- verify:['جداول الماء/الهواء وw/cm والركام الخشن مطابقة لمصدرين أو أكثر (نص ACI 211.1-91، PCA EB001، VDOT، Pavement Interactive). قاعدة f′cr من ACI 318-19 بانتظار المراجعة المتخصصة','Water/air, w/cm and coarse aggregate tables match 2+ sources (ACI 211.1-91 text, PCA EB001, VDOT, Pavement Interactive). The ACI 318-19 f′cr rule is pending expert review'],
+ verify:['جداول الماء/الهواء وw/cm والركام الخشن مطابقة لمصدرين أو أكثر (نص ACI 211.1-91، PCA EB001، VDOT، Pavement Interactive). قاعدة f′cr من ACI 318-19 جدول 26.4.3.1 موثَّقة بمصادر حرة متعددة','Water/air, w/cm and coarse aggregate tables match 2+ sources (ACI 211.1-91 text, PCA EB001, VDOT, Pavement Interactive). The ACI 318-19 Table 26.4.3.1 f′cr rule is verified against multiple free sources'],
  name:['تصميم الخلطة ACI 211.1 (الحجم المطلق)','ACI 211.1 mix design (absolute volume)'],
  desc:['f′cr، الماء والهواء، w/cm، الركام الخشن والناعم، الإحلال بالرماد/الخبث/السيليكا، الإضافات، وتصحيح الرطوبة.','f′cr, water and air, w/cm, coarse and fine aggregate, fly ash/GGBFS/silica fume, admixtures and moisture correction.'],
  about:['الطريقة تسع خطوات: الهبوط، المقاس، الماء والهواء (جدول 6.3.3)، w/cm من f′cr (6.3.4)، المواد الأسمنتية، الركام الخشن من جدول 6.3.6، الناعم بالحجم المطلق، تصحيح الرطوبة، خلطات تجريبية. جميع الجداول بالنظام SI ولا استقراء خارجها.','Nine-step method: slump, size, water and air (Table 6.3.3), w/cm from f′cr (6.3.4), cementitious, coarse aggregate from Table 6.3.6, fine by absolute volume, moisture, trial batches. All tables in SI, no extrapolation outside them.'],
