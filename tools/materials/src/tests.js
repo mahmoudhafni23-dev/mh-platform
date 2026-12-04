@@ -116,6 +116,23 @@ R2=go([base({smp:'S1',age:'28',id:'a'})],{fc:'30',crit:'aci'});eq('comp','one 15
 // excluded specimen not in mean
 R2=go([base({id:'a',d2:'155',P:kN(100),age:'28'}),base({id:'b',age:'28'})]);near('comp','excluded not in 28d mean',kp(R2,'28-day mean'),30,1e-6);
 }
+// C39 5.1.1 machine verification, 5.1.3.4 verified range
+{const Ac=Math.PI/4*150*150,kN=f=>String(f*Ac/1000);
+const chk=(R,sub)=>{const t=R.tables.find(t=>t.checks);return t?t.rows.filter(r=>MH.MHI.tr('en',r[0]).includes(sub)):[]};
+const row=x=>Object.assign({id:'a',smp:'S1',d1:'150',d2:'150',L:'300',P:kN(30),cap:'gr',td:'2026-11-30'},x||{});
+const go=(rows,f)=>run('comp',{f:Object.assign({shape:'cyl'},f||{}),t:{r:rows}});
+let R3=go([row()],{cal:'2025-12-01'});eq('cal','13 months less 1 day passes',chk(R3,'Verification valid')[0][5]==='PASS',true);
+R3=go([row({td:'2027-01-02'})],{cal:'2025-12-01'});eq('cal','13 months + 1 day fails',chk(R3,'Verification valid')[0][5]==='FAIL',true);
+R3=go([row({td:'2027-01-01'})],{cal:'2025-12-01'});eq('cal','exactly 13 months passes',chk(R3,'Verification valid')[0][5]==='PASS',true);
+R3=go([row({td:'2026-11-30'})],{cal:'2026-12-05'});eq('cal','verification after test fails',chk(R3,'Verification valid')[0][5]==='FAIL',true);
+R3=go([row()],{});eq('cal','no date warns',R3.warns.length>=1&&chk(R3,'Verification valid').length===0,true);
+R3=go([row({td:''})],{cal:'2026-06-01'});eq('cal','no test date warns, no check',chk(R3,'Verification valid').length===0,true);
+R3=go([row({P:'50'})],{cr1:'100',cr2:'1000'});eq('cal','load below range fails',chk(R3,'verified range')[0][5]==='FAIL',true);
+R3=go([row({P:'1200'})],{cr1:'100',cr2:'1000'});eq('cal','load above range fails',chk(R3,'verified range')[0][5]==='FAIL',true);
+R3=go([row({P:'500'})],{cr1:'100',cr2:'1000'});eq('cal','load in range passes',chk(R3,'verified range')[0][5]==='PASS',true);
+R3=go([row({P:'500'})],{});eq('cal','no range warns',R3.warns.length>=1&&chk(R3,'verified range').length===0,true);
+R3=run('comp');eq('cal','example passes both',chk(R3,'Verification valid').every(r=>r[5]==='PASS')&&chk(R3,'verified range').every(r=>r[5]==='PASS')&&chk(R3,'verified range').length===4,true);
+}
 console.log('PASS '+P+' FAIL '+F);
 require('fs').writeFileSync(process.argv[2]||'/tmp/mat_results.json',JSON.stringify(results));
 process.exit(F?1:0);
