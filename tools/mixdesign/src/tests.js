@@ -105,6 +105,10 @@ near('aci','n17 fcr passthrough',kp(R,'f′cr'),Math.max(30+1.34*3.948,30+2.33*3
   near('aci','corr CA wet',R.sum.corr.rows[0].wet,CAod*1.015,1e-6);
   near('aci','corr FA wet',R.sum.corr.rows[1].wet,FAod*1.045,1e-6);
 }
+{ // ACI 211.1-22 air options: F1 = old moderate, F2/F3 = old severe (values from Table 5.3.3 of -22), keys unchanged so saved designs keep working
+  const A=MH.ACI.AIR;eq('air22','F1 row',A.moderate.join()==='6,5.5,5,4.5,4.5,4',true);eq('air22','F2/F3 row',A.severe.join()==='7.5,7,6,6,5.5,5',true);
+  const lab=MH.tests.aci.fields.find(f=>f.id==='ae');const txt=lab.opts.map(o=>MH.MHI.tr('en',o[1])).join('|');eq('air22','labels name F1 and F2/F3',/F1/.test(txt)&&/F2/.test(txt),true);
+}
 { // second independent design: fc=25,s=4 ; slump band 150, nms 25, AE severe
   // fcr=max(25+5.36, 25+9.32-3.5)=30.82 ; water ae'150'[25]=184 ; air severe[25]=6
   // wcm AE interp at 30.82: 0.45-(30.82-30)/5*(0.45-0.39)=0.44016 ; cm=184/0.44016
