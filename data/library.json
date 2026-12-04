@@ -187,21 +187,21 @@
   },
   {
    "slug": "soil-class",
-   "title_ar": "تصنيف التربة",
-   "title_en": "Soil Classification",
-   "desc_ar": "قيد التطوير.",
-   "desc_en": "Planned.",
-   "url": "",
-   "status": "planned"
+   "title_ar": "معمل التربة: تصنيف التربة",
+   "title_en": "Soil Lab: Classification",
+   "desc_ar": "التحليل المنخلي، حدود أتربرج، التصنيف الموحد USCS وتصنيف AASHTO مع مخطط اللدونة ومنحنى التدرج.",
+   "desc_en": "Sieve analysis, Atterberg limits, USCS and AASHTO classification with plasticity chart and grading curve.",
+   "url": "tools/soil/index.html",
+   "status": "ready"
   },
   {
    "slug": "compaction",
-   "title_ar": "دمك التربة",
-   "title_en": "Soil Compaction",
-   "desc_ar": "قيد التطوير.",
-   "desc_en": "Planned.",
-   "url": "",
-   "status": "planned"
+   "title_ar": "معمل التربة: الدمك",
+   "title_en": "Soil Lab: Compaction",
+   "desc_ar": "اختبار بروكتور القياسي والمعدل (OMC و MDD) وخط الفراغات الصفرية، وكثافة الموقع بمخروط الرمل ونسبة الدمك.",
+   "desc_en": "Standard and modified Proctor (OMC, MDD) with ZAV line, and sand cone field density with relative compaction.",
+   "url": "tools/soil/index.html#p=proctor",
+   "status": "ready"
   },
   {
    "slug": "plt",
