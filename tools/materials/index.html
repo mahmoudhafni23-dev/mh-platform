@@ -973,7 +973,7 @@ function resultsHTML(testId,res,forReport){
   return s;
 }
 /* ---- charts ---- */
-function niceTicks(a,b,n){const sp=(b-a)||1,raw=sp/(n||6),p=Math.pow(10,Math.floor(Math.log10(raw))),m=raw/p,st=(m<1.5?1:m<3?2:m<7?5:10)*p;const r=[];for(let x=Math.ceil(a/st-1e-9)*st;x<=b+1e-9;x+=st)r.push(Math.round(x/st)*st);return {t:r,st}}
+function niceTicks(a,b,n){const sp=(b-a)||1,raw=sp/(n||6),p=Math.pow(10,Math.floor(Math.log10(raw))),m=raw/p,st=(m<1.5?1:m<3?2:m<7?5:10)*p;const r=[];for(let x=Math.ceil(a/st-1e-9)*st;x<=b+1e-9;x+=st)r.push(+(Math.round(x/st)*st).toPrecision(12));return {t:r,st}}
 function charts(testId,c){
   if(!c||c.type!=='xy')return [];
   let xs=[],ys=[];c.series.forEach(se=>se.pts.forEach(p=>{if(ok(p[0])&&ok(p[1])){xs.push(p[0]);ys.push(p[1])}}));(c.hlines||[]).forEach(h=>ys.push(h.y));
@@ -1092,7 +1092,7 @@ function xlsDoc(tables,backup){
   const body=tables.map(tb=>'<table><tr><th colspan="'+tb.head.length+'">'+esc(tb.title)+'</th></tr><tr>'+tb.head.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr>'+tb.rows.map(r=>'<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('')+'</table><br>').join('');
   return '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8">'+css+'</head><body>'+body+(backup?'<!--MHBACKUP:'+backup+'-->':'')+'</body></html>';
 }
-function download(name,text,mime){const b=new Blob(['\ufeff'+text],{type:mime}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+function download(name,text,mime){const b=new Blob([/json/.test(mime||'')?text:'\ufeff'+text],{type:mime}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 function reportToXls(title){
   const root=$('#reportBody');if(!root)return;
   const tbs=$$('table',root).map((tb,i)=>({title:(tb.previousElementSibling&&/^H[23]$/.test(tb.previousElementSibling.tagName)?tb.previousElementSibling.textContent:title)+'',head:[...(tb.rows[0]?tb.rows[0].cells:[])].map(c=>c.textContent),rows:[...tb.rows].slice(1).map(r=>[...r.cells].map(c=>c.textContent))}));
