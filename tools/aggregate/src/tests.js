@@ -315,6 +315,16 @@ eq('c40','equal verdict documented',String(kp(R,'Qualitative verdict')).length>1
   eq('presets2','absorption presets labeled non-ASTM',/non-ASTM/.test(P.c127.hi6.name[1])&&/non-ASTM/.test(P.c127.tn5.name[1])&&/non-ASTM/.test(P.c128.hi5hma.name[1]),true);
   eq('presets2','mh75 not labeled non-ASTM (own spec)',!/non-ASTM/.test(P.se.mh75.name[1]),true);
 }
+{ // audit fix: C29 water density follows the C29 temperature table when wt is entered
+  R=run('c29',{f:{G:'24.85',T:'9.00',V:'10',S:'2.65',wt:'21.1'},t:{}});
+  eq('audit','c29 wt step uses C29 table',R.steps.some(s=>s.indexOf('997.97')>=0),true);
+  R=run('c29',{f:{G:'24.85',T:'9.00',V:'10',S:'2.65'},t:{}});
+  eq('audit','c29 default W 998',R.steps.some(s=>s.indexOf('998 kg/m3')>=0),true);
+  R=run('c29',{f:{G:'24.85',T:'9.00',V:'10',S:'2.65',wt:'29.4'},t:{}});
+  eq('audit','c29 wt 29.4 uses 995.83',R.steps.some(s=>s.indexOf('995.83')>=0),true);
+  R=run('sieve',{f:{m0:'1000'},t:{s:[{size:'4.75',m:'100'}]}});
+  eq('audit','sieve C136 reporting note',JSON.stringify(require('./i18n.js').D).indexOf('10.2')>=0,true);
+}
 { // SE preset: example 80/100 -> SE 80 vs min 70 PASS; vs min 80 edge PASS (80>=80)
   R=run('se',{f:{cr:'100',sr:'80',preset:'hi70'},t:{}});
   eq('presets2','se preset applied (80>=70 PASS)',R.checks[0][5]==='PASS'&&R.checks[0][2]===70,true);

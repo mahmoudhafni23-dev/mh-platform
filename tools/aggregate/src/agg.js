@@ -142,6 +142,7 @@ MH.def({id:'sieve',grp:'m_grad',std:'ASTM C136/C136M · AASHTO T 27',ed:'C136/C1
    if(missing.length)R.warn('مناخل مطلوبة في '+MH.MHI.tr('ar',ps.name)+' غير موجودة في الجدول: '+missing.join(', '),'Sieves required by '+MH.MHI.tr('en',ps.name)+' missing from the table: '+missing.join(', '));
    if(ps.fm&&fmUsed.length)R.check('معامل النعومة FM (C33 6.2)','Fineness modulus FM (C33 6.2)',fm,ps.fm[0],ps.fm[1],'',2)}
   R.eq('% retained = m / basis x 100;  cumulative % retained = Σ;  % passing = 100 - cumulative','FM = Σ cumulative % retained on the standard series / 100','Check sum = |Σ retained - m0| / m0 x 100 ≤ 0.3 %');
+  R.assumeT('العرض بدقة حسابية 0.1%؛ تقرير C136 §10.2 الرسمي يطلب أعداداً صحيحة للنسب (0.1% فقط لمار 75µm إذا كان أقل من 10%) وFM لأقرب 0.01.','Display precision is 0.1 %; the formal C136 10.2 report asks whole-number percentages (0.1 % only for passing 75 µm below 10 %) and FM to 0.01.');
   const ser=[{pts:pts.filter(p=>p[0]>0),color:'#F5F2E9',dots:1}];
   if(bandLo.length>1)ser.push({pts:bandLo,color:'#35d07f',dash:'5 4',label:'min'});
   if(bandHi.length>1)ser.push({pts:bandHi,color:'#ff5d5d',dash:'5 4',label:'max'});
@@ -242,7 +243,7 @@ MH.def({id:'c29',grp:'m_sg',std:'ASTM C29/C29M',ed:'C29/C29M-23 (verify against 
  fields:[sel('meth',['طريقة الدمك','Compaction method'],[['rod','بالقضيب (25 مرة × 3 طبقات)','Rodding (25 x 3 layers)'],['jig','بالاهتزاز','Jigging'],['shov','بالجرف','Shoveling']]),
   f('G',['كتلة المكيال + الركام G','Mass of measure + aggregate G'],'kg',{req:1,min:0}),f('T',['كتلة المكيال فارغاً T','Mass of empty measure T'],'kg',{req:1,min:0}),
   f('V',['حجم المكيال V','Measure volume V'],'L',{req:1,min:0.1}),f('S',['الكثافة النوعية الجافة S (اختياري، من C127/C128)','Bulk dry SG S (optional, from C127/C128)'],'-',{min:1,max:4}),
-  f('limlo',['حد أدنى للوزن الحجمي (اختياري)','Min bulk density (optional)'],'kg/m³',{min:0}),
+  f('limlo',['حد أدنى للوزن الحجمي (اختياري)','Min bulk density (optional)'],'kg/m³',{min:0}),f('wt',['حرارة الماء °C (اختياري، لكثافة الماء في حساب الفراغات)','Water temperature °C (optional, for water density in the voids calc)'],'°C',{min:10,max:35}),
   sel('preset',['حد مسبق من المواصفة (يملأ الحد الأقصى ويبقى قابلاً للتعديل)','Preset specification limit (fills the max; stays editable)'],[['','بدون (إدخال يدوي)','None (manual entry)'],['c330f','ASTM C330 خفيف ناعم: ≤1120','ASTM C330 LW fine: max 1120'],['c330c','ASTM C330 خفيف خشن: ≤880','ASTM C330 LW coarse: max 880'],['c330comb','ASTM C330 خفيف مدمج: ≤1040','ASTM C330 LW combined: max 1040']]),
   f('limhi',['حد أقصى للوزن الحجمي (اختياري)','Max bulk density (optional)'],'kg/m³',{min:0})],
  tables:[],
@@ -253,15 +254,18 @@ MH.def({id:'c29',grp:'m_sg',std:'ASTM C29/C29M',ed:'C29/C29M-23 (verify against 
   const M=(G-T)/(V/1000);
   R.step('Bulk density M = (G - T)/V = ('+fmt(G,3)+' - '+fmt(T,3)+') / '+fmt(V/1000,4)+' m3 = '+fmt(M,1)+' kg/m3');
   R.kpi('الوزن الحجمي الجاف','Dry bulk density',M,'kg/m³',1,1);
-  if(ok(S)){const vd=100*((S*998)-M)/(S*998);
-   R.step('Voids = 100 x [(S x 998) - M]/(S x 998) = 100 x ('+fmt(S*998,1)+' - '+fmt(M,1)+')/'+fmt(S*998,1)+' = '+fmt(vd,1)+' %');
+  if(ok(S)){const WT=[[15.6,999.01],[18.3,998.54],[21.1,997.97],[23.0,997.54],[23.9,997.32],[26.7,996.59],[29.4,995.83]];
+   const t=N(d.f.wt);let W=998,wn='998 kg/m3 (default, about 20 C)';
+   if(ok(t)){if(t<=WT[0][0])W=WT[0][1];else if(t>=WT[WT.length-1][0])W=WT[WT.length-1][1];else for(let i=0;i<WT.length-1;i++){const a=WT[i],b=WT[i+1];if(t>=a[0]&&t<=b[0]){W=a[1]+(b[1]-a[1])*(t-a[0])/(b[0]-a[0]);break}}wn=fmt(W,2)+' kg/m3 (C29 table at '+fmt(t,1)+' C)'}
+   const vd=100*((S*W)-M)/(S*W);
+   R.step('Voids = 100 x [(S x W) - M]/(S x W), W = '+wn+' = 100 x ('+fmt(S*W,1)+' - '+fmt(M,1)+')/'+fmt(S*W,1)+' = '+fmt(vd,1)+' %');
    R.kpi('نسبة الفراغات','Void content',vd,'%',1,1)}
   const ps=presetNote('c29',d,R);
   R.check('الوزن الحجمي مقابل الحد الأدنى','Bulk density vs min limit',M,ok(N(d.f.limlo))?N(d.f.limlo):'','','kg/m³',1);
   R.check('الوزن الحجمي مقابل الحد الأقصى','Bulk density vs max limit',M,'',ok(N(d.f.limhi))?N(d.f.limhi):(ps?ps.lim:''),'kg/m³',1);
-  R.eq('Bulk density M = (G - T) / V','Voids % = 100 x [(S x W) - M] / (S x W), W = 998 kg/m3');
+  R.eq('Bulk density M = (G - T) / V','Voids % = 100 x [(S x W) - M] / (S x W), W from the C29/C29M temperature table');
   R.src(SRC.c29);
-  R.assumeT('كثافة الماء 998 كجم/م³ كما في نص C29. الكثافة على أساس جاف.','Water density 998 kg/m3 per the C29 text. Density on a dry basis.');
+  R.assumeT('كثافة الماء من جدول C29/C29M حسب الحرارة (افتراضي 998 كجم/م³ ≈ 20 °م). الكثافة على أساس جاف.','Water density from the C29/C29M temperature table (default 998 kg/m3, about 20 C). Density on a dry basis.');
   R.note('نتيجة حساب فقط؛ الحدود من مواصفة المشروع.','Calculation only; limits come from the project specification.');
   R.sum={M};
  },

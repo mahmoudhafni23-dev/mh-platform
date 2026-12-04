@@ -132,7 +132,7 @@ MH.def({id:'aggsg',grp:'m_moist',std:'ASTM C127 / C128',ed:'C127-24 / C128-22 (v
  ex:{f:{},t:{c:[{id:'CA-1',A:'2000',B:'2018',C:'1260'}],f:[{id:'FA-1',S:'500',A:'490.5',B:'670',C:'977'}]}}});
 
 /* ================= TOOL: tgt ================= */
-/* ACI 318-19 Table 26.4.3.2 modification factor for s when fewer than 30 tests (318-11 Table 5.3.2.1 footnote; precast.org table): 15->1.16, 20->1.08, 25->1.03, 30+->1.00, linear interpolation between */
+/* ACI 301-16 Table 4.2.3.3(b) modification factor for s when fewer than 30 tests (318-11 Table 5.3.2.1 footnote; precast.org table): 15->1.16, 20->1.08, 25->1.03, 30+->1.00, linear interpolation between */
 function kfac(n){if(n>=30)return 1;const P=[[15,1.16],[20,1.08],[25,1.03],[30,1.0]];for(let i=0;i<3;i++){const[x0,k0]=P[i],[x1,k1]=P[i+1];if(n>=x0&&n<=x1)return k0+(n-x0)*(k1-k0)/(x1-x0)}return 1}
 MH.fn.kfac=kfac;
 function fcrOf(fc,s,n){ // ACI 318-19 Table 26.4.3.1; n = number of tests in the record (optional)
@@ -146,7 +146,7 @@ function fcrOf(fc,s,n){ // ACI 318-19 Table 26.4.3.1; n = number of tests in the
   return norec();
 }
 MH.fn.fcrOf=fcrOf;
-MH.def({id:'tgt',grp:'m_mix',std:'ACI 318-19 Table 26.4.3.1',ed:'ACI 318-19 (verify against your copy)',
+MH.def({id:'tgt',grp:'m_mix',std:'ACI 301-16 §4.2.3 (via ACI 318-19 §26.4.3.1(b)) · ACI 214R-11',ed:'ACI 301-16 / ACI 214R-11 (verify against your copy)',
  verify:['معادلات f′cr موثَّقة مقابل مصادر حرة متعددة مطابقة لـ ACI 318-19 جدول 26.4.3.1 وACI 301-16 (PCI Journal، precast.org، PCA EB001 metric جدول 9-11، مرجع المستخدم). ثابت 3.5 MPa يطابق §26.12.3.1. ملاحظة: جدول PCA المترى يطبع 8.5 بدلاً من 8.3 MPa للنطاق 21-35 بدون سجل؛ المستخدم هنا 8.3 (1200 psi =) وفق ACI 318M','f′cr equations verified against multiple free sources matching ACI 318-19 Table 26.4.3.1 and ACI 301-16 (PCI Journal, precast.org, PCA EB001 metric Table 9-11, the user\'s workbook). The 3.5 MPa constant matches §26.12.3.1. Note: the PCA metric table prints 8.5 instead of 8.3 MPa for the 21-35 no-record band; 8.3 (= 1200 psi) per ACI 318M is used here'],
  name:['المقاومة المتوسطة المطلوبة f′cr','Required average strength f′cr'],
  desc:['من المقاومة المحددة f′c والانحراف المعياري للمصنع أو بدونه.','From specified strength f′c with plant standard deviation, or without records.'],
@@ -168,7 +168,7 @@ MH.def({id:'tgt',grp:'m_mix',std:'ACI 318-19 Table 26.4.3.1',ed:'ACI 318-19 (ver
    R.step('No test record: '+tx[r.eq]+' = '+fmt(r.v,2)+' MPa');R.eq('No record: f′c < 21: f′c + 7.0 ; 21 to 35: f′c + 8.3 ; > 35: 1.10 f′c + 5.0')}
   R.kpi('f′c','Specified f′c',fc,'MPa',1).kpi('f′cr المطلوبة','Required f′cr',r.v,'MPa',2,1).kpi('الزيادة','Margin',r.v-fc,'MPa',2);
   R.src(SRC.c318);
-  R.assumeT('الوحدات MPa. عند إدخال n يطبَّق معامل ACI 318-19 جدول 26.4.3.2 تلقائياً (15-29 اختباراً، بالاستكمال الخطي). بدون n يُفترض سجل من 30 اختباراً أو أكثر (k = 1). أقل من 15 اختباراً: تُطبق زيادات عدم وجود سجل.','Units MPa. When n is entered, the ACI 318-19 Table 26.4.3.2 factor is applied automatically (15-29 tests, linear interpolation). Without n, a record of 30+ tests is assumed (k = 1). Fewer than 15 tests: the no-record margins apply.');
+  R.assumeT('الوحدات MPa. عند إدخال n يطبَّق معامل ACI 301-16 جدول 4.2.3.3(b) تلقائياً (15-29 اختباراً، بالاستكمال الخطي). بدون n يُفترض سجل من 30 اختباراً أو أكثر (k = 1). أقل من 15 اختباراً: تُطبق زيادات عدم وجود سجل.','Units MPa. When n is entered, the ACI 301-16 Table 4.2.3.3(b) factor is applied automatically (15-29 tests, linear interpolation). Without n, a record of 30+ tests is assumed (k = 1). Fewer than 15 tests: the no-record margins apply.');
   R.assumeT('3.5 MPa هي قيمة ACI 318-19 (الإصدارات الأقدم 3.45). راجع نسختك المعتمدة.','3.5 MPa is the ACI 318-19 value (older editions used 3.45). Check your approved copy.');
   R.note('نتيجة حساب لقيمة التصميم، لا تعني قبول الخرسانة. معايير القبول الفعلية من مواصفة المشروع.','This is a design-value calculation, not concrete acceptance. Acceptance criteria come from the project specification.');
   R.sum={fcr:r.v};
@@ -187,7 +187,7 @@ function aciCalc(d,R){
   else{const s=N(d.f.s),nn=N(d.f.n);const r=fcrOf(fc,ok(s)?s:NaN,ok(nn)?nn:NaN);fcr=r.v;
   if(ok(nn)&&r.few)R.step('Step 1: n = '+fmt(nn,0)+' < 15 tests -> no-record margins apply');
   else if(ok(nn)&&ok(s))R.step('Step 1: n = '+fmt(nn,0)+' tests -> k = '+fmt(r.k,4)+', s (modified) = '+fmt(r.se,3)+' MPa');
-  R.step('Step 1: f′cr from f′c = '+fmt(fc,1)+' MPa'+(ok(s)&&!r.few?' and s = '+fmt(ok(nn)?r.se:s,2)+' MPa'+(ok(nn)?' (after the n factor)':''):' (no test record)')+' -> '+fmt(fcr,2)+' MPa (ACI 318-19 Table 26.4.3.1)')}
+  R.step('Step 1: f′cr from f′c = '+fmt(fc,1)+' MPa'+(ok(s)&&!r.few?' and s = '+fmt(ok(nn)?r.se:s,2)+' MPa'+(ok(nn)?' (after the n factor)':''):' (no test record)')+' -> '+fmt(fcr,2)+' MPa (ACI 301-16 §4.2.3 per ACI 318-19 §26.4.3.1(b))')}
   const col=ae==='none'?'ne':'ae',W0=WATER[col][sl][sizeI],air=AIR[ae][sizeI];
   const wr=ok(N(d.f.wr))?N(d.f.wr):0,W=W0*(1-wr/100);
   R.step('Step 2: Table 6.3.3 (SI): nominal max '+SIZES[sizeI]+' mm, slump band starting '+sl+' mm, '+(ae==='none'?'non-air-entrained':'air-entrained, '+ae+' exposure')+' -> water = '+W0+' kg/m3, air = '+air+' %');
