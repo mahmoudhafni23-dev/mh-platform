@@ -207,13 +207,24 @@
   },
   {
    "slug": "materials-platform",
-   "title_ar": "منصة اختبارات الخرسانة والمواد (الموديول 1 قيد المراجعة)",
-   "title_en": "Concrete & Materials Platform (Module 1 under review)",
-   "desc_ar": "الموديول 1: 11 اختبار خرسانة مع خطوات الحساب والافتراضات والتقارير والحفظ التلقائي والنسخ الاحتياطي.",
-   "desc_en": "Module 1: 11 concrete tests with calculation steps, assumptions, reports, autosave and backup.",
+   "title_ar": "منصة اختبارات الخرسانة والمواد (الموديول 1)",
+   "title_en": "Concrete & Materials Platform (Module 1)",
+   "desc_ar": "الموديول 1 (معتمد): 11 اختبار خرسانة مع خطوات الحساب والافتراضات والتقارير والحفظ التلقائي والنسخ الاحتياطي.",
+   "desc_en": "Module 1 (approved): 11 concrete tests with calculation steps, assumptions, reports, autosave and backup.",
    "btn_ar": "دخول للمنصة ←",
    "btn_en": "Enter the platform →",
    "url": "tools/materials/index.html",
+   "status": "ready"
+  },
+  {
+   "slug": "mixdesign-platform",
+   "title_ar": "منصة تصميم الخلطات الخرسانية (الموديول 2 - نسخة تجريبية قبل الاعتماد)",
+   "title_en": "Concrete Mix Design Platform (Module 2 - trial before approval)",
+   "desc_ar": "تصميم خلطات ACI 211.1 بخطوات شفافة: المقاومة المطلوبة، الماء والهواء، w/cm، الركام، الإحلال بالرماد والخبث والسيليكا، الإضافات، تصحيح الرطوبة، الخلطة التجريبية وكميات الباتش، مع مكتبة خلطات وتقارير.",
+   "desc_en": "ACI 211.1 mix design with transparent steps: required strength, water and air, w/cm, aggregates, fly ash/GGBFS/silica fume, admixtures, moisture correction, trial mix and batch quantities, with a mix library and reports.",
+   "btn_ar": "دخول للمنصة ←",
+   "btn_en": "Enter the platform →",
+   "url": "tools/mixdesign/index.html",
    "status": "ready"
   }
  ],
