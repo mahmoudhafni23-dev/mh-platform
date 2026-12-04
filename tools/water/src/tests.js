@@ -30,19 +30,26 @@ let R;
  const y=clone(MH.tests.cl.ex);y.f.V1='0.10';y.f.V2='0';R=run('cl',y);
  eq('cl','specimen below 0.25 mg warns (0.177 mg)',R.warns.some(w=>/0\.25-20 mg/.test(MH.MHI.tr('en',w.k))),true);}
 
-/* ---- sulfate: regression of (1,0.06)(2,0.12)(4,0.24)(8,0.47); sample 0.30; direct mode 3 mg ---- */
+/* ---- sulfate D516-22: standards (0,0.01)(5,0.08)(10,0.15)(20,0.29)(40,0.57) -> a=0.01, b=0.014, r=1; sample 0.29 -> C=20 mg/L ---- */
 {R=run('so4');eq('so4','no errors',!R.errors.length,true);
- const mx=(1+2+4+8)/4,my=(0.06+0.12+0.24+0.47)/4;
- let sxy=0,sxx=0;[[1,0.06],[2,0.12],[4,0.24],[8,0.47]].forEach(p=>{sxy+=(p[0]-mx)*(p[1]-my);sxx+=(p[0]-mx)**2});
- const b=sxy/sxx,a=my-b*mx,mg=(0.30-a)/b;
- near('so4','calibration b',b,1.6825/28.75,1e-12);near('so4','calibration a',a,0.2225-1.6825/28.75*3.75,1e-12);
- near('so4','sample mg SO4',mg,5.074293,1e-5);
- near('so4','SO4 mg/L = mg x 1000 / 50',kp(R,'Sulfate concentration'),mg*1000/50,1e-6);
+ const mx=15,my=0.22,sxy=14,sxx=1000,syy=0.196,b=sxy/sxx,a=my-b*mx;
+ near('so4','calibration b',b,0.014,1e-12);near('so4','calibration a',a,0.01,1e-12);
+ near('so4','C from sample 0.29',(0.29-a)/b,20,1e-9);
+ near('so4','SO4 mg/L (V=100)',kp(R,'Sulfate concentration'),20,1e-9);
  eq('so4','3000 ppm preset passes',R.checks[0][5]==='PASS',true);
- const x=clone(MH.tests.so4.ex);x.f.mode='dir';x.f.mg='3';x.f.S='50';x.f.DF='2';R=run('so4',x);
- near('so4','direct 3 mg, DF 2 -> 120 mg/L',kp(R,'Sulfate concentration'),120,1e-9);
- const y=clone(MH.tests.so4.ex);y.t.cal[3].ab='0.20';R=run('so4',y);
- eq('so4','sample outside calibration range warns',R.warns.some(w=>/outside the calibration range/.test(MH.MHI.tr('en',w.k))),true);}
+ eq('so4','r=1 -> no r warning',!R.warns.some(w=>/0\.990/.test(MH.MHI.tr('en',w.k))),true);
+ let x=clone(MH.tests.so4.ex);x.f.mode='dir';x.f.C='20';x.f.V='50';R=run('so4',x);
+ near('so4','direct 20 mg/L, V=50 -> 40 mg/L',kp(R,'Sulfate concentration'),40,1e-9);
+ x=clone(MH.tests.so4.ex);x.f.spk='yes';R=run('so4',x);
+ near('so4','spike 0.5 mg subtracted -> 15 mg/L',kp(R,'Sulfate concentration'),15,1e-9);
+ x=clone(MH.tests.so4.ex);x.f.blk='0.02';R=run('so4',x);
+ near('so4','blank 0.02 subtracted -> 18.571 mg/L',kp(R,'Sulfate concentration'),(0.27-0.01)/0.014,1e-9);
+ x=clone(MH.tests.so4.ex);x.t.cal[5].ab='0.60';R=run('so4',x);
+ eq('so4','aliquot >4 mg warns (4.18 mg)',R.warns.some(w=>/more than 4 mg/.test(MH.MHI.tr('en',w.k))),true);
+ x=clone(MH.tests.so4.ex);x.f.T='10';R=run('so4',x);
+ eq('so4','T=10 outside 15-30 warns',R.warns.some(w=>/15-30/.test(MH.MHI.tr('en',w.k))),true);
+ x=clone(MH.tests.so4.ex);x.t.cal[4].ab='0.40';R=run('so4',x);
+ eq('so4','r < 0.990 warns',R.warns.some(w=>/0\.990/.test(MH.MHI.tr('en',w.k))),true);}
 
 /* ---- total solids: 0.2 g in 100 g -> 0.2 % = 2000 ppm; density 1.005 -> estimate 1,625,000 x (1 - 1/1.005) ---- */
 {R=run('tds');eq('tds','no errors',!R.errors.length,true);

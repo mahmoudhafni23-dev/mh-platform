@@ -10,7 +10,7 @@ const MIR='https://dl.azmanco.com/standards/ASTM-C/ASTM-C-Series-Full/C/';
 const SRC={
  ph:'ASTM D1293-18 (free preview: full scope, Table 1, 5.1): glass-electrode pH; natural uncontaminated waters typically pH 6-9 (5.1, informational, not an acceptance limit); electrode slope vs temperature Table 1; sampling D3370; temperature compensation corrects the electrode slope only (5.1). https://www.normsplash.com/Samples/ASTM/148197251/ASTM-D1293-18-en.pdf',
  cl:'ASTM D512-89 (reapproved 1999), full free text (archive.org gov.law): Test Method A (mercurimetric) 13.1 Cl mg/L = (V1 - V2) x N x 35453 / S; Test Method B (silver nitrate) 20.1 Cl mg/L = (V1 - V2) x N x 70906 / S; 19.1 sample 0.25-20 mg Cl, pH 8.3, K2CrO4 indicator, brick-red end point. https://archive.org/details/gov.law.astm.d512.1999',
- so4:'ASTM D516-16 (scope verified at astm.org; the text itself is paid - pending expert review of your copy). Calculation follows the equivalent free EPA Method 375.4 (1978): 7.1 mg SO4/L = mg SO4 from the calibration curve x 1000 / mL sample; 1.2 reliable readings need an aliquot of not more than 40 mg SO4; minimum detectable about 1 mg/L; read at 420 nm. https://www.chem.uci.edu/~unicorn/M3LC/handouts/Week8and9/EPASulfateTurbidity.pdf',
+ so4:'ASTM D516-22 (text supplied by the user): 1.1 turbidimetric, range 5-40 mg/L; 10.2 standards 0, 5, 10, 15, 20, 30, 40 mg/L (dilutions of the 0.100 mg/mL standard to 100 mL); 11.1 filter if turbid, 15-30 C; 11.2 sample portion containing 0.5-4 mg SO4 diluted to 100 mL + 5.0 mL conditioning reagent; 11.2.1 below about 5 mg/L add 5 mL standard (0.5 mg SO4) and subtract it; 11.4-11.6 0.3 g BaCl2, stir exactly 1.0 min, record the maximum reading within 4 min at 30-s intervals; 11.7 sample blank without BaCl2; 12.1 read mg/L from the Section 10 curve; 14.2.1 r >= 0.990; 14.4 LCS within +/-15 %; 14.5 blank < 0.5 x lowest standard; 14.6.3 spike recovery P = [A(Vs + V) - B Vs]/C V. User-supplied pages 1-5 of D516-22.',
  tds:'ASTM C1603-05a full free text: 5.3 Eq 1 density DW = MW / V to 0.001 g/mL; 6.5 Eq 2 S% = MS / MW x 100 to 0.1 % and Eq 3 ppm = S% x 10000 to the nearest 1000; 7.2.1 Eq 6 density-to-solids with DS assumed 2.6 g/mL: ppm = 1,625,000 x (1 - 1/DW). '+MIR+'C1603.pdf',
  c1602:'ASTM C1602/C1602M-06 full free text: Table 2 optional chemical limits for combined mixing water: Cl 500 ppm (prestressed) / 1000 ppm (other reinforced), SO4 3000 ppm, alkalies 600 ppm, total solids 50000 ppm; Table 1 performance: 7-day strength >= 90 % of control, set deviation from 1:00 early to 1:30 later. '+MIR+'C1602.pdf',
  aden:'ASTM C494/C494M-08a full free text: 18.4 specific gravity of liquid admixtures at 25 +/- 1 C by hydrometer (E 100), read at the meniscus base to the nearest 0.005; 6.1.4 uniformity: later samples within 10 % of (SG initial - 1.000), minimum 0.01; 18.3 residue by oven drying 17 h at 105 +/- 3 C. '+MIR+'C494.pdf',
@@ -105,55 +105,65 @@ MH.def({id:'cl',grp:'w_qual',std:'ASTM D512',ed:'D512-89 (reapproved 1999) (veri
   R.src(SRC.cl);R.src(SRC.c1602)},
  ex:{f:{meth:'B',Nn:'0.025',S:'50',V1:'3.40',V2:'1.70',preset:'c1602pre',lmax:'500'},t:{}}});
 
-/* ================= Sulfate in water (D516 / EPA 375.4) ================= */
-MH.def({id:'so4',grp:'w_qual',std:'ASTM D516',ed:'D516-16 named; calculation per EPA 375.4 (1978) (verify against your copy)',
- verify:['الحساب مطابق لنص EPA 375.4 المجاني (7.1: mg/L = mg SO4 من منحنى المعايرة × 1000 / mL)؛ صيغة D516 نفسها بانتظار مراجعة نسختك','The calculation matches the free EPA 375.4 text (7.1: mg/L = mg SO4 from the calibration curve x 1000 / mL); the D516 formula itself is pending review of your copy'],
+/* ================= Sulfate in water (ASTM D516-22) ================= */
+MH.def({id:'so4',grp:'w_qual',std:'ASTM D516',ed:'D516-22 (checked against your copy)',
+ verify:['الإجراء والحساب ونقاط المعايرة وحدود QC مطابقة لنص D516-22 الذي أرسلته (المدى 5–40 mg/L، المعايرة 10.2، الإجراء 11، الحساب 12.1، QC القسم 14)','Procedure, calculation, calibration points and QC limits checked against the D516-22 text you sent (range 5-40 mg/L, calibration 10.2, procedure 11, calculation 12.1, QC Section 14)'],
  name:['محتوى الكبريتات في الماء','Sulfate content of water'],
- desc:['كبريتات بطريقة العكارة: من قراءة منحنى معايرة جاهز أو ببناء المنحنى من محاليل قياسية، والمقارنة بحدود C1602 أو المشروع.','Turbidimetric sulfate: from a ready calibration-curve reading or by building the curve from standards, compared with C1602 or project limits.'],
- about:['يُرسَّب الكبريتات ككبريتات باريوم معلقة وتُقاس العكارة. النتيجة تُقرأ من منحنى معايرة (قراءة × mg SO4) ثم mg/L = mg × 1000 / mL العينة (EPA 375.4 ‏7.1). يمكن إدخال نقاط المحاليل القياسية لبناء منحنى معايرة خطي داخل الأداة، أو إدخال mg SO4 المقروء من منحنى المعمل مباشرة.','Sulfate is precipitated as a barium sulfate suspension and the turbidity is measured. The result is read from a calibration curve, then mg/L = mg x 1000 / mL of sample (EPA 375.4 7.1). Standard points can be entered to build a linear curve inside the tool, or the mg SO4 read from the laboratory curve can be entered directly.'],
- steps:[['حضّر المحاليل القياسية واقرأ عكارتها لبناء منحنى المعايرة (أو استخدم منحنى المعمل)','Prepare the standards and read their turbidity to build the calibration curve (or use the laboratory curve)'],['عالج العينة بنفس الطريقة واقرأ عكارتها','Treat the sample the same way and read its turbidity'],['احسب mg/L من المنحنى مع مراعاة أي تخفيف','Compute mg/L from the curve, allowing for any dilution']],
- fields:[sel('mode',['مصدر نتيجة القراءة','Reading source'],[['dir','قراءة جاهزة من منحنى المعمل (mg SO4)','Ready reading from the laboratory curve (mg SO4)'],['cal','بناء منحنى معايرة داخل الأداة','Build the calibration curve inside the tool']]),
-  f('mg',['mg SO4 المقروء من المنحنى (في وضع القراءة الجاهزة)','mg SO4 read from the curve (direct mode)'],'mg',{min:0}),
-  f('S',['حجم العينة','Sample volume'],'mL',{req:1,min:0.1,def:'50'}),
-  f('DF',['معامل التخفيف (1 = بدون تخفيف)','Dilution factor (1 = undiluted)'],'-',{min:0.0001,def:'1'}),
+ desc:['كبريتات بطريقة العكارة (D516-22): منحنى معايرة 0–40 mg/L، قراءة العينة بعد التخفيف إلى 100 mL، والمقارنة بحدود C1602 أو المشروع.','Turbidimetric sulfate (D516-22): 0-40 mg/L calibration curve, sample read after dilution to 100 mL, compared with C1602 or project limits.'],
+ about:['يُرشَّح النموذج إن كان عكراً وتُعدَّل حرارته إلى 15–30°م (11.1). يُؤخذ 100 mL أو أقل من النموذج الصافي بحيث يحتوي 0.5–4 mg كبريتات، يُكمل إلى 100 mL ويُضاف 5.0 mL كاشف التكييف ثم ملعقة بلورات BaCl2 (0.3 g) مع التقليب دقيقة واحدة؛ تُقاس العكارة كل 30 ثانية لمدة 4 دقائق وتُسجل أعلى قراءة (11.2–11.6). إن كان التركيز أقل من نحو 5 mg/L تُضاف 5 mL من المحلول القياسي (0.100 mg/mL) قبل الإكمال إلى 100 mL وتُطرح الزيادة 0.5 mg من النتيجة (11.2.1). المعايرة بمحاليل 0 و5 و10 و15 و20 و30 و40 mg/L (10.2) ومعامل الارتباط لا يقل عن 0.990 (14.2.1).','Filter the sample if turbid and adjust to 15-30 C (11.1). Take 100 mL or less of clear sample containing 0.5-4 mg sulfate, dilute to 100 mL, add 5.0 mL conditioning reagent and a spoonful of BaCl2 crystals (0.3 g), stir exactly 1.0 min; measure the turbidity at 30-s intervals for 4 min and record the maximum (11.2-11.6). Below about 5 mg/L add 5 mL of the standard solution (0.100 mg/mL) before diluting and subtract the added 0.5 mg from the result (11.2.1). Calibrate with 0, 5, 10, 15, 20, 30 and 40 mg/L standards (10.2); the correlation coefficient must be at least 0.990 (14.2.1).'],
+ steps:[['رشّح النموذج عند العكورة وعدّل حرارته إلى 15–30°م','Filter if turbid and adjust to 15-30 C'],['خذ ≤100 mL يحتوي 0.5–4 mg SO4 وأكمل إلى 100 mL مع 5 mL كاشف التكييف','Take <=100 mL containing 0.5-4 mg SO4 and dilute to 100 mL with 5 mL conditioning reagent'],['أضف 0.3 g BaCl2 وقلّب دقيقة ثم سجّل أعلى قراءة خلال 4 دقائق كل 30 ثانية','Add 0.3 g BaCl2, stir 1.0 min and record the maximum reading over 4 min at 30-s intervals'],['عند اللون أو العكورة شغّل شاهد عينة بدون BaCl2 (11.7)','With color or turbidity run a sample blank without BaCl2 (11.7)']],
+ fields:[sel('mode',['مصدر نتيجة القراءة','Reading source'],[['cal','بناء منحنى معايرة داخل الأداة','Build the calibration curve inside the tool'],['dir','قراءة جاهزة من منحنى المعمل (mg/L)','Ready reading from the laboratory curve (mg/L)']]),
+  f('C',['تركيز المحلول المقاس من منحنى المعمل (وضع القراءة الجاهزة)','Measured-solution concentration from the laboratory curve (direct mode)'],'mg/L',{min:0}),
+  f('V',['حجم العينة المأخوذ قبل الإكمال إلى 100 mL','Sample volume taken before dilution to 100 mL'],'mL',{req:1,min:0.1,max:100,def:'100'}),
+  f('DF',['معامل تخفيف إضافي قبل القياس (1 = بدون)','Extra dilution factor before measurement (1 = none)'],'-',{min:0.0001,def:'1'}),
+  sel('spk',['إضافة 0.5 mg قياسية للعينات الضعيفة (11.2.1)','0.5 mg standard addition for weak samples (11.2.1)'],[['no','بدون إضافة','No addition'],['yes','أُضيفت 5 mL قياسي (0.5 mg SO4)','5 mL standard added (0.5 mg SO4)']]),
+  f('blk',['قراءة شاهد العينة بدون BaCl2 (اختياري، 11.7)','Sample-blank reading without BaCl2 (optional, 11.7)'],'-',{min:0}),
+  f('T',['حرارة العينة عند القياس','Sample temperature at measurement'],'°C',{min:0,max:60}),
   presetSel('so4',[['c1602','C1602 جدول 2: 3000 جزء/مليون','C1602 Table 2: 3000 ppm']])].concat(limF('mg/L')),
- tables:[{id:'cal',title:['نقاط المعايرة (وضع بناء المنحنى): المحاليل القياسية ثم العينة','Calibration points (curve mode): standards then the sample'],cols:[tcol('id',['النقطة','Point']),ncol('mg',['mg SO4 في النقطة','mg SO4 in the point'],'mg',{min:0}),ncol('ab',['قراءة العكارة/الامتصاص','Turbidity / absorbance reading'],'-',{min:0}),scol('ty',['النوع','Type'],[['std','قياسي','Standard'],['smp','عينة','Sample']])],rows:6}],
+ tables:[{id:'cal',title:['نقاط المعايرة (وضع بناء المنحنى): محاليل قياسية 0–40 mg/L ثم قراءة العينة','Calibration points (curve mode): 0-40 mg/L standards then the sample reading'],cols:[tcol('id',['النقطة','Point']),ncol('mg',['التركيز القياسي','Standard concentration'],'mg/L',{min:0}),ncol('ab',['قراءة العكارة','Turbidity reading'],'-',{min:0}),scol('ty',['النوع','Type'],[['std','قياسي','Standard'],['smp','عينة','Sample']])],rows:8}],
  calc(d,R){
-  const S=N(d.f.S),DF=ok(N(d.f.DF))?N(d.f.DF):1;
-  if(!ok(S)||S<=0)return R.err('أدخل حجم العينة','Enter the sample volume');
-  let mg=NaN;
+  const V=N(d.f.V),DF=ok(N(d.f.DF))?N(d.f.DF):1,spk=d.f.spk==='yes',blk=N(d.f.blk),T=N(d.f.T);
+  if(!ok(V)||V<=0)return R.err('أدخل حجم العينة','Enter the sample volume');
+  if(ok(T)&&(T<15||T>30))R.warn('حرارة العينة {T}°م خارج مدى الطريقة 15–30°م (11.1)','Sample temperature {T} C is outside the method range 15-30 C (11.1)',{T:fmt(T,1)});
+  let C=NaN;
   if(d.f.mode==='cal'){
    const rows=rowsOK(d,'cal',['mg','ab','ty']);
    const std=rows.filter(r=>(r.raw.ty||'std')==='std'),smp=rows.filter(r=>r.raw.ty==='smp');
-   if(std.length<2)return R.err('أدخل نقطتين قياسيتين على الأقل','Enter at least two standard points');
+   if(std.length<3)return R.err('أدخل ثلاث نقاط قياسية على الأقل (14.2.1)','Enter at least three standard points (14.2.1)');
    if(!smp.length)return R.err('أدخل قراءة العينة','Enter the sample reading');
-   const pts=std.map(r=>[N(r.raw.mg),N(r.raw.ab)]);if(!pts.every(p=>p.every(ok)))return R.err('نقاط المعايرة تحتاج قيم mg وقراءة','Calibration points need both mg and reading');
+   const pts=std.map(r=>[N(r.raw.mg),N(r.raw.ab)]);if(!pts.every(p=>p.every(ok)))return R.err('نقاط المعايرة تحتاج تركيزاً وقراءة','Calibration points need both concentration and reading');
    const n=pts.length,mx=mean(pts.map(p=>p[0])),my=mean(pts.map(p=>p[1]));
-   let sxy=0,sxx=0;pts.forEach(p=>{sxy+=(p[0]-mx)*(p[1]-my);sxx+=(p[0]-mx)**2});
-   if(sxx===0)return R.err('قيم mg للمحاليل القياسية متطابقة؛ غيّر النقاط','Standard mg values are identical; change the points');
-   const b=sxy/sxx,a=my-b*mx;
-   R.step('Calibration: absorbance = a + b x mg;  b = Sxy/Sxx = '+fmt(b,5)+', a = '+fmt(a,5)+'  (least squares, n = '+n+')');
+   let sxy=0,sxx=0,syy=0;pts.forEach(p=>{sxy+=(p[0]-mx)*(p[1]-my);sxx+=(p[0]-mx)**2;syy+=(p[1]-my)**2});
+   if(sxx===0)return R.err('تراكيز المحاليل القياسية متطابقة؛ غيّر النقاط','Standard concentrations are identical; change the points');
+   const b=sxy/sxx,a=my-b*mx,r=sxx>0&&syy>0?sxy/Math.sqrt(sxx*syy):NaN;
+   R.step('Calibration: reading = a + b x C;  b = Sxy/Sxx = '+fmt(b,5)+', a = '+fmt(a,5)+'  (least squares, n = '+n+')');
+   if(ok(r)){R.step('Correlation coefficient r = '+fmt(r,4)+' (14.2.1 requires r >= 0.990)');
+    if(r<0.990)R.warn('معامل الارتباط r = {r} أقل من 0.990 (14.2.1)؛ أعد المعايرة','The correlation coefficient r = {r} is below 0.990 (14.2.1); recalibrate',{r:fmt(r,4)})}
    const xr=[Math.min.apply(null,pts.map(p=>p[0])),Math.max.apply(null,pts.map(p=>p[0]))];
-   R.chartXY({title:MH.L('منحنى معايرة الكبريتات','Sulfate calibration curve'),xl:MH.L('mg SO4','mg SO4'),yl:MH.L('القراءة','Reading'),series:[{pts:[[xr[0],a+b*xr[0]],[xr[1],a+b*xr[1]]],color:'#35d07f'},{pts:std.map(r=>[N(r.raw.mg),N(r.raw.ab)]),color:'#C9A64B',dots:1,line:false}]});
-   const sm=smp[0],ab=N(sm.raw.ab);
+   R.chartXY({title:MH.L('منحنى معايرة الكبريتات','Sulfate calibration curve'),xl:MH.L('mg/L SO4','mg/L SO4'),yl:MH.L('القراءة','Reading'),series:[{pts:[[xr[0],a+b*xr[0]],[xr[1],a+b*xr[1]]],color:'#35d07f'},{pts:std.map(r2=>[N(r2.raw.mg),N(r2.raw.ab)]),color:'#C9A64B',dots:1,line:false}]});
+   const sm=smp[0];let ab=N(sm.raw.ab);
    if(!ok(ab))return R.err('قراءة العينة غير رقمية','The sample reading is not numeric');
-   mg=(ab-a)/b;
+   if(ok(blk)){R.step('Blank correction (11.7): '+fmt(ab,4)+' - '+fmt(blk,4)+' = '+fmt(ab-blk,4));ab=ab-blk;R.assumeT('طُرحت قراءة شاهد العينة (بدون BaCl2) من قراءة العينة قبل التحويل من المنحنى','The sample-blank reading (without BaCl2) was subtracted from the sample reading before curve conversion')}
+   C=(ab-a)/b;
    const mgs=pts.map(p=>p[0]),lo=Math.min.apply(null,mgs),hi=Math.max.apply(null,mgs);
-   R.step('Sample reading '+fmt(ab,4)+' -> mg SO4 = (reading - a) / b = ('+fmt(ab,4)+' - '+fmt(a,5)+') / '+fmt(b,5)+' = '+fmt(mg,3)+' mg');
-   if(mg<lo-1e-9||mg>hi+1e-9)R.warn('قراءة العينة خارج مدى نقاط المعايرة ({lo}–{hi} mg)؛ وسّع المنحنى أو خفف العينة','The sample result is outside the calibration range ({lo}-{hi} mg); extend the curve or dilute the sample',{lo:fmt(lo,1),hi:fmt(hi,1)});
-   R.src('Linear least-squares calibration from the entered standard points (the same regression approach as C1603 Eq 4 for density-solids).')
+   R.step('Sample reading '+fmt(ab,4)+' -> C = (reading - a) / b = ('+fmt(ab,4)+' - '+fmt(a,5)+') / '+fmt(b,5)+' = '+fmt(C,2)+' mg/L in the measured solution');
+   if(C<lo-1e-9||C>hi+1e-9)R.warn('قراءة العينة خارج مدى نقاط المعايرة ({lo}–{hi} mg/L)؛ وسّع المنحنى أو خفف العينة','The sample result is outside the calibration range ({lo}-{hi} mg/L); extend the curve or dilute the sample',{lo:fmt(lo,1),hi:fmt(hi,1)});
+   R.src('Linear least-squares calibration over the entered standards; D516-22 10.1 plots mg/L against photometer readings and 14.2.1 requires r >= 0.990.')
   }else{
-   mg=N(d.f.mg);if(!ok(mg))return R.err('أدخل mg SO4 المقروء من منحنى المعمل','Enter the mg SO4 read from the laboratory curve');
-   R.step('mg SO4 from the laboratory calibration curve = '+fmt(mg,3)+' mg')}
-  if(mg>40+1e-9)R.note('EPA 375.4 ‏1.2: القراءات الموثوقة تحتاج كمية لا تزيد عن 40 mg SO4 في الجزء المقاس؛ الأفضل تخفيف العينة وإعادة القياس','EPA 375.4 1.2: reliable readings need not more than 40 mg SO4 in the measured aliquot; diluting and re-reading is preferred');
-  const so4=mg*1000/S*DF;
-  R.step('SO4 mg/L = mg x 1000 / mL x DF = '+fmt(mg,3)+' x 1000 / '+fmt(S,1)+' x '+fmt(DF,3)+' = '+fmt(so4,1)+' mg/L (EPA 375.4 7.1)');
+   C=N(d.f.C);if(!ok(C))return R.err('أدخل التركيز المقروء من منحنى المعمل','Enter the concentration read from the laboratory curve');
+   R.step('Concentration of the measured solution from the laboratory calibration curve = '+fmt(C,2)+' mg/L')}
+  if(spk){C=C-0.5*1000/100;R.step('Standard addition correction (11.2.1): subtract 0.5 mg in 100 mL = 5.0 mg/L -> C = '+fmt(C,2)+' mg/L')}
+  const mgAli=C*0.1;
+  if(ok(C)&&mgAli>4+1e-9)R.warn('المحلول المقاس يحتوي {m} mg SO4 — أكثر من 4 mg (11.2)؛ خفف العينة وأعد القياس','The measured solution holds {m} mg SO4 - more than 4 mg (11.2); dilute and re-read',{m:fmt(mgAli,2)});
+  if(ok(C)&&!spk&&mgAli<0.5-1e-9&&mgAli>=0)R.note('المحلول المقاس يحتوي {m} mg SO4 — أقل من 0.5 mg (11.2)؛ للتراكيز تحت نحو 5 mg/L تُضاف 5 mL قياسي حسب 11.2.1','The measured solution holds {m} mg SO4 - below 0.5 mg (11.2); below about 5 mg/L the 5 mL standard addition of 11.2.1 applies',{m:fmt(mgAli,2)});
+  const so4=C*100/V*DF;
+  R.step('SO4 mg/L = C x 100 / V x DF = '+fmt(C,2)+' x 100 / '+fmt(V,1)+' x '+fmt(DF,3)+' = '+fmt(so4,1)+' mg/L (12.1 with the 11.2 dilution to 100 mL)');
   R.kpi('تركيز الكبريتات SO4','Sulfate concentration SO4',so4,'mg/L (ppm)',1,1);
   presetNote('so4',d,R);
   R.check('SO4','SO4',so4,d.f.lmin,d.f.lmax,'mg/L',1);
-  R.eq('mg SO4/L = (mg SO4 from curve) x 1000 / mL sample x DF (EPA 375.4 7.1)','calibration: reading = a + b x mg, least squares over the entered standards');
+  R.eq('SO4 mg/L = C(curve) x 100 / V(sample mL) x DF, after subtracting any 0.5 mg standard addition (D516-22 11.2, 11.2.1, 12.1)','calibration: reading = a + b x C over 0-40 mg/L standards; r >= 0.990 (D516-22 10.1, 10.2, 14.2.1)');
   R.src(SRC.so4);R.src(SRC.c1602)},
- ex:{f:{mode:'cal',S:'50',DF:'1',preset:'c1602',lmax:'3000'},t:{cal:[{id:'S1',mg:'1',ab:'0.06',ty:'std'},{id:'S2',mg:'2',ab:'0.12',ty:'std'},{id:'S3',mg:'4',ab:'0.24',ty:'std'},{id:'S4',mg:'8',ab:'0.47',ty:'std'},{id:'W',ab:'0.30',ty:'smp'}]}}});
+ ex:{f:{mode:'cal',C:'',V:'100',DF:'1',spk:'no',blk:'',T:'22',preset:'c1602',lmax:'3000'},t:{cal:[{id:'B0',mg:'0',ab:'0.01',ty:'std'},{id:'S5',mg:'5',ab:'0.08',ty:'std'},{id:'S10',mg:'10',ab:'0.15',ty:'std'},{id:'S20',mg:'20',ab:'0.29',ty:'std'},{id:'S40',mg:'40',ab:'0.57',ty:'std'},{id:'W',ab:'0.29',ty:'smp'}]}}});
 
 /* ================= Total solids in water (C1603) ================= */
 MH.def({id:'tds',grp:'w_qual',std:'ASTM C1603',ed:'C1603-05a (verify against your copy)',
