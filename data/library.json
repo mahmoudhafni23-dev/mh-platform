@@ -283,24 +283,5 @@
   }
  ],
  "news": [],
- "standards": [
-  {
-   "id": 1,
-   "code": "ACI 301-20",
-   "org": "ACI",
-   "topic": "concrete",
-   "title_ar": "المواصفات القياسية لتنفيذ الخرسانة (ACI 301-20، وحدات SI)",
-   "title_en": "Specifications for Concrete Construction (ACI 301-20, SI Units)",
-   "desc_ar": "مواصفة مرجعية من اللجنة 301 تغطي متطلبات تنفيذ الخرسانة: المواد والنسب والإنتاج والصب والتشطيب والمعالجة والقوالب والحديد والاختبار والتقييم والقبول، مع أقسام للخرسانة المعمارية والخفيفة والضخمة ولاحقة الإجهاد. الطبعة الأولى أغسطس 2021، ISBN 978-1-64195-149-4.",
-   "desc_en": "ACI Committee 301 reference specification covering concrete construction requirements: materials, proportioning, production, placing, finishing, curing, formwork, reinforcement, testing, evaluation and acceptance, with sections for architectural, lightweight, mass and post-tensioned concrete. First printing August 2021, ISBN 978-1-64195-149-4.",
-   "keywords": "ACI 301 concrete construction specification SI",
-   "file": "pdfs/aci-301-20.pdf",
-   "pages": 74,
-   "file_size": 17910716,
-   "published": true,
-   "importance": 5,
-   "created": "2026-12-05",
-   "updated": "2026-12-05"
-  }
- ]
+ "standards": []
 }
