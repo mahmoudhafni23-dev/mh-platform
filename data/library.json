@@ -283,5 +283,23 @@
   }
  ],
  "news": [],
- "standards": []
+ "standards": [
+  {
+   "id": 1,
+   "code": "ACI 301M-20",
+   "org": "ACI",
+   "topic": "concrete",
+   "title_ar": "شرح مواصفة ACI 301M-20 بالعربية — مواصفات الخرسانة الإنشائية",
+   "title_en": "ACI 301M-20 Arabic Explainer — Specifications for Structural Concrete",
+   "desc_ar": "شرح تعليمي مبسط بالعربية لمواصفة ACI 301M-20 (المواصفات القياسية للخرسانة الإنشائية): فئات التعرض وحدود الخلطات، قواعد قبول المقاومة والكورات، المعالجة، وصفحة ملخصة لأهم أرقام القبول. من إعداد محمود حفني، شرح تعليمي وليس ترجمة حرفية ولا بديلاً عن النص الرسمي.",
+   "desc_en": "Simplified Arabic explainer of ACI 301M-20 (Specifications for Structural Concrete): exposure classes and mixture limits, strength and core acceptance rules, curing, and a one-page summary of key acceptance numbers. Prepared by Mahmoud Hefny. Educational explainer, not a literal translation and not a substitute for the official text.",
+   "keywords": "ACI 301 شرح عربي خرسانة إنشائية فئات التعرض قبول المقاومة الكورات المعالجة",
+   "file": "pdfs/aci-301m-20-explainer-ar.pdf",
+   "pages": 17,
+   "importance": 5,
+   "published": true,
+   "created": "2026-12-05",
+   "updated": "2026-12-05"
+  }
+ ]
 }
