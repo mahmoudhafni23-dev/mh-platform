@@ -4008,6 +4008,39 @@
    "file": "pdfs/d1195-explainer-ar.pdf",
    "pages": 6,
    "file_size": 364200
+  },
+  {
+   "code": "ASTM D1196/D1196M-12",
+   "org": "ASTM",
+   "topic": "soil",
+   "edition": "D1196/D1196M-12",
+   "title_ar": "اختبار تحميل الصفيحة الاستاتيكي غير المتكرر للتربة ومكونات الرصف (ASTM D1196)",
+   "title_en": "Nonrepetitive Static Plate Load Tests of Soils and Flexible Pavement Components (ASTM D1196/D1196M-12)",
+   "desc_ar": "شرح تعليمي بالعامية المصرية لاختبار تحميل الصفيحة غير المتكرر بند بند: الأجهزة، الإجراء (التثبيت، زيادات حمل منتظمة لا تقل عن 6 نقط، معدل هبوط 0.03 مم/د لمدة 3 دقايق، التفريغ لحمل الضبط)، السجل، رسم الحمل-الهبوط، الدقة. مع رسمين توضيحيين من إعدادنا معلَّمين. مبني على نص المواصفة ASTM D1196/D1196M-12 (المصدر: تجميعة معمل جامعية، الأصل غير مستضاف). شرح من إعداد محمود حفني وليس بديلاً عن النص الرسمي.",
+   "desc_en": "Colloquial Egyptian-Arabic explainer of ASTM D1196/D1196M-12, based on the ASTM standard text (source: a university lab compilation, original not hosted): apparatus, seating, uniform load increments (at least 6 points), 0.03 mm/min for 3 min hold, unload to the zero-setting load, load-deflection plot, precision. Includes two labeled illustrative diagrams of ours.",
+   "keywords": "ASTM D1196 nonrepetitive static plate load test modulus of subgrade reaction pavement deflection تحميل الصفيحة غير المتكرر",
+   "official_url": "https://www.astm.org/d1196_d1196m-12.html",
+   "source_ar": "الشرح مبني على نص المواصفة ASTM D1196/D1196M-12 (المصدر: تجميعة معمل جامعية، صفحات 143 إلى 145). الأصل غير مستضاف.",
+   "importance": 4,
+   "explain": [
+    {
+     "h": "محتوى الشرح",
+     "items": [
+      "زيادات حمل منتظمة بحيث لا تقل نقط الحمل-الهبوط عن 6 (5.5)",
+      "تثبيت كل زيادة لحد معدل هبوط 0.03 مم/د لمدة 3 دقايق متتالية (5.5)",
+      "بعد الحمل الأقصى التفريغ لحمل الضبط وتسجيل الاسترداد (5.5)",
+      "رسم الحمل مقابل الهبوط وتصحيح نقطة الصفر (7.1)",
+      "الدقة والانحياز لم يتحددا (8.1)"
+     ]
+    }
+   ],
+   "id": 70,
+   "published": true,
+   "created": "2026-12-05",
+   "updated": "2026-12-05",
+   "file": "pdfs/d1196-explainer-ar.pdf",
+   "pages": 6,
+   "file_size": 390990
   }
  ]
 }
