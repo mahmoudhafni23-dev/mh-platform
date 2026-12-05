@@ -4906,6 +4906,39 @@
    "file": "pdfs/ctme5-explainer-ar.pdf",
    "pages": 30,
    "file_size": 3532014
+  },
+  {
+   "code": "NRMCA CTME (Part 6)",
+   "org": "NRMCA",
+   "topic": "concrete",
+   "edition": "Oct 2019",
+   "title_ar": "دليل NRMCA CTME - الجزء 6 من 7: متطلبات ACI واختبارات الخرسانة الطازجة والمتصلدة وإجراءات مراقبة الجودة",
+   "title_en": "NRMCA CTME Student Guide - Part 6 of 7: ACI Requirements, Fresh and Hardened Concrete Tests, Quality Control Procedures",
+   "desc_ar": "شرح تعليمي بالعامية المصرية للجزء السادس (من 7) من دليل NRMCA CTME (pdf 268-351): الفصل 15 متطلبات ACI (فئات التعرض والمتانة وw/cm والمقاومة والهوا ومواد SCM)، الفصل 16 اختبارات الخرسانة الطازجة (الوزن الوحدة C138 والهبوط C143 والهوا C231 وC173 وC172 والتحضير والعينات C31)، الفصل 17 اختبار الخرسانة المتصلدة (الكبس C39 والتغطية C1231 والتقدير وأنواع الكسر والاستخدام)، الفصل 18 إجراءات مراقبة الجودة (خطة QC ومخططات التحكم وحدود ±3 سيجما وخطة نموذجية). مع كل الجداول والأشكال وأسئلة المراجعة.",
+   "desc_en": "Colloquial Egyptian-Arabic explainer of Part 6 (of 7) of the NRMCA CTME Student Guide (pdf 268-351), based on the guide text (original not hosted): Chapter 15 ACI requirements, Chapter 16 fresh concrete tests, Chapter 17 testing hardened concrete, Chapter 18 quality control procedures including a sample QC plan, with all original figures, tables and review questions.",
+   "keywords": "NRMCA CTME ACI 318 exposure classes durability w/cm fresh concrete tests ASTM C138 C143 C231 C173 C172 C31 compressive strength C39 C1231 quality control charts control limits متطلبات ACI اختبارات خرسانة طازجة ومتصلدة مراقبة جودة",
+   "official_url": "",
+   "source_ar": "شرح مبني على نص دليل NRMCA CTME (الأصل غير مستضاف).",
+   "importance": 4,
+   "explain": [
+    {
+     "h": "محتوى الشرح",
+     "items": [
+      "حدود التحكم في خرائط QC = المتوسط ± 3 × (S ÷ √3) - الفصل 18",
+      "الهبوط بيتقاس بمخروط C143 والهوا بطرق C231 (ضغط) وC173 (حجمي) - الفصل 16",
+      "عينات الاختبار بتتاخد حسب C172 وبتتحضر وتتعالج حسب C31 - الفصل 16",
+      "الكبس C39 بيحتاج نهايات مستوية (تغطية أو وسادات) - الفصل 17",
+      "متطلبات المتانة في ACI بتحدد أقصى w/cm وأدنى مقاومة حسب فئة التعرض - الفصل 15"
+     ]
+    }
+   ],
+   "id": 97,
+   "published": true,
+   "created": "2026-12-05",
+   "updated": "2026-12-05",
+   "file": "pdfs/ctme6-explainer-ar.pdf",
+   "pages": 60,
+   "file_size": 4828029
   }
  ]
 }
