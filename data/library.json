@@ -4272,6 +4272,39 @@
    "file": "pdfs/iso9000-explainer-ar.pdf",
    "pages": 40,
    "file_size": 2392500
+  },
+  {
+   "code": "ISO 14001:2015",
+   "org": "ISO",
+   "topic": "quality",
+   "edition": "2015 (3rd ed.)",
+   "title_ar": "نظم الإدارة البيئية: المتطلبات مع إرشادات الاستخدام (ISO 14001)",
+   "title_en": "ISO 14001:2015 Environmental management systems - Requirements with guidance for use",
+   "desc_ar": "شرح تعليمي بالعامية المصرية لـ ISO 14001:2015 بالكامل: التمهيد والمقدمة (0.1 إلى 0.5 مع الشكل 1 PDCA)، البنود 1 إلى 3 (كل المصطلحات الـ33 في 3.1 إلى 3.4 بملاحظاتها)، البنود 4 إلى 10 بنداً بنداً بكل بند فرعي وكل مطلب من (أ) لـ(ط)، الملحق A الإرشادي بالكامل (A.1 إلى A.10.3)، الملحق B (جدول B.1 للتوافق مع نسخة 2004 كاملاً)، والمراجع والفهرس الأبجدي. مع خريطة بنود على PDCA موسومة (من عندنا، ليست من المواصفة). مبني على نص المواصفة ISO (الأصل غير مستضاف). شرح من إعداد محمود حفني وليس بديلاً عن النص الرسمي.",
+   "desc_en": "Colloquial Egyptian-Arabic explainer of ISO 14001:2015, based on the ISO standard text (original not hosted): foreword and introduction (with Figure 1, PDCA), Clauses 1-3 (all 33 terms with notes), Clauses 4-10 requirement by requirement, the whole of informative Annex A (A.1-A.10.3), Annex B Table B.1 (correspondence with ISO 14001:2004), bibliography and alphabetical index, plus a labelled 'ours, not from the standard' PDCA clause map.",
+   "keywords": "ISO 14001 environmental management system EMS aspects compliance obligations PDCA الإدارة البيئية الجوانب البيئية التزامات الامتثال",
+   "official_url": "https://www.iso.org/standard/60857.html",
+   "source_ar": "الشرح مبني على نص ISO 14001:2015 (المصدر: نسخة المستخدم المرخصة، صفحات الملف 1 إلى 44). الأصل غير مستضاف.",
+   "importance": 4,
+   "explain": [
+    {
+     "h": "محتوى الشرح",
+     "items": [
+      "نظام إدارة بيئية لتحسين الأداء البيئي والوفاء بالتزامات الامتثال وتحقيق الأهداف البيئية (1)",
+      "سياق المنظمة والأطراف المهتمة ونطاق النظام (4)",
+      "الجوانب البيئية الجوهرية بمنظور دورة الحياة والتزامات الامتثال والمخاطر والفرص (6.1)",
+      "التحكم التشغيلي والاستعداد للطوارئ (8)",
+      "تقييم الامتثال والتدقيق الداخلي ومراجعة الإدارة والتحسين المستمر (9 و10)"
+     ]
+    }
+   ],
+   "id": 78,
+   "published": true,
+   "created": "2026-12-05",
+   "updated": "2026-12-05",
+   "file": "pdfs/iso14001-explainer-ar.pdf",
+   "pages": 36,
+   "file_size": 765568
   }
  ]
 }
