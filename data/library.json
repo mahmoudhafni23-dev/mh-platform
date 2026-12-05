@@ -2944,6 +2944,39 @@
    "file": "pdfs/d6307-explainer-ar.pdf",
    "pages": 6,
    "file_size": 322957
+  },
+  {
+   "code": "Gaziantep Univ. CE499 (2020)",
+   "org": "University",
+   "topic": "concrete",
+   "edition": "CE499 2020",
+   "title_ar": "اختبارات الخرسانة الطازجة والمتصلبة - دليل معمل جامعة غازي عنتاب (CE499)",
+   "title_en": "Fresh and Hardened Concrete Tests - Gaziantep University CE499 lab manual (2020)",
+   "desc_ar": "شرح تعليمي بالعامية المصرية لدليل معمل طلابي: ضغط المكعبات ومقاومة الانحناء والشد بالانشطار ومطرقة الارتداد وسرعة الموجات فوق الصوتية، بالإجراءات والمعادلات وجداول الجودة، مع تنبيهات على أخطاء ومنقولات في المصدر. شرح من إعداد محمود حفني وليس بديلاً عن المواصفات الرسمية.",
+   "desc_en": "Colloquial Egyptian-Arabic explainer of a university concrete lab manual: cube compression, flexure, splitting tensile, rebound hammer and UPV, with procedures, formulas and quality tables, plus notes on source oddities. Not a substitute for the official standards.",
+   "keywords": "غازي عنتاب CE499 دليل معمل خرسانة ضغط انحناء انشطار مطرقة شميدت UPV concrete lab manual rebound hammer",
+   "official_url": "",
+   "source_ar": "الشرح مبني على ملف دليل المعمل الذي أرسله المستخدم، ولم يُرفع الملف الأصلي لأنه ورقة طلابية. الأرقام منسوبة لأقسام الملف.",
+   "importance": 4,
+   "explain": [
+    {
+     "h": "محتوى الشرح",
+     "items": [
+      "ضغط المكعبات: العمر والأجهزة والإجراء (12 خطوة) ونسبة المقاومة بالعمر وجدول الرتب C15 حتى C45. (1.2 إلى 1.6.1)",
+      "الانحناء: حالات الحساب الثلاث (داخل الثلث الأوسط، خارجه بحد 5%، أو إلغاء النتيجة) ومعدلات التحميل. (2.4، 2.5)",
+      "الشد بالانشطار: شرائح بليوود 3.175 مم وعرض 25 مم ومعدل 689 إلى 1380 kPa/min و T = 2P/πLd. (3.4، 3.5)",
+      "مطرقة الارتداد: الإجراء وحد 6 وحدات عن المتوسط وجداول الطاقة والجودة. (4.4، جدول 4.1، 4.3)",
+      "الموجات فوق الصوتية: طرق ترتيب المحولات والمعايرة وقياس السرعة وعمق الشرخ وجدول الجودة. (5.2 إلى 5.5، جدول 5.2)"
+     ]
+    }
+   ],
+   "id": 38,
+   "published": true,
+   "created": "2026-12-05",
+   "updated": "2026-12-05",
+   "file": "pdfs/gaziantep-ce499-explainer-ar.pdf",
+   "pages": 9,
+   "file_size": 386169
   }
  ]
 }
