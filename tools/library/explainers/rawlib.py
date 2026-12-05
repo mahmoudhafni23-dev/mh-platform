@@ -7,6 +7,11 @@ def table(head,rows):
     h=''.join(f'<th>{x}</th>' for x in head)
     b=''.join('<tr>'+''.join(f'<td>{x}</td>' for x in r)+'</tr>' for r in rows)
     return EQ+f'<table class="cl"><tr>{h}</tr>{b}</table>'
+def tbl(x):
+    rows=[[c.strip() for c in l.split(';;')] for l in x.strip().split('\n') if l.strip()]
+    h=''.join(f'<th dir="auto">{c}</th>' for c in rows[0])
+    b=''.join('<tr>'+''.join(f'<td dir="auto">{c}</td>' for c in r)+'</tr>' for r in rows[1:])
+    return EQ+f'<table class="cl" style="width:92%"><tr>{h}</tr>{b}</table>'
 def render(raw):
     s=raw
     def wrap(tag,fn):
@@ -14,8 +19,8 @@ def render(raw):
         s=re.sub(r'\{'+tag+r'\}(.*?)\{/'+tag+r'\}',lambda m: fn(m.group(1).strip()),s,flags=re.S)
     sp=lambda x:[i.strip() for i in re.split(r'\|\s*\n',x) if i.strip()]
     wrap('ul',lambda x: ul(sp(x))); wrap('steps',lambda x: steps(sp(x)))
-    wrap('note',note); wrap('warn',warn); wrap('fig',lambda x: fig(*x.split('|',1)))
+    wrap('tbl',tbl); wrap('note',note); wrap('warn',warn); wrap('fig',lambda x: fig(*x.split('|',1)))
     s=re.sub(r'\[\[(.+?)\]\]',lambda m: ltr(m.group(1)),s)
-    for k in ('{ul}','{steps}','[[','{note}','{fig}','{warn}','{/'):
+    for k in ('{ul}','{steps}','[[','{note}','{tbl}','{fig}','{warn}','{/'):
         assert k not in s,('unexpanded',k,s[s.find(k)-100:s.find(k)+60])
     return s
