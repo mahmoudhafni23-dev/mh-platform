@@ -3909,6 +3909,39 @@
    "file": "pdfs/d3080-explainer-ar.pdf",
    "pages": 15,
    "file_size": 508900
+  },
+  {
+   "code": "ASTM D421-85 (R2007)",
+   "org": "ASTM",
+   "topic": "soil",
+   "edition": "D421-85 (R2007)",
+   "title_ar": "التجهيز الجاف لعينات التربة لتحليل أحجام الحبيبات وثوابت التربة (ASTM D421)",
+   "title_en": "Dry Preparation of Soil Samples for Particle-Size Analysis and Determination of Soil Constants (ASTM D421-85 R2007)",
+   "desc_ar": "شرح تعليمي بالعامية المصرية لممارسة التجهيز الجاف: النطاق، الأجهزة (ميزان 0.1 جم، هاون ومدق مطاطي، مناخل No. 4 وNo. 10 وNo. 40، مقسّم)، أخذ العينة بالتربيع، الكميات المطلوبة (115 جم رمل و65 جم طمي أو طين للحبيبات، و220 جم من المار No. 40 لثوابت التربة بجدول الاختبارات)، وتجهيز عينتي الاختبار بالنخل والطحن والغسل. مبني على نص المواصفة ASTM D421-85 (R2007) (المصدر: تجميعة معمل جامعية، الأصل غير مستضاف). شرح من إعداد محمود حفني وليس بديلاً عن النص الرسمي.",
+   "desc_en": "Colloquial Egyptian-Arabic explainer of ASTM D421-85 (R2007), based on the ASTM standard text (source: a university lab compilation, original not hosted): air drying, breaking up aggregations, quartering, sample amounts (115 g sandy / 65 g silt-clay for particle size; 220 g passing No. 40 for soil constants), sieving on No. 10, washing and sieving the coarse fraction on No. 4.",
+   "keywords": "ASTM D421 dry preparation soil samples particle size soil constants التجهيز الجاف",
+   "official_url": "https://www.astm.org/d0421-85r07.html",
+   "source_ar": "الشرح مبني على نص المواصفة ASTM D421-85 (R2007) (المصدر: تجميعة معمل جامعية، صفحات 13 و14). الأصل غير مستضاف.",
+   "importance": 4,
+   "explain": [
+    {
+     "h": "محتوى الشرح",
+     "items": [
+      "التجفيف بالهوا في درجة حرارة الغرفة وتفتيت التجمعات بمدق مطاطي (5.1)",
+      "115 جم للتربة الرملية و65 جم للطمي أو الطين لتحليل الحبيبات من المار No. 10 (5.1.1)",
+      "220 جم من المار No. 40 لثوابت التربة: LL 100 وPL 15 وCME 10 وانكماش 30 وفحوص 65 (5.1.2)",
+      "المحجوز على No. 10 يتطحن وينخل تاني ويتغسل ويتجفف ويتنخل على No. 4 (6.1، 6.2)",
+      "المحجوز على No. 40 يتم رميه (8.1)"
+     ]
+    }
+   ],
+   "id": 67,
+   "published": true,
+   "created": "2026-12-05",
+   "updated": "2026-12-05",
+   "file": "pdfs/d421-explainer-ar.pdf",
+   "pages": 4,
+   "file_size": 276807
   }
  ]
 }
