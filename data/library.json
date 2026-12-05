@@ -3374,6 +3374,39 @@
    "file": "pdfs/d2488-explainer-ar.pdf",
    "pages": 20,
    "file_size": 492050
+  },
+  {
+   "code": "ASTM D2216-98",
+   "org": "ASTM",
+   "topic": "soil",
+   "edition": "D2216-98",
+   "title_ar": "تحديد محتوى الماء (الرطوبة) في التربة والصخر بالكتلة في المعمل (ASTM D2216)",
+   "title_en": "Laboratory Determination of Water (Moisture) Content of Soil and Rock by Mass (ASTM D2216-98)",
+   "desc_ar": "شرح تعليمي بالعامية المصرية لتحديد محتوى الماء بالكتلة: نطاق التطبيق واستثناءات الجبس والمواد العضوية والأملاح الذائبة، العدة (الفرن والموازين والأوعية والمجفف)، حفظ العينات، جدول أقل كتلة عينة حسب أكبر مقاس حبيبة، اختيار العينة من العينات المقلقلة والسليمة، الإجراء الكامل بكل ملاحظاته التسع، المعادلة بكل رموزها، التقرير، والدقة والانحياز. شرح من إعداد محمود حفني وليس بديلاً عن النص الرسمي.",
+   "desc_en": "Colloquial Egyptian-Arabic explainer of ASTM D2216-98: scope with gypsum, organic and marine-soil exceptions, apparatus (oven, balances, containers, desiccator), sample preservation, minimum specimen mass table by particle size, specimen selection for disturbed and intact samples, full procedure with all nine notes, the equation with all symbols, report, and precision and bias.",
+   "keywords": "ASTM D2216 محتوى الماء الرطوبة التربة الصخر تجفيف فرن water content moisture soil rock oven drying",
+   "official_url": "https://www.astm.org/d2216-98.html",
+   "source_ar": "الشرح مبني على نسخة المستخدم من D2216-98. لم يتم رفع الأصل.",
+   "importance": 4,
+   "explain": [
+    {
+     "h": "محتوى الشرح",
+     "items": [
+      "التجفيف لكتلة ثابتة عند 110±5°م، أو 60°م أو مجفف بحرارة الغرفة للترب الجبسية والعضوية. (1.4، 10.4)",
+      "جدول أقل كتلة عينة رطبة حسب أكبر مقاس حبيبة: من 20 جم لحد 50 كجم. (8.2)",
+      "الميزان GP1 بقراءة 0.01 جم للعينات حتى 200 جم وGP2 بقراءة 0.1 جم فوقها. (6.2)",
+      "المعادلة w = (Mw/Ms) x 100 مع تعريف كل الرموز. (11.1)",
+      "الدقة: فرق 7.8% لنفس المشغل و14.0% بين المعامل من متوسط النتيجتين. (13.2)"
+     ]
+    }
+   ],
+   "id": 51,
+   "published": true,
+   "created": "2026-12-05",
+   "updated": "2026-12-05",
+   "file": "pdfs/d2216-explainer-ar.pdf",
+   "pages": 8,
+   "file_size": 356420
   }
  ]
 }
