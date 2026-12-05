@@ -30,7 +30,7 @@ let R;
 {R=run('gmb');eq('gmb','no errors',!R.errors.length,true);
  const g1=1235.2/(1241.8-715.6),g2=1233.9/(1240.5-714.2),g3=1236.0/(1242.3-716.0);
  near('gmb','mean Gmb',kp(R,'Mean Gmb'),(g1+g2+g3)/3,1e-9);
- near('gmb','mean density',kp(R,'Mean density'),(g1+g2+g3)/3*997.1,1e-6);
+ near('gmb','mean density',kp(R,'Mean density'),(g1+g2+g3)/3*997.0,1e-6);
  eq('gmb','absorption 1.25% no warn',!R.warns.some(w=>/exceeds 2/.test(MH.MHI.tr('en',w.k))),true);
  const x=clone(MH.tests.gmb.ex);x.t.sp[0].A='1230.0';R=run('gmb',x);
  eq('gmb','absorption >2% warns',R.warns.some(w=>/exceeds 2/.test(MH.MHI.tr('en',w.k))),true);

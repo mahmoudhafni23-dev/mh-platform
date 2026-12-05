@@ -263,9 +263,9 @@ MH.group('a_test',['اختبارات الخلطة الأسفلتية','Asphalt m
 MH.group('a_design',['تصميم خلطة مارشال','Marshall mix design'],6);
 const SRC={
  marshall:'ASTM D6927-22, full free text: 6.3.2/6.4 specimen removed from the 60 +/- 1 C bath, loaded at 50 +/- 5 mm/min within 30 s; 6.5 flow recorded at the maximum load in units of 0.01 in. (0.25 mm); Table 1 stability correlation factors by specimen volume / thickness (4 in. diameter), corrected stability = measured stability x correlation ratio; 7.1 laboratory-molded thickness 63.5 +/- 2.5 mm; 8.1.5 stability reported to the nearest 50 N; 5.x replicate bulk specific gravities within 0.020 of the mean (D6926). https://doluongvietnam.vn/uploads/files/D%206927%20-%2022.pdf',
- gmb:'AASHTO T 166 (equivalent to ASTM D2726), full free INDOT text: Method A Gmb = A / (B - C) to 0.001, A = dry mass, B = saturated surface-dry mass, C = mass in water (3-5 min immersion, 25 +/- 1 C); water absorbed by volume = (B - A)/(B - C) x 100, method valid when <= 2.0 %. https://www.in.gov/indot/div/mt/aashto/testmethods/aashto_t166.pdf',
- gmm:'AASHTO T 209 (WAQTC FOP 2025, equivalent to ASTM D2041), full free WSDOT text: bowl in water Gmm = A/(A + B - C), dry sample, or ASSD/(ASSD + B - C) for mixes with uncoated aggregate; pycnometer / volumetric flask Gmm = A/(A + D - E) (D = flask + water at 25 C, E = flask + water + sample); report Gmm to 0.001 and density to 1 kg/m3; vacuum 4.0 +/- 0.6 kPa (30 +/- 5 mmHg) residual for 15 +/- 1 min (apparatus capable of 3.4 kPa / 25 mmHg); density of water at 25 C = 997.1 kg/m3; replicate results must not vary by more than 0.013; for portions of one large sample Gmm(avg) = sum(Ax x Gmmx)/sum(Ax). https://www.wsdot.wa.gov/publications/manuals/fulltext/M46-01/t209.pdf',
- vol:'McAsphalt Industries, Basic Asphalt Materials Mixture Design and Testing (Oct 2012, free), Mix Design Volumetric: Va = 100 x (Gmm - Gmb)/Gmm; VMA = 100 - (Gmb x Ps)/Gsb with Ps = aggregate % by total mix mass; VFA = 100 x (VMA - Va)/VMA; blend Gsb = sum(Pi) / sum(Pi/Gi). Same relations in Alberta TLT-301 (03) 8.2. https://fr.mcasphalt.com/wp-content/uploads/download-manager-files/McA%20Asphalt%20Technician%20Training%20Manual.pdf',
+ gmb:'ASTM D2726/D2726M-19, full text (free mirror): 11.1 Gmb = A/(B-C); 11.2 density = Gmb x 997.0 kg/m3 at 25 C; 11.3 absorption by volume = (B-A)/(B-C) x 100; 11.4 if absorption exceeds 2.0 % use D1188 or D6752; 10.1.1 immerse 3-5 min at 25 +/- 1 C (10-15 min if the specimen differs from the bath by more than 2 C); 10.1.2 SSD within 15 s of removal; 12.1 report Gmb to the third decimal, density to four significant figures, absorption to the nearest 0.1 %. Matches AASHTO T 166 Method A (INDOT full text). https://pdfcoffee.com/bulk-specific-gravity-and-density-of-non-absorptive-compacted-asphalt-mixtures-3-pdf-free.html',
+ gmm:'ASTM D2041/D2041M-19, full text (free mirror): vacuum to 4 kPa [30 mm Hg] residual or less, held 15 +/- 2 min; bowl Gmm = A/(A-(C-B)) = A/(A+B-C); flask Gmm = A/(A+D-E); report Gmm to the third decimal; report the weighted average Gmm for portions; single-operator d2s 0.023. AASHTO T 209 (WAQTC FOP 2025), full free WSDOT text: bowl in water Gmm = A/(A + B - C), dry sample, or ASSD/(ASSD + B - C) for mixes with uncoated aggregate; pycnometer / volumetric flask Gmm = A/(A + D - E) (D = flask + water at 25 C, E = flask + water + sample); report Gmm to 0.001 and density to 1 kg/m3; vacuum 4.0 +/- 0.6 kPa (30 +/- 5 mmHg) residual for 15 +/- 1 min (apparatus capable of 3.4 kPa / 25 mmHg); density of water at 25 C = 997.1 kg/m3; replicate results must not vary by more than 0.013; for portions of one large sample Gmm(avg) = sum(Ax x Gmmx)/sum(Ax). https://www.wsdot.wa.gov/publications/manuals/fulltext/M46-01/t209.pdf',
+ vol:'ASTM D3203/D3203M-11, full text (free mirror): percent air voids = 100 x (1 - bulk sp gr / theoretical maximum sp gr); single-operator acceptable range of two results 2.8 % (relative). McAsphalt Industries, Basic Asphalt Materials Mixture Design and Testing (Oct 2012, free), Mix Design Volumetric: Va = 100 x (Gmm - Gmb)/Gmm; VMA = 100 - (Gmb x Ps)/Gsb with Ps = aggregate % by total mix mass; VFA = 100 x (VMA - Va)/VMA; blend Gsb = sum(Pi) / sum(Pi/Gi). Same relations in Alberta TLT-301 (03) 8.2. https://fr.mcasphalt.com/wp-content/uploads/download-manager-files/McA%20Asphalt%20Technician%20Training%20Manual.pdf',
  binder:'AASHTO T 308 (WAQTC FOP 2025, equivalent to the ignition method), full free WSDOT text: Method B external balance; burn to constant mass, %change = (Mp - Mn)/Mp x 100 <= 0.01 % (0.02 % allowed by agency for loss-prone aggregate); corrected Pb = (Mi - Mf)/Mi x 100 - MC - Cf (MC moisture %, Cf aggregate correction factor for the mix). https://www.wsdot.wa.gov/publications/manuals/fulltext/M46-01/t308.pdf',
  grad:'AASHTO T 11 (full free INDOT text) for washing over the 75 um sieve, with C136-style sieve mass balance: % retained per sieve, cumulative % passing; the same computation pattern as Module 3 (ASTM C136). https://www.in.gov/indot/div/mt/aashto/testmethods/aashto_t11.pdf',
  tsr:'AASHTO T 283 (full free INDOT text): indirect tensile strength St = 2000 x P / (pi x t x D) kPa (P in N, t and D in mm) or 2P/(pi x t x D) psi; TSR = S2/S1 with S1 = mean dry-subset strength and S2 = mean conditioned-subset strength (vacuum saturation then water bath conditioning per the method). https://www.in.gov/indot/div/mt/aashto/testmethods/aashto_t283.pdf',
@@ -276,7 +276,7 @@ const SRC={
 /* D6927-22 Table 1: thickness (mm) -> stability correlation ratio (4 in. / 101.6 mm diameter specimens) */
 const T1=[[25.4,5.56],[27.0,5.00],[28.6,4.55],[30.2,4.17],[31.8,3.85],[33.3,3.57],[34.9,3.33],[36.5,3.03],[38.1,2.78],[39.7,2.50],[41.3,2.27],[42.9,2.08],[44.4,1.92],[46.0,1.79],[47.6,1.67],[49.2,1.56],[50.8,1.47],[52.4,1.39],[54.0,1.32],[55.6,1.25],[57.2,1.19],[58.7,1.14],[60.3,1.09],[61.9,1.04],[63.5,1.00],[65.1,0.96],[66.7,0.93],[68.3,0.89],[69.8,0.86],[71.4,0.83],[73.0,0.81],[74.6,0.78],[76.2,0.76]];
 const ratioOf=h=>MH.lin(T1,h);
-const GW=997.1; // density of water at 25 C = 997.1 kg/m3 (WAQTC FOP T209 (25), Theoretical Maximum Density)
+const GW=997.0; // density of water at 25 C = 997.0 kg/m3 (ASTM D2726-19 11.2, D2041; WAQTC T209 prints 997.1 - identical at report precision)
 const fmt=(x,n)=>ok(x)?(+x).toFixed(n==null?2:n):'—';
 const rowsOK=(d,id,cols)=>rowsOf(d,id,cols).filter(r=>!r.empty);
 const limF=(u)=>[f('lmin',['حد أدنى (اختياري، من مواصفة المشروع)','Min limit (optional, from the project spec)'],u,{}),f('lmax',['حد أقصى (اختياري، من مواصفة المشروع)','Max limit (optional, from the project spec)'],u,{})];
@@ -324,11 +324,11 @@ MH.def({id:'marshall',grp:'a_test',std:'ASTM D6927',ed:'D6927-22 (full free text
  ex:{f:{blows:'50',lmin:'5340',lmax:''},t:{sp:[{id:'1',st:'11500',h:'63.2',fl:'11'},{id:'2',st:'11800',h:'64.1',fl:'12'},{id:'3',st:'11650',h:'63.7',fl:'11'}]}}});
 
 /* ================= Bulk specific gravity Gmb (D2726 / T166) ================= */
-MH.def({id:'gmb',grp:'a_test',std:'ASTM D2726 / AASHTO T166',ed:'T166 (INDOT full text) - equivalent method',
- verify:['المعادلة وحد الامتصاص 2% مطابقان للنص الكامل المجاني لـ AASHTO T166 (الطريقة المكافئة لـ D2726)','Equation and the 2 % absorption limit checked against the full free AASHTO T166 text (the method equivalent to D2726)'],
+MH.def({id:'gmb',grp:'a_test',std:'ASTM D2726 / AASHTO T166',ed:'D2726-19 (full free text) + T166 (INDOT full text)',
+ verify:['المعادلة وحد الامتصاص 2% وكثافة الماء 997.0 وقواعد التقرير مطابقة للنص الكامل المجاني ASTM D2726-19 ولـ AASHTO T166','Equation, the 2 % absorption limit, the 997.0 water density and the report rules checked against the full free ASTM D2726-19 text and AASHTO T166'],
  name:['الكثافة النوعية الحجمية للقالب المدموق','Bulk specific gravity of compacted mix (Gmb)'],
  desc:['حساب Gmb من الوزن الجاف والمشبع سطحي الجفاف والمغمور، مع فحص الامتصاص واتساق العينات المكررة.','Gmb from dry, SSD and immersed masses, with the absorption check and replicate agreement.'],
- about:['الطريقة A: توزن العينة جافة A ثم بعد 3–5 دقائق في الماء C ثم سطحية الجفاف B؛ Gmb = A/(B−C) لثلاث خانات. امتصاص الماء الحجمي (B−A)/(B−C)×100 يجب ألا يتجاوز 2% وإلا استخدمت طريقة أخرى (D1188/D6752). ثباتات D6927 تشترط اتفاق Gmb للعينات المكررة عند نفس النسبة ضمن 0.020 من المتوسط.','Method A: weigh the specimen dry A, after 3-5 min in water C, and surface-dry B; Gmb = A/(B-C) to three decimals. Water absorption by volume (B-A)/(B-C) x 100 must not exceed 2 %, otherwise another method applies (D1188/D6752). D6927 requires replicate Gmb at the same binder content to agree within 0.020 of the mean.'],
+ about:['الطريقة A: توزن العينة جافة A ثم مغمورة 3–5 دقائق في ماء 25±1°م C (10–15 دقيقة إن اختلفت حرارة العينة عن الحمام أكثر من 2°م) ثم سطحية الجفاف B خلال 15 ثانية من إخراجها؛ Gmb = A/(B−C) لثلاث خانات. امتصاص الماء الحجمي (B−A)/(B−C)×100 يجب ألا يتجاوز 2% وإلا استخدمت طريقة أخرى (D1188/D6752). ثباتات D6927 تشترط اتفاق Gmb للعينات المكررة عند نفس النسبة ضمن 0.020 من المتوسط.','Method A: weigh the specimen dry A, after 3-5 min in 25 +/- 1 C water C (10-15 min if its temperature differs from the bath by more than 2 C), and surface-dry B within 15 s of removal; Gmb = A/(B-C) to three decimals. Water absorption by volume (B-A)/(B-C) x 100 must not exceed 2 %, otherwise another method applies (D1188/D6752). D6927 requires replicate Gmb at the same binder content to agree within 0.020 of the mean.'],
  steps:[['جفف العينة لوزن ثابت وبرّدها ثم زنها (A)','Dry the specimen to constant mass, cool and weigh (A)'],['اغمرها 3–5 دقائق في ماء 25±1°م وزنها مغمورة (C)','Immerse 3-5 min in 25 +/- 1 C water and weigh immersed (C)'],['جفف السطح بمنشفة مبللة سريعاً وزنها (B)','Blot the surface quickly with a damp towel and weigh (B)']],
  fields:limF(''),
  tables:[{id:'sp',title:['العينات','Specimens'],cols:[tcol('id',['العينة','Specimen']),ncol('A',['جافة A','Dry A'],'g',{min:0}),ncol('B',['مشبعة سطحية B','SSD B'],'g',{min:0}),ncol('C',['مغمورة C','In water C'],'g',{min:0})],rows:3}],
@@ -341,12 +341,12 @@ MH.def({id:'gmb',grp:'a_test',std:'ASTM D2726 / AASHTO T166',ed:'T166 (INDOT ful
    if(B<A)R.warn('الصف {row}: B أقل من A؛ راجع التوزين','Row {row}: B below A; check the weighing',{row:r.i+1});
    const g=A/(B-C),ab=(B-A)/(B-C)*100,den=g*GW;
    out.push({id:r.raw.id||r.i+1,g,ab,den});
-   R.step('Specimen '+(r.raw.id||r.i+1)+': Gmb = A/(B-C) = '+fmt(A,1)+'/('+fmt(B,1)+' - '+fmt(C,1)+') = '+fmt(g,4)+' -> '+fmt(g,3)+'; absorbed water = ('+fmt(B,1)+' - '+fmt(A,1)+')/('+fmt(B,1)+' - '+fmt(C,1)+') x 100 = '+fmt(ab,2)+' %');
+   R.step('Specimen '+(r.raw.id||r.i+1)+': Gmb = A/(B-C) = '+fmt(A,1)+'/('+fmt(B,1)+' - '+fmt(C,1)+') = '+fmt(g,4)+' -> '+fmt(g,3)+'; absorbed water = ('+fmt(B,1)+' - '+fmt(A,1)+')/('+fmt(B,1)+' - '+fmt(C,1)+') x 100 = '+fmt(ab,2)+' % -> reported '+fmt(ab,1)+' % (12.1.5)');
    if(ab>2)R.warn('العينة {id}: الامتصاص {a}% يتجاوز 2%؛ استخدم D1188 أو D6752 (T166)','Specimen {id}: absorption {a} % exceeds 2 %; use D1188 or D6752 (T166)',{id:r.raw.id||r.i+1,a:fmt(ab,2)})});
   if(R.errors.length)return;
   if(out.length<3)R.warn('عدد العينات {n} أقل من ثلاثة؛ D6927 6.1 يشترط ثلاث عينات على الأقل لكل خلطة','Specimen count {n} is below three; D6927 6.1 requires a minimum of three specimens per mixture',{n:out.length});
   R.tab('نتائج العينات','Specimen results',[['العينة','Specimen'],['Gmb','Gmb'],['الكثافة','Density'],['الامتصاص %','Absorption %']],
-   out.map(o=>[o.id,o.g,o.den,o.ab]),[0,3,0,2]);
+   out.map(o=>[o.id,o.g,o.den,ok(o.ab)?+o.ab.toFixed(1):o.ab]),[0,3,0,1]);
   const m=mean(out.map(o=>o.g));
   R.kpi('متوسط Gmb','Mean Gmb',m,'',3,1);
   R.kpi('متوسط الكثافة','Mean density',m*GW,'kg/m³',0);
@@ -354,13 +354,13 @@ MH.def({id:'gmb',grp:'a_test',std:'ASTM D2726 / AASHTO T166',ed:'T166 (INDOT ful
    R.step('Replicate agreement: max deviation from the mean = '+fmt(dv,4)+' (D6927 6.2 / D6926: replicate specimens at the same binder content shall agree within 0.020 of the mean)');
    if(dv>0.020)R.warn('انحراف عينة عن المتوسط {r} يتجاوز 0.020 (D6927 6.2 / D6926)؛ راجع القياسات','A specimen deviates from the mean by {r}, beyond 0.020 (D6927 6.2 / D6926); review the measurements',{r:fmt(dv,4)})}
   R.check('Gmb','Gmb',m,d.f.lmin,d.f.lmax,'',3);
-  R.eq('Gmb = A / (B - C)  (T166 Method A, to 0.001)','absorption % = (B - A)/(B - C) x 100 (limit 2.0 %)','density = Gmb x '+GW+' kg/m3 (water at 25 C)');
+  R.eq('Gmb = A / (B - C)  (D2726 11.1 / T166 Method A, reported to 0.001)','absorption % = (B - A)/(B - C) x 100 (limit 2.0 %, D2726 11.3/11.4, reported to 0.1 %)','density = Gmb x '+GW+' kg/m3 (water at 25 C, D2726 11.2)');
   R.src(SRC.gmb)},
  ex:{f:{lmin:'',lmax:''},t:{sp:[{id:'1',A:'1235.2',B:'1241.8',C:'715.6'},{id:'2',A:'1233.9',B:'1240.5',C:'714.2'},{id:'3',A:'1236.0',B:'1242.3',C:'716.0'}]}}});
 
 /* ================= Maximum theoretical specific gravity Gmm (D2041 / T209) ================= */
-MH.def({id:'gmm',grp:'a_test',std:'ASTM D2041 / AASHTO T209',ed:'T209 WAQTC FOP 2025 (WSDOT full text) - equivalent method',
- verify:['معادلتا الوعاء والمطار القياسي ومثالاهما المحلولان مطابقان للنص الكامل المجاني WAQTC FOP T209 (المكافئ لـ D2041)','Bowl and pycnometer equations and their worked examples checked against the full free WAQTC FOP T209 text (equivalent to D2041)'],
+MH.def({id:'gmm',grp:'a_test',std:'ASTM D2041 / AASHTO T209',ed:'D2041-19 (full free text) + T209 WAQTC FOP 2025 (WSDOT full text)',
+ verify:['معادلتا الوعاء والمطار والتقرير لثلاث خانات والمتوسط الموزون للأجزاء مطابقة للنصين الكاملين المجانيين ASTM D2041-19 وWAQTC FOP T209','Bowl and flask equations, third-decimal reporting and the weighted average for portions checked against both full free texts: ASTM D2041-19 and WAQTC FOP T209'],
  name:['الكثافة النوعية القصوى النظرية (رايس)','Maximum theoretical specific gravity (Rice, Gmm)'],
  desc:['حساب Gmm بطريقة الوعاء في الماء أو بالمطار القياسي بعد التفريغ الهوائي، لعينة واحدة أو عينات مكررة.','Gmm by the water-bowl or pycnometer method after vacuum de-airing, for one or more replicate samples.'],
  about:['تُفكك العينة وتُفرَّغ هوائياً (ضغط متبقٍ 4.0±0.6 kPa أي 30±5 mmHg لمدة 15±1 دقيقة؛ الجهاز قادر على 3.4 kPa) ثم تُوزن: طريقة الوعاء Gmm = A/(A + B − C) حيث B وزن الوعاء المغمور وC وزن الوعاء مع العينة مغمورين؛ للخلطات المحتوية ركاماً غير متغلف تُستخدم كتلة السطح الجاف ASSD بدلاً من A. طريقة المطار Gmm = A/(A + D − E) حيث D كتلة المطار مملوءاً ماء عند 25°م وE كتلته مع العينة. يُسجل Gmm لثلاث خانات والكثافة لأقرب 1 kg/m³.','The sample is separated and vacuum de-aired (4.0 +/- 0.6 kPa / 30 +/- 5 mmHg residual, 15 +/- 1 min; apparatus capable of 3.4 kPa), then weighed: bowl method Gmm = A/(A + B - C) with B the submerged bowl mass and C the submerged bowl-plus-sample mass; for mixes with uncoated aggregate the SSD mass ASSD replaces A. Pycnometer method Gmm = A/(A + D - E) with D the flask-plus-water mass at 25 C and E the flask-plus-water-plus-sample mass. Gmm is reported to 0.001 and density to 1 kg/m3.'],
@@ -395,8 +395,8 @@ MH.def({id:'gmm',grp:'a_test',std:'ASTM D2041 / AASHTO T209',ed:'T209 WAQTC FOP 
  ex:{f:{meth:'bowl',lmin:'',lmax:''},t:{sp:[{id:'1',A:'1432.7',B:'286.3',C:'1134.9'},{id:'2',A:'1434.2',B:'286.3',C:'1134.9'}]}}});
 
 /* ================= Volumetrics: air voids, VMA, VFA ================= */
-MH.def({id:'vol',grp:'a_test',std:'ASTM D3203 / D6995 (relations)',ed:'McAsphalt manual + Alberta TLT-301 (free texts)',
- verify:['معادلات Va وVMA وVFA وGsb للمزج مطابقة لدليل McAsphalt المجاني ولـ Alberta TLT-301 (03) 8.2','Va, VMA, VFA and blend-Gsb equations checked against the free McAsphalt manual and Alberta TLT-301 (03) 8.2'],
+MH.def({id:'vol',grp:'a_test',std:'ASTM D3203 (air voids)',ed:'D3203-11 (full free text) + McAsphalt manual + Alberta TLT-301',
+ verify:['معادلة الفراغات الهوائية مطابقة للنص الكامل المجاني ASTM D3203-11 (Va = 100(1 − Gmb/Gmm))، وVMA وVFA وGsb مطابقة لدليل McAsphalt المجاني ولـ Alberta TLT-301 (03) 8.2','Air-voids equation checked against the full free ASTM D3203-11 text (Va = 100(1 - Gmb/Gmm)); VMA, VFA and blend-Gsb equations checked against the free McAsphalt manual and Alberta TLT-301 (03) 8.2'],
  name:['الفراغات الهوائية وVMA وVFA','Air voids, VMA and VFA'],
  desc:['حساب نسب الفراغات من Gmb وGmm وGsb ونسبة البيتومين، مع دمج كثافات مكونات الركام عند الحاجة.','Void ratios from Gmb, Gmm, Gsb and binder content, with blend-Gsb combining when needed.'],
  about:['Va = 100×(Gmm−Gmb)/Gmm؛ VMA = 100 − (Gmb×Ps)/Gsb حيث Ps نسبة الركام من كتلة الخلطة الكلية (100 − Pb عندما تكون Pb نسبة من كتلة الخلطة)؛ VFA = 100×(VMA−Va)/VMA. عند اختلاف كثافات مكونات الركام: Gsb = ΣPi / Σ(Pi/Gi).','Va = 100 x (Gmm - Gmb)/Gmm; VMA = 100 - (Gmb x Ps)/Gsb with Ps the aggregate % of total mix mass (100 - Pb when Pb is % of total mix); VFA = 100 x (VMA - Va)/VMA. With different aggregate specific gravities: Gsb = sum(Pi) / sum(Pi/Gi).'],
@@ -432,7 +432,7 @@ MH.def({id:'vol',grp:'a_test',std:'ASTM D3203 / D6995 (relations)',ed:'McAsphalt
   R.kpi('الفراغات المملوءة بالأسفلت VFA','Voids filled with asphalt VFA',VFA,'%',1);
   R.kpi('نسبة الدمك %Gmm','Percent of Gmm',100*Gmb/Gmm,'%',2);
   R.check('Va','Va',Va,d.f.lmin,d.f.lmax,'%',2);
-  R.eq('Va = 100 x (Gmm - Gmb)/Gmm','VMA = 100 - (Gmb x Ps)/Gsb,  Ps = 100 - Pb (% of total mix)','VFA = 100 x (VMA - Va)/VMA','blend Gsb = sum(Pi) / sum(Pi/Gi)');
+  R.eq('Va = 100 x (1 - Gmb/Gmm)  (D3203-11)','VMA = 100 - (Gmb x Ps)/Gsb,  Ps = 100 - Pb (% of total mix)  (McAsphalt / TLT-301)','VFA = 100 x (VMA - Va)/VMA  (McAsphalt / TLT-301)','blend Gsb = sum(Pi) / sum(Pi/Gi)  (McAsphalt)');
   R.src(SRC.vol)},
  ex:{f:{Gmb:'2.350',Gmm:'2.450',basis:'mix',Pb:'5.0',Gsb:'2.650',lmin:'3',lmax:'5'},t:{bl:[]}}});
 
@@ -738,7 +738,7 @@ MH.inventory=[
 ];
 })(typeof window!=='undefined'?window:globalThis);
 </script><script>MH.testResults={
- "at": "2026-12-05T00:02:21.887Z",
+ "at": "2026-12-05T00:13:59.969Z",
  "pass": 68,
  "fail": 0,
  "results": {
