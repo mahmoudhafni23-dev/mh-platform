@@ -205,3 +205,9 @@ label.l{display:block;font-size:.82rem;font-weight:700;color:var(--tx2);margin-b
 .greet-sub{color:var(--tx2);font-size:.9rem;margin:8px 0 0}
 .greet-x{position:absolute;top:8px;inset-inline-end:8px;background:none;border:none;color:var(--tx2);font-size:1rem;cursor:pointer;padding:8px;border-radius:8px;line-height:1}
 .greet-x:hover{color:var(--tx);background:var(--card2)}
+/* Install hint card */
+.inst{display:flex;align-items:center;gap:14px;padding:14px 18px;border-inline-start:3px solid var(--gold)}
+.inst-ico{font-size:1.6rem}
+.inst-tx{flex:1;display:flex;flex-direction:column;gap:2px}
+.inst-tx small{color:var(--tx2);font-size:.82rem}
+@media(max-width:640px){.inst{flex-wrap:wrap}}
