@@ -3506,6 +3506,39 @@
    "file": "pdfs/d420-explainer-ar.pdf",
    "pages": 8,
    "file_size": 317397
+  },
+  {
+   "code": "ASTM D422-63 (2002)",
+   "org": "ASTM",
+   "topic": "soil",
+   "edition": "D422-63 (2002)",
+   "title_ar": "التحليل الحجمي للتربة بالمناخل والهيدرومتر (ASTM D422)",
+   "title_en": "Particle-Size Analysis of Soils (ASTM D422-63, 2002)",
+   "desc_ar": "شرح تعليمي بالعامية المصرية لاختبار توزيع أحجام حبيبات التربة: العدة، عامل التفريق، تجهيز العينة، التحليل المنخلي للجزء المحجوز على No.10، اختبار الهيدرومتر وتصحيحاته، الرطوبة الهيجروسكوبية، المعادلات من 1 لـ 5، جداول المعاملات a وK والعمق الفعال L كاملة، والتقرير. فيه ملاحظات مراجعة على أرقام مشكوك فيها في الجدول 3 بالمصدر. شرح من إعداد محمود حفني وليس بديلاً عن النص الرسمي.",
+   "desc_en": "Colloquial Egyptian-Arabic explainer of ASTM D422-63 (2002): apparatus, dispersing agent, sample preparation, sieve analysis, hydrometer test and corrections, hygroscopic moisture, equations 1 to 5, complete Tables 1 to 3 (a, effective depth L, K), report. Flags suspected misprints in source Table 3.",
+   "keywords": "ASTM D422 particle size analysis hydrometer sieve grain size تحليل حجمي هيدرومتر مناخل",
+   "official_url": "https://www.astm.org/d0422-63r07.html",
+   "source_ar": "الشرح مبني على نسخة المستخدم (ملف التجميعة، صفحات 2 إلى 9). لم يتم رفع الأصل. الأشكال مقصوصة من المصدر.",
+   "importance": 4,
+   "explain": [
+    {
+     "h": "محتوى الشرح",
+     "items": [
+      "العينة المحجوزة على No.10 تتناخل، والمار يتحلل بالهيدرومتر 152H أو 151H. (بند 6، 10)",
+      "عامل التفريق: 40 جم هكسا ميتا فوسفات صوديوم لكل لتر، والنقع 16 ساعة على الأقل. (بند 4، 9.2)",
+      "قراءات الهيدرومتر عند 2 و5 و15 و30 و60 و250 و1440 دقيقة. (10.2)",
+      "قطر الحبيبة D من قانون ستوكس: D = K√(L/T) والمعادلات 1 إلى 5. (بند 15)",
+      "جداول المعاملات a وK والعمق الفعال L كاملة، وتنبيه على 3 قيم مشكوك فيها بجدول 3. (جداول 1 إلى 3)"
+     ]
+    }
+   ],
+   "id": 55,
+   "published": true,
+   "created": "2026-12-05",
+   "updated": "2026-12-05",
+   "file": "pdfs/d422-explainer-ar.pdf",
+   "pages": 16,
+   "file_size": 614114
   }
  ]
 }
