@@ -1,7 +1,6 @@
 /* extra UI strings for the QC & statistics platform (Module 8) */
 (function(root){const M=root.MHI||require('./i18n.js');
 Object.assign(M.D,{
-'home.preview':['هذه المنصة معاينة منشورة - غير معتمدة بعد. نتائجها للمقارنة والتجربة فقط حتى تُراجع على نسخة المواصفة المعتمدة لديك.','This platform is a published preview - not yet approved. Use its results for comparison and trial only until checked against your approved standard copies.'],
 'app.name':['منصة ضبط الجودة والإحصاء','Quality Control & Statistics Platform'],
 'app.by':['منصة محمود حفني - للمواصفات الهندسية وشرح الأكواد','Mahmoud Hefny Platform - Engineering Standards & Codes'],
 'home.title':['منصة محمود حفني: أدوات ضبط الجودة والإحصاء','Mahmoud Hefny: Quality Control & Statistics'],
