@@ -177,15 +177,6 @@
    "status": "ready"
   },
   {
-   "slug": "asphalt",
-   "title_ar": "تصميم الخلطة الأسفلتية (مارشال)",
-   "title_en": "Asphalt Mix Design (Marshall)",
-   "desc_ar": "قيد التطوير.",
-   "desc_en": "Planned.",
-   "url": "",
-   "status": "planned"
-  },
-  {
    "slug": "soil-platform",
    "title_ar": "منصة اختبارات التربة",
    "title_en": "Soil Testing Platform",
@@ -218,9 +209,9 @@
   },
   {
    "slug": "mixdesign-platform",
-   "title_ar": "منصة تصميم الخلطات الخرسانية (الموديول 2 - نسخة تجريبية قبل الاعتماد)",
-   "title_en": "Concrete Mix Design Platform (Module 2 - trial before approval)",
-   "desc_ar": "تصميم خلطات ACI 211.1 بخطوات شفافة: المقاومة المطلوبة، الماء والهواء، w/cm، الركام، الإحلال بالرماد والخبث والسيليكا، الإضافات، تصحيح الرطوبة، الخلطة التجريبية وكميات الباتش، مع مكتبة خلطات وتقارير.",
+   "title_ar": "منصة تصميم الخلطات الخرسانية (الموديول 2)",
+   "title_en": "Concrete Mix Design Platform (Module 2)",
+   "desc_ar": "الموديول 2 (معتمد): تصميم خلطات ACI 211.1 بخطوات شفافة: المقاومة المطلوبة، الماء والهواء، w/cm، الركام، الإحلال بالرماد والخبث والسيليكا، الإضافات، تصحيح الرطوبة، الخلطة التجريبية وكميات الباتش، مع مكتبة خلطات وتقارير.",
    "desc_en": "ACI 211.1 mix design with transparent steps: required strength, water and air, w/cm, aggregates, fly ash/GGBFS/silica fume, admixtures, moisture correction, trial mix and batch quantities, with a mix library and reports.",
    "btn_ar": "دخول للمنصة ←",
    "btn_en": "Enter the platform →",
