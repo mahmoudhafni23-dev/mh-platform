@@ -93,4 +93,4 @@ window.MH_STATIC = async function (url, opt = {}) {
   if (path === '/api/me/history' && m === 'DELETE') { LS.set('events', []); return { ok: true }; }
   throw err('not-found');
 };
-document.addEventListener('click', e => { const a = e.target.closest('[data-dl]'); if (a) { log(+a.dataset.dl, 'download'); try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: '/download', event: true }); } catch (_) {} } });
+document.addEventListener('click', e => { const a = e.target.closest('[data-dl]'); if (a) log(+a.dataset.dl, 'download'); });
