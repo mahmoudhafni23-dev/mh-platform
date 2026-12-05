@@ -1,0 +1,234 @@
+{ul}
+<b>[[B.9.4.5]]</b> <b>الحدود:</b> مفترض إن اللاعبين عندهم معرفة بمكاسبهم الخاصة، ومعرفة أفعال ومكاسب الآخرين ممكن ما تكونش عملية؛ تقنيات حل ألعاب بتتضمن استراتيجيات مختلطة (خصوصاً في حالة مصفوفة مكاسب كبيرة) معقدة جداً؛ مش كل المشاكل التنافسية ممكن تتحلل بمساعدة نظرية الألعاب.|
+<b>[[B.9.4.6]]</b> <b>وثائق مرجعية:</b> [82] MYERSON, ROGER B., Game Theory: Analysis of Conflict؛ [83] MARYNARD, SMITH JOHN, Evolution and Theory of Games؛ [84] ROSENHEAD, J. and MINGER, J. (Eds), Rational Analysis for a Problematic World Revisited.
+{/ul}
+<h3>B.9.5 التحليل متعدد المعايير (Multi-criteria analysis - MCA)</h3>
+{ul}
+<b>[[B.9.5.1]]</b> MCA بيستخدم مدى من المعايير لتقييم ومقارنة الأداء الكلي لمجموعة خيارات بشفافية. عموماً، الهدف إنتاج ترتيب تفضيل لمجموعة خيارات. التحليل بيتضمن تطوير مصفوفة خيارات ومعايير بتترتب وتتجمع لتوفر درجة كلية لكل خيار. التقنيات دي معروفة كمان باتخاذ القرار متعدد السمات أو متعدد الأهداف. فيه متغيرات كتير من التقنية دي، مع تطبيقات برمجية كتير لدعمها.|
+<b>[[B.9.5.1]]</b> عموماً، فرد أو مجموعة من أصحاب مصلحة ذوي معرفة بيقوموا بالعملية التالية:
+{/ul}
+{steps}
+تعريف الهدف/الأهداف؛ تحديد السمات (المعايير أو مقاييس الأداء الوظيفي) المرتبطة بكل هدف؛|
+هيكلة السمات في هرم متطلبات ضرورية ومرغوبة؛|
+تحديد أهمية كل معيار وتعيين أوزان لكل واحد؛|
+الحصول على إجماع أصحاب المصلحة على الهرم المرجح؛|
+تقييم البدائل بالنسبة للمعايير (ده ممكن يتيمثل كمصفوفة درجات)؛|
+دمج درجات السمة الواحدة المتعددة في درجة متعددة السمات كلية مرجحة؛|
+تقييم النتائج لكل خيار؛|
+تقييم متانة ترتيب الخيارات بأداء مراجعة حساسية لاستكشاف تأثير تغيير ترجيحات هرم السمات.
+{/steps}
+{ul}
+<b>[[B.9.5.1]]</b> فيه طرق مختلفة بيها ترجيح كل معيار ممكن يتستخلص وطرق مختلفة لتجميع درجات المعايير لكل خيار في درجة متعددة السمات واحدة. مثلاً، الدرجات ممكن تتجمع كمجموع مرجح أو ناتج مرجح أو باستخدام عملية التحليل الهرمي (analytic hierarchy process — تقنية استخلاص للأوزان والدرجات مبنية على مقارنات ثنائية). كل الطرق دي بتفترض إن التفضيل لأي معيار واحد مش بيعتمد على قيم المعايير التانية. لما الافتراض ده مش صالح، نماذج مختلفة بتتستخدم.|
+<b>[[B.9.5.1]]</b> بما إن الدرجات ذاتية، تحليل الحساسية مفيد لفحص مدى تأثير الأوزان والدرجات في التفضيلات الكلية بين الخيارات.|
+<b>[[B.9.5.2]]</b> <b>الاستخدام:</b> MCA ممكن يتستخدم لمقارنة خيارات متعددة لتحليل أولي لتحديد الخيارات المفضلة وغير المناسبة؛ مقارنة خيارات فيها معايير متعددة وأحياناً متعارضة؛ الوصول لإجماع على قرار فيه أصحاب مصلحة مختلفين عندهم أهداف أو قيم متعارضة.|
+<b>[[B.9.5.3]]</b> <b>المدخلات:</b> مجموعة خيارات للتحليل ومعايير، مبنية على أهداف، ممكن تتستخدم لتقييم أداء الخيارات.|
+<b>[[B.9.5.4]]</b> <b>المخرجات:</b> عرض ترتيب الخيارات من الأفضل للأقل تفضيلاً؛ مصفوفة فيها محورا المصفوفة وزن المعيار ودرجة المعيار لكل خيار. عرض النتائج في مصفوفة بيسمح باستبعاد خيارات بتفشل في معايير عالية الترجيح أو بتفشل في تلبية معيار ضروري.|
+<b>[[B.9.5.5]]</b> <b>نقاط القوة:</b> ممكن يوفر هيكل بسيط لاتخاذ قرار كفوء وعرض الافتراضات والاستنتاجات؛ بيخلّي مشاكل القرار المعقدة، اللي مش قابلة لتحليل تكلفة/منفعة، أكثر قابلية للإدارة؛ بيساعد في اعتبار المشاكل بعقلانية لما مقايضات محتاجة تتعمل؛ بيساعد في تحقيق اتفاق لما أصحاب المصلحة عندهم أهداف مختلفة وبالتالي قيم ومعايير مختلفة. <b>الحدود:</b> MCA ممكن يتأثر بالانحياز والاختيار الضعيف لمعايير القرار؛ خوارزميات التجميع اللي بتحسب أوزان المعايير من تفضيلات مصرح بها أو بتجمع آراء مختلفة ممكن تحجب الأساس الحقيقي للقرار؛ نظام التسجيل ممكن يبسط مشكلة القرار أكثر من اللازم.|
+<b>[[B.9.5.6]]</b> <b>وثائق مرجعية:</b> [85] EN 16271:2012, Value management – Functional expression of the need and functional performance specification (ملاحظة: EN 16271:2012 بيوضح نهج للتوفيق بين احتياجات أصحاب مصلحة متعارضة وطرق ممكن تتستخدم لاشتقاق متطلبات الأداء الوظيفي وإرشاد لضبط دقة التحليل متعدد المعايير قبل مقارنة الخيارات)؛ [86] DEPARTMENT FOR COMMUNITIES AND LOCAL GOVERNMENT, Multi-criteria analysis: a manual 2009؛ [87] RABIHAH MHD.SUM (2001), Risk Management Decision Making؛ [88] VELASQUEZ, M., HESTER, P. An Analysis of Multi-criteria Decision Making Methods.
+{/ul}
+<h2>B.10 تقنيات التسجيل والإبلاغ (Techniques for recording and reporting)</h2>
+<h3>B.10.1 عموميات (General)</h3>
+{ul}
+<b>[[B.10.1]]</b> البند B.10 بيغطي تقنيات مستخدمة للإبلاغ وتسجيل معلومات عامة عن المخاطر. متطلبات التقارير التفصيلية متغطية في 6.6.|
+<b>[[B.10.1]]</b> نهج شائع للإبلاغ وتسجيل معلومات عن المخاطر هو إدخال معلومات أساسية لكل خطر في سجل مخاطر زي جدول بيانات أو قاعدة بيانات (شوف B.10.2).|
+<b>[[B.10.1]]</b> بعض المخاطر ممكن تتطلب وصف أكثر تعقيداً مما ممكن يتسع في سجل مخاطر تقليدي. مثلاً وصف ممكن يحتاج يتضمن مصادر خطر متعددة مؤدية لحدث واحد، أو نتائج محتملة متعددة من حدث أو مصدر واحد، أو آثار متتابعة (knock-on) وأعطال ضوابط محتملة. مخطط ربطة العنق مثال لأداة ممكن تتستخدم لتنظيم وتوصيل النوع ده من المعلومات (شوف B.4.2).|
+<b>[[B.10.1]]</b> معلومات عن حجم خطر ممكن كمان تتبلغ بعدة طرق مختلفة. الطريقة الأكثر شيوعاً بتستخدم مصفوفة العواقب/الاحتمالية (شوف B.10.3). بالإضافة للاحتمالية والعواقب ومستوى الخطر المشار ليهم بالموضع في المصفوفة، معلومات إضافية زي طبيعة الضوابط ومدى تنفيذ المعالجات، إلخ، ممكن تتوفر عبر حجم النقاط المعلمة للخطر أو لونهم.|
+<b>[[B.10.1]]</b> مصفوفة العواقب/الاحتمالية بتتطلب إن خطر ممكن يتيمثل بزوج عواقب/احتمالية واحد. المخاطر اللي مش كده، ممكن أحياناً تتيمثل بدالة توزيع احتمالية أو دالة توزيع تراكمية (شوف B.10.4).
+{/ul}
+<h3>B.10.2 سجلات المخاطر (Risk registers)</h3>
+{ul}
+<b>[[B.10.2.1]]</b> سجل المخاطر بيجمع معلومات عن المخاطر مع بعضها لإعلام المعرضين للمخاطر واللي عندهم مسؤولية إدارتها. ممكن يكون بصيغة ورقية أو قاعدة بيانات وعموماً بيتضمن:
+{/ul}
+{ul}
+وصف قصير للخطر (مثلاً اسم، العواقب وتسلسل الأحداث المؤدية للعواقب، إلخ)؛|
+بيان عن احتمالية حدوث العواقب؛|
+مصادر أو أسباب الخطر؛|
+إيه اللي بيتعمل حالياً للتحكم في الخطر.
+{/ul}
+{ul}
+<b>[[B.10.2.1]]</b> المخاطر ممكن تتصنف لفئات مختلفة لمساعدة الإبلاغ (B.2.2).|
+<b>[[B.10.2.1]]</b> المخاطر بتتعدد عموماً فردياً كأحداث منفصلة لكن الاعتماديات البينية ينبغي تتعلم.|
+<b>[[B.10.2.1]]</b> في تسجيل معلومات عن مخاطر، التمييز بين مخاطر (التأثيرات المحتملة لما ممكن يحصل) ومصادر خطر (إزاي أو ليه ممكن يحصل) وضوابط ممكن تفشل ينبغي يكون صريح. ممكن كمان يكون مفيد الإشارة لعلامات الإنذار المبكر إن حدث ممكن يكون على وشك الحدوث.|
+<b>[[B.10.2.1]]</b> سجلات مخاطر كتير بتتضمن كمان بعض تقييم أهمية الخطر، وإشارة إذا كان خطر معتبر مقبول أو محتمل، أو إذا كانت معالجة إضافية محتاجة وأسباب القرار ده. لما تقييم أهمية بيتطبق على خطر مبني على عواقب واحتماليتهم، ده ينبغي ياخد في الاعتبار إمكانية إن الضوابط هتفشل. مستوى خطر ما ينبغيش يتخصص لفشل ضابط كأنه خطر مستقل.|
+<b>[[B.10.2.1]]</b> المخاطر اللي عواقبها إيجابية ممكن تتسجل في نفس الوثيقة زي اللي عواقبها سلبية أو منفصلة. الفرص (وهي ظروف أو أفكار ممكن تتستغل بدل أحداث صدفة) بتتسجل عموماً منفصلة وبتتحلل بطريقة بتاخد التكاليف والمنافع وأي عواقب سلبية محتملة في الاعتبار. ده ممكن أحياناً يتسمى سجل القيمة والفرص.|
+<b>[[B.10.2.2]]</b> <b>الاستخدام:</b> سجل المخاطر بيتستخدم لتسجيل وتتبع معلومات عن مخاطر فردية وإزاي بتتتحكم فيها. ممكن يتستخدم لتوصيل معلومات عن مخاطر لأصحاب المصلحة وتسليط الضوء على مخاطر مهمة بالتحديد. ممكن يتستخدم على مستوى الشركة والقسم والتشغيل والمشروع، فيها عدد كبير من المخاطر والضوابط والمعالجات محتاجة تتتبع. معلومات من سجل مخاطر ممكن تتدمج لتوفر معلومات للإدارة العليا.|
+<b>[[B.10.2.2]]</b> سجل مخاطر ممكن يتستخدم كأساس لتتبع تنفيذ المعالجات المقترحة، فممكن يحتوي معلومات عن المعالجات وإزاي هتتنفذ، أو يعمل إشارة لوثائق أو قواعد بيانات تانية بالمعلومات دي. (المعلومات دي ممكن تشمل ملاك الخطر والإجراءات وملاك الإجراء وملخصات دراسة الجدوى للإجراء والميزانيات والجداول الزمنية، إلخ). صيغة من سجل المخاطر ممكن تكون مفروضة في بعض المواقف.|
+<b>[[B.10.2.3]]</b> <b>المدخلات:</b> مدخلات سجل المخاطر عموماً هي مخرجات من تقنيات تقييم الخطر زي الموصوفة في البنود B.1 لـ B.4، معززة بسجلات الأعطال.|
+<b>[[B.10.2.4]]</b> <b>المخرجات:</b> سجلات معلومات وتقارير عن المخاطر.|
+<b>[[B.10.2.5]]</b> <b>نقاط القوة:</b> معلومات عن المخاطر بتتجمع مع بعضها بصيغة فيها الإجراءات المطلوبة ممكن تتحدد وتتتبع؛ معلومات عن مخاطر مختلفة بتتقدم بصيغة قابلة للمقارنة، ممكن تتستخدم للإشارة للأولويات وسهلة نسبياً الاستعلام فيها؛ بناء سجل مخاطر بيتضمن عادةً ناس كتير وبيرفع الوعي العام بالحاجة لإدارة الخطر. <b>الحدود:</b> المخاطر الملتقطة في سجلات المخاطر نموذجياً مبنية على أحداث، اللي ممكن يخلّي صعب توصيف بعض أشكال الخطر بدقة (شوف 4.2)؛ سهولة الاستخدام الظاهرة ممكن تدّي ثقة في غير محلها في المعلومات لأنه ممكن يكون صعب وصف المخاطر باتساق ومصادر الخطر والمخاطر ونقاط الضعف في ضوابط الخطر غالباً بتتلخبط؛ فيه طرق مختلفة كتير لوصف خطر وأي أولوية متخصصة هتعتمد على طريقة وصف الخطر ومستوى تفصيل القضية؛ مجهود كبير مطلوب للحفاظ على سجل مخاطر محدث (مثلاً كل المعالجات المقترحة ينبغي تتعدر كضوابط حالية بمجرد ما تتنفذ، مخاطر جديدة ينبغي تتضاف باستمرار واللي ما بقتش موجودة تتشال)؛ المخاطر بتتلتقط نموذجياً في سجلات المخاطر فردياً، وده ممكن يخلّي صعب دمج المعلومات لتطوير برنامج معالجة كلي.|
+<b>[[B.10.2.6]]</b> <b>وثائق مرجعية:</b> ما فيه وثائق مرجعية للتقنية دي.
+{/ul}
+<h3>B.10.3 مصفوفة العواقب/الاحتمالية (مصفوفة الخطر أو الخريطة الحرارية)</h3>
+{ul}
+<b>[[B.10.3.1]]</b> مصفوفة العواقب/الاحتمالية (بتتسمى كمان مصفوفة الخطر أو الخريطة الحرارية) طريقة لعرض المخاطر وفق عواقبها واحتماليتها ودمج الخصائص دي لعرض تقييم لأهمية الخطر.|
+<b>[[B.10.3.1]]</b> مقاييس مخصصة للعواقب والاحتمالية بتتعرف لمحاور المصفوفة. المقاييس ممكن يكون ليها أي عدد من النقاط — مقاييس ثلاث وأربع وخمس نقاط هي الأكثر شيوعاً — وممكن تكون كيفية أو شبه كمية أو كمية. لو أوصاف رقمية اتستخدمت لتعريف خطوات المقاييس، ينبغي تكون متسقة مع البيانات المتاحة والوحدات ينبغي تتعطى. عموماً، للاتساق مع البيانات، كل نقطة مقياس على المقياسين هتحتاج تكون أكبر بمرتبة حجم من اللي قبلها.|
+<b>[[B.10.3.1]]</b> مقياس العواقب (أو المقاييس) ممكن يصور عواقب إيجابية أو سلبية. المقاييس ينبغي تكون موصولة مباشرة بأهداف المنظمة، وينبغي تمتد من أقصى عاقبة معقولة لأدنى عاقبة ذات اهتمام. جزء من مثال لعواقب ضارة معروض في الشكل B.15.
+{/ul}
+{fig}<img class="src" src="assets/i31010/fb15.png" style="width:85%;max-height:none">|الشكل B.15 (من المصدر): جزء من مثال جدول يعرف مقاييس العواقب. ملاحظة: أجزاء الأمثلة بتتستخدم عشان الأمثلة ممنوع تتستخدم مباشرة للتأكيد على إن المقاييس ينبغي دائماً تتخصص{/fig}
+{ul}
+<b>[[B.10.3.1]]</b> فئات عواقب إضافية أو أقل ممكن تتستخدم والمقاييس ممكن يكون ليها أقل أو أكثر من خمس نقاط، حسب السياق. عمود تقييم العواقب ممكن يكون كلمات أو أرقام أو حروف.|
+<b>[[B.10.3.1]]</b> مقياس الاحتمالية ينبغي يغطي المدى ذا الصلة ببيانات المخاطر اللي هتتقيم. جزء من مثال لمقياس احتمالية معروض في الشكل B.16.
+{/ul}
+{fig}<img class="src" src="assets/i31010/fb16.png" style="width:80%;max-height:none">|الشكل B.16 (من المصدر): جزء من مثال مقياس احتمالية{/fig}
+{ul}
+<b>[[B.10.3.1]]</b> مقياس تقييم الاحتمالية ممكن يكون ليه أكثر أو أقل من خمس نقاط والتقييمات ممكن تتعطى ككلمات أو أرقام أو حروف.|
+<b>[[B.10.3.1]]</b> مقياس الاحتمالية ينبغي يتخصص للموقف وممكن يحتاج يغطي مدى مختلف لعواقب إيجابية أو سلبية. لو أعلى عاقبة معتبرة محتملة عند احتمالية منخفضة معينة فأدنى خطوة على مقياس الاحتمالية ينبغي تمثل احتمالية مقبولة لأعلى عاقبة معرفة (وإلا كل الأنشطة بأعلى عاقبة بتتعرف كغير محتملة وممنوع تتعمل محتملة). في تحديد الاحتمالية المحتملة لخطر واحد عالي العواقب، حقيقة إن مخاطر متعددة ممكن تؤدي لنفس العاقبة ينبغي تتاخذ في الاعتبار.|
+<b>[[B.10.3.1]]</b> مصفوفة بترسم بالعواقب على محور واحد والاحتمالية على الآخر مطابقة للمقاييس المعرفة. تقييم للأولوية ممكن يتوصل بكل خلية. في المثال المعطى فيه خمس تقييمات أولوية، مشار ليهم هنا بأرقام رومانية. نموذجياً، الصناديق بتتلون للإشارة لحجم الخطر. قواعد قرار (زي مستوى انتباه الإدارة أو إلحاح الاستجابة) ممكن تتوصل بخلايا المصفوفة. دي هتعتمد على التعريفات المستخدمة للمقاييس وموقف المنظمة من الخطر. التصميم ينبغي يمكن أولوية الخطر تتبني على مدى قيادة الخطر لنتائج خارج عتبات الأداء المعرفة للمنظمة لأهدافها.|
+<b>[[B.10.3.1]]</b> المصفوفة ممكن تتجهز لإعطاء وزن إضافي للعواقب (كما هو معروض في الشكل B.17) أو للاحتمالية، أو ممكن تكون متماثلة، حسب التطبيق.
+{/ul}
+{fig}<img class="src" src="assets/i31010/fb17.png" style="width:75%;max-height:none">|الشكل B.17 (من المصدر): مثال مصفوفة عواقب/احتمالية{/fig}
+{ul}
+<b>[[B.10.3.2]]</b> <b>الاستخدام:</b> مصفوفة العواقب/الاحتمالية بتتستخدم لتقييم وتوصيل الحجم النسبي للمخاطر على أساس زوج عواقب/احتمالية مرتبط نموذجياً بحدث محوري.|
+<b>[[B.10.3.2]]</b> لتقييم خطر، المستخدم أولاً بيلاقي واصف العواقب الأنسب للموقف وبعدين بيعرف الاحتمالية اللي يعتقد إن العاقبة دي هتحصل بيها. نقطة بتوضع في الصندوق اللي بيدمج القيم دي، ومستوى الخطر وقاعدة القرار المرتبطة بيتقروا من المصفوفة.|
+<b>[[B.10.3.2]]</b> المخاطر بعواقب محتملة عالية غالباً أكبر اهتمام لمتخذي القرار حتى لما الاحتمالية منخفضة جداً، لكن خطر متكرر وقليل التأثير ممكن يكون ليه عواقب تراكمية أو طويلة المدى كبيرة. ممكن يكون ضروري تحليل نوعي المخاطر دول لأن معالجات الخطر ذات الصلة ممكن تكون مختلفة تماماً.|
+<b>[[B.10.3.2]]</b> لما مدى من قيم عواقب مختلفة محتمل من حدث واحد، احتمالية أي عاقبة معينة هتختلف عن احتمالية الحدث المنتج للعاقبة دي. عموماً احتمالية العاقبة المحددة بتتستخدم. الطريقة اللي الاحتمالية بتتفسر وتتستخدم بيها ينبغي تكون متسقة عبر كل المخاطر المتقارنة.|
+<b>[[B.10.3.2]]</b> المصفوفة ممكن تتستخدم لمقارنة مخاطر بأنواع مختلفة من العواقب المحتملة وليها تطبيق على أي مستوى في منظمة. بتتستخدم شيوعاً كأداة غربلة لما مخاطر كتير اتحددت، مثلاً لتعريف أيه مخاطر محتاجة تحال لمستوى إدارة أعلى. ممكن كمان تتستخدم للمساعدة في تحديد إذا كان خطر معطى مقبول عموماً أو غير مقبول وفق المنطقة اللي هو فيها على المصفوفة. ممكن تتستخدم في مواقف فيها بيانات غير كافية لتحليل تفصيلي أو الموقف ما بيبررش الوقت والمجهود لتحليل أكثر تفصيلاً أو كمياً. صيغة من مصفوفة العواقب/الاحتمالية ممكن تتستخدم لتحليل الحرجية في FMECA (B.2.3) أو لضبط أولويات بعد HAZOP (B.2.4) أو SWIFT (B.2.6).|
+<b>[[B.10.3.3]]</b> <b>المدخلات:</b> مصفوفة عواقب/احتمالية محتاجة تتطور لتناسب السياق. ده بيتطلب بعض البيانات تكون متاحة عشان إنشاء مقاييس واقعية. مصفوفات مسودة محتاجة تتختبر لضمان إن الإجراءات المقترحة من المصفوفة بتطابق موقف المنظمة من الخطر وإن المستخدمين فاهمين تطبيق المقاييس بشكل صحيح.|
+<b>[[B.10.3.3]]</b> استخدام المصفوفة بيحتاج ناس (مثالياً فريق) بفهم للمخاطر المتقيمة والبيانات المتاحة للمساعدة في أحكام العواقب واحتماليتها.|
+<b>[[B.10.3.4]]</b> <b>المخرجات:</b> عرض بيوضح الاحتمالية والعواقب النسبية ومستوى الخطر لمخاطر مختلفة وتقييم أهمية لكل خطر.|
+<b>[[B.10.3.5]]</b> <b>نقاط القوة:</b> سهلة الاستخدام نسبياً؛ بتوفر ترتيب سريع للمخاطر في مستويات أهمية مختلفة؛ بتوفر عرض مرئي واضح لأهمية الخطر ذات الصلة بالعواقب أو الاحتمالية أو مستوى الخطر؛ ممكن تتستخدم لمقارنة مخاطر بأنواع مختلفة من العواقب. <b>الحدود:</b> بتتطلب خبرة جيدة لتصميم مصفوفة صالحة؛ ممكن يكون صعب تعريف مقاييس مشتركة بتنطبق عبر مدى من الظروف ذات الصلة بمنظمة؛ صعب تعريف المقاييس بشكل غير مبهم لتمكين المستخدمين من ترجيح العواقب والاحتمالية باتساق؛ صلاحية تقييمات الخطر بتعتمد على قد إيه المقاييس اتطورت واتعايرت كويس؛ بتتطلب قيمة إرشادية واحدة للعواقب تتعرف، بينما في مواقف كتير مدى من قيم العواقب محتمل وترتيب الخطر بيعتمد على أيه واحدة اتختارت؛ مصفوفة معايرة بشكل سليم هتتضمن مستويات احتمالية منخفضة جداً لمخاطر فردية كتير صعبة التصور؛ استخدامها ذاتي جداً وناس مختلفة غالباً بتخصص تقييمات مختلفة جداً لنفس الخطر وده بيسيبها مفتوحة للتلاعب؛ المخاطر ممنوع تتجمع مباشرة (مثلاً ممنوع تعريف إذا كان عدد معين من المخاطر المنخفضة، أو خطر منخفض محدد عدد معين من المرات، يعادل خطر متوسط)؛ صعب دمج أو مقارنة مستوى الخطر لفئات مختلفة من العواقب؛ ترتيب صالح بيتطلب صياغة متسقة للمخاطر (اللي صعب تحقيقها)؛ كل تقييم هيعتمد على طريقة وصف الخطر ومستوى التفصيل المعطى (يعني كل ما التحديد أكثر تفصيلاً، عدد السيناريوهات المسجلة أعلى، كل واحدة باحتمالية أقل) — الطريقة اللي السيناريوهات بتتجمع بيها في وصف الخطر ينبغي تكون متسقة ومعرفة قبل الترتيب.|
+<b>[[B.10.3.6]]</b> <b>وثائق مرجعية:</b> [89] ELMONSTRI, Mustafa, Review of the strengths and weaknesses of risk matrices؛ [90] BAYBUTT, Paul, Calibration of risk matrices for process safety.
+{/ul}
+<h3>B.10.4 المنحنيات السينية (S-curves)</h3>
+{ul}
+<b>[[B.10.4.1]]</b> لما خطر ممكن يكون ليه مدى من قيم العواقب، ممكن تتعرض كتوزيع احتمالية للعواقب (PDF). شوف مثلاً المنحنى الصلب في الشكل B.18. البيانات ممكن كمان ترسم كتوزيع تراكمي (CDF)، أحياناً مشار ليه بمنحنى سيني (الخط المتقطع في الشكل B.18). الـ PDF ممكن يكون بارامتري أو غير بارامتري.|
+<b>[[B.10.4.1]]</b> احتمالية إن عاقبة هتتجاوز قيمة معينة ممكن تتقرأ مباشرة من المنحنى السيني. مثلاً الشكل B.18 بيوضح إن فيه احتمالية 90% إن العواقب مش هتتجاوز قيمة العاقبة C.
+{/ul}
+{fig}<img class="src" src="assets/i31010/fb18.png" style="width:75%;max-height:none">|الشكل B.18 (من المصدر): دالة توزيع الاحتمالية ودالة التوزيع التراكمي{/fig}
+{ul}
+<b>[[B.10.4.1]]</b> في بعض الحالات شكل التوزيع معروف على أسس نظرية. في حالات تانية شكل التوزيع ممكن يتحصل عليه من بيانات أو هو مخرجات نموذج.|
+<b>[[B.10.4.1]]</b> ممكن كمان استخدام حكم الخبراء لتقدير النقطة الدنيا لمدى العواقب ونقطة المنتصف المرجحة والنقطة العليا للمدى. صيغ مختلفة ممكن بعدين تتستخدم لتحديد القيمة المتوسطة للعاقبة والتباين، ومنحنى ممكن يرسم من المعلومات دي.|
+<b>[[B.10.4.2]]</b> <b>الاستخدام:</b> دالة توزيع الاحتمالية بتشير لاحتمالية قيم عواقب مختلفة بصيغة مرئية بتبين القيمة الأكثر احتمالاً ومدى التباين ومدى وجود احتمالية حدث متطرف.|
+<b>[[B.10.4.2]]</b> في بعض الظروف ممكن يكون مفيد الحصول على قيمة تمثيلية واحدة من توزيع الاحتمالية، مثلاً للمقارنة بمعايير تقييم. غالباً القيمة المتوقعة (المكافئة للمتوسط) بتتستخدم لتمثيل أفضل تقدير لحجم العواقب (ده مكافئ لمجموع نواتج الاحتماليات والعواقب الممثلة بالمنحنى). مقاييس تانية بتشمل تباين التوزيع أو مدى مئيني معين زي الانتشار بين الربيعي (عرض المقياس المحصور بين المئين 25 والمئين 75) أو المئين 5 والمئين 95 (شوف مثلاً VaR في B.7.2). لكن المقاييس دي ممكن لسه ما تديش تأكيد كافٍ على إمكانية عواقب متطرفة، اللي ممكن تكون مهمة للقرارات اللي هتتاخذ. مثلاً في اختيار استثمار، كل من العائد المتوقع والتقلبات في العوائد بتتاخذ في الاعتبار؛ في التخطيط لإزاي الاستجابة لحريق، أحداث متطرفة محتاجة تتعتبر بالإضافة للعواقب المتوقعة.|
+<b>[[B.10.4.2]]</b> المنحنى السيني أداة مفيدة لما نناقش قيم عواقب بتمثل خطر مقبول. وسيلة عرض بيانات بتخلّي الأسهل رؤية احتمالية إن العواقب هتتجاوز قيمة معينة.|
+<b>[[B.10.4.3]]</b> <b>المدخلات:</b> إنتاج منحنى سيني بيتطلب بيانات أو أحكام ممكن منها توزيع صالح يتنتج. رغم إن توزيعات ممكن تتنتج بالحكم ببيانات قليلة، صلاحية التوزيع والإحصائيات المستحصلة منه هتكون أكبر كل ما بيانات أكتر تتوفر.|
+<b>[[B.10.4.4]]</b> <b>المخرجات:</b> مخطط ممكن يتستخدم من متخذي القرار لما يعتبروا مقبولية خطر، وإحصائيات مختلفة من التوزيع ممكن تقارن بمعايير.|
+<b>[[B.10.4.5]]</b> <b>نقاط القوة:</b> التقنية بتمثل حجم خطر فيه توزيع عواقب؛ الخبراء عادةً يقدروا يعملوا أحكام لقيم العواقب القصوى والدنيا والأكثر احتمالاً وينتجوا تقدير معقول للشكل المرجح لتوزيع — ونقل ده لصيغة توزيع تراكمي بيخلّي الأسهل لشخص عادي يستخدم المعلومات دي، وكل ما بيانات مدخلة أكثر وموثوقة تتوفر، دقة المنحنى السيني بتحسن. <b>الحدود:</b> الطريقة ممكن تدّي انطباع دقة مش مبرر بمستوى يقين البيانات اللي التوزيع اتنتج منها؛ لأي طريقة للحصول على قيمة نقطية أو قيم لتمثيل توزيع عواقب، فيه افتراضات كامنة وعدم يقينات عن شكل التوزيع (مثلاً طبيعي، منفصل، أو شديد الانحراف)، وأنسب طريقة لتمثيل التوزيع ده كقيمة نقطية، وقيمة التقدير النقطي بسبب عدم يقينات متأصلة في البيانات المشتق منها؛ التوزيعات وإحصائياتها المبنية على الخبرة أو البيانات السابقة لسه بتوفر معلومات قليلة عن احتمالية أحداث مستقبلية بعواقب متطرفة واحتمالية منخفضة.|
+<b>[[B.10.4.6]]</b> <b>وثيقة مرجعية:</b> [91] GARVEY, P., BOOK S.A., COVERT R.P. Probability Methods for Cost Uncertainty Analysis: A Systems Engineering Perspective.
+{/ul}
+<h2>المراجع (Bibliography)</h2>
+{note}المراجع التالية منقولة من نص المعيار كما هي، مجمعة حسب فئة التقنيات:{/note}
+<h3>عموميات (General)</h3>
+{ul}
+[1] Principe "GAME" (Globalement au moins équivalent) Methodologie de demonstration, Les guides d'application. Systèmes de transport public guidés urbains de personnes. 2011|
+[2] FEKETE ISTVAN, Integrated Risk Assessment for supporting Management decisions, Scholars Press, Saarbrücken, Germany 2015|
+[3] PEACE, C. The reasonably practicable test and work health and safety-related risk assessments, New Zealand Journal of Employment Relations. 2017, 42(2), 61-78.
+{/ul}
+<h3>تقنيات استخلاص آراء أصحاب المصلحة والخبراء</h3>
+{ul}
+[4] EN 12973, Value Management|
+[5] PROCTOR, A. Creative problem solving for managers. Abingdon: Routledge|
+[6] GOLDENBERG, Olga, WILEY, Jennifer. Quality, conformity, and conflict: Questioning the assumptions of Osborn's brainstorming technique, The Journal of Problem Solving. 2011, 3(2), 96-108|
+[7] ROWE, G. WRIGHT, G. The Delphi technique: Past, present, and future prospects. Technological forecasting and social change. 2011, 78, Special Delphi Issue|
+[8] MCDONALD, D. BAMMER, G. and DEANE, P. Research Integration Using Dialogue Methods, ANU press Canberra. 2009, Chapter 3, Section 7 Nominal Group Technique|
+[9] HARRELL, M.C. BRADLEY, M.A. 2009, Data collection methods – A training Manual – Semi structured interviews and focus groups, RAND National defence research Institute USA|
+[10] GILL, J. JOHNSON, P. Research methods for managers 4th ed. 2010 London: Sage Publications Ltd|
+[11] SAUNDERS, M. LEWIS, P. THORNHILL, A. Research Methods for Business Students 7th ed. 2016 Harlow: Pearson Education Ltd.|
+[12] UNIVERSITY OF KANSAS COMMUNITY TOOL BOX, Section 13 Conducting surveys
+{/ul}
+<h3>تقنيات تحديد الخطر</h3>
+{ul}
+[13] MATHERLY, Carter. The Red Teaming Essential: Social Psychology Premier for Adversarial Based Alternative Analysis. 2013|
+[14] Pestle analysis, Free Management eBooks|
+[15] POPOV, G., LYON, B., HOLLCROFT, B. Risk Assessment: A Practical Guide to Assessing Operational Risks. Hoboken, NJ: Wiley, 2016|
+[16] IEC 62740, Root cause analysis (RCA)|
+[17] BROUGHTON, Vanda. Essential classification. Facet Publishing 2015|
+[18] BAILEY, Kenneth. Typologies and taxonomies: An introduction to classification technique. Quantitative applications in the social sciences Series, 1994 Sage publications|
+[19] VDI 2225 Blatt 1, Konstruktionsmethodik - Technisch-wirtschaftliches Konstruieren - Vereinfachte Kostenermittlung, 1997 Beuth Verlag|
+[20] IEC 60812, Failure modes and effects analysis (FMEA and FMECA)|
+[21] IEC 61882, Hazard and operability studies (HAZOP studies) – Application guide|
+[22] RINGLAND, Gill. Scenarios in business, Chichester: John Wiley, 2002|
+[23] Van der HEIJDEN, Kees. Scenarios: The art of strategic conversation, Chichester: John Wiley, 2005|
+[24] CHERMACK, Thomas J. Scenario planning in organizations, San Francisco: Berrett Koehler publishers Inc. 2011|
+[25] MUKUL PAREEK, Using Scenario analysis for managing technology risk|
+[26] CARD, Alan J. WARD, James R. and CLARKSON, P. John. Beyond FMEA: The structured what-if technique (SWIFT), Journal of Healthcare Risk Management, 2012, 31(4), 23-29
+{/ul}
+<h3>تقنيات تحديد مصادر وأسباب ومحركات الخطر</h3>
+{ul}
+[27] KERVERN, G-Y. Elements fondamentaux des cindyniques, Editions Economica 1995|
+[28] KERVERN, G-Y. Latest advances in cindynics, Editions Economica, 1994|
+[29] KERVERN, G-Y. &amp; BOULENGER, P. Cindyniques – Concepts et mode d'emploi, Edition Economica 2007|
+[30] ISHIKAWA, K. Guide to Quality Control, Asia Productivity Organization, 1986
+{/ul}
+<h3>تقنيات تحليل الضوابط الموجودة</h3>
+{ul}
+[31] LEWIS, S. SMITH, K. Lessons learned from real world application of the bow-tie method. 6th AIChE Global Congress of Process Safety, 2010, San Antonio, Texas|
+[32] HALE, A. R., GOOSSENS L.H.J., ALE, B.J.M., BELLAMY L.A. POST J. Managing safety barriers and controls at the workplace. In Probabilistic safety assessment and management. Berlin: Springer; 2004. pp. 608-13|
+[33] MCCONNELL, P. and DAVIES, M. Scenario Analysis under Basel II|
+[34] ISO 22000, Food safety management systems – Requirements for any organization in the food chain|
+[35] Food Quality and Safety Systems – A Training Manual on Food Hygiene and the Hazard Analysis and Critical Control Point (HACCP) System|
+[36] IEC 61508 (all parts), Functional safety of electrical/electronic/programmable electronic safety-related systems|
+[37] IEC 61511 (all parts), Functional safety – Safety instrumented systems for the process industry sector|
+[38] CENTRE FOR CHEMICAL PROCESS SAFETY OF THE AMERICAN INSTITUTE OF CHEMICAL ENGINEERS, New York 2001. Layer of protection analysis – Simplified process risk assessment
+{/ul}
+<h3>تقنيات فهم العواقب والاحتمالية</h3>
+{ul}
+[39] GHOSH, J., DELAMPADY, M. and SAMANTA, T. An introduction to Bayesian analysis, New York: Springer-Verlag, 2006|
+[40] QUIGLEY, J.L., BEDFORD, T.J. and WALLS, L.A. Prior Distribution Elicitation. In: Encyclopaedia of Statistics in Quality and Reliability. Wiley. 2008|
+[41] NEIL, Martin and FENTON, Norman. Risk Assessment and Decision Analysis with Bayesian Networks. CRC Press, 2012|
+[42] JENSEN, F.V., NIELSEN T. D. Bayesian Networks and Decision Graphs, 2nd ed. Springer, New York, 2007|
+[43] NICHOLSON, A., WOODBERRY O and TWARDY C. The "Native Fish" Bayesian networks. Bayesian Intelligence Technical Report 2010/3, 2010|
+[44] NETICA TUTORIAL, Introduction to Bayes Nets: What is a Bayes Net?|
+[45] ISO/TS 22317, Societal security – Business continuity management systems – Guidelines for business impact analysis (BIA)|
+[46] ISO 22301, Societal security – Business continuity management systems – Requirements|
+[47] ANDREWS J.D, RIDLEY L.M. 2002. Application of the cause-consequence diagram method to static systems, Reliability engineering and system safety 75(1), 47-58|
+[48] NIELSEN D.S. The Cause/Consequence Diagram Method as a Basis for Quantitative Accident Analysis, Danish Atomic Energy Commission, RISO-M-1374, May 1971|
+[49] IEC 62502, Analysis techniques for dependability – Event tree analysis (ETA)|
+[50] IEC TR 63039:2016, Probabilistic risk analysis of technological systems – Estimation of final event rate at a given initial state|
+[51] IEC 62508, Guidance on human aspects of dependability|
+[52] BELL Julie, HOLROYD Justin. Review of human reliability assessment methods. Health and Safety Executive UK, HMSO 2009|
+[53] OECD, Establishing the Appropriate Attributes in Current Human Reliability Assessment Techniques for Nuclear Safety, NEA/CSNI/R 2015|
+[54] IEC 61165, Application of Markov techniques|
+[55] OXLEY, ALAN. Markov Processes in Management Science, Applied Probability Trust, 2011|
+[56] ISO/IEC Guide 98-3:2008/Suppl.1:2008, Uncertainty of measurement – Part 3: Guide to the expression of uncertainty in measurement (GUM:1995) – Supplement 1: Propagation of distributions using a Monte Carlo method|
+[57] EU: General Data Protection Regulation (European Union Official Journal, 04.05.2016)|
+[58] ICO (UK): Conducting privacy impact assessments code of practice|
+[59] CNIL (FR), Privacy Impact assessment (PIA)
+{/ul}
+<h3>تقنيات تحليل الاعتماديات والتفاعلات</h3>
+{ul}
+[60] BRYSON, J. M., ACKERMANN, F., EDEN, C., &amp; FINN, C. (2004). Visible thinking unlocking causal mapping for practical business results. Chichester: John Wiley &amp; Sons|
+[61] ACKERMANN, F, HOWICK, S, QUIGLEY, J, WALLS, L, HOUGHTON, T. Systemic risk elicitation: Using causal maps to engage stakeholders and build a comprehensive view of risks, European Journal of Operational Research 2014, 238(1), 290-299|
+[62] JOINT RESEARCH CENTRE, EUROPEAN COMMISSION, Cross-impact analysis
+{/ul}
+<h3>تقنيات توفر مقياس للخطر</h3>
+{ul}
+[63] WORLD HEALTH ORGANISATION, Human health risk assessment toolkit – chemical hazards. 2010|
+[64] US EPA, Guidelines for ecological risk assessment 1998|
+[65] CHANCE, D., BROOKS, R. An introduction to derivatives and risk management (9th ed.). Mason, Ohio: South-Western Cengage Learning 2013|
+[66] THOMAS J. and PEARSON Neil D. Value at risk. Financial Analysts Journal 2000, 56, 47-67|
+[67] CHOUDHRY, M. An introduction to Value at Risk, Ed. 5, John Wiley and Sons, Chichester UK, 2013|
+[68] Value at Risk, New York University
+{/ul}
+<h3>تقنيات تقييم أهمية الخطر</h3>
+{ul}
+[69] UK HEALTH AND SAFETY EXECUTIVE, 2010a: HID'S Approach To 'As Low As Reasonably Practicable' (ALARP) Decisions|
+[70] UK HEALTH AND SAFETY EXECUTIVE, 2010b: Guidance on (ALARP) decisions in control of major accident hazards (COMAH)|
+[71] UK HEALTH AND SAFETY EXECUTIVE, 2014: Principles and guidelines to assist HSE in its judgments that duty-holders have reduced risk as low as reasonably practicable|
+[72] AMERICAN INSTITUTE FOR CHEMICAL ENGINEERS: Understanding and using F-N Diagrams: Annex A in Guidelines for Developing Quantitative Safety Risk Criteria. New York: John Wiley 2009|
+[73] EVANS, A. Transport fatal accidents and FN-curves: 1967-2001. Health and Safety Executive Research Report RR 073|
+[74] Pareto Chart, Excel Easy|
+[75] Pareto Chart|
+[76] IEC 60300-3-11, Dependability management – Part 3-11: Application guide – Reliability centred maintenance|
+[77] MACKENZIE Cameron A. Summarizing risk using risk measures and risk indices. Risk Analysis, 34(12), 2143-2163, 2014
+{/ul}
+<h3>تقنيات الاختيار بين الخيارات</h3>
+{ul}
+[78] KHOJASTEH, P. (2016). Application of benefit-cost-risk formula and key change indicators to meet project objectives|
+[79] The Green book, Appraisal and Evaluation in Central Government; 2011 Treasury Guidance. London: TSO|
+[80] ANDOSEH, S., et al. The case for a real options approach to ex-ante cost-benefit analyses of agricultural research projects. Food policy 44, 2014, 218-226|
+[81] KIRKWOOD, CRAIG. Decision Tree Primer, University of Arizona, 2002|
+[82] MYERSON, ROGER B. Game Theory: Analysis of Conflict, Harvard University Press, 1991|
+[83] MARYNARD, SMITH JOHN. Evolution and Theory of Games, Cambridge University Press 1982|
+[84] ROSENHEAD, J. and MINGER, J. (Eds). Rational Analysis for a Problematic World Revisited, 2nd ed. Wiley, Chichester UK, 2001|
+[85] EN 16271:2012, Value management – Functional expression of the need and functional performance specification|
+[86] DEPARTMENT FOR COMMUNITIES AND LOCAL GOVERNMENT, Multi-criteria analysis: a manual 2009|
+[87] RABIHAH MHD.SUM. Risk Management Decision Making, 2001|
+[88] VELASQUEZ, M., HESTER, P. An Analysis of Multi-criteria Decision Making Methods, International Journal of Operations Research, 10(2), 55-66, 2013
+{/ul}
+<h3>تقنيات التسجيل والإبلاغ</h3>
+{ul}
+[89] ELMONSTRI, Mustafa. Review of the strengths and weaknesses of risk matrices, Journal of Risk Analysis and Crisis Response, 4(1), 49-57, 2014|
+[90] BAYBUTT, Paul. Calibration of risk matrices for process safety. Journal of Loss Prevention in the Process Industries, 38, 163-168, 2015|
+[91] GARVEY, P., BOOK S.A., COVERT R.P. Probability Methods for Cost Uncertainty Analysis: A Systems Engineering Perspective, Ed 2. CRC 2016
+{/ul}
