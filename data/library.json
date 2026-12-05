@@ -3605,6 +3605,39 @@
    "file": "pdfs/d1586-explainer-ar.pdf",
    "pages": 9,
    "file_size": 473036
+  },
+  {
+   "code": "ASTM D1587-00",
+   "org": "ASTM",
+   "topic": "soil",
+   "edition": "D1587-00",
+   "title_ar": "أخذ عينات التربة بالأنبوب رقيق الحيطة (ASTM D1587)",
+   "title_en": "Thin-Walled Tube Sampling of Soils for Geotechnical Purposes (ASTM D1587-00)",
+   "desc_ar": "شرح تعليمي بالعامية المصرية لأخذ عينات التربة غير المقلقلة بالأنبوب رقيق الحيطة: النطاق وحدوده، المصطلحات، العدة، جدولا 1 و2 كاملين (الأبعاد والتفاوتات)، شكل 1، الحماية من التآكل، خطوات الإجراء، قياس العينة وقفلها، والسجل الميداني بالبنود 9.1 و9.2. فيه تنبيه على خطأ مطبعي في المصدر. شرح من إعداد محمود حفني وليس بديلاً عن النص الرسمي.",
+   "desc_en": "Colloquial Egyptian-Arabic explainer of ASTM D1587-00: scope limits, terms, apparatus, full Tables 1 and 2 (dimensions, tolerances), Fig 1, corrosion protection, procedure, sample measuring/sealing, and field log items 9.1 and 9.2. Flags one source misprint (D 5740 for D 3740).",
+   "keywords": "ASTM D1587 thin-walled tube Shelby undisturbed sampling أنبوب رقيق الحيطة عينات غير مقلقلة",
+   "official_url": "https://www.astm.org/d1587-00.html",
+   "source_ar": "الشرح مبني على نسخة المستخدم (ملف التجميعة، صفحات 26 إلى 29). لم يتم رفع الأصل. شكل 1 مقصوص من المصدر.",
+   "importance": 4,
+   "explain": [
+    {
+     "h": "محتوى الشرح",
+     "items": [
+      "الأنبوب بقطر خارجي 2 إلى 5 in. وخلوص داخلي ≤ 1%. (6.3، جدولا 1 و2)",
+      "قطر الحفرة ≤ 3.5 × القطر الخارجي للأنبوب. (6.1)",
+      "التقدم بدفع مستمر بدون دوران، وطوله ≤ 5-10 أقطار في الرمل و10-15 في الطين. (7.4)",
+      "العينة المدقوقة تتسجل وتتعلم driven sample. (7.5)",
+      "قياس طول العينة لأقرب 0.25 in. وقفل الطرفين وتعليم top. (8.1، ملحوظة 6)"
+     ]
+    }
+   ],
+   "id": 58,
+   "published": true,
+   "created": "2026-12-05",
+   "updated": "2026-12-05",
+   "file": "pdfs/d1587-explainer-ar.pdf",
+   "pages": 8,
+   "file_size": 442440
   }
  ]
 }
