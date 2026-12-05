@@ -4173,6 +4173,39 @@
    "file": "pdfs/d1556-explainer-ar.pdf",
    "pages": 13,
    "file_size": 472903
+  },
+  {
+   "code": "ISO/IEC 17021-3:2017",
+   "org": "ISO",
+   "topic": "quality",
+   "edition": "2017 (1st ed.)",
+   "title_ar": "كفاءة تدقيق وإصدار شهادات أنظمة إدارة الجودة (ISO/IEC 17021-3)",
+   "title_en": "ISO/IEC 17021-3:2017 Competence requirements for auditing and certification of quality management systems",
+   "desc_ar": "شرح تعليمي بالعامية المصرية لـ ISO/IEC 17021-3:2017 بالكامل: التمهيد والتغييرات الخمسة عن نسخة 2013، المقدمة والأفعال shall/should/may/can، البنود 1 إلى 6 (كفاءة مدققي QMS وفرق التدقيق في 5.2 و5.3 و5.4، وكفاءة مراجعي التقارير ومتخذي قرار الإصدار في 6.2)، الجدول A.1 من الملحق A، والمراجع. مع خريطة توضيحية موسومة (من عندنا، ليس من المواصفة). مبني على نص المواصفة ISO (الأصل غير مستضاف). شرح من إعداد محمود حفني وليس بديلاً عن النص الرسمي.",
+   "desc_en": "Colloquial Egyptian-Arabic explainer of ISO/IEC 17021-3:2017, based on the ISO standard text (original not hosted): foreword and the five changes from the 2013 TS, introduction, Clauses 1-6 (QMS auditor and audit-team competence 5.2-5.4, report reviewers and decision makers 6.2), Table A.1, bibliography, plus a labelled 'ours, not from the standard' role map.",
+   "keywords": "ISO/IEC 17021-3 competence auditors certification quality management systems كفاءة المدققين الإصدار",
+   "official_url": "https://www.iso.org/standard/66209.html",
+   "source_ar": "الشرح مبني على نص ISO/IEC 17021-3:2017 (المصدر: نسخة المستخدم المرخصة، صفحات الملف 1 إلى 12). الأصل غير مستضاف.",
+   "importance": 4,
+   "explain": [
+    {
+     "h": "محتوى الشرح",
+     "items": [
+      "الكفاءة الإضافية لتدقيق وإصدار QMS فوق ISO/IEC 17021-1 (1 و4)",
+      "معرفة المدقق: المفاهيم والمبادئ والقيادة والمخاطر وPDCA (5.2)",
+      "سياق المنظمة وحدود النطاق (5.3)",
+      "منتجات العميل وعملياته والمتطلبات التشريعية (5.4)",
+      "كفاءة مراجع التقارير ومتخذ القرار (6.2) والجدول A.1"
+     ]
+    }
+   ],
+   "id": 75,
+   "published": true,
+   "created": "2026-12-05",
+   "updated": "2026-12-05",
+   "file": "pdfs/iso17021-3-explainer-ar.pdf",
+   "pages": 7,
+   "file_size": 341071
   }
  ]
 }
