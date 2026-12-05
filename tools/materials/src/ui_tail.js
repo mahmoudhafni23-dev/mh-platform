@@ -133,9 +133,11 @@ function saveRecord(asNew,quiet){
 function recSum(r){try{return MH.run(r.test,r.data,r.meta)}catch(e){return null}}
 function importLinked(){}
 /* ---- reports ---- */
+const v2t=(ar,en)=>lang()==='en'?en:ar;
 function reportHTML(id,meta,d,res){
   const T=MH.tests[id];
-  let s='<div class="rpt"><div class="rhead"><div><b style="font-size:20px">'+esc(t('app.name'))+'</b><div class="note">'+esc(t('app.by'))+'</div></div><div class="logo">MH</div></div>';
+  const rno='MH-'+String(meta.date||today()).replace(/-/g,'')+'-'+String(meta.sample||'X');
+  let s='<div class="rpt"><div class="rhead"><img class="rlogo" src="../../media/logo.jpg" alt="MH"><div class="rlab"><b>'+v2t('معمل محمود حفني','Mahmoud Hefny Lab')+'</b><small>MAHMOUD HEFNY PLATFORM &middot; ENGINEERING &amp; MATERIALS TESTING</small></div><div class="rno"><b>'+t('rp.title')+'</b><br>'+v2t('رقم التقرير','Report No.')+': <span dir="ltr">'+esc(rno)+'</span><br>'+v2t('تاريخ الإصدار','Issue date')+': <span dir="ltr">'+today()+'</span></div></div>';
   s+='<h1 class="rt">'+t('rp.title')+': '+esc(tn(id))+'</h1>';
   const mr=(a,b)=>'<th class="l">'+t(a)+'</th><td class="l">'+esc(meta[b]||'—')+'</td>';
   s+='<table class="meta"><tr>'+mr('m.project','project')+mr('m.client','client')+'</tr><tr>'+mr('m.contractor','contractor')+mr('m.consultant','consultant')+'</tr><tr>'+mr('m.sample','sample')+mr('m.date','date')+'</tr><tr>'+mr('m.location','loc')+'<th class="l">'+t('m.std')+'</th><td class="l" dir="ltr">'+esc(T.std)+'</td></tr><tr><th class="l">'+t('m.edition')+'</th><td class="l" dir="ltr">'+esc(meta.edition||T.edition)+'</td>'+mr('m.equip','equip')+'</tr></table>';
@@ -146,10 +148,11 @@ function reportHTML(id,meta,d,res){
     const show=(c,r)=>{let v=r[c.id]==null?'':r[c.id];if(c.type==='select'){const o=(c.opts||[]).find(o=>o[0]===v);v=o?t(o[1]):v}return esc(v)};
     s+='<h3>'+t(tb.label)+'</h3><div class="tw"><table class="calc"><tr><th>#</th>'+tb.cols.map(c=>'<th>'+esc(t(c.label))+(c.unit&&c.unit!=='-'?' <small>('+esc(c.unit)+')</small>':'')+'</th>').join('')+'</tr>'+rows.map((r,i)=>'<tr><td>'+(i+1)+'</td>'+tb.cols.map(c=>'<td class="num">'+show(c,r)+'</td>').join('')+'</tr>').join('')+'</table></div>'});
   if(res.errors&&res.errors.length)s+='<div class="warn">'+res.errors.map(e=>esc(msg(e))).join('<br>')+'</div>';
-  else{s+=resultsHTML(id,res,true).replace(/<div class="card/g,'<div class="rcard')}
-  s+='<h2>'+t('sec.notes')+'</h2><div class="notes">'+esc(meta.notes||'')+'</div>';
+  else{s+=resultsHTML(id,res,true).replace(/<div class="card/g,'<div class="rcard');
+   if(!res.tables.some(x=>x.checks))s+='<div class="rna">'+v2t('معايير القبول: غير منطبقة — لا توجد حدود قبول معيارية لهذا الاختبار في الأداة؛ تُعرض النتائج دون حكم قبول.','Acceptance criteria: not applicable - no standard acceptance limits exist for this test in the tool; results are shown without an acceptance verdict.')+'</div>'}
+  s+='<h2>'+t('sec.notes')+'</h2><div class="notes">'+(meta.notes?esc(meta.notes):'&mdash;')+'</div>';
   s+='<table class="sig"><tr><th class="l">'+t('rp.prepared')+': '+esc(meta.tech||'')+'</th><th class="l">'+t('rp.rev')+': '+esc(meta.reviewer||'')+'</th><th class="l">'+t('rp.appr')+': '+esc(meta.approver||'')+'</th></tr><tr><td>'+t('rp.sig')+':<br><br></td><td>'+t('rp.sig')+':<br><br></td><td>'+t('rp.sig')+':<br><br></td></tr></table>';
-  s+='<p class="note">'+t('rp.disc')+' '+t('rp.draft')+'</p></div>';
+  s+='<div class="rfoot"><span>'+t('rp.disc')+' '+t('rp.draft')+'</span><span dir="ltr">'+esc(rno)+'</span></div></div>';
   return s;
 }
 function xlsDoc(tables,backup){

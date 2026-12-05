@@ -69,6 +69,20 @@ svg text{font-family:'KufiLocal',sans-serif}
 [data-theme=light] .btn{color:#111}[data-theme=light] nav .code{background:#eceff5;color:#8a6a00}[data-theme=light] .warn{background:#fff6d6;color:#6b5000;border-color:#e4c84d}
 [data-theme=light] .kpi.y b,[data-theme=light] h2{color:#9a6f00}
 textarea{font:inherit}
+
+/* ---- unified report template v2 (Module 9 phase 2, approved design) ---- */
+#reportBody .rhead{border:2px solid var(--y);border-radius:10px;padding:10px 14px;background:#fffdf6;display:flex;justify-content:space-between;align-items:center;gap:10px}
+#reportBody .rhead .rlogo{width:52px;height:52px;border-radius:8px;object-fit:cover}
+#reportBody .rhead .rlab{flex:1;text-align:center}
+#reportBody .rhead .rlab b{font-size:19px}
+#reportBody .rhead .rlab small{display:block;color:#666;font-size:9.5px;direction:ltr}
+#reportBody .rhead .rno{text-align:end;font-size:11px;color:#444;line-height:1.6}
+#reportBody .notes{border:1px dashed #ccc;border-radius:6px;padding:8px 10px;min-height:24px;font-size:12px}
+#reportBody table.sig{width:100%;margin-top:14px;border-collapse:collapse}
+#reportBody table.sig th{font-size:12px;padding:6px;border:1px solid #ccc;background:#fafafa}
+#reportBody table.sig td{border:1px solid #ccc;padding:10px;font-size:11px;color:#555;height:46px;vertical-align:top}
+#reportBody .rfoot{margin-top:22px;padding-top:8px;border-top:1px solid #ccc;font-size:11px;color:#666;display:flex;justify-content:space-between;gap:12px}
+#reportBody .rfoot span[dir=ltr]{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -102,7 +116,14 @@ textarea{font:inherit}
     <label>تاريخ الاختبار<input type="date" data-s="proj.date"></label>
     <label>المقاول<input data-s="proj.contractor"></label>
     <label>الاستشاري<input data-s="proj.consultant"></label>
+    <label>العميل<input data-s="proj.client"></label>
+    <label>الموقع<input data-s="proj.loc"></label>
+    <label>الجهاز / المعدات<input data-s="proj.equip"></label>
+    <label>أعدّه<input data-s="proj.tech"></label>
+    <label>راجعه<input data-s="proj.reviewer"></label>
+    <label>اعتمدَه<input data-s="proj.approver"></label>
     <label>اسم المعمل / المهندس<input data-s="proj.lab"></label>
+    <label style="grid-column:1/-1">ملاحظات<textarea data-s="proj.notes" rows="2"></textarea></label>
   </div></div>
   <div class="card"><h2>ابدأ من هنا</h2><p class="note">1) حلل الرمل والزلط (المنخلي) واحسب معامل النعومة. 2) اطلع الكثافة النوعية والامتصاص. 3) انقل القيم لتصميم الخلطة بزر "تطبيق". 4) جرّب خلطة وصحّحها. 5) قارن مع إضافات معدنية. 6) اطبع التقرير PDF.</p></div>
 </section>
@@ -858,7 +879,7 @@ textarea{font:inherit}
   const SCM_DEF = { fa: { pct: 20, sg: 2.3 }, slag: { pct: 35, sg: 2.9 }, sf: { pct: 7, sg: 2.2 }, pz: { pct: 15, sg: 2.5 } };
   const SCM_NAME = { fa: 'رماد متطاير', slag: 'خبث أفران GGBS', sf: 'ميكروسيليكا', pz: 'بوزولان طبيعي' };
   const DEFAULTS = () => Object.assign(CCMods.defaults(), {
-    proj: { name: '', sample: '', date: new Date().toISOString().slice(0, 10), contractor: '', consultant: '', lab: '' },
+    proj: { name: '', sample: '', date: new Date().toISOString().slice(0, 10), client: '', contractor: '', consultant: '', loc: '', equip: '', tech: '', reviewer: '', approver: '', notes: '', lab: '' },
     sieve: { fine: Array(7).fill(''), finePan: '', coarse: Array(10).fill(''), coarsePan: '', grade: '57' },
     sg: { c: { A: '', B: '', C: '' }, f: { A: '', B: '', S: '500', C: '' } },
     bulk: { tare: '', gross: '', vol: '', sg: '' },
@@ -1063,8 +1084,10 @@ textarea{font:inherit}
   /* ----- report ----- */
   function reportHTML(P, sv, sgv, bk, d, T, D, parts) {
     const rowsKV = (a) => '<table>' + a.map(([k, v]) => `<tr><th class="l" style="width:35%">${k}</th><td class="l">${esc(v) || '—'}</td></tr>`).join('') + '</table>';
-    let h = `<div class="rhead"><div style="display:flex;gap:10px;align-items:center"><div class="logo">MH</div><div><b style="font-size:18px">معمل محمود حفني</b><div style="font-size:11px;color:#666;direction:ltr;text-align:right">Mahmoud Hefny Platform - Engineering Standards & Codes</div></div></div><div style="text-align:end"><b>تقرير اختبارات وتصميم خلطة</b><div style="font-size:12px;color:#666">${esc(P.date)}</div></div></div>`;
-    h += rowsKV([['المشروع', P.name], ['رقم العينة', P.sample], ['المقاول', P.contractor], ['الاستشاري', P.consultant], ['المعمل / المهندس', P.lab]]);
+    const rno = 'MH-' + String(P.date || '').replace(/-/g, '') + '-' + String(P.sample || 'X');
+    const todayD = new Date().toISOString().slice(0, 10);
+    let h = `<div class="rhead"><img class="rlogo" src="../../media/logo.jpg" alt="MH"><div class="rlab"><b>معمل محمود حفني</b><small>MAHMOUD HEFNY PLATFORM &middot; ENGINEERING &amp; MATERIALS TESTING</small></div><div class="rno"><b>تقرير اختبارات وتصميم خلطة</b><br>رقم التقرير: <span dir="ltr">${esc(rno)}</span><br>تاريخ الإصدار: <span dir="ltr">${todayD}</span></div></div>`;
+    h += rowsKV([['المشروع', P.name], ['العميل', P.client], ['المقاول', P.contractor], ['الاستشاري', P.consultant], ['رقم العينة', P.sample], ['تاريخ الاختبار', P.date], ['الموقع', P.loc], ['الجهاز / المعدات', P.equip], ['المعمل / المهندس', P.lab]]);
     if (sv.fine.total) h += `<h2>التحليل المنخلي، ركام ناعم (C136 / C33)</h2>` + sieveTable(sv.fine) + `<p>معامل النعومة FM = <b>${f(CC.fineModulus(sv.fine), 2)}</b> · المطابقة: ${sv.fine.ok ? 'مطابق' : 'غير مطابق'}</p>` + curveSVG(CC.FINE_SIEVES, sv.fine, CC.FINE_LIMITS).replace('background:#0f1218', 'background:#fff;border:1px solid #ddd').replace(/fill="#9aa3b5"/g, 'fill="#444"').replace(/stroke="#2a2f3b"|stroke="#222733"/g, 'stroke="#ddd"');
     if (sv.coarse.total) h += `<h2>التحليل المنخلي، ركام خشن (${esc(sv.g.label)})</h2>` + sieveTable(sv.coarse) + `<p>المقاس الاعتباري الأقصى = <b>${CC.nominalMaxSize(sv.coarse)}</b> مم · المطابقة: ${sv.coarse.ok ? 'مطابق' : 'غير مطابق'}</p>`;
     if (sgv.c || sgv.f) h += `<h2>الكثافة النوعية والامتصاص</h2><table><thead><tr><th class="l"></th><th>OD</th><th>SSD</th><th>ظاهرية</th><th>امتصاص %</th></tr></thead><tbody>` + [['زلط C127', sgv.c], ['رمل C128', sgv.f]].filter((x) => x[1]).map(([l, r]) => `<tr><td class="l">${l}</td><td>${f(r.od, 3)}</td><td>${f(r.ssd, 3)}</td><td>${f(r.app, 3)}</td><td>${f(r.abs, 2)}</td></tr>`).join('') + '</tbody></table>';
@@ -1076,7 +1099,9 @@ textarea{font:inherit}
     if (T && T.r) h += `<h2>تصحيح الخلطة التجريبية</h2>` + trialHTML(T);
     if (D) h += `<h2>مقارنة بإضافات وبدون</h2>` + cmpHTML(D);
     if (parts) h += parts;
-    h += `<p style="margin-top:22px;font-size:11px;color:#666;border-top:1px solid #ddd;padding-top:8px">النتائج تقدير حسابي أول مبني على جداول ACI 211.1 وASTM. يجب التحقق بخلطات تجريبية واختبارات معملية معتمدة قبل الاستخدام الإنشائي. هذه الأداة ليست نسخة رسمية من أي مواصفة.</p>`;
+    h += `<h2>الملاحظات</h2><div class="notes">${P.notes ? esc(P.notes) : '&mdash;'}</div>`;
+    h += `<table class="sig"><tr><th class="l">أعدّه: ${esc(P.tech) || ''}</th><th class="l">راجعه: ${esc(P.reviewer) || ''}</th><th class="l">اعتمدَه: ${esc(P.approver) || ''}</th></tr><tr><td>التوقيع:<br><br></td><td>التوقيع:<br><br></td><td>التوقيع:<br><br></td></tr></table>`;
+    h += `<div class="rfoot"><span>النتائج تقدير حسابي أول مبني على جداول ACI 211.1 وASTM. يجب التحقق بخلطات تجريبية واختبارات معملية معتمدة قبل الاستخدام الإنشائي. هذه الأداة ليست نسخة رسمية من أي مواصفة.</span><span dir="ltr">${esc(rno)}</span></div>`;
     return h;
   }
 
