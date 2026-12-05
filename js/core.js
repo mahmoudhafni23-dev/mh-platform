@@ -70,4 +70,5 @@ document.addEventListener('click', e => {
   const a = e.target && e.target.closest ? e.target.closest('a[data-dl]') : null;
   if (!a) return;
   try { const d = JSON.parse(localStorage.getItem('mh_dls') || '{}'); d.n = (d.n || 0) + 1; localStorage.setItem('mh_dls', JSON.stringify(d)); } catch (_) {}
+  if (window.goatcounter && window.goatcounter.count) { try { window.goatcounter.count({ path: 'download', event: true, title: 'PDF download' }); } catch (_) {} }
 });

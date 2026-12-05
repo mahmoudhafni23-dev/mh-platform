@@ -45,6 +45,13 @@ export async function home(el) {
     const fresh = stats.updated ? (Date.now() - new Date(stats.updated).getTime()) < 7 * 864e5 : false;
     return { visits: v.n || 0, downloads: get('mh_dls').n || 0, fresh };
   })();
+  const gcGlobal = (sel, url, subKey) => fetch(url).then(r => r.ok ? r.json() : null).then(j => {
+    const card = el.querySelector(sel);
+    if (j && j.count != null && card) { card.querySelector('.sval').textContent = String(j.count); card.querySelector('.ssub').textContent = t(subKey); }
+  }).catch(() => {});
+  const day0 = new Date().toISOString().slice(0, 10);
+  gcGlobal('.s-visits', 'https://mahmoudhefni.goatcounter.com/counter/TOTAL.json?start=' + day0 + '&end=' + day0, 'stat_visits_g');
+  gcGlobal('.s-dls', 'https://mahmoudhefni.goatcounter.com/counter/download.json', 'stat_downloads_g');
   el.innerHTML = `
   <section class="hero">${id.cover ? `<div class="cover" style="background-image:url(${asset('media/' + esc(id.cover))})"></div>` : ''}
    <div class="wrap"><div>
@@ -54,8 +61,8 @@ export async function home(el) {
    </div><div class="hero-card"><img class="mark" src="${logoUrl()}" alt="${esc(id.short)}"><h3>${esc(L(id, 'name'))}</h3><p>${esc(L(id, 'official'))}</p></div></div>
   </section>
   <section class="sec"><div class="wrap"><div class="sgrid">
-   <div class="scard" style="--sc:#3b82f6"><div class="slbl">${t('stat_visits')}<span class="sico">👥</span></div><div class="sval">${num(vstats.visits)}</div><div class="ssub">${t('stat_visits_d')}</div></div>
-   <div class="scard" style="--sc:#22c55e"><div class="slbl">${t('stat_downloads')}<span class="sico">⬇️</span></div><div class="sval">${num(vstats.downloads)}</div><div class="ssub">${t('stat_downloads_d')}</div></div>
+   <div class="scard s-visits" style="--sc:#3b82f6"><div class="slbl">${t('stat_visits')}<span class="sico">👥</span></div><div class="sval">${num(vstats.visits)}</div><div class="ssub">${t('stat_visits_d')}</div></div>
+   <div class="scard s-dls" style="--sc:#22c55e"><div class="slbl">${t('stat_downloads')}<span class="sico">⬇️</span></div><div class="sval">${num(vstats.downloads)}</div><div class="ssub">${t('stat_downloads_d')}</div></div>
    <div class="scard" style="--sc:#8b5cf6"><div class="slbl">${t('stat_files')}<span class="sico">📄</span></div><div class="sval">${num(stats.pdfs != null ? stats.pdfs : stats.standards)}</div><div class="ssub">${t('stat_files_d')}</div></div>
    <div class="scard" style="--sc:#f97316"><div class="slbl">${t('stat_update')}<span class="sico">🔄</span></div><div class="sval sval-sm">${vstats.fresh ? `<i class="dot ok"></i>` : ''}${stats.updated ? fdate(stats.updated) : '—'}</div><div class="ssub">${t('stat_update_d')}</div></div>
   </div></div></section>

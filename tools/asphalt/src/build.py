@@ -6,7 +6,7 @@ tpl='''<!DOCTYPE html>
 <style>%s
 %s
 %s
-%s</style></head><body><div class="app" id="app"></div>
+%s</style><script data-goatcounter="https://mahmoudhefni.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></head><body><div class="app" id="app"></div>
 <script>%s</script><script>%s</script><script>%s</script><script>%s</script><script>%s</script><script>MH.testResults=%s;</script><script>%s</script><script>%s</script></body></html>'''
 base=d('base.css')
 base=re.sub(r'#reportBody\{[^\n]*\n','',base)
