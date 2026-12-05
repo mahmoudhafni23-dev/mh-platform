@@ -28,7 +28,7 @@ function shell() {
 function footer() {
   const id = S.cfg.identity;
   return `<footer class="foot"><div class="wrap"><div><div style="display:flex;gap:10px;align-items:center;color:#fff;font-weight:800"><img src="${logoUrl()}" width="40" height="40" style="border-radius:10px" alt="">${esc(L(id, 'name'))}</div><p style="font-size:.9rem">${esc(L(id, 'official'))}</p></div>
-  <div><h4>${t('links')}</h4><a href="#/library">${t('library')}</a><a href="#/tools">${t('tools')}</a><a href="#/news">${t('news')}</a><a href="#/about">${t('about_h_short')}</a>${window.MH_STATIC ? `<a href="builder/index.html">${t('st_builder')}</a>` : ''}</div>
+  <div><h4>${t('links')}</h4><a href="#/library">${t('library')}</a><a href="#/tools">${t('tools')}</a><a href="#/news">${t('news')}</a><a href="#/about">${t('about_h_short')}</a></div>
   <div><h4>${t('contact')}</h4>${id.email ? `<a href="mailto:${esc(id.email)}">${esc(id.email)}</a>` : ''}${id.whatsapp ? `<a target="_blank" rel="noopener" href="https://wa.me/${esc(id.whatsapp.replace(/\D/g, ''))}">WhatsApp</a>` : ''}
    ${[['linkedin', 'LinkedIn'], ['facebook', 'Facebook'], ['youtube', 'YouTube'], ['telegram', 'Telegram']].filter(x => id[x[0]]).map(x => `<a target="_blank" rel="noopener" href="${esc(id[x[0]])}">${x[1]}</a>`).join('')}
    ${!id.email && !id.whatsapp && !id.linkedin && !id.facebook && !id.youtube && !id.telegram ? `<span style="color:#9a9684;font-size:.85rem">${t('contact_unset')}</span>` : ''}</div>
