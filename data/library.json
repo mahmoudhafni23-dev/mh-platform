@@ -280,6 +280,16 @@
    "url": "tools/asphalt/index.html",
    "status": "ready",
    "banner": "banner-asphalt.jpg"
+  },
+  {
+   "slug": "combined-report",
+   "title_ar": "التقرير المجمع",
+   "title_en": "Combined Report",
+   "desc_ar": "اختر اختبارات من أي منصة ورتبها كما تريد، ثم أصدر تقريراً واحداً: صفحة محتويات بترتيبك، وكل اختبار بصفحته كما صدر من منصته برأسه ومشروعه وتوقيعاته. طباعة وPDF وExcel، للعرض فقط ولا يغيّر أي بيانات.",
+   "desc_en": "Pick tests from any platform, order them your way and issue one report: a contents page in your order, then each test as issued by its own platform with its own header, project and signatures. Print, PDF and Excel. Display only, changes no data.",
+   "url": "tools/reports/index.html",
+   "status": "ready",
+   "banner": "banner-reports.jpg"
   }
  ],
  "news": [],
