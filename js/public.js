@@ -140,6 +140,12 @@ export async function library(el, q) {
   el.addEventListener('click', e => { const c = e.target.closest('.chip'); if (!c) return; if ('o' in c.dataset) st.org = c.dataset.o; else st.topic = c.dataset.t; st.page = 1; chips(); sync(); load(); });
 }
 
+
+const biRe = /[A-Za-z0-9µ°²³⁴](?:[A-Za-z0-9µ°²³⁴.,%±×÷≤≥<>=\/\-+·:*'’()\[\]]| (?=[A-Za-z0-9µ°²³⁴±×÷≤≥<>=\/+*(]))*/g;
+const bi = (x) => esc(String(x)).replace(biRe, m => { let tail = ''; while (m.length > 1 && (/[.,:;]$/.test(m) || (m.endsWith(')') && (m.match(/\(/g) || []).length < (m.match(/\)/g) || []).length))) { tail = m.slice(-1) + tail; m = m.slice(0, -1); } return `<span dir="ltr">${m}</span>${tail}`; });
+const tbl = (x) => `<div class="xtw"><table class="xt"><thead><tr>${x.head.map(h => `<th>${bi(h)}</th>`).join('')}</tr></thead><tbody>${x.rows.map(r => `<tr>${r.map(c => `<td>${bi(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const explainHtml = (s) => !s.explain || !s.explain.length ? '' : `<div class="card explain" style="margin-top:14px"><h2 style="margin-top:0">${t('explain_h')}</h2>${S.lang === 'en' ? `<p class="xnote">${t('explain_en_note')}</p>` : ''}${s.explain.map(b => `<section class="xs"><h3>${bi(b.h)}</h3>${(b.p || []).map(p => `<p>${bi(p)}</p>`).join('')}${b.items ? `<ul>${b.items.map(i => `<li>${bi(i)}</li>`).join('')}</ul>` : ''}${b.formula ? `<div class="xf" dir="ltr">${b.formula.map(f => `<div>${esc(f)}</div>`).join('')}</div>` : ''}${b.table ? tbl(b.table) : ''}${b.note ? `<p class="xnote">${bi(b.note)}</p>` : ''}</section>`).join('')}${s.source_ar ? `<p class="xnote"><b>${t('source_l')}:</b> ${bi(s.source_ar)}</p>` : ''}<p class="xnote">${t('explain_note')}</p></div>`;
+
 export async function standard(el, id) {
   let d; try { d = await api('/api/standards/' + id); } catch { el.innerHTML = `<div class="wrap sec"><div class="empty"><b>${t('err.not-found')}</b><a class="btn" href="#/library">${t('library')}</a></div></div>`; return; }
   const s = d.standard; api('/api/standards/' + id + '/view', { method: 'POST', json: {} }).catch(() => { });
@@ -149,10 +155,13 @@ export async function standard(el, id) {
    <div class="card"><span class="code">${esc(s.code)}</span> <span class="badge gold">${esc(orgName(s.org))}</span> <span class="badge">${esc(cat('topic', s.topic))}</span>
    <h1>${esc(stdTitle(s))}</h1>
    ${stdDesc(s) ? `<p style="color:var(--tx2)">${esc(stdDesc(s))}</p>` : ''}
+   ${s.edition ? `<p style="margin:6px 0"><b>${t('edition_l')}:</b> <span dir="auto">${esc(s.edition)}</span></p>` : ''}
    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
-    ${s.has_file ? `<a class="btn pri" href="#/standard/${s.id}/view">${ic('eye')} ${t('view_file')}</a><a class="btn" href="${fileUrl(s, true)}" ${ST() ? `download="${esc(s.code)}.pdf" data-dl="${s.id}"` : ''}>${ic('download')} ${t('download_pdf')}</a>` : `<span class="msg err" style="margin:0">${t('no_file_d')}</span>`}
+    ${s.official_url ? `<a class="btn ${s.has_file ? '' : 'pri'}" target="_blank" rel="noopener" href="${esc(s.official_url)}">${t('official_page')} ↗</a>` : ''}
+    ${s.has_file ? `<a class="btn pri" href="#/standard/${s.id}/view">${ic('eye')} ${t('view_file')}</a><a class="btn" href="${fileUrl(s, true)}" ${ST() ? `download="${esc(s.code)}.pdf" data-dl="${s.id}"` : ''}>${ic('download')} ${t('download_pdf')}</a>` : `<span class="msg" style="margin:0">${t('no_file_ref')}</span>`}
     <button class="btn" data-fav="${s.id}" aria-pressed="${d.fav}" id="favbtn">${ic('star')} <span>${d.fav ? t('in_fav') : t('add_fav')}</span></button></div>
    <div style="margin-top:14px"><b>${t('share')}</b><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">${share(s.code + ' ' + stdTitle(s), url)}</div></div></div>
+   ${explainHtml(s)}
    <div class="card" style="margin-top:14px"><h3 style="margin-top:0">${t('rate_importance')}</h3>
     <div class="stars input" id="rate">${[1, 2, 3, 4, 5].map(i => `<button data-r="${i}" aria-label="${i}">${ic('star', i <= d.mine ? 'on' : 'off')}</button>`).join('')}</div>
     <small id="ravg" style="color:var(--tx2)">${ST() ? t('st_rating_note') : s.rating_n ? t('avg_rating', { a: s.rating, n: num(s.rating_n) }) : t('no_ratings')}</small></div>

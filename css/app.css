@@ -211,3 +211,11 @@ label.l{display:block;font-size:.82rem;font-weight:700;color:var(--tx2);margin-b
 .inst-tx{flex:1;display:flex;flex-direction:column;gap:2px}
 .inst-tx small{color:var(--tx2);font-size:.82rem}
 @media(max-width:640px){.inst{flex-wrap:wrap}}
+
+/* standards library explainer */
+.explain .xs{margin:18px 0}.explain h3{margin:0 0 6px;font-size:1.05rem}.explain p{line-height:1.9;margin:6px 0}.explain ul{margin:6px 0;padding-inline-start:22px;line-height:1.9}
+.explain li{margin:4px 0}.xtw{overflow-x:auto;margin:10px 0;border:1px solid var(--line);border-radius:10px}.xt{border-collapse:collapse;width:100%;font-size:.9rem;min-width:360px}
+.xt th,.xt td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}.xt th{background:var(--bg2,rgba(127,127,127,.12));font-weight:700}.xt tr:last-child td{border-bottom:0}
+.xf{background:rgba(127,127,127,.1);border-radius:8px;padding:8px 12px;margin:8px 0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem;overflow-x:auto;text-align:left}
+.xnote{font-size:.85rem;color:var(--tx2);line-height:1.8}
+.detail>*{min-width:0}.xt{min-width:0}.xt td,.xt th{overflow-wrap:anywhere}
