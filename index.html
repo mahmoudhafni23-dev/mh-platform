@@ -36,8 +36,10 @@ navigator.serviceWorker.addEventListener('controllerchange',function(){
 <script type="module" src="js/static-api.js"></script>
 <script type="module" src="js/main.js"></script>
 <script>
+try{if(/[?&]nocount\b/.test(location.search))localStorage.setItem('skipgc','t');if(/[?&]count\b/.test(location.search))localStorage.removeItem('skipgc')}catch(e){}
 window.goatcounter={no_onload:true};
-window.addEventListener('hashchange',function(){if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:location.pathname})});
+// root path = one visit per session (card); each route = its own path, so views per page show in GoatCounter
+window.addEventListener('hashchange',function(){if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:location.pathname+location.hash.split('?')[0]})});
 </script>
 <script data-goatcounter="https://mahmoudhefni.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>(function(){var t=setInterval(function(){if(window.goatcounter&&window.goatcounter.count){clearInterval(t);window.goatcounter.count({path:location.pathname})}},150);setTimeout(function(){clearInterval(t)},10000)})();</script>
