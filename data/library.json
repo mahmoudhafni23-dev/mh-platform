@@ -4840,6 +4840,39 @@
    "file": "pdfs/ctme3-explainer-ar.pdf",
    "pages": 37,
    "file_size": 1545749
+  },
+  {
+   "code": "NRMCA CTME (Part 4)",
+   "org": "NRMCA",
+   "topic": "concrete",
+   "edition": "Oct 2019",
+   "title_ar": "دليل NRMCA CTME - الجزء 4 من 7: تناسب الخلطات والإنتاج والتسليم وASTM C94 والانكماش والتشقق",
+   "title_en": "NRMCA CTME Student Guide - Part 4 of 7: Proportioning Concrete Mixtures, Production/Delivery and ASTM C94, Shrinkage & Cracking",
+   "desc_ar": "شرح تعليمي بالعامية المصرية للجزء الرابع (من 7) من دليل NRMCA CTME (pdf 161-221): الفصل 10 تناسب الخلطات الخرسانية (خطوات ACI 211 B1-B9 وجداول المية والهوا ونسبة w/cm، الناتج yield، العوامل المؤثرة على النسب، تعديلات الدفعة، المواد الأسمنتية التكميلية والإضافات الكيميائية، ملخص تصميم الخلطة)، والفصل 11 الإنتاج والتسليم ومواصفة ASTM C94 (محطات التعبئة، خلاطات الشاحنات، النطاق، الناتج، مية الخلط C1602، الخرسانة المرتجعة C1798، تفاوتات الهبوط والهوا، تفاوتات التعبئة، الموازين، أنظمة التعبئة، الخلط وتجانسه، التسليم، تذكرة التسليم، الفحص، المقاومة، الخلط الحجمي C685)، والفصل 12 الانكماش والتشقق (اللدن، الذاتي، الجفاف، الحراري، الكربنة، التقييد، طرق المنع). مع كل الجداول والأشكال وأسئلة المراجعة.",
+   "desc_en": "Colloquial Egyptian-Arabic explainer of Part 4 (of 7) of the NRMCA CTME Student Guide (pdf 161-221), based on the guide text (original not hosted): Chapter 10 proportioning (ACI 211 steps, water/air/w-cm tables, yield, batch adjustments, SCMs and admixtures), Chapter 11 production, delivery and ASTM C94 (batch plants, truck mixers, yield, mixing water C1602, returned concrete C1798, slump and air tolerances, batching tolerances, scales, batching systems, mixing uniformity, delivery, tickets, testing, strength, volumetric C685), Chapter 12 shrinkage and cracking (plastic, autogenous, drying, thermal, carbonation, restraint, prevention), with all original figures, tables and review questions.",
+   "keywords": "NRMCA CTME proportioning ACI 211 yield w/cm slump water air content ASTM C94 ready mixed concrete C1602 C1798 batching tolerance truck mixer mixing uniformity delivery ticket C685 volumetric shrinkage cracking plastic autogenous drying thermal تناسب خلطات إنتاج تسليم انكماش تشقق",
+   "official_url": "",
+   "source_ar": "شرح مبني على نص دليل NRMCA CTME (الأصل غير مستضاف).",
+   "importance": 4,
+   "explain": [
+    {
+     "h": "محتوى الشرح",
+     "items": [
+      "الناتج Yield = إجمالي وزن الدفعة ÷ كثافة الخرسانة - الفصل 11 (ص 5)",
+      "تفاوت محتوى الهوا في C94 هو ±1.5% - الفصل 11 (ص 12)",
+      "خلاطة الشاحنة للخلط بحد أقصى 63% من حجم الطبل، وكمقلب لحد 80% - الفصل 11 (ص 4 وص 17)",
+      "تفريغ الخرسانة يكتمل خلال 90 دقيقة من التعبئة - الفصل 11 (ص 20)",
+      "الانكماش الذاتي مهمل عند w/cm فوق 0.42 وبيزيد مع النقص تحته - الفصل 12 (ص 3)"
+     ]
+    }
+   ],
+   "id": 95,
+   "published": true,
+   "created": "2026-12-05",
+   "updated": "2026-12-05",
+   "file": "pdfs/ctme4-explainer-ar.pdf",
+   "pages": 41,
+   "file_size": 1565382
   }
  ]
 }
