@@ -61,6 +61,11 @@ export async function home(el) {
     <form class="hsearch" id="hs"><input type="search" placeholder="${t('search_ph')}" aria-label="${t('search')}"><button class="btn pri">${ic('search')}</button></form>
    </div><div class="hero-card"><img class="mark" src="${logoUrl()}" alt="${esc(id.short)}"><h3>${esc(L(id, 'name'))}</h3><p>${esc(L(id, 'official'))}</p></div></div>
   </section>
+  ${(() => { try { if (localStorage.getItem('mh-inst-hide')) return ''; } catch (_) { } return `<section class="sec" style="padding-top:0"><div class="wrap"><div class="card inst">
+   <span class="inst-ico">📱</span>
+   <div class="inst-tx"><b>${t('inst_h')}</b><small>${t('inst_ios')}</small><small>${t('inst_and')}</small></div>
+   <button class="btn pri sm" id="instgo" style="display:none">${t('inst_btn')}</button>
+   <button class="btn sm" id="instx">${t('inst_no')}</button></div></div></section>`; })()}
   <section class="sec"><div class="wrap"><div class="sgrid">
    <div class="scard s-visits" style="--sc:#3b82f6"><div class="slbl">${t('stat_visits')}<span class="sico">👥</span></div><div class="sval">${wnum(vstats.visits)}</div><div class="ssub">${t('stat_visits_d')}</div></div>
    <div class="scard s-dls" style="--sc:#22c55e"><div class="slbl">${t('stat_downloads')}<span class="sico">⬇️</span></div><div class="sval">${wnum(vstats.downloads)}</div><div class="ssub">${t('stat_downloads_d')}</div></div>
@@ -91,6 +96,8 @@ export async function home(el) {
    <div style="flex:1;min-width:240px"><h2 style="margin:0 0 6px">${t('about_h')}</h2><p style="margin:0 0 12px;color:var(--tx2)">${esc(L(id, 'bio') || L(id, 'official'))}</p><a class="btn" href="#/about">${t('read_more')}</a></div></div></div></section>`;
   if (latest.length) $('#latestGrid', el).innerHTML = latest.map(s => stdCard(s, S.favs || [])).join('');
   $('#hs', el).addEventListener('submit', e => { e.preventDefault(); location.hash = '#/library?q=' + encodeURIComponent($('input', e.target).value); });
+  const ix = $('#instx', el); if (ix) ix.onclick = () => { try { localStorage.setItem('mh-inst-hide', '1'); } catch (_) { } ix.closest('.inst').parentElement.parentElement.remove(); };
+  const ig = $('#instgo', el); if (ig) { if (window.__bip) ig.style.display = ''; ig.onclick = async () => { if (window.__bip) { window.__bip.prompt(); try { await window.__bip.userChoice; } catch (_) { } window.__bip = null; ig.style.display = 'none'; } } };
 }
 export const toolCard = tl => {
   const badge = `<div class="badge ${tl.status === 'ready' ? 'gold' : tl.status === 'preview' ? 'prev' : ''}">${t('tool_' + tl.status)}</div>`;

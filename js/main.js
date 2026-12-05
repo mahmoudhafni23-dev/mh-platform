@@ -2,6 +2,7 @@ import { S, t, esc, L, $, $$, ic, api, applyIdentity, logoUrl, setLang, setTheme
 import * as P from './public.js';
 import { admin } from './admin.js';
 
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); window.__bip = e; const b = document.getElementById('instgo'); if (b) b.style.display = ''; });
 async function boot() {
   setLang(S.lang); setTheme(S.theme);
   const [cfg, me, st] = await Promise.all([api('/api/config'), api('/api/me'), api('/api/setup/status')]);
