@@ -18,7 +18,28 @@ F4=('<svg viewBox="0 0 520 260" xmlns="http://www.w3.org/2000/svg" dir="ltr">'+S
  '<line x1="340" y1="118" x2="410" y2="158" stroke="#06c" stroke-width="1.5"/><text x="395" y="130" fill="#06c">W = width</text>'
  '<line x1="415" y1="162" x2="415" y2="192" stroke="#06c" stroke-width="1.5"/><text x="425" y="182" fill="#06c">T = thickness</text>'
  '<text x="30" y="20">Flat: W/T &gt; 3</text><text x="30" y="38">Elongated: L/W &gt; 3</text><text x="30" y="56">Flat and elongated: meets both criteria</text></svg>')
-HD=['الرمز','مسار الشرط','اسم المجموعة']
+
+import re as _re
+_ST='<style>table.cl{direction:ltr;font-size:8.5pt;border-collapse:collapse;width:100%;page-break-inside:auto}table.cl tr{page-break-inside:avoid}table.cl tr:first-child{page-break-after:avoid}table.cl th,table.cl td{text-align:center;padding:3px 3px;border:1px solid #bbb;vertical-align:middle}table.cl th{background:#2b2b2e;color:#fff}</style>'
+def _ar(t):
+    return _re.sub(r'[A-Za-z0-9<>\u2264\u2265][^\u0600-\u06FF\u060C]*?(?=\s*(?:[\u0600-\u06FF\u060C]|$))',lambda m:'<span class="ltr">'+m.group(0)+'</span>',t)
+def ltbl(head,rows):
+    o=_ST+'<table class="cl"><tr>'+''.join(f'<th>{x}</th>' for x in head)+'</tr>'
+    i=0
+    while i<len(rows):
+        j=i+1
+        while j<len(rows) and rows[j][0]=='': j+=1
+        n=j-i
+        first=rows[i]
+        mid=first[1]; sym=first[0]
+        if ' \u2014 ' in mid:
+            cond,mid=mid.split(' \u2014 ',1)
+            sym=sym+'<br><span dir="rtl" style="font-size:8pt">'+_ar(cond)+'</span>'
+        o+=f'<tr><td rowspan="{n}"><b>{sym}</b></td><td>{mid}</td><td>{first[2]}</td></tr>'
+        for r in rows[i+1:j]: o+=f'<tr><td>{r[1]}</td><td>{r[2]}</td></tr>'
+        i=j
+    return o+'</table>'
+HD=['Group symbol','Criteria path','Group name']
 def fine(sym,base,orga=False):
     b=base[0].lower()+base[1:]
     if orga:
@@ -28,8 +49,8 @@ def fine(sym,base,orga=False):
     return [[L(sym) if i==0 else '',a,L(n)] for i,(a,n) in enumerate(rows)]
 R=[]
 for s,b in (('CL','Lean clay'),('ML','Silt'),('CH','Fat clay'),('MH','Elastic silt')): R+=fine(s,b)
-T1A=tbl(HD,R)
-T1B=tbl(HD,fine('OL/OH','Organic soil',True))
+T1A=ltbl(HD,R)
+T1B=ltbl(HD,fine('OL/OH','Organic soil',True))
 def coarse(t,o,pre):
     r=[]
     def add(sym,cond,names):
@@ -43,7 +64,7 @@ def coarse(t,o,pre):
     add(pre+'P-'+pre+'C','10 % ناعم، ضعيف التدرج، الناعم CL أو CH',[('< 15 % '+s,'Poorly graded %s with clay'%g),('≥ 15 % '+s,'Poorly graded %s with clay and %s'%(g,s))])
     add(pre+'M','≥ 15 % ناعم، الناعم ML أو MH',[('< 15 % '+s,'Silty '+g),('≥ 15 % '+s,'Silty %s with %s'%(g,s))])
     add(pre+'C','≥ 15 % ناعم، الناعم CL أو CH',[('< 15 % '+s,'Clayey '+g),('≥ 15 % '+s,'Clayey %s with %s'%(g,s))])
-    return tbl(['الرمز','الشرط','اسم المجموعة'],r)
+    return ltbl(['Group symbol','Criteria','Group name'],r)
 T2G=coarse('gravel','sand','G')
 T2S=coarse('sand','gravel','S')
 body=f'''
@@ -144,9 +165,9 @@ L('15.4')+' زلط أو رمل فيه ناعم لو الناعم المقدر '+
 L('15.5')+' لو الناعم المقدر '+L('10 %')+' يتدّي تعريف مزدوج برمزين. '+L('15.5.1')+' الأول يطابق زلط أو رمل نظيف (GW أو GP أو SW أو SP) والتاني يطابق زلط أو رمل فيه ناعم (GC أو GM أو SC أو SM). '+L('15.5.2')+' الاسم = الرمز الأول + «with clay» أو «with silt»، مثلاً well-graded gravel with clay GW-GC وpoorly graded sand with silt SP-SM (شكل 2).',
 L('15.6')+' لو العينة غالبها رمل أو زلط وفيها '+L('15 %')+' أو أكتر من المكون الخشن التاني، ضيف «with gravel» أو «with sand»، مثلاً poorly graded gravel with sand GP وclayey sand with gravel SC. '+L('15.7')+' لو العينة الحقلية فيها cobbles أو boulders ضيف «with cobbles» أو «with cobbles and boulders»، مثلاً silty gravel with cobbles GM.'])}
 <h2>الشكل 2 — مخطط التدفق للتربة الخشنة (أقل من 50 % ناعم)</h2>
-<p><b>الزلط</b> (% gravel > % sand، من الأصل):</p>
+<p><b>الزلط</b> ({L('% gravel > % sand')}، من الأصل):</p>
 {T2G}
-<p><b>الرمل</b> (% sand ≥ % gravel):</p>
+<p><b>الرمل</b> ({L('% sand ≥ % gravel')}):</p>
 {T2S}
 <h1>١١. التقرير والدقة والكلمات المفتاحية (البنود {L('16')} إلى {L('18')})</h1>
 {ul([L('16.1')+' التقرير يشمل المصدر وبنود الجدول 13. '+L('16.2')+' لو التربة اتعرّفت برمز واسم من D2487 لازم يتقال بوضوح في سجلات الحفر والجداول والتقارير إن الرمز والاسم مبنيين على إجراءات بصرية يدوية. NOTE 15: أمثلة تانية في الملحقين X1 وX2.',
