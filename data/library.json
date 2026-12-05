@@ -3942,6 +3942,39 @@
    "file": "pdfs/d421-explainer-ar.pdf",
    "pages": 4,
    "file_size": 276807
+  },
+  {
+   "code": "ASTM D5550-14",
+   "org": "ASTM",
+   "topic": "soil",
+   "edition": "D5550-14",
+   "title_ar": "الوزن النوعي لحبيبات التربة بالبيكنوميتر الغازي (ASTM D5550)",
+   "title_en": "Specific Gravity of Soil Solids by Gas Pycnometer (ASTM D5550-14)",
+   "desc_ar": "شرح تعليمي بالعامية المصرية لطريقة D5550 بند بند: النطاق، الأجهزة (بيكنوميتر غازي بهيليوم، ميزان 0.1%)، المعايرة، التجفيف على 110 درجة، قياس الكتلة والحجم، معادلة Gs ومعادلات التصحيح للملوحة (1 إلى 4)، التقرير، الدقة وملخص التغييرات (22 بنداً). مبني على نص المواصفة ASTM D5550-14 (المصدر: تجميعة معمل جامعية، الأصل غير مستضاف). شرح من إعداد محمود حفني وليس بديلاً عن النص الرسمي.",
+   "desc_en": "Colloquial Egyptian-Arabic explainer of ASTM D5550-14, based on the ASTM standard text (source: a university lab compilation, original not hosted): gas pycnometer (helium), calibration, oven drying at 110 C, mass and volume measurement, Gs equation and salinity corrections (Eq 1-4), report, precision and the full 22-item summary of changes.",
+   "keywords": "ASTM D5550 specific gravity soil solids gas pycnometer helium salinity correction الوزن النوعي بيكنوميتر غازي",
+   "official_url": "https://www.astm.org/d5550-14.html",
+   "source_ar": "الشرح مبني على نص المواصفة ASTM D5550-14 (المصدر: تجميعة معمل جامعية، صفحات 132 إلى 137). الأصل غير مستضاف.",
+   "importance": 4,
+   "explain": [
+    {
+     "h": "محتوى الشرح",
+     "items": [
+      "الوزن النوعي من الكتلة ÷ الحجم المقاس بغاز هيليوم (1.1، 11.1)",
+      "التجفيف على 110±5 م لثبات الكتلة ثم التبريد في المجفف (10.1 إلى 10.4)",
+      "معايرة: فحص الصفر يومياً وفحص الحجم بعد كل 25 عينة (9.2)",
+      "تصحيح الملوحة بالمعادلات 2 و3 وكثافة ملح البحر 2.18 (11.2، 11.3)",
+      "التكرارية ±0.001 جم/سم3 ولا يوجد انحياز مرجعي (13.1، 13.2)"
+     ]
+    }
+   ],
+   "id": 68,
+   "published": true,
+   "created": "2026-12-05",
+   "updated": "2026-12-05",
+   "file": "pdfs/d5550-explainer-ar.pdf",
+   "pages": 8,
+   "file_size": 362993
   }
  ]
 }
