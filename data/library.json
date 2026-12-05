@@ -4471,6 +4471,39 @@
    "file": "pdfs/aci301-explainer-ar.pdf",
    "pages": 115,
    "file_size": 1765187
+  },
+  {
+   "code": "CPG Risk Management",
+   "org": "CPG",
+   "topic": "quality",
+   "edition": "January 2023",
+   "title_ar": "إدارة المخاطر - مبني على ISO 31000 وISO 31004 وISO 31010 (د. محمد لاشين)",
+   "title_en": "Risk Management - Based on ISO 31000, ISO 31004 & ISO 31010 (Dr. Mohamed Lashin, CPG Egypt)",
+   "desc_ar": "شرح تعليمي بالعامية المصرية لعرض تدريبي كامل (61 شريحة) في إدارة المخاطر من إعداد د. محمد لاشين (CPG Egypt)، مبني على ISO 31000 وISO 31004 وISO 31010: نبذة عن المحاضر، تاريخ إدارة المخاطر، تعريف المخاطرة (تأثير عدم التأكد على الأهداف) وتحليله، إدارة المخاطر المؤسسية ERM ومواصفاتها، نبذة عن ISO وعائلة ISO 31000، الملخص التنفيذي ونطاق المواصفة، استخدامات إدارة المخاطر على المدى الطويل والمتوسط والقصير، مبادئ إدارة المخاطر الـ 11، إطار إدارة المخاطر (القيادة والالتزام والتصميم والتطبيق والتقييم والتحسين) بكل خطواته، عملية إدارة المخاطر (التخطيط والتنفيذ والتحقق والتصرف وإعداد التقارير) بكل بنودها، تقنيات تقييم المخاطر (التحديد والتحليل النوعي والكمي والتقييم والنطاقات الثلاثة) وعوامل اختيار التقنية وقائمة الـ 31 تقنية وجدول ملاءمة التقنيات SA/A/NA، ودمج إدارة المخاطر في نظام الإدارة. مبني على نص العرض (الأصل غير مستضاف). شرح من إعداد محمود حفني وليس بديلاً عن النص الرسمي.",
+   "desc_en": "Colloquial Egyptian-Arabic explainer of a full 61-slide training deck on risk management by Dr. Mohamed Lashin (CPG Egypt), based on the deck text (original not hosted): presenter bio, history of risk management, the ISO definition of risk (effect of uncertainty on objectives) unpacked, ERM and risk standards, about ISO and the ISO 31000 family, executive summary and scope, long/medium/short-term uses, the 11 risk management principles, the risk management framework (leadership and commitment, design, implementation, evaluation, improvement) step by step, the risk management process (planning, doing, checking and acting, reporting) with every item, risk assessment techniques (identification, qualitative and quantitative analysis, evaluation, the three bands), technique selection factors, the list of 31 techniques and the SA/A/NA applicability table, and integrating risk management into a management system.",
+   "keywords": "إدارة المخاطر risk management ISO 31000 ISO 31004 ISO 31010 تقييم المخاطر HAZOP FMEA SWIFT إطار إدارة المخاطر مبادئ المخاطر محمد لاشين CPG",
+   "official_url": "",
+   "source_ar": "شرح لعرض تدريبي من إعداد د. محمد لاشين (CPG Egypt)، مبني على ISO 31000 وISO 31004 وISO 31010 (الأصل غير مستضاف).",
+   "importance": 4,
+   "explain": [
+    {
+     "h": "محتوى الشرح",
+     "items": [
+      "تعريف المخاطرة في ISO 31000 محلل كلمة كلمة حتى صيغة: الانحراف عن المتوقع بسبب الجهل على الأهداف (شرائح 8-10)",
+      "مبادئ إدارة المخاطر الـ 11 وإطارها بعجلة القيادة والالتزام وكل خطوات التأسيس والتصميم والتطبيق والتقييم والتحسين (شرائح 21-27)",
+      "عملية إدارة المخاطر كاملة: التخطيط والسياق والمعايير ثم التنفيذ (تحديد وتحليل وتقييم ومعالجة) ثم التحقق والتصرف وإعداد التقارير (شرائح 28-43)",
+      "تقنيات تقييم المخاطر: الغرض والعملية والتحليل النوعي والكمي والنطاقات الثلاثة وعوامل الاختيار وقائمة الـ 31 تقنية وجدول SA/A/NA (شرائح 44-56)",
+      "دمج إدارة المخاطر في نظام الإدارة المتكامل وأثره على تركيز الإدارة العليا (شرائح 57-60)"
+     ]
+    }
+   ],
+   "id": 84,
+   "published": true,
+   "created": "2026-12-05",
+   "updated": "2026-12-05",
+   "file": "pdfs/cpg-risk-explainer-ar.pdf",
+   "pages": 20,
+   "file_size": 4165738
   }
  ]
 }
