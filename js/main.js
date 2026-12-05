@@ -23,7 +23,7 @@ function greeting() {
     <hr class="greet-hr">
     <p class="greet-dua">اللَّهُمَّ انْفَعْنَا بِمَا عَلَّمْتَنَا<br>وَعَلِّمْنَا مَا يَنْفَعُنَا<br>وَزِدْنَا عِلْمًا وَعَمَلًا وَتَوْفِيقًا</p>
     <p class="greet-had">« مَن سلَك طريقًا يلتمِس فيه علمًا، سهَّل اللهُ له طريقًا إلى الجنّة »</p>
-    <button class="greet-go" type="button">ابدأ الاستفادة — حفظكم الله <svg class="greet-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5c0 5.6 4 9.5 9.5 9.5s9.500-3.900 9.500-9.500"/><path d="M2.5 9.5l3-3.500M5.500 11l3-4M8.500 12.500l3-4.500M21.500 9.500l-3-3.500M18.500 11l-3-4M15.500 12.500l-3-4.500"/><path d="M12 2.200l.7 1.600 1.600.7-1.600.7-.7 1.600-.7-1.600-1.600-.7 1.600-.7z" fill="currentColor" stroke="none"/></svg></button>
+    <button class="greet-go" type="button">ابدأ الاستفادة — حفظكم الله <img class="greet-ic" src="media/emoji-1f932.svg" alt="" width="28" height="28" decoding="async"></button>
   </div>`;
   let done = false;
   try { sessionStorage.setItem('mh-greet-v2', '1'); } catch (_) { }
