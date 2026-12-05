@@ -50,8 +50,15 @@ async function gen(){
  busy=false;msg.textContent=bad?t('fail'):t('done');$('#bGen').disabled=!sel.length;
 }
 function xls(){
- if(!last)return;const {sections,o}=last;const tabs=[C.coverTable(sections,o)];
- document.querySelectorAll('#reportOut section.csec').forEach((s,i)=>{s.querySelectorAll('table').forEach((tb,j)=>{const rows=[...tb.rows].map(r=>[...r.cells].map(c=>c.textContent.trim()));if(!rows.length)return;tabs.push({title:(i+1)+'.'+(j+1)+' '+sections[i].name[lang==='en'?1:0],head:rows[0],rows:rows.slice(1)})})});
+ if(!last)return;const {sections,o}=last;const tabs=[C.coverTable(sections,o)];const en=lang==='en';
+ const txt=c=>c.textContent.replace(/\s+/g,' ').trim();
+ const headingOf=tb=>{let n=tb.closest('.tw')||tb;while(n&&n.previousElementSibling){n=n.previousElementSibling;if(/^H[2-4]$/.test(n.tagName))return txt(n)}return ''};
+ document.querySelectorAll('#reportOut section.csec').forEach((s,i)=>{const nm=sections[i].name[en?1:0];s.querySelectorAll('table').forEach(tb=>{
+  if(tb.closest('.rhead'))return;const trs=[...tb.rows];if(!trs.length)return;
+  const rows=trs.map(r=>[...r.cells].map(txt));const sig=tb.classList.contains('sig');const hd=sig?(en?'Names and signatures':'\u0627\u0644\u0623\u0633\u0645\u0627\u0621 \u0648\u0627\u0644\u062a\u0648\u0642\u064a\u0639\u0627\u062a'):headingOf(tb);const allTh=[...trs[0].cells].every(c=>c.tagName==='TH');
+  const kv=trs.every(r=>r.cells.length>=2&&r.cells[0].tagName==='TH'&&r.cells[1].tagName==='TD');
+  let head,body;if(allTh){head=rows[0];body=rows.slice(1)}else if(kv){head=[en?'Item':'\u0627\u0644\u0628\u0646\u062f',en?'Value':'\u0627\u0644\u0642\u064a\u0645\u0629'];body=rows}else{head=rows[0].map((_,k)=>(en?'Column ':'\u0639\u0645\u0648\u062f ')+(k+1));body=rows}
+  tabs.push({title:(i+1)+'. '+nm+(hd?' - '+hd:(kv?' - '+(en?'Report information':'\u0645\u0639\u0644\u0648\u0645\u0627\u062a \u0627\u0644\u062a\u0642\u0631\u064a\u0631'):'')),head,rows:body})})});
  const blob=new Blob(['\ufeff'+C.xlsDoc(tabs)],{type:'application/vnd.ms-excel'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=o.ref+'.xls';document.body.appendChild(a);a.click();a.remove();
 }
 document.addEventListener('click',e=>{
