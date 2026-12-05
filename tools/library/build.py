@@ -7,6 +7,7 @@ from entries3 import ENTRIES as E3
 from entries4 import EXTRA_301
 from entries5 import ENTRIES as E5
 from entries6 import ENTRIES as E6
+from entries7 import ENTRIES as E7
 P = os.path.join(os.path.dirname(__file__), '..', '..', 'data', 'library.json')
 d = json.load(open(P, encoding='utf-8'))
 std = [s for s in d['standards'] if s.get('id') == 1]   # keep ACI 301M entry, regenerate the rest
@@ -15,12 +16,12 @@ std[0].update(EXTRA_301); std[0]['importance'] = 5
 std[0]['title_ar'] = std[0]['title_ar']
 today = '2026-12-05'
 nid = 2
-for e in E1 + E2 + E3 + E5 + E6:
+for e in E1 + E2 + E3 + E5 + E6 + E7:
     s = dict(e); s['id'] = nid; nid += 1
     s.update(published=True, created=today, updated=today)
     s.setdefault('official_url', '')
     std.append(s)
-FILES = {'ASTM C31/C31M-23': ('pdfs/c31-explainer-ar.pdf', 8), 'ASTM C39/C39M-01': ('pdfs/c39-explainer-ar.pdf', 8), 'ASTM C109/C109M-01': ('pdfs/c109-explainer-ar.pdf', 9), 'ASTM C127-01': ('pdfs/c127-explainer-ar.pdf', 9), 'ASTM C128-01': ('pdfs/c128-explainer-ar.pdf', 8), 'ASTM C131-01': ('pdfs/c131-explainer-ar.pdf', 6), 'ASTM C136-01': ('pdfs/c136-explainer-ar.pdf', 9), 'ASTM C138/C138M-17a': ('pdfs/c138-explainer-ar.pdf', 9), 'ASTM C142/C142M-17': ('pdfs/c142-explainer-ar.pdf', 4), 'ASTM C143/C143M-15a': ('pdfs/c143-explainer-ar.pdf', 5), 'ASTM C172/C172M-14a': ('pdfs/c172-explainer-ar.pdf', 5), 'ASTM C117-17': ('pdfs/c117-explainer-ar.pdf', 5)}
+FILES = {'ASTM C31/C31M-23': ('pdfs/c31-explainer-ar.pdf', 8), 'ASTM C39/C39M-01': ('pdfs/c39-explainer-ar.pdf', 8), 'ASTM C109/C109M-01': ('pdfs/c109-explainer-ar.pdf', 9), 'ASTM C127-01': ('pdfs/c127-explainer-ar.pdf', 9), 'ASTM C128-01': ('pdfs/c128-explainer-ar.pdf', 8), 'ASTM C131-01': ('pdfs/c131-explainer-ar.pdf', 6), 'ASTM C136-01': ('pdfs/c136-explainer-ar.pdf', 9), 'ASTM C138/C138M-17a': ('pdfs/c138-explainer-ar.pdf', 9), 'ASTM C142/C142M-17': ('pdfs/c142-explainer-ar.pdf', 4), 'ASTM C143/C143M-15a': ('pdfs/c143-explainer-ar.pdf', 5), 'ASTM C172/C172M-14a': ('pdfs/c172-explainer-ar.pdf', 5), 'ASTM C117-17': ('pdfs/c117-explainer-ar.pdf', 5), 'ASTM C231/C231M-97e1': ('pdfs/c231-explainer-ar.pdf', 8), 'ASTM C511-98': ('pdfs/c511-explainer-ar.pdf', 5), 'ASTM C1064/C1064M-01': ('pdfs/c1064-explainer-ar.pdf', 4), 'ASTM D2419-02': ('pdfs/d2419-explainer-ar.pdf', 12)}
 for s in std:
     if s['code'] in FILES:
         s['file'], s['pages'] = FILES[s['code']]
