@@ -1090,8 +1090,8 @@
    "created": "2026-12-05",
    "updated": "2026-12-05",
    "file": "pdfs/c33-explainer-ar.pdf",
-   "pages": 8,
-   "file_size": 324213
+   "pages": 16,
+   "file_size": 526691
   },
   {
    "code": "ASTM C150-07",
@@ -2726,8 +2726,8 @@
    "edition": "C33/C33M-24a",
    "title_ar": "مواصفة الركام للخرسانة (ASTM C33)",
    "title_en": "Standard Specification for Concrete Aggregates (ASTM C33)",
-   "desc_ar": "شرح تعليمي بالعامية المصرية لمواصفة ركام الخرسانة: بيانات الطلب وحدودها الافتراضية، تدرج الرمل بجدول 1 ومعامل النعومة وتغيره، المواد الضارة في الرمل والشوائب العضوية باستثناءاتها، المتانة للرمل والركام الكبير، جدول تدرج الركام الكبير كاملاً لكل أرقام المقاسات الخمسة عشر معاد بناؤه، وفئات المواد الضارة للركام الكبير A إلى E. شرح من إعداد محمود حفني وليس ترجمة حرفية ولا بديلاً عن النص الرسمي.",
-   "desc_en": "Colloquial Egyptian-Arabic explainer of the concrete aggregates specification: ordering defaults, fine aggregate grading Table 1 with fineness modulus rules, deleterious substances and organic impurities with exceptions, soundness limits, the full fifteen-size coarse aggregate grading table rebuilt, coarse deleterious classes A to E.",
+   "desc_ar": "شرح تعليمي بالعامية المصرية لمواصفة ركام الخرسانة ASTM C33/C33M-24a بالكامل بند ببند: النطاق والمستندات المرجعية كلها (ASTM وAASHTO T 330 وACI 318 وACI 332)، المصطلحات وتعريف الركام المعاد تدويره، بيانات الطلب والتحديد كاملة (4.1 لـ 4.3.5)، الركام الصغير: الخواص العامة والتدرج بجدول 1 كامل ومعامل النعومة وقاعدة الـ45% والمواد الضارة بجدول 2 والشوائب العضوية باستثناءاتها والمتانة، والركام الكبير: الخواص وجدول التدرج 3 كاملاً لكل أرقام المقاسات الخمسة عشر والاحتكاك 50% وكثافة الخبث 1120 كجم/م³ والمتانة 12/18% وسجل الخدمة، وفئات المواد الضارة A إلى E بجدول 4، وطرق أخذ العينات والاختبار 13.1.1 لـ 13.1.13، والكلمات الدالة، وكل الملاحظات 1 لـ 13، وملخص التغييرات كاملاً (إصدارا 2024 و2023)، مع رسم بياني لنطاق تدرج الرمل من إعدادنا لأن الأصل بلا أشكال. شرح من إعداد محمود حفني وليس ترجمة حرفية ولا بديلاً عن النص الرسمي.",
+   "desc_en": "Colloquial Egyptian-Arabic explainer of ASTM C33/C33M-24a concrete aggregates, clause by clause: scope, all referenced documents, terminology with the recycled aggregate definition, full ordering/specifying information (4.1-4.3.5), fine aggregate (general characteristics, Table 1 grading, the 45% rule, fineness modulus 2.3-3.1 and 0.20 drift, Table 2 deleterious limits, organic impurities exceptions, soundness 10/15%), coarse aggregate (general characteristics, the full fifteen-size grading Table 3, abrasion 50%, slag bulk density 1120 kg/m³, soundness 12/18%, service record), deleterious classes A-E with Table 4, sampling and testing methods 13.1.1-13.1.13, keywords, all Notes 1-13, and the complete Summary of Changes (2024 and 2023 sets), plus an authored fine-grading band chart since the source has no figures.",
    "keywords": "ASTM C33 ركام خرسانة رمل زلط تدرج معامل نعومة متانة concrete aggregates grading fineness modulus soundness",
    "official_url": "https://www.astm.org/c0033_c0033m-24a.html",
    "source_ar": "الشرح مبني على نسخة المستخدم من C33/C33M-24a وكل رقم فيه منسوب لبند المواصفة. ملف PDF يتضمن الجداول (معاد بناؤها).",
@@ -2749,8 +2749,8 @@
    "created": "2026-12-05",
    "updated": "2026-12-05",
    "file": "pdfs/c33-explainer-ar.pdf",
-   "pages": 8,
-   "file_size": 324213
+   "pages": 16,
+   "file_size": 526691
   },
   {
    "code": "ASTM C1758 (Checklist)",
