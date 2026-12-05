@@ -2779,6 +2779,102 @@
    "file": "pdfs/c1758-explainer-ar.pdf",
    "pages": 3,
    "file_size": 270138
+  },
+  {
+   "code": "WSDOT FOP ASTM C1611",
+   "org": "WSDOT",
+   "topic": "concrete",
+   "edition": "WSDOT FOP C1611 (2017)",
+   "title_ar": "اختبار انتشار الرزغة للخرسانة ذاتية الدمك SCC (WSDOT C1611)",
+   "title_en": "Slump Flow of Self-Consolidating Concrete (WSDOT FOP for ASTM C1611)",
+   "desc_ar": "شرح تعليمي بالعامية المصرية لإجراء WSDOT الميداني لاختبار انتشار الرزغة للخرسانة ذاتية الدمك: التعريفات الأربعة، القاعدة 36 in.، إجراء B بالقالب المقلوب الإجباري، الرفع 9±3 in. في 3±1 s خلال 2.5 دقيقة، قياس القطرين شاملاً الهالة وقاعدة الإلغاء، وكشف تقييم الأداء. شرح من إعداد محمود حفني وليس ترجمة حرفية ولا بديلاً عن النص الرسمي.",
+   "desc_en": "Colloquial Egyptian-Arabic explainer of the WSDOT field procedure for the SCC slump-flow test: the four definitions, 36 in. base plate, mandatory inverted-mold Procedure B, the 9±3 in. lift in 3±1 s within 2.5 minutes, two-diameter measurement including halo and the invalidity rule, performance exam checklist.",
+   "keywords": "WSDOT ASTM C1611 انتشار رزغة خرسانة ذاتية الدمك slump flow SCC",
+   "official_url": "https://wsdot.wa.gov/engineering-standards/all-manuals-and-standards/manuals/materials-manual",
+   "source_ar": "الشرح مبني على نسخة المستخدم من WSDOT FOP for ASTM C1611 (M 46-01.27، إبريل 2017) — وثيقة حكومية عامة — وكل رقم فيه منسوب لبند المواصفة.",
+   "importance": 4,
+   "explain": [
+    {
+     "h": "محتوى الشرح",
+     "items": [
+      "إجراء B بالقالب المقلوب إجباري عند WSDOT. (8.2)",
+      "الرفع 9±3 in. في 3±1 s والاختبار كله خلال 2.5 دقيقة. (8.3)",
+      "الهالة تدخل في قطر الانتشار وفرق القطرين أكتر من 2 in. يلغي الاختبار. (8.4، 8.5)",
+      "الإبلاغ بالمتوسط لأقرب 1/4 in. على تذكرة التسليم مع اسم المختبِر. (9.2، 10)"
+     ]
+    }
+   ],
+   "id": 33,
+   "published": true,
+   "created": "2026-12-05",
+   "updated": "2026-12-05",
+   "file": "pdfs/c1611-explainer-ar.pdf",
+   "pages": 4,
+   "file_size": 291117
+  },
+  {
+   "code": "WSDOT FOP ASTM C1621",
+   "org": "WSDOT",
+   "topic": "concrete",
+   "edition": "WSDOT FOP C1621 (2017)",
+   "title_ar": "اختبار قابلية مرور الخرسانة ذاتية الدمك بحلقة J-Ring (WSDOT C1621)",
+   "title_en": "Passing Ability of Self-Consolidating Concrete by J-Ring (WSDOT FOP for ASTM C1621)",
+   "desc_ar": "شرح تعليمي بالعامية المصرية لإجراء WSDOT الميداني لاختبار قابلية المرور بحلقة J-Ring: أبعاد الحلقة و16 سيخاً بشكل مرسوم من جديد مع جدول الأبعاد وملحوظة عن أخطاء التحويل المطبوعة في الأصل، إجراء B المقلوب، الاختباران خلال 6 دقائق، فرق الانتشارين وجدول تقييم الانسداد، وكشف تقييم الأداء. شرح من إعداد محمود حفني وليس ترجمة حرفية ولا بديلاً عن النص الرسمي.",
+   "desc_en": "Colloquial Egyptian-Arabic explainer of the WSDOT field procedure for the J-Ring passing-ability test: ring dimensions and 16 rods with a redrawn figure and dimension table including a note on the printed conversion errors in the source, inverted Procedure B, both tests within 6 minutes, flow difference and the blocking assessment table, performance exam checklist.",
+   "keywords": "WSDOT ASTM C1621 حلقة J-Ring قابلية مرور خرسانة ذاتية الدمك passing ability SCC",
+   "official_url": "https://wsdot.wa.gov/engineering-standards/all-manuals-and-standards/manuals/materials-manual",
+   "source_ar": "الشرح مبني على نسخة المستخدم من WSDOT FOP for ASTM C1621/C1621M (M 46-01.27، إبريل 2017) — وثيقة حكومية عامة — وكل رقم فيه منسوب لبند المواصفة. ملف PDF يتضمن الأشكال الثلاثة معاد رسمها.",
+   "importance": 4,
+   "explain": [
+    {
+     "h": "محتوى الشرح",
+     "items": [
+      "الحلقة قطر 12 in. و16 سيخاً قطر 5/8 in. طول 4 in. بشكل مرسوم من جديد. (3.2.2، 6.1، شكل 1)",
+      "فرق أقل من 1 in. مرور كويس وأكتر من 2 in. ضعيف مع نفس وضع القالب. (5.1)",
+      "الاختباران مع الحلقة ومن غيرها خلال 6 دقائق بنفس إجراء الملء. (8.5)",
+      "جدول تقييم الانسداد الثلاثي والإبلاغ لأقرب 1/2 in. (10، 11)"
+     ]
+    }
+   ],
+   "id": 34,
+   "published": true,
+   "created": "2026-12-05",
+   "updated": "2026-12-05",
+   "file": "pdfs/c1621-explainer-ar.pdf",
+   "pages": 6,
+   "file_size": 333284
+  },
+  {
+   "code": "BS EN 12350-9:2010",
+   "org": "BS",
+   "topic": "concrete",
+   "edition": "BS EN 12350-9:2010",
+   "title_ar": "اختبار قمع V للخرسانة ذاتية الدمك SCC (BS EN 12350-9)",
+   "title_en": "Testing fresh concrete - Part 9: Self-compacting concrete - V-funnel test (BS EN 12350-9)",
+   "desc_ar": "شرح تعليمي بالعامية المصرية لاختبار قمع V الأوروبي للخرسانة ذاتية الدمك: اللزوجة وقابلية الملء، أبعاد القمع بشكل مرسوم من جديد، عينة 12 L، انتظار 10±2 s والقياس لـ 0.1 s حتى أول رؤية رأسية، قاعدة الانسدادين، بنود التقرير، وجدول التكرارية وإعادة الإنتاج. شرح من إعداد محمود حفني وليس ترجمة حرفية ولا بديلاً عن النص الرسمي.",
+   "desc_en": "Colloquial Egyptian-Arabic explainer of the European V-funnel test for SCC: viscosity and filling ability, funnel dimensions with a redrawn figure, 12 L sample, the 10±2 s wait and 0.1 s timing to first vertical see-through, the two-blockage rule, report items, repeatability and reproducibility table.",
+   "keywords": "BS EN 12350-9 قمع V خرسانة ذاتية الدمك V-funnel SCC لزوجة",
+   "official_url": "https://standards.iteh.ai/catalog/standards/cen/9b2251a3-93f7-4b36-9ff0-b072dc1/en-12350-9-2010",
+   "source_ar": "الشرح مبني على نسخة المستخدم المرخصة من BS EN 12350-9:2010 وكل رقم فيه منسوب لبند المواصفة. ملف PDF يتضمن شكل القمع معاد رسمه وجدول الدقة معاد بناؤه. (المصدر مرخص — لا يستضاف.)",
+   "importance": 4,
+   "explain": [
+    {
+     "h": "محتوى الشرح",
+     "items": [
+      "الاختبار غير مناسب لركام أكبر من 22.4 mm. (1)",
+      "انتظار 10±2 s بعد الملء ثم فتح البوابة والقياس لـ 0.1 s حتى أول رؤية رأسية خلال القمع. (6)",
+      "انسداد أول يعاد الاختبار وانسداد ثانٍ يعني خرسانة غير مؤهلة. (6)",
+      "جدول r وR: من 0.4/0.6 s عند 3.0 s لحد 4.4/6.6 s فوق 15 s. (جدول 1)"
+     ]
+    }
+   ],
+   "id": 35,
+   "published": true,
+   "created": "2026-12-05",
+   "updated": "2026-12-05",
+   "file": "pdfs/en12350-9-explainer-ar.pdf",
+   "pages": 4,
+   "file_size": 284209
   }
  ]
 }
