@@ -19,7 +19,7 @@ for e in E1 + E2 + E3 + E5:
     s.update(published=True, created=today, updated=today)
     s.setdefault('official_url', '')
     std.append(s)
-FILES = {'ASTM C31/C31M-23': ('pdfs/c31-explainer-ar.pdf', 8), 'ASTM C39/C39M-01': ('pdfs/c39-explainer-ar.pdf', 8)}
+FILES = {'ASTM C31/C31M-23': ('pdfs/c31-explainer-ar.pdf', 8), 'ASTM C39/C39M-01': ('pdfs/c39-explainer-ar.pdf', 8), 'ASTM C109/C109M-01': ('pdfs/c109-explainer-ar.pdf', 9), 'ASTM C127-01': ('pdfs/c127-explainer-ar.pdf', 9), 'ASTM C128-01': ('pdfs/c128-explainer-ar.pdf', 8), 'ASTM C131-01': ('pdfs/c131-explainer-ar.pdf', 6), 'ASTM C136-01': ('pdfs/c136-explainer-ar.pdf', 9)}
 for s in std:
     if s['code'] in FILES:
         s['file'], s['pages'] = FILES[s['code']]
