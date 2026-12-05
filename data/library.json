@@ -1648,7 +1648,7 @@
    "updated": "2026-12-05",
    "file": "pdfs/c595-explainer-ar.pdf",
    "pages": 10,
-   "file_size": 369963
+   "file_size": 372226
   },
   {
    "code": "ASTM D2419-02",
@@ -2689,7 +2689,7 @@
    "edition": "C595/C595M-23",
    "title_ar": "مواصفة الأسمنت الهيدروليكي المخلوط (ASTM C595)",
    "title_en": "Blended Hydraulic Cements (ASTM C595)",
-   "desc_ar": "شرح تعليمي بالعامية المصرية لمواصفة الأسمنت المخلوط: الأنواع IS وIP وIL وIT وطريقة التسمية بالنسب مع أمثلتها، الخواص الخاصة باللواحق، حدود المكونات، جداول الشروط الكيميائية والفيزيائية والخواص الخاصة وشروط البوزولانا والخبث معاد بناؤها، السحب والرفض والشهادات وسماحيات جدول 5، وملحق مؤشر النشاط A1 بخطواته. شرح من إعداد محمود حفني وليس ترجمة حرفية ولا بديلاً عن النص الرسمي.",
+   "desc_ar": "شرح تعليمي بالعامية المصرية لمواصفة الأسمنت المخلوط: الأنواع IS وIP وIL وIT وطريقة التسمية بالنسب مع أمثلتها، الخواص الخاصة باللواحق، حدود المكونات، جداول الشروط الكيميائية والفيزيائية والخواص الخاصة وشروط البوزولانا والخبث معاد بناؤها، السحب والرفض والشهادات وسماحيات جدول 5، وملحق مؤشر النشاط A1 بخطواته. صاحب المكتبة يملك أيضاً إصدار C595-08a كاملاً؛ الشرح مبني على الأحدث -23 والإصدار القديم فيه نوعا IS وIP فقط. شرح من إعداد محمود حفني وليس ترجمة حرفية ولا بديلاً عن النص الرسمي.",
    "desc_en": "Colloquial Egyptian-Arabic explainer of the blended cement specification: IS/IP/IL/IT types and percentage naming with examples, special-property suffixes, constituent limits, rebuilt chemical/physical/special-property/pozzolan tables, sampling/rejection/certification with Table 5 tolerances, Annex A1 activity index procedure.",
    "keywords": "ASTM C595 أسمنت مخلوط خبث بوزولانا حجر جيري IS IP IL IT blended cement slag pozzolan limestone",
    "official_url": "https://www.astm.org/c0595_c0595m-23.html",
@@ -2713,7 +2713,7 @@
    "updated": "2026-12-05",
    "file": "pdfs/c595-explainer-ar.pdf",
    "pages": 10,
-   "file_size": 369963
+   "file_size": 372226
   },
   {
    "code": "ASTM C33/C33M-24a",
