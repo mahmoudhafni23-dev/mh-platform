@@ -52,7 +52,7 @@ export function applyIdentity() {
   const logo = logoUrl(); $('#favicon').href = logo; $('#favicon').type = id.logo ? '' : 'image/svg+xml';
   document.title = L(id, 'name');
 }
-export const logoUrl = () => S.cfg.identity.logo ? asset('media/' + S.cfg.identity.logo) : asset('logo.svg');
+export const logoUrl = () => S.cfg.identity.logo ? asset('media/' + S.cfg.identity.logo + '?v=2') : asset('logo.svg');
 export function setLang(l) { S.lang = l; localStorage.setItem('mh-lang', l); document.documentElement.lang = l; document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr'; }
 export function setTheme(th) { S.theme = th; localStorage.setItem('mh-theme', th); document.documentElement.dataset.theme = th; document.querySelector('meta[name=theme-color]').content = th === 'dark' ? '#111111' : th === 'light' ? '#F5F2E9' : '#E6D08A'; }
 export function share(title, url) {
