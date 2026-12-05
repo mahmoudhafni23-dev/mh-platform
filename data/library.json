@@ -4807,6 +4807,39 @@
    "file": "pdfs/ctme2-explainer-ar.pdf",
    "pages": 31,
    "file_size": 3580780
+  },
+  {
+   "code": "NRMCA CTME (Part 3)",
+   "org": "NRMCA",
+   "topic": "concrete",
+   "edition": "Oct 2019",
+   "title_ar": "دليل NRMCA CTME - الجزء 3 من 7: فحوص وحسابات الركام والإضافات الكيميائية",
+   "title_en": "NRMCA CTME Student Guide - Part 3 of 7: Aggregates Test Methods & Calculations and Chemical Admixtures",
+   "desc_ar": "شرح تعليمي بالعامية المصرية للجزء الثالث (من 7) من دليل NRMCA CTME (pdf 110-160): الفصل 8 فحوص وحسابات الركام (أخد العينات D75 وC702، رطوبة الركام C566 وC70 وسبيدي وتعديل أوزان الخلطة، التحليل المنخلي C117 وC136 ومعامل النعومة وجدول C33، الكثافة الظاهرية والفراغات C29، الشوائب العضوية C40 وC87، الكثافة النسبية والامتصاص C127 وC128، تآكل لوس أنجلوس C131 وC535)، والفصل 9 الإضافات الكيميائية (ASTM C494 أنواع A-G وS، مخفضات المية، المسرعات، المؤخرات، المحبسة للهوا وعوامل تأثيرها، إضافات متنوعة، الألياف الصناعية، تعبئة الإضافات، أسئلة المراجعة). مع كل الجداول والأشكال والأمثلة الأصلية.",
+   "desc_en": "Colloquial Egyptian-Arabic explainer of Part 3 (of 7) of the NRMCA CTME Student Guide (pdf 110-160), based on the guide text (original not hosted): Chapter 8 aggregate test methods and calculations (sampling D75/C702, moisture C566/C70/Speedy and batch-weight adjustment, sieve analysis C117/C136 with worked example and fineness modulus, C33 grading tables, bulk density and voids C29, organic impurities C40/C87, relative density and absorption C127/C128, Los Angeles abrasion C131/C535) and Chapter 9 chemical admixtures (ASTM C494 types A-G and S, water reducers, accelerators, retarders, air entrainment and factors affecting it, miscellaneous admixtures, synthetic fibers, admixture batching, review questions), with all original figures, tables and worked examples.",
+   "keywords": "NRMCA CTME aggregate tests sampling D75 C702 moisture C566 C70 sieve analysis C136 C117 fineness modulus C29 bulk density voids C40 C87 C127 C128 absorption Los Angeles abrasion C131 chemical admixtures C494 water reducer HRWR accelerator retarder air entraining ركام فحوص رطوبة تحليل منخلي إضافات كيميائية",
+   "official_url": "",
+   "source_ar": "شرح مبني على نص دليل NRMCA CTME (الأصل غير مستضاف).",
+   "importance": 4,
+   "explain": [
+    {
+     "h": "محتوى الشرح",
+     "items": [
+      "إجمالي الرطوبة % = ((المبلول − الجاف) ÷ الجاف) × 100 والرطوبة الحرة = الإجمالية − الامتصاص - الفصل 8 (ص 5-6)",
+      "معامل نعومة الرمل لازم يبقى بين 2.3 و3.1 ومايتغيرش أكتر من 0.2 عن القيمة الأساسية - الفصل 8 (ص 14)",
+      "مجموع أوزان التنخيل لازم يطابق الوزن الأصلي في حدود 0.3% - الفصل 8 (ص 15)",
+      "C33 بتحدد فقد لوس أنجلوس بحد أقصى 50% - الفصل 8 (ص 30)",
+      "كل 1% هوا محبّس بيقلل المقاومة حوالي 5%، وتفاوت تعبئة الإضافات ± 3% - الفصل 9 (ص 7 وص 14)"
+     ]
+    }
+   ],
+   "id": 94,
+   "published": true,
+   "created": "2026-12-05",
+   "updated": "2026-12-05",
+   "file": "pdfs/ctme3-explainer-ar.pdf",
+   "pages": 37,
+   "file_size": 1545749
   }
  ]
 }
