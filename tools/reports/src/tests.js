@@ -55,4 +55,9 @@ eq(C.sortCat(CC,'date','desc')[0].ref,'cement:3','sort date');eq(CC[0].ref,'soil
 eq(C.modCounts(CC),{soil:1,qc:1,cement:2},'counts');eq(C.modCounts([]),{},'counts empty');
 eq(C.parseSel('#sel=a%3A1%2Cb%3A2'),['a:1','b:2'],'parseSel');eq(C.parseSel('#sel=a%3A1%2Ca%3A1'),['a:1'],'parseSel dedupe');eq(C.parseSel(''),[],'parseSel empty');eq(C.parseSel('#x=1'),[],'parseSel none');
 eq(C.parseSel(C.selLink(['qc:2','soil:1']).split('#')[1]),['qc:2','soil:1'],'selLink round trip keeps order');
+eq(C.filterCat(CC,{q:'اترببرج'}).length,0,'ar no false match');eq(C.filterCat(CC,{q:'حدود اتربرج'}).length,1,'ar alef variant matches');eq(C.filterCat(CC,{q:'زمن الشِك'}).length,1,'ar diacritics ignored');
+eq(C.filterCat([{ref:'x',name:['مادة الاختبار ٢٣','t'],modName:['',''],std:'',project:'',sample:'',date:''}],{q:'23'}).length,1,'arabic-indic digits match latin');
+eq(C.sortCat(CC,'name','asc','en').map(c=>c.ref),['soil:1','cement:4','qc:2','cement:3'],'sort name follows language (en)');
+eq(C.sortCat(CC,'date','asc')[3].ref,'cement:4','empty date sorts last asc');eq(C.sortCat(CC,'date','desc')[3].ref,'cement:4','empty date sorts last desc');
+eq(C.sortCat(CC,'project','asc')[3].ref,'cement:4','empty project last');
 console.log(p+' passed, '+f+' failed');process.exit(f?1:0);
