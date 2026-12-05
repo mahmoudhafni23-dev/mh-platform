@@ -3705,6 +3705,40 @@
    "file": "pdfs/d2850-explainer-ar.pdf",
    "pages": 11,
    "file_size": 402387
+  },
+  {
+   "code": "ASTM D4318-00",
+   "org": "ASTM",
+   "topic": "soil",
+   "edition": "D4318-00",
+   "title_ar": "حد السيولة وحد اللدونة ومؤشر اللدونة للترب — حدود أتربرج (ASTM D4318)",
+   "title_en": "Liquid Limit, Plastic Limit, and Plasticity Index of Soils (ASTM D4318-00)",
+   "desc_ar": "شرح تعليمي بالعامية المصرية لحدود أتربرج: النطاق والافتراضيات (تحضير رطب + الطريقة A متعددة النقاط)، المصطلحات الثمانية، العدة كلها (جهاز حد السيولة بأبعاد شكل 1، القاعدة 77-90% ارتداد، الكوباية 185-215 g، أداة التخديد، جهاز اللف الاختياري)، المعايرة وحدود التآكل، التحضير الرطب والجاف بالتفصيل، إجراء الطريقة A (قفل الخد 13 mm، 3 تجارب) والطريقة B (نقطة واحدة بمعامل k من جدول 1 والمعادلة LLn = Wn(N/25)^0.121)، حد اللدونة (فتيلة 3.2 mm)، التقرير، والدقة بجدولي 2 و3 كاملين، والملحق A1 لجهاز المرونة. الأشكال 1 إلى 8 وA1.1 مقصوصة من المصدر. شرح من إعداد محمود حفني وليس بديلاً عن النص الرسمي.",
+   "desc_en": "Colloquial Egyptian-Arabic explainer of ASTM D4318-00 Atterberg limits: scope and defaults (wet preparation + multipoint Method A), all 8 terms, full apparatus, calibration and wear limits, wet and dry preparation, Method A procedure (13-mm groove closure, 3 trials) and one-point Method B (k factors Table 1, LLn=Wn(N/25)^0.121), plastic limit rolling, reporting, full precision Tables 2 and 3, and Annex A1 resilience tester. Figs 1 to 8 and A1.1 cropped from source.",
+   "keywords": "ASTM D4318 Atterberg liquid limit plastic limit plasticity index حدود أتربرج سيولة لدونة",
+   "official_url": "https://www.astm.org/d4318-00.html",
+   "source_ar": "الشرح مبني على نسخة المستخدم (ملف التجميعة، صفحات 72 إلى 85). لم يتم رفع الأصل. الأشكال مقصوصة من المصدر.",
+   "importance": 4,
+   "explain": [
+    {
+     "h": "محتوى الشرح",
+     "items": [
+      "الافتراضي: تحضير رطب والطريقة A متعددة النقاط. (1.2، 1.3)",
+      "الاختبار على المار من منخل 425-µm (No. 40) فقط، والعينة 150-200 g ترتاح 16 ساعة على الأقل. (1.7، 8.2، 10.1.1.3)",
+      "ارتفاع سقوط الكوباية 10 ± 0.2 mm، وقفل الخد 13 mm بمعدل 1.9-2.1 سقطة/ثانية. (9.2، 11.3)",
+      "الطريقة B: LLn = Wn(N/25)^0.121 = k·Wn، والفرق بين التجربتين ≤ نقطة واحدة. (14.1، 14.2)",
+      "حد اللدونة: فتيلة 3.2 mm خلال دقيقتين حتى التفتت، والفرق بين التجربتين ≤ 1.4 نقطة. (16.2.1، 17.1)",
+      "PI = LL − PL، والتربة NP لو LL أو PL متعرفش يتحدد أو PL ≥ LL. (18.1، 18.1.1)"
+     ]
+    }
+   ],
+   "id": 61,
+   "published": true,
+   "created": "2026-12-05",
+   "updated": "2026-12-05",
+   "file": "pdfs/d4318-explainer-ar.pdf",
+   "pages": 21,
+   "file_size": 1528784
   }
  ]
 }
