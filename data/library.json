@@ -4873,6 +4873,39 @@
    "file": "pdfs/ctme4-explainer-ar.pdf",
    "pages": 41,
    "file_size": 1565382
+  },
+  {
+   "code": "NRMCA CTME (Part 5)",
+   "org": "NRMCA",
+   "topic": "concrete",
+   "edition": "Oct 2019",
+   "title_ar": "دليل NRMCA CTME - الجزء 5 من 7: أساسيات المتانة والطرق الإحصائية الأساسية",
+   "title_en": "NRMCA CTME Student Guide - Part 5 of 7: Fundamentals of Durability and Basic Statistical Methods",
+   "desc_ar": "شرح تعليمي بالعامية المصرية للجزء الخامس (من 7) من دليل NRMCA CTME (pdf 222-267): الفصل 13 أساسيات المتانة (تآكل الصلب والطبقة الخاملة، الكربنة، الكلوريدات وحد الكلوريد، استراتيجيات الحماية من التآكل ونتريت الكالسيوم والتسليح المقاوم، نماذج عمر الخدمة Life-365 وConcreteWorks، هجوم السلفات الخارجي والفيزيائي وDEF والتوماسايت، الهجوم بالأحماض وتآكل الصرف الصحي، الأملاح والقلويات، المعالجات الوقائية، الاحتكاك والتعرية والتكهف، الحريق، البيرهوتايت، أوكسي كلوريد الكالسيوم)، والفصل 14 الطرق الإحصائية الأساسية (المجتمع والعينة، المتوسط والمدى والانحراف المعياري ومعامل التغير، التوزيع التكراري والطبيعي، الجدولين 1 و2، حساب الزيادة في التصميم). مع كل الجداول والأشكال وأسئلة المراجعة.",
+   "desc_en": "Colloquial Egyptian-Arabic explainer of Part 5 (of 7) of the NRMCA CTME Student Guide (pdf 222-267), based on the guide text (original not hosted): Chapter 13 fundamentals of durability (steel corrosion and passive layer, carbonation, chlorides and chloride threshold, corrosion protection incl. calcium nitrite and corrosion-resistant reinforcement, Life-365 and ConcreteWorks service-life models, external/physical sulfate attack, DEF, thaumasite, acid attack, sewer corrosion, salts and alkalis, protective treatments, abrasion/erosion/cavitation, fire, pyrrhotite, calcium oxychloride) and Chapter 14 basic statistical methods (population and sample, average, range, standard deviation, coefficient of variation, frequency and normal distributions, Tables 1-2, overdesign calculation), with all original figures, tables and review questions.",
+   "keywords": "NRMCA CTME durability corrosion carbonation chloride threshold ASTM C1556 C1202 C1012 sulfate attack DEF thaumasite acid sewer abrasion fire pyrrhotite statistics standard deviation coefficient of variation normal distribution overdesign متانة تآكل كربنة كلوريد سلفات انحراف معياري",
+   "official_url": "",
+   "source_ar": "شرح مبني على نص دليل NRMCA CTME (الأصل غير مستضاف).",
+   "importance": 4,
+   "explain": [
+    {
+     "h": "محتوى الشرح",
+     "items": [
+      "الطبقة الخاملة على الصلب بتتكون عند pH > 13 وبتتكسر بالكربنة أو الكلوريدات - الفصل 13 (ص 1-3)",
+      "حد الكلوريد النمطي Ct = 0.05-0.10% بكتلة الخرسانة أو 0.4% بكتلة الأسمنت - الفصل 13 (ص 7)",
+      "DEF بيحصل بس بحرارة معالجة فوق 70°م وخلطة معرضة ورطوبة كافية - الفصل 13 (ص 15)",
+      "68.27% من الاختبارات جوه X̄ ± 1S و95.45% جوه X̄ ± 2S في التوزيع الطبيعي - الفصل 14 (ص 9)",
+      "متوسط المقاومة المطلوب = 20.7 + (1.64 × 3.1) = 25.8 ميجاباسكال لقبول 5% اختبارات تحت المحددة - الفصل 14 (ص 11)"
+     ]
+    }
+   ],
+   "id": 96,
+   "published": true,
+   "created": "2026-12-05",
+   "updated": "2026-12-05",
+   "file": "pdfs/ctme5-explainer-ar.pdf",
+   "pages": 30,
+   "file_size": 3532014
   }
  ]
 }
