@@ -4741,6 +4741,39 @@
    "file": "pdfs/ms2p7-explainer-ar.pdf",
    "pages": 59,
    "file_size": 3176811
+  },
+  {
+   "code": "NRMCA CTME (Part 1)",
+   "org": "NRMCA",
+   "topic": "concrete",
+   "edition": "Oct 2019",
+   "title_ar": "دليل NRMCA CTME لأساسيات الخرسانة الجيدة - الجزء 1 من 7: أساسيات الخرسانة والأسمنت والرماد المتطاير",
+   "title_en": "NRMCA CTME Student Guide, Fundamentals of Quality Concrete - Part 1 of 7: Concrete Basics, Cement and Fly Ash",
+   "desc_ar": "شرح تعليمي بالعامية المصرية للجزء الأول (من 7) من دليل NRMCA CTME أساسيات الخرسانة الجيدة (pdf 1-61): الفصل 1 أساسيات الخرسانة (المكونات، الخصائص الطازجة والمتصلدة، التسليح، الدوام)، الفصل 2 الأسمنت البورتلاندي والمخلوط (التصنيع، المركبات، ASTM C150 وC595 وC1157، تقرير الطاحونة وC917)، الفصل 3 الرماد المتطاير والبوزولانات الطبيعية (ASTM C618، التقرير). مع أسئلة المراجعة وكل الأشكال والجداول الأصلية.",
+   "desc_en": "Colloquial Egyptian-Arabic explainer of Part 1 (of 7) of the NRMCA CTME Student Guide, Fundamentals of Quality Concrete (pdf 1-61), based on the guide text (original not hosted): Chapter 1 concrete fundamentals, Chapter 2 portland and blended cement (manufacture, compounds, ASTM C150, C595, C1157, mill test report, C917), Chapter 3 fly ash and natural pozzolans (ASTM C618, supplier report), with review questions and all original figures and tables.",
+   "keywords": "NRMCA CTME concrete technology cement portland blended ASTM C150 C595 C1157 C917 fly ash C618 pozzolan mill test report خرسانة أسمنت رماد متطاير دليل",
+   "official_url": "",
+   "source_ar": "شرح مبني على نص دليل NRMCA CTME (الأصل غير مستضاف).",
+   "importance": 4,
+   "explain": [
+    {
+     "h": "محتوى الشرح",
+     "items": [
+      "الكلنكر + جبس يتطحنوا = أسمنت بورتلاندي؛ الأسمنت + ميّه = عجينة، + رمل = مونة، + زلط = خرسانة - الفصل 2",
+      "ASTM C150 هي المواصفة القياسية للأسمنت البورتلاندي وC595 للمخلوط وC1157 للأداء - الفصل 2 (ص 1)",
+      "الأسمنت المخلوط حوالي 2% من الأسمنت المستخدم في أمريكا حسب الدليل - الفصل 2 (ص 2)",
+      "ASTM C917 لتباين مقاومة الأسمنت وتقارير الطاحونة (mill test report) - الفصل 2",
+      "ASTM C618 للرماد المتطاير والبوزولانات الطبيعية وتقرير المورد - الفصل 3"
+     ]
+    }
+   ],
+   "id": 92,
+   "published": true,
+   "created": "2026-12-05",
+   "updated": "2026-12-05",
+   "file": "pdfs/ctme1-explainer-ar.pdf",
+   "pages": 50,
+   "file_size": 3751359
   }
  ]
 }
