@@ -4,6 +4,7 @@ const tn=id=>MH.tests[id].name[LG()],td=id=>MH.tests[id].desc[LG()],tp=id=>MH.te
 const tnk=id=>MH.tests[id]?tn(id):id;
 const jc=o=>JSON.parse(JSON.stringify(o));
 const nowHM=()=>{const d=new Date();return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)};
+MH.qlimits=pn=>{if(!pn)return null;const p=store.projects.find(p=>p.name.toLowerCase()===String(pn).trim().toLowerCase());if(!p)return null;const rs=store.records.filter(r=>r.projectId===p.id&&r.test==='plimits'&&!r.supersededBy).sort((a,b)=>(b.updated||0)-(a.updated||0));return rs.length?rs[0].data:null};
 MH.link=(pn,sn)=>{const p=store.projects.find(p=>p.name.toLowerCase()===String(pn||'').trim().toLowerCase());const sm=p&&p.samples.find(s=>s.no.toLowerCase()===String(sn||'').trim().toLowerCase());if(!sm)return [];return store.records.filter(r=>r.sampleId===sm.id&&MH.tests[r.test]).map(r=>({test:r.test,name:tnk(r.test),summary:r.summary,date:r.meta.date||''}))};
 
 /* ---- tables / results ---- */
@@ -134,8 +135,16 @@ function saveRecord(asNew,quiet){
   store.active=p.id;
   let rec=!asNew&&c.recId?store.records.find(r=>r.id===c.recId):null;
   const data={f:jc(c.d.f),t:jc(c.d.t)};
-  if(rec){Object.assign(rec,{projectId:p.id,sampleId:sm.id,meta:Object.assign({},c.meta),data,summary:summ(res),updated:Date.now()})}
-  else{rec={id:uid(),projectId:p.id,sampleId:sm.id,test:id,meta:Object.assign({},c.meta),data,summary:summ(res),created:Date.now(),updated:Date.now()};store.records.push(rec)}
+  store.audit=store.audit||[];
+  if(rec&&rec.locked){
+    const nv={id:uid(),projectId:p.id,sampleId:sm.id,test:id,meta:Object.assign({},c.meta),data,summary:summ(res),created:Date.now(),updated:Date.now(),ver:(rec.ver||1)+1,prev:rec.id};
+    rec.supersededBy=nv.id;store.records.push(nv);
+    store.audit.push({ts:Date.now(),act:'supersede',test:id,project:p.name,sample:sm.no,ver:nv.ver});
+    rec=nv;
+  }
+  else if(rec){Object.assign(rec,{projectId:p.id,sampleId:sm.id,meta:Object.assign({},c.meta),data,summary:summ(res),updated:Date.now()})}
+  else{rec={id:uid(),projectId:p.id,sampleId:sm.id,test:id,meta:Object.assign({},c.meta),data,summary:summ(res),created:Date.now(),updated:Date.now(),ver:1};store.records.push(rec);
+    store.audit.push({ts:Date.now(),act:'create',test:id,project:p.name,sample:sm.no,ver:1})}
   const isNew=c.recId!==rec.id;c.recId=rec.id;draftSave(c);
   if(!persist())return;
   const e=$('#asv');if(quiet){if(e)e.textContent=t('ui.autoSaved')+' '+nowHM()}
@@ -188,14 +197,14 @@ function snaps(){try{return JSON.parse(localStorage.getItem(SNAP)||'[]')}catch(e
 function pushSnap(label){try{const a=snaps();a.unshift({ts:Date.now(),label,n:store.records.length,json:JSON.stringify(store)});localStorage.setItem(SNAP,JSON.stringify(a.slice(0,5)))}catch(e){}}
 function autoSnap(){const a=snaps();if((!a.length||Date.now()-a[0].ts>864e5)&&(store.records.length||store.projects.length))pushSnap('auto')}
 function validBackup(j){return j&&typeof j==='object'&&Array.isArray(j.projects)&&Array.isArray(j.records)&&j.projects.every(p=>p&&p.id&&p.name&&Array.isArray(p.samples))&&j.records.every(r=>r&&r.id&&r.test&&r.data&&r.meta)}
-function exportJson(){const o=Object.assign({},store,{exported:new Date().toISOString(),app:'MH Plate Load Platform'});download('mh-plate-backup-'+today()+'.json',JSON.stringify(o,null,1),'application/json');store.lastBackup=Date.now();persist()}
+function exportJson(){const o=Object.assign({},store,{exported:new Date().toISOString(),app:'MH QC & Statistics Platform'});download('mh-qc-backup-'+today()+'.json',JSON.stringify(o,null,1),'application/json');store.lastBackup=Date.now();persist()}
 function exportXlsAll(){
   const P=store.projects,pn=id=>(P.find(p=>p.id===id)||{}).name||'',sn=(pid,sid)=>{const p=P.find(p=>p.id===pid);const s=p&&p.samples.find(s=>s.id===sid);return s?s.no:''};
   const tb=[{title:'Projects',head:['id','name','client','contractor','consultant','location'],rows:P.map(p=>[p.id,p.name,p.client||'',p.contractor||'',p.consultant||'',p.loc||''])},
    {title:'Records',head:['project','sample','test','standard','date','result','updated'],rows:store.records.map(r=>[pn(r.projectId),sn(r.projectId,r.sampleId),tnk(r.test),(MH.tests[r.test]||{}).std||'',r.meta.date||'',r.summary||'',new Date(r.updated).toISOString()])},
    {title:'Inputs',head:['project','sample','test','field/table','value'],rows:[].concat(...store.records.map(r=>[].concat(Object.keys(r.data.f).map(k=>[pn(r.projectId),sn(r.projectId,r.sampleId),r.test,k,r.data.f[k]]),...Object.keys(r.data.t).map(k=>r.data.t[k].map((row,i)=>[pn(r.projectId),sn(r.projectId,r.sampleId),r.test,k+'['+(i+1)+']',JSON.stringify(row)]))))) }];
   const b64=btoa(unescape(encodeURIComponent(JSON.stringify(store))));
-  download('mh-plate-backup-'+today()+'.xls',xlsDoc(tb,b64),'application/vnd.ms-excel');store.lastBackup=Date.now();persist();
+  download('mh-qc-backup-'+today()+'.xls',xlsDoc(tb,b64),'application/vnd.ms-excel');store.lastBackup=Date.now();persist();
 }
 function mergeInto(j){
   let np=0,nr=0;
@@ -223,6 +232,8 @@ function dataPage(){
   let s='<div class="top"><div><h1>'+t('nav.data')+'</h1><p class="sub">'+t('data.sub')+'</p></div></div>';
   s+='<div class="card"><h2>'+t('data.status')+'</h2><div class="kpis"><div class="kpi y"><span>'+t('ui.projects')+'</span><b>'+store.projects.length+'</b></div><div class="kpi y"><span>'+t('ui.records')+'</span><b>'+store.records.length+'</b></div><div class="kpi"><span>'+t('data.last')+'</span><b style="font-size:15px">'+lb+'</b></div><div class="kpi"><span>'+t('data.persist')+'</span><b id="persistv" style="font-size:15px">…</b></div></div></div>';
   s+='<div class="card"><h2>'+t('data.backup')+'</h2><p class="note">'+t('data.backupNote')+'</p><div class="row"><button class="btn" id="dJson">'+t('b.export')+'</button><button class="btn sec" id="dXls">'+t('b.exportXls')+'</button><label class="btn sec fileb">'+t('b.importFile')+'<input type="file" id="dImp" accept=".json,.xls,.html,application/json" hidden></label></div></div>';
+  const aud=(store.audit||[]).slice().sort((a,b)=>b.ts-a.ts).slice(0,50);
+  s+='<div class="card"><h2>'+t('data.audit')+'</h2><p class="note">'+t('data.auditNote')+'</p>'+(aud.length?'<div class="tw"><table class="calc"><tr><th>'+t('ui.updated')+'</th><th>'+t('data.act')+'</th><th>'+t('ui.test')+'</th><th>'+t('ui.pName')+'</th><th>'+t('ui.sample')+'</th><th>'+t('ui.ver')+'</th></tr>'+aud.map(a=>'<tr><td class="num">'+new Date(a.ts).toISOString().slice(0,16).replace('T',' ')+'</td><td>'+t('audit.'+a.act)+'</td><td class="l">'+esc(tnk(a.test))+'</td><td class="l">'+esc(a.project||'')+'</td><td>'+esc(a.sample||'')+'</td><td class="num">v'+(a.ver||1)+'</td></tr>').join('')+'</table></div>':'<p class="note">—</p>')+'</div>';
   s+='<div class="card"><h2>'+t('data.snaps')+'</h2><p class="note">'+t('data.snapNote')+'</p>'+(snp.length?'<div class="tw"><table class="calc"><tr><th>'+t('ui.updated')+'</th><th>'+t('data.kind')+'</th><th>'+t('ui.records')+'</th><th></th></tr>'+snp.map((x,i)=>'<tr><td class="num">'+new Date(x.ts).toISOString().slice(0,16).replace('T',' ')+'</td><td>'+esc(x.label)+'</td><td class="num">'+x.n+'</td><td><button class="btn sec sm" data-rs="'+i+'">'+t('data.restore')+'</button></td></tr>').join('')+'</table></div>':'<p class="note">—</p>')+'</div>';
   s+='<div class="card"><h2>'+t('data.cloud')+'</h2><p>'+t('data.cloudNote')+'</p></div>';
   return s;
@@ -240,9 +251,9 @@ function libraryPage(){
   const recs=store.records.filter(r=>!MIXTESTS||MIXTESTS.includes(r.test)).sort((a,b)=>(b.updated||0)-(a.updated||0));
   let s='<div class="top"><div><h1>'+t('nav.library')+'</h1><p class="sub">'+t('lib.sub')+'</p></div></div>';
   if(!recs.length)return s+'<div class="card note">'+t('lib.empty')+'</div>';
-  s+='<div class="card"><div class="tw"><table class="calc"><tr><th>'+t('ui.test')+'</th><th>'+t('ui.pName')+'</th><th>'+t('ui.sample')+'</th><th>'+t('ui.result')+'</th><th>'+t('ui.updated')+'</th><th></th></tr>';
+  s+='<div class="card"><div class="tw"><table class="calc"><tr><th>'+t('ui.test')+'</th><th>'+t('ui.pName')+'</th><th>'+t('ui.sample')+'</th><th>'+t('ui.result')+'</th><th>'+t('ui.ver')+'</th><th>'+t('ui.updated')+'</th><th></th></tr>';
   recs.forEach(r=>{const p=store.projects.find(x=>x.id===r.projectId),sm=p&&p.samples.find(x=>x.id===r.sampleId);
-    s+='<tr><td class="l">'+esc(tnk(r.test))+'</td><td class="l">'+esc(p?p.name:(r.meta.project||''))+'</td><td>'+esc(sm?sm.no:(r.meta.sample||''))+'</td><td class="l">'+esc(r.summary||'')+'</td><td class="num">'+new Date(r.updated||0).toISOString().slice(0,16).replace('T',' ')+'</td><td class="noprint"><button class="btn sec sm" data-lib="open:'+r.id+'">'+t('b.open')+'</button> <button class="btn sec sm" data-lib="dup:'+r.id+'">'+t('lib.dup')+'</button>'+'</td></tr>'});
+    s+='<tr><td class="l">'+esc(tnk(r.test))+'</td><td class="l">'+esc(p?p.name:(r.meta.project||''))+'</td><td>'+esc(sm?sm.no:(r.meta.sample||''))+'</td><td class="l">'+esc(r.summary||'')+'</td><td class="num">'+(r.locked?'🔒 ':'')+'v'+(r.ver||1)+(r.supersededBy?' →':'')+'</td><td class="num">'+new Date(r.updated||0).toISOString().slice(0,16).replace('T',' ')+'</td><td class="noprint"><button class="btn sec sm" data-lib="open:'+r.id+'">'+t('b.open')+'</button> <button class="btn sec sm" data-lib="dup:'+r.id+'">'+t('lib.dup')+'</button> <button class="btn sec sm" data-lib="lock:'+r.id+'">'+(r.locked?t('ui.unlock'):t('ui.lock'))+'</button>'+'</td></tr>'});
   return s+'</table></div></div>';
 }
 function dupRecord(rid){
@@ -264,7 +275,10 @@ function aciToBatch(rid){
 }
 function bindLibrary(){
   $('#main').onclick=e=>{const b=e.target.closest('[data-lib]');if(!b)return;const [act,rid]=b.dataset.lib.split(':');
-    if(act==='open')openRecord(rid);else if(act==='dup')dupRecord(rid);else if(act==='batch')aciToBatch(rid)};
+    if(act==='open')openRecord(rid);else if(act==='dup')dupRecord(rid);else if(act==='batch')aciToBatch(rid);
+    else if(act==='lock'){const r=store.records.find(x=>x.id===rid);if(!r)return;store.audit=store.audit||[];const pj=(store.projects.find(p=>p.id===r.projectId)||{}).name||'';
+      r.locked=!r.locked;store.audit.push({ts:Date.now(),act:r.locked?'lock':'unlock',test:r.test,project:pj,sample:'',ver:r.ver||1});
+      persist();go('library')}};
 }
 /* ---- equations & verification page ---- */
 function refsPage(){

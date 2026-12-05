@@ -101,3 +101,4 @@ MH.run=function(id,d0,meta){
 MH.E=E;
 if(typeof module!=='undefined')module.exports=MH;else root.MH=MH;
 })(typeof window!=='undefined'?window:globalThis);
+MH.qlimits=()=>null;
