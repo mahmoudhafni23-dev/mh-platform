@@ -64,3 +64,10 @@ document.addEventListener('click', async e => {
   const b = e.target.closest('[data-copy]'); if (!b) return;
   try { await navigator.clipboard.writeText(b.dataset.copy); toast(t('copied')); } catch { prompt(t('copy_link'), b.dataset.copy); }
 });
+
+// Static edition: count this device's downloads (localStorage only)
+document.addEventListener('click', e => {
+  const a = e.target && e.target.closest ? e.target.closest('a[data-dl]') : null;
+  if (!a) return;
+  try { const d = JSON.parse(localStorage.getItem('mh_dls') || '{}'); d.n = (d.n || 0) + 1; localStorage.setItem('mh_dls', JSON.stringify(d)); } catch (_) {}
+});

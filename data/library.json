@@ -174,7 +174,8 @@
    "desc_ar": "حاسبات اختبارات الركام (C136, C127/128, C29, C117, C142, C88, C131, D2419, D4791, C40) ومقاومة الأسطوانات والمكعبات والإحصاء وتصميم الخلطات ACI 211.1 وطريقة BS/DOE وسجل العملاء.",
    "desc_en": "Aggregate test calculators, cylinder and cube strength, statistics, ACI 211.1 and BS/DOE mix design, client log.",
    "url": "tools/lab/index.html",
-   "status": "ready"
+   "status": "ready",
+   "banner": "banner-lab.jpg"
   },
   {
    "slug": "soil-platform",
@@ -185,7 +186,8 @@
    "btn_ar": "دخول للمنصة ←",
    "btn_en": "Enter the platform →",
    "url": "tools/soil/index.html",
-   "status": "ready"
+   "status": "ready",
+   "banner": "banner-soil.jpg"
   },
   {
    "slug": "plt",
@@ -194,7 +196,8 @@
    "desc_ar": "الموديول 7 (معاينة منشورة - غير معتمدة بعد): منحنى الإجهاد-الهبوط ومعامل رد فعل التربة k (D1196 / AASHTO T222 / CRD-C 655 / FDOT)، معامل الانفعال Ev1/Ev2 (DIN 18134 / D1195)، ومعامل ويسترجارد ks. أداة ks بانتظار التحقق من نص D1196 / AASHTO T222 الأصلي.",
    "desc_en": "Module 7 (published preview - not yet approved): stress-settlement curve and modulus of soil reaction k (D1196 / AASHTO T222 / CRD-C 655 / FDOT), strain modulus Ev1/Ev2 (DIN 18134 / D1195), and Westergaard ks. The ks tool is pending verification against the original D1196 / AASHTO T222 text.",
    "url": "tools/plate/index.html",
-   "status": "preview"
+   "status": "preview",
+   "banner": "banner-plate.jpg"
   },
   {
    "slug": "materials-platform",
@@ -205,7 +208,8 @@
    "btn_ar": "دخول للمنصة ←",
    "btn_en": "Enter the platform →",
    "url": "tools/materials/index.html",
-   "status": "ready"
+   "status": "ready",
+   "banner": "banner-materials.jpg"
   },
   {
    "slug": "mixdesign-platform",
@@ -216,7 +220,8 @@
    "btn_ar": "دخول للمنصة ←",
    "btn_en": "Enter the platform →",
    "url": "tools/mixdesign/index.html",
-   "status": "ready"
+   "status": "ready",
+   "banner": "banner-mixdesign.jpg"
   },
   {
    "slug": "aggregate-testing",
@@ -227,7 +232,8 @@
    "btn_ar": "دخول للمنصة ←",
    "btn_en": "Enter the platform →",
    "url": "tools/aggregate/index.html",
-   "status": "ready"
+   "status": "ready",
+   "banner": "banner-aggregate.jpg"
   },
   {
    "slug": "cement-testing",
@@ -238,7 +244,8 @@
    "btn_ar": "دخول للمنصة ←",
    "btn_en": "Enter the platform →",
    "url": "tools/cement/index.html",
-   "status": "ready"
+   "status": "ready",
+   "banner": "banner-cement.jpg"
   },
   {
    "slug": "water-admixtures",
@@ -249,7 +256,8 @@
    "btn_ar": "دخول للمنصة ←",
    "btn_en": "Enter the platform →",
    "url": "tools/water/index.html",
-   "status": "ready"
+   "status": "ready",
+   "banner": "banner-water.jpg"
   },
   {
    "slug": "asphalt-marshall",
@@ -260,7 +268,8 @@
    "btn_ar": "دخول للمنصة ←",
    "btn_en": "Enter the platform →",
    "url": "tools/asphalt/index.html",
-   "status": "ready"
+   "status": "ready",
+   "banner": "banner-asphalt.jpg"
   }
  ],
  "news": [],

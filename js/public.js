@@ -35,6 +35,16 @@ const emptyLib = () => `<div class="empty"><b>${t('lib_empty')}</b>${t('lib_empt
 export async function home(el) {
   const { stats, top, latest, tools, news, identity: id } = S.cfg;
   const most = top[0];
+  const vstats = (() => {
+    const day = new Date().toISOString().slice(0, 10);
+    const get = k => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (_) { return {}; } };
+    const set = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} };
+    let v = get('mh_visits');
+    if (v.d !== day) v = { d: day, n: 0 };
+    if (!sessionStorage.getItem('mh_v_' + day)) { v.n = (v.n || 0) + 1; set('mh_visits', v); try { sessionStorage.setItem('mh_v_' + day, '1'); } catch (_) {} }
+    const fresh = stats.updated ? (Date.now() - new Date(stats.updated).getTime()) < 7 * 864e5 : false;
+    return { visits: v.n || 0, downloads: get('mh_dls').n || 0, fresh };
+  })();
   el.innerHTML = `
   <section class="hero">${id.cover ? `<div class="cover" style="background-image:url(${asset('media/' + esc(id.cover))})"></div>` : ''}
    <div class="wrap"><div>
@@ -43,6 +53,12 @@ export async function home(el) {
     <form class="hsearch" id="hs"><input type="search" placeholder="${t('search_ph')}" aria-label="${t('search')}"><button class="btn pri">${ic('search')}</button></form>
    </div><div class="hero-card"><img class="mark" src="${logoUrl()}" alt="${esc(id.short)}"><h3>${esc(L(id, 'name'))}</h3><p>${esc(L(id, 'official'))}</p></div></div>
   </section>
+  <section class="sec"><div class="wrap"><div class="sgrid">
+   <div class="scard" style="--sc:#3b82f6"><div class="slbl">${t('stat_visits')}<span class="sico">👥</span></div><div class="sval">${num(vstats.visits)}</div><div class="ssub">${t('stat_visits_d')}</div></div>
+   <div class="scard" style="--sc:#22c55e"><div class="slbl">${t('stat_downloads')}<span class="sico">⬇️</span></div><div class="sval">${num(vstats.downloads)}</div><div class="ssub">${t('stat_downloads_d')}</div></div>
+   <div class="scard" style="--sc:#8b5cf6"><div class="slbl">${t('stat_files')}<span class="sico">📄</span></div><div class="sval">${num(stats.pdfs != null ? stats.pdfs : stats.standards)}</div><div class="ssub">${t('stat_files_d')}</div></div>
+   <div class="scard" style="--sc:#f97316"><div class="slbl">${t('stat_update')}<span class="sico">🔄</span></div><div class="sval sval-sm">${vstats.fresh ? `<i class="dot ok"></i>` : ''}${stats.updated ? fdate(stats.updated) : '—'}</div><div class="ssub">${t('stat_update_d')}</div></div>
+  </div></div></section>
   <section class="sec"><div class="wrap"><div class="grid g4">
    <div class="card kpi"><b>${num(stats.standards)}</b><span>${t('kpi_standards')}</span></div>
    ${ST() ? `<div class="card kpi"><b>${num(stats.pdfs)}</b><span>${t('kpi_pdfs')}</span></div>
@@ -68,8 +84,15 @@ export async function home(el) {
   if (latest.length) $('#latestGrid', el).innerHTML = latest.map(s => stdCard(s, S.favs || [])).join('');
   $('#hs', el).addEventListener('submit', e => { e.preventDefault(); location.hash = '#/library?q=' + encodeURIComponent($('input', e.target).value); });
 }
-export const toolCard = tl => `<article class="card"><div class="badge ${tl.status === 'ready' ? 'gold' : tl.status === 'preview' ? 'prev' : ''}">${t('tool_' + tl.status)}</div><h3 style="margin:.5rem 0">${esc(L(tl, 'title'))}</h3><p style="color:var(--tx2);margin:0 0 12px;font-size:.9rem">${esc(L(tl, 'desc'))}</p>
- ${tl.status === 'ready' || tl.status === 'preview' ? `<a class="btn pri sm" href="#/tools/${esc(tl.slug)}">${esc(L(tl, 'btn') || t('open_tool'))}</a>` : ''}</article>`;
+export const toolCard = tl => {
+  const badge = `<div class="badge ${tl.status === 'ready' ? 'gold' : tl.status === 'preview' ? 'prev' : ''}">${t('tool_' + tl.status)}</div>`;
+  const open = tl.status === 'ready' || tl.status === 'preview';
+  if (tl.banner) return `<article class="card pcard"><div class="pban"><img src="${asset('media/' + esc(tl.banner))}" alt="">${badge}</div>
+  <div class="pbody"><h3>${esc(L(tl, 'title'))}</h3><p>${esc(L(tl, 'desc'))}</p>
+  ${open ? `<a class="plink" href="#/tools/${esc(tl.slug)}">${esc(L(tl, 'btn') || t('open_tool'))}<span class="parr">←</span></a>` : ''}</div></article>`;
+  return `<article class="card">${badge}<h3 style="margin:.5rem 0">${esc(L(tl, 'title'))}</h3><p style="color:var(--tx2);margin:0 0 12px;font-size:.9rem">${esc(L(tl, 'desc'))}</p>
+ ${open ? `<a class="btn pri sm" href="#/tools/${esc(tl.slug)}">${esc(L(tl, 'btn') || t('open_tool'))}</a>` : ''}</article>`;
+};
 
 export async function library(el, q) {
   const st = { q: q.get('q') || '', org: q.get('org') || '', topic: q.get('topic') || '', sort: q.get('sort') || 'newest', page: 1 };

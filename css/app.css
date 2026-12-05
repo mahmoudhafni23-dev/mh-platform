@@ -174,3 +174,24 @@ label.l{display:block;font-size:.82rem;font-weight:700;color:var(--tx2);margin-b
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-width:600px){.hdr .wrap{gap:6px}.brand{font-size:.9rem;gap:7px}.brand img{width:36px;height:36px}.tools-r{gap:5px}.btn.sm{padding:6px 8px}.tbl td .code{white-space:nowrap}}
 @media(max-width:600px){.brand span{white-space:normal;line-height:1.2;font-size:.8rem;overflow:visible}.brand small{display:none}}
+/* Platform cards with illustrated banner (reference style) */
+.pcard{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.pcard .pban{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#0d1b2e,#1b2f4b);overflow:hidden}
+.pcard .pban img{width:100%;height:100%;object-fit:cover;display:block}
+.pcard .pban .badge{position:absolute;top:10px;inset-inline-end:10px;box-shadow:0 2px 8px rgba(0,0,0,.45)}
+.pcard .pbody{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pcard .pbody h3{margin:0;font-size:1.05rem}
+.pcard .pbody p{margin:0;color:var(--tx2);font-size:.88rem;flex:1}
+.pcard .plink{display:inline-flex;align-items:center;gap:6px;margin-top:8px;color:var(--acc);font-weight:700;font-size:.92rem;text-decoration:none}
+.pcard .plink:hover{text-decoration:underline}
+.pcard .plink .parr{font-size:1.05rem;line-height:1}
+/* Stats strip (reference-style dashboard cards) */
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
+.scard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;border-bottom:4px solid var(--sc,#3b82f6)}
+.scard .slbl{display:flex;align-items:center;justify-content:flex-start;gap:6px;color:var(--tx2);font-size:.85rem;font-weight:700}
+.scard .sico{font-size:1rem}
+.scard .sval{font-size:1.9rem;font-weight:800;margin:6px 0 2px;color:#7aa2ff}
+.scard:nth-child(2) .sval{color:#4ade80}.scard:nth-child(3) .sval{color:#a78bfa}.scard:nth-child(4) .sval{color:#fb923c}
+.scard .sval-sm{font-size:1.15rem;line-height:2.1rem;display:flex;align-items:center;gap:8px}
+.scard .ssub{color:var(--tx2);font-size:.75rem}
+.dot.ok{display:inline-block;width:10px;height:10px;border-radius:50%;background:#22c55e}
