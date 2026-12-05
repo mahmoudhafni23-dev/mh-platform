@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-04",
+ "updated": "2026-12-05",
  "identity": {
   "name_ar": "منصة محمود حفني - للمواصفات الهندسية وشرح الأكواد",
   "name_en": "Mahmoud Hefny Platform - Engineering Standards & Codes",
@@ -200,6 +200,16 @@
    "banner": "banner-plate.jpg"
   },
   {
+   "slug": "qc-platform",
+   "title_ar": "منصة ضبط الجودة والإحصاء (الموديول 8)",
+   "title_en": "QC & Statistics Platform (Module 8)",
+   "desc_ar": "الموديول 8 (معاينة منشورة - غير معتمدة بعد): 26 أداة لضبط الجودة اليومي في الموقع والمعمل - حسابات يومية، سجلات هبوط وحرارة وتذاكر، مستندات جودة (قبول/رفض، NCR، فحص، معايرات)، وضبط إحصائي (متوسط وانحراف معياري، خرائط تحكم، اتجاه، مقارنة خلطات، قيم شاذة).",
+   "desc_en": "Module 8 (published preview - not yet approved): 26 quality-control tools for site and lab - daily calculations, slump/temperature/ticket logs, quality documents (accept/reject, NCR, inspection, calibrations), and statistical QC (mean, SD, control charts, trend, mix comparison, outliers).",
+   "url": "tools/qc/index.html",
+   "status": "preview",
+   "banner": "banner-qc.jpg"
+  },
+  {
    "slug": "materials-platform",
    "title_ar": "منصة اختبارات الخرسانة والمواد (الموديول 1)",
    "title_en": "Concrete & Materials Platform (Module 1)",
@@ -273,5 +283,24 @@
   }
  ],
  "news": [],
- "standards": []
+ "standards": [
+  {
+   "id": 1,
+   "code": "ACI 301-20",
+   "org": "ACI",
+   "topic": "concrete",
+   "title_ar": "المواصفات القياسية لتنفيذ الخرسانة (ACI 301-20، وحدات SI)",
+   "title_en": "Specifications for Concrete Construction (ACI 301-20, SI Units)",
+   "desc_ar": "مواصفة مرجعية من اللجنة 301 تغطي متطلبات تنفيذ الخرسانة: المواد والنسب والإنتاج والصب والتشطيب والمعالجة والقوالب والحديد والاختبار والتقييم والقبول، مع أقسام للخرسانة المعمارية والخفيفة والضخمة ولاحقة الإجهاد. الطبعة الأولى أغسطس 2021، ISBN 978-1-64195-149-4.",
+   "desc_en": "ACI Committee 301 reference specification covering concrete construction requirements: materials, proportioning, production, placing, finishing, curing, formwork, reinforcement, testing, evaluation and acceptance, with sections for architectural, lightweight, mass and post-tensioned concrete. First printing August 2021, ISBN 978-1-64195-149-4.",
+   "keywords": "ACI 301 concrete construction specification SI",
+   "file": "pdfs/aci-301-20.pdf",
+   "pages": 74,
+   "file_size": 17910716,
+   "published": true,
+   "importance": 5,
+   "created": "2026-12-05",
+   "updated": "2026-12-05"
+  }
+ ]
 }
