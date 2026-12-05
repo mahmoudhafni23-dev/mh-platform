@@ -106,7 +106,7 @@ details summary{cursor:pointer;color:var(--y);font-weight:700}details ol{margin:
 
 main{min-width:0}.app>main{min-width:0}.calc a,.card a{color:var(--y)}.tw table{max-width:none}.steps li{font-family:ui-monospace,Consolas,monospace;font-size:12.5px}.modrow td{background:var(--panel2);color:var(--y);font-weight:700;text-align:start}.calc.inv td.l,.calc.inv th{text-align:start}td.ok{color:var(--ok,#35d07f);font-weight:700}td.bad{color:var(--bad,#ff5d5d);font-weight:700}
 .rpt td.ok{color:#0a7a3d}.rpt td.bad{color:#b3261e}table.inp select,table.inp input{min-width:84px}.tcard{text-decoration:none;color:inherit}label input[type=date],label input[type=time]{width:100%}
-.app{display:block}html,body{overflow-x:hidden;max-width:100vw}.app>main{min-width:0;max-width:100%!important;box-sizing:border-box}.scrollx{overflow-x:auto;-webkit-overflow-scrolling:touch}.card{max-width:100%;box-sizing:border-box}@media(max-width:700px){.grid2{grid-template-columns:1fr!important}.app>main{padding:10px!important}.srow{flex-wrap:wrap}}.rrow,.srow{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line,#2a3140);flex-wrap:wrap}.rrow>b{flex:1 1 220px}.srow{flex-wrap:nowrap}.srow .n{min-width:26px;font-weight:700;color:var(--y)}.srow .rrow{flex:1;border:0;padding:0}.rbtn{display:flex;gap:6px}#reportOut .calc-wrap{background:#fff;color:#111;border-radius:8px;padding:8px;margin-top:12px}.cband{background:#E0C477;color:#111;font-weight:700;padding:6px 10px;margin:6px 0;border-radius:4px}.ctoc td,.ctoc th{font-size:11.5px;vertical-align:top}
+.app{display:block}.rrow,.srow{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line,#2a3140);flex-wrap:wrap}.rrow>b{flex:1 1 220px}.srow{flex-wrap:nowrap}.srow .n{min-width:26px;font-weight:700;color:var(--y)}.srow .rrow{flex:1;border:0;padding:0}.rbtn{display:flex;gap:6px}#reportOut .calc-wrap{background:#fff;color:#111;border-radius:8px;padding:8px;margin-top:12px}.cband{background:#E0C477;color:#111;font-weight:700;padding:6px 10px;margin:6px 0;border-radius:4px}.ctoc td,.ctoc th{font-size:11.5px;vertical-align:top}
 @media print{.rcover .ctoc{width:100%;table-layout:fixed}.rcover .ctoc td,.rcover .ctoc th{font-size:9.5px;padding:3px 4px;overflow-wrap:anywhere}.rcover .ctoc td:first-child,.rcover .ctoc th:first-child{width:22px}.rcover .rna{margin:6px 0}#reportOut h2,#reportOut h3,#reportOut h4{break-after:avoid;page-break-after:avoid}#reportOut{max-width:none!important;padding:0!important}#reportOut .calc-wrap{padding:0;margin:0}.pb{page-break-after:always}.cband{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style></head><body><div class="app" id="app"></div><div id="reportOut" style="max-width:1000px;margin:0 auto;padding:0 16px 24px"></div><script>/* MH Combined Report (Module 9, Phase 3): pure logic. Display layer only: it never computes an engineering
    value. Each test report is produced unchanged by its own module and is embedded as received. */
 (function(root){
@@ -181,7 +181,20 @@ function xlsDoc(tables){
 }
 function coverTable(sections,o){o=o||{};const lg=L(o.lang),rows=contentsRows(sections,lg,o.issue||'');
  return {title:tr('contents',lg)+' ('+(o.ref||'')+')',head:[tr('no',lg),tr('module',lg),tr('test',lg),tr('std',lg),tr('project',lg),tr('sample',lg),tr('date',lg),tr('rno',lg),tr('prepared',lg),tr('reviewed',lg),tr('approved',lg)],rows:rows.map(r=>[String(r.n),r.module,r.test,r.std,r.project,r.sample,r.date,r.rno,r.prepared,r.reviewed,r.approved])}}
-const api={stdShort,MODULES,esc,tr,refOf,has,add,remove,move,moveTo,catalogue,testRno,combRef,contentsRows,coverHTML,docHTML,xlsDoc,coverTable};
+/* ---- report center helpers (pure, read-only) ---- */
+const norm=x=>String(x==null?'':x).toLowerCase();
+function filterCat(cat,f){f=f||{};const q=norm(f.q).trim();return (cat||[]).filter(c=>{
+ if(f.mod&&c.mod!==f.mod)return false;
+ if(f.from&&(!c.date||c.date<f.from))return false;
+ if(f.to&&(!c.date||c.date>f.to))return false;
+ if(q){const hay=norm([c.name&&c.name[0],c.name&&c.name[1],c.modName&&c.modName[0],c.modName&&c.modName[1],c.std,c.project,c.sample,c.date,c.test].join(' '));if(q.split(/\s+/).some(w=>hay.indexOf(w)<0))return false}
+ return true})}
+function sortCat(cat,key,dir){const k=key||'updated',d=dir==='asc'?1:-1;const val=c=>k==='name'?norm(c.name&&c.name[0]):k==='mod'?c.mod:k==='updated'?(c.updated||0):norm(c[k]);
+ return (cat||[]).slice().sort((a,b)=>{const x=val(a),y=val(b);return x<y?-d:x>y?d:(a.ref<b.ref?-1:1)})}
+function modCounts(cat){const o={};(cat||[]).forEach(c=>{o[c.mod]=(o[c.mod]||0)+1});return o}
+function parseSel(h){const m=String(h||'').match(/sel=([^&]*)/);if(!m)return[];const out=[];decodeURIComponent(m[1]).split(',').forEach(r=>{if(r&&out.indexOf(r)<0)out.push(r)});return out}
+function selLink(sel){return '../reports/index.html#sel='+encodeURIComponent((sel||[]).join(','))}
+const api={filterCat,sortCat,modCounts,parseSel,selLink,stdShort,MODULES,esc,tr,refOf,has,add,remove,move,moveTo,catalogue,testRno,combRef,contentsRows,coverHTML,docHTML,xlsDoc,coverTable};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.MHCOMB=api;
 })(typeof window!=='undefined'?window:globalThis);
 </script><script>/* MH Report Center / Combined report UI (Module 9, Phase 3). Read-only: it only reads the modules' records
@@ -194,7 +207,7 @@ const U={
  h:['التقرير المجمع','Combined report'],
  sub:['اختر الاختبارات من أي موديول ورتبها كما تريد، ثم أنشئ تقريراً واحداً. هذه الصفحة للعرض فقط ولا تغيّر أي بيانات.','Pick tests from any module, order them as you like, then build one report. This page is display only and changes no data.'],
  avail:['الاختبارات المتاحة','Available tests'],chosen:['الاختبارات المختارة بالترتيب','Selected tests, in order'],
- add:['إضافة','Add'],rm:['حذف','Remove'],up:['أعلى','Up'],dn:['أسفل','Down'],
+ add:['إضافة','Add'],rm:['إزالة من التقرير','Remove from report'],up:['أعلى','Up'],dn:['أسفل','Down'],
  none:['لا توجد اختبارات محفوظة في هذا المتصفح. احفظ نتيجة من أحد الموديولات أولاً.','No saved tests in this browser. Save a result in one of the modules first.'],
  nosel:['لم يتم اختيار أي اختبار بعد.','Nothing selected yet.'],
  gen:['إنشاء التقرير','Generate report'],print:['طباعة / PDF','Print / PDF'],xls:['تصدير Excel','Export Excel'],
@@ -213,12 +226,12 @@ async function load(){
  const ws=await Promise.all(todo.map(frame));
  mods=[];wins={};
  todo.forEach((m,i)=>{const w=ws[i];if(!w)return;wins[m.id]=w;let rs=[];try{rs=w.MH.ui.rpt.list()}catch(e){}mods.push({id:m.id,records:rs})});
- cat=C.catalogue(mods);info='';sel=sel.filter(r=>cat.some(c=>c.ref===r));draw();
+ cat=C.catalogue(mods);info='';const pre=C.parseSel(location.hash);if(pre.length&&!sel.length)sel=pre;sel=sel.filter(r=>cat.some(c=>c.ref===r));draw();
 }
 const find=ref=>cat.find(c=>c.ref===ref);
 function draw(){
  const app=$('#app');const r=lang==='en';document.documentElement.lang=lang;document.documentElement.dir=r?'ltr':'rtl';
- const li=c=>'<div class="rrow"><b>'+esc(c.name[r?1:0])+'</b> <span class="note">'+esc(c.modName[r?1:0])+' &middot; <span dir="ltr">'+esc(c.std||'')+'</span> &middot; '+esc(c.project||'-')+' &middot; <span dir="ltr">'+esc(c.sample||'-')+' '+esc(c.date||'')+'</span></span>';
+ const li=c=>'<div class="rrow"><b>'+esc(c.name[r?1:0])+'</b> <span class="note">'+esc(c.modName[r?1:0])+' &middot; <span dir="ltr">'+esc(C.stdShort(c.std))+'</span> &middot; '+esc(c.project||'-')+' &middot; <span dir="ltr">'+esc(c.sample||'-')+' '+esc(c.date||'')+'</span></span>';
  const av=cat.length?cat.map(c=>li(c)+'<span class="rbtn"><button class="btn sm" data-a="add" data-r="'+esc(c.ref)+'"'+(C.has(sel,c.ref)?' disabled':'')+'>'+t('add')+'</button></span></div>').join(''):'<p class="note">'+(info||t('none'))+'</p>';
  const ch=sel.length?sel.map((ref,i)=>{const c=find(ref);return c?'<div class="srow"><span class="n">'+(i+1)+'</span>'+li(c)+'<span class="rbtn"><button class="btn sec sm" data-a="up" data-r="'+esc(ref)+'"'+(i===0?' disabled':'')+'>'+t('up')+'</button><button class="btn sec sm" data-a="dn" data-r="'+esc(ref)+'"'+(i===sel.length-1?' disabled':'')+'>'+t('dn')+'</button><button class="btn sec sm" data-a="rm" data-r="'+esc(ref)+'">'+t('rm')+'</button></span></div></div>':''}).join(''):'<p class="note">'+t('nosel')+'</p>';
  app.innerHTML='<main style="padding:16px;max-width:1000px;margin:auto"><div class="row"><a class="btn sec sm" href="../../index.html">'+t('back')+'</a><button class="btn sec sm" id="bLang">'+t('lg')+'</button></div><h1>'+t('h')+'</h1><p class="note">'+t('sub')+'</p>'+

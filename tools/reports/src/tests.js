@@ -39,4 +39,20 @@ eq(C.stdShort('ASTM C143 (قياس) + إحصاءات وصفية / ASTM C143 (mea
 eq(C.stdShort('ASTM C39/C39M (أسطوانات) · BS EN 12390-3 (مكعبات) / ASTM C39/C39M (cylinders) · BS EN 12390-3 (cubes)'),'ASTM C39/C39M · BS EN 12390-3','short std 2');
 eq(C.stdShort('ASTM C136/C136M · AASHTO T 27'),'ASTM C136/C136M · AASHTO T 27','short std 3');eq(C.stdShort('ASTM C191'),'ASTM C191','short std 4');eq(C.stdShort(''),'','short std empty');eq(C.stdShort('Own spec'),'Own spec','short std fallback');
 eq(C.contentsRows([mk('a','soil','ت','S',{},'')].map(x=>Object.assign(x,{std:'ASTM C191 (x) / ASTM C191 (y)'})),'en','')[0].std,'ASTM C191','cover uses short std');
+/* ---- report center helpers ---- */
+const CC=[{ref:'soil:1',mod:'soil',modName:['التربة','Soil'],name:['حدود أتربرج','Atterberg limits'],std:'ASTM D4318',project:'Tenth of Ramadan plant',sample:'S-1',date:'2026-11-01',updated:5},
+ {ref:'qc:2',mod:'qc',modName:['ضبط الجودة','Quality control'],name:['سجل الهبوط','Slump log'],std:'ASTM C143',project:'New Cairo tower',sample:'S-2',date:'2026-11-10',updated:9},
+ {ref:'cement:3',mod:'cement',modName:['الأسمنت','Cement'],name:['زمن الشك','Vicat'],std:'ASTM C191',project:'Tenth of Ramadan plant',sample:'CM-3',date:'2026-12-02',updated:7},
+ {ref:'cement:4',mod:'cement',modName:['الأسمنت','Cement'],name:['قوام','Consistency'],std:'ASTM C187',project:'',sample:'',date:'',updated:1}];
+eq(C.filterCat(CC,{}).length,4,'filter none');eq(C.filterCat(CC,{mod:'cement'}).map(c=>c.ref),['cement:3','cement:4'],'filter module');
+eq(C.filterCat(CC,{q:'ramadan'}).map(c=>c.ref),['soil:1','cement:3'],'filter text project');eq(C.filterCat(CC,{q:'vicat'}).length,1,'filter text name en');
+eq(C.filterCat(CC,{q:'زمن'}).length,1,'filter text name ar');eq(C.filterCat(CC,{q:'c191'}).length,1,'filter std case-insens');eq(C.filterCat(CC,{q:'ramadan vicat'}).length,1,'filter words AND');
+eq(C.filterCat(CC,{q:'nomatch'}).length,0,'filter none match');eq(C.filterCat(CC,{from:'2026-11-05'}).map(c=>c.ref),['qc:2','cement:3'],'date from (undated excluded)');
+eq(C.filterCat(CC,{to:'2026-11-05'}).map(c=>c.ref),['soil:1'],'date to');eq(C.filterCat(CC,{from:'2026-11-01',to:'2026-11-10'}).length,2,'date range inclusive');
+eq(C.filterCat(CC,{mod:'cement',q:'vicat',from:'2026-12-01'}).length,1,'combined filters');ok(C.filterCat(CC,{})!==CC,'filter returns copy');eq(C.filterCat(null,{}),[],'filter null');
+eq(C.sortCat(CC,'updated','desc').map(c=>c.ref),['qc:2','cement:3','soil:1','cement:4'],'sort updated desc');eq(C.sortCat(CC,'updated','asc')[0].ref,'cement:4','sort asc');
+eq(C.sortCat(CC,'date','desc')[0].ref,'cement:3','sort date');eq(CC[0].ref,'soil:1','sort does not mutate');eq(C.sortCat(CC,'mod','asc')[0].mod,'cement','sort module');
+eq(C.modCounts(CC),{soil:1,qc:1,cement:2},'counts');eq(C.modCounts([]),{},'counts empty');
+eq(C.parseSel('#sel=a%3A1%2Cb%3A2'),['a:1','b:2'],'parseSel');eq(C.parseSel('#sel=a%3A1%2Ca%3A1'),['a:1'],'parseSel dedupe');eq(C.parseSel(''),[],'parseSel empty');eq(C.parseSel('#x=1'),[],'parseSel none');
+eq(C.parseSel(C.selLink(['qc:2','soil:1']).split('#')[1]),['qc:2','soil:1'],'selLink round trip keeps order');
 console.log(p+' passed, '+f+' failed');process.exit(f?1:0);

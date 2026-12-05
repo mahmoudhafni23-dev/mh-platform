@@ -290,6 +290,16 @@
    "url": "tools/reports/index.html",
    "status": "ready",
    "banner": "banner-reports.jpg"
+  },
+  {
+   "slug": "report-center",
+   "title_ar": "مركز التقارير",
+   "title_en": "Report Center",
+   "desc_ar": "كل اختباراتك المحفوظة من كل المنصات في مكان واحد: بحث وفلترة بالمنصة والمشروع والمواصفة والتاريخ، وعرض أي تقرير وطباعته، وتحديد اختبارات لإنشاء تقرير مجمع. للعرض فقط، لا يعدّل ولا يحذف أي بيانات.",
+   "desc_en": "All your saved tests from every platform in one place: search and filter by platform, project, standard and date, view and print any report, and select tests for a combined report. Read only, never edits or deletes data.",
+   "url": "tools/center/index.html",
+   "status": "ready",
+   "banner": "banner-center.jpg"
   }
  ],
  "news": [],
