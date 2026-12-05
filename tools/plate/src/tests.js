@@ -115,14 +115,14 @@ near('plt','satK b missing -> K=ku',MH._plt.satK(40,0.6,1,NaN).K,40,1e-12);
  x=clone(MH.tests.ks.ex);x.f.s0='0';R=run('ks',x);
  near('ks','uncorrected ks = 120.6 MN/m3',kp(R,'Modulus of subgrade reaction'),120.6,0.1);}
 
-/* ---- ks: 300 mm plate quotient (secondary note) ---- */
+/* ---- ks: 300 mm plate - no conversion applied (his directive 06:29: plate-diameter conversion is not engineering-approved) ---- */
 {x=clone(MH.tests.ks.ex);x.f.diaSel='300';x.f.s0='0.916';
  x.t.rd=[{F:'',sg:'0.010',s:'0'},{F:'',sg:'0.040',s:'0.31'},{F:'',sg:'0.080',s:'0.56'},{F:'',sg:'0.140',s:'0.97'},{F:'',sg:'0.200',s:'2.53'}];
  R=run('ks',x);
  eq('ks','300 mm no errors',!R.errors.length,true);
- near('ks','300 mm ks',kp(R,'Modulus of subgrade reaction'),148.8,0.15);
- near('ks','762 mm equivalent = ks/2.22',kp(R,'762 mm plate equivalent'),148.8/2.22,0.1);
- eq('ks','quotient labelled pending expert review',R.assume.some(a=>/pending expert review/.test(en(a))),true);}
+ near('ks','300 mm ks reported as measured',kp(R,'Modulus of subgrade reaction'),148.8,0.15);
+ eq('ks','no 762 mm equivalent KPI (conversion removed)',kp(R,'762 mm plate equivalent')===undefined,true);
+ eq('ks','warns conversion not engineering-approved',hasWarn(R,/not engineering-approved/),true);}
 
 /* ---- ks: guards ---- */
 {x=clone(MH.tests.ks.ex);x.t.rd=x.t.rd.slice(0,4);x.f.s0='0';R=run('ks',x);
