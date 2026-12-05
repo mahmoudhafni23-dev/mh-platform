@@ -3807,6 +3807,40 @@
    "file": "pdfs/d698-explainer-ar.pdf",
    "pages": 19,
    "file_size": 865850
+  },
+  {
+   "code": "ASTM D2166/D2166M-13",
+   "org": "ASTM",
+   "topic": "soil",
+   "edition": "D2166/D2166M-13",
+   "title_ar": "مقاومة الضغط غير المحصورة للتربة المتماسكة (ASTM D2166)",
+   "title_en": "Unconfined Compressive Strength of Cohesive Soil (ASTM D2166/D2166M-13)",
+   "desc_ar": "شرح تعليمي بالعامية المصرية لاختبار الضغط غير المحصور: النطاق وحدود التطبيق، التعريفات (qu وsu)، الأجهزة، تجهيز العينات السليمة والمعاد تشكيلها والمعاد تكوينها ومقاساتها، الإجراء ومعدل الانفعال 0.5 إلى 2%/min والانفعال 15%، الحسابات (الانفعال والمساحة المصححة والإجهاد والحساسية)، التقرير، الدقة بجدول 1، وورقة البيانات X1.1. الشكل والجدول مقصوصان أو معادان من المصدر. مبني على نص المواصفة ASTM D2166/D2166M-13 (المصدر: تجميعة معمل جامعية، الأصل غير مستضاف). شرح من إعداد محمود حفني وليس بديلاً عن النص الرسمي.",
+   "desc_en": "Colloquial Egyptian-Arabic explainer of ASTM D2166/D2166M-13, based on the ASTM standard text (source: a university lab compilation, original not hosted): scope limits, qu and su definitions, apparatus, intact/remolded/reconstituted specimens, procedure at 0.5-2 %/min up to 15% strain, calculations (strain, corrected area, stress, sensitivity), report, precision (Table 1) and example data sheet X1.1.",
+   "keywords": "ASTM D2166 unconfined compression strength cohesive soil qu مقاومة الضغط غير المحصورة",
+   "official_url": "https://www.astm.org/d2166_d2166m-13.html",
+   "source_ar": "الشرح مبني على نص المواصفة ASTM D2166/D2166M-13 (المصدر: تجميعة معمل جامعية، صفحات 57 إلى 64). الأصل غير مستضاف. الشكل والجدول مقصوصان أو معادا الرسم من المصدر.",
+   "importance": 4,
+   "explain": [
+    {
+     "h": "محتوى الشرح",
+     "items": [
+      "qu = أقصى إجهاد أو الإجهاد عند انفعال 15%، أيهما أول (3.2.1)، وsu = qu/2 (3.2.2)",
+      "معدل الانفعال المحوري 0.5 إلى 2 %/min وزمن الانهيار لا يزيد عن حوالي 15 دقيقة (8.1)",
+      "نسبة الارتفاع للقطر 2 إلى 2.5 وأقل قطر 30 mm، وأكبر حبيبة أقل من 1/10 القطر (7.1)",
+      "A = A0/(1 − ε1/100) و σc = P/A (9.2، 9.3)",
+      "الحساسية ST = qu (سليمة) / qu (معاد تشكيلها) (9.5)",
+      "الدقة في جدول 1 مبنية على رغوة بولي يوريثان وليس تربة (11.1)"
+     ]
+    }
+   ],
+   "id": 64,
+   "published": true,
+   "created": "2026-12-05",
+   "updated": "2026-12-05",
+   "file": "pdfs/d2166-explainer-ar.pdf",
+   "pages": 10,
+   "file_size": 447261
   }
  ]
 }
