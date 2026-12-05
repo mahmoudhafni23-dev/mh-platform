@@ -749,36 +749,36 @@ textarea{font:inherit}
     } });
 
   def({ id: 'bs', code: 'BS', group: 'mix', title: 'تصميم خلطة بطريقة BS / DOE (BRE)', en: 'Proportioning, BRE/DOE method + EN 206 exposure', std: 'BRE · EN 206',
-    desc: 'مقاومة مميزة (مكعب) ثم نسبة الماء/الأسمنت والماء والأسمنت والركام الكلي ونسبة الناعم. المنحنيات الرسومية (BRE Fig 3, 4, 6) مقرّبة بمعادلات.',
-    fields: [{ t: 'num', k: 'fck', l: 'المقاومة المميزة fck (N/mm² مكعب)' }, { t: 'num', k: 's', l: 's الانحراف المعياري (فارغ = 8)' }, { t: 'select', k: 'kk', l: 'نسبة العيوب المسموحة', opts: [['10', '10% (k=1.28)'], ['5', '5% (k=1.64)'], ['2.5', '2.5% (k=1.96)'], ['1', '1% (k=2.33)']] }, { t: 'num', k: 'margin', l: 'هامش محدد (اختياري)' },
-      { t: 'select', k: 'cement', l: 'نوع الأسمنت', opts: [['opc', 'عادي / مقاوم للكبريتات'], ['rhpc', 'سريع التصلد']] }, { t: 'select', k: 'age', l: 'العمر (يوم)', opts: [['3', '3'], ['7', '7'], ['28', '28'], ['91', '91']] },
-      { t: 'select', k: 'coarse', l: 'ركام خشن', opts: [['uncrushed', 'غير مجروش (زلط)'], ['crushed', 'مجروش (دولوميت/بازلت)']] }, { t: 'select', k: 'fine', l: 'ركام ناعم', opts: [['uncrushed', 'غير مجروش (رمل طبيعي)'], ['crushed', 'مجروش']] },
-      { t: 'select', k: 'nmas', l: 'المقاس الأقصى (مم)', opts: [['10', '10'], ['20', '20'], ['40', '40']] }, { t: 'select', k: 'slump', l: 'الهبوط (مم)', opts: CC.BS_SLUMP.map((s, i) => [String(i), s]) },
-      { t: 'num', k: 'p600', l: 'المار من 600 ميكرون % للرمل' }, { t: 'num', k: 'rd', l: 'الكثافة النسبية للركام (SSD)' }, { t: 'num', k: 'sgCem', l: 'الكثافة النوعية للأسمنت' }, { t: 'num', k: 'air', l: 'الهواء % (افتراضي 1.5)' },
-      { t: 'select', k: 'exp', l: 'فئة التعرض EN 206', opts: Object.keys(CC.EXPOSURE).map((k) => [k, k]) }, { t: 'num', k: 'wcMax', l: 'أقصى w/c (فارغ = من فئة التعرض)' }, { t: 'num', k: 'minC', l: 'أدنى أسمنت كجم/م³ (فارغ = من فئة التعرض)' }, { t: 'num', k: 'fineOv', l: 'نسبة الناعم % (فارغ = تقدير)' }, { t: 'num', k: 'vol', l: 'حجم الخلطة التجريبية (م³)' }],
+    desc: B('مقاومة مميزة (مكعب) ثم نسبة الماء/الأسمنت والماء والأسمنت والركام الكلي ونسبة الناعم. المنحنيات الرسومية (BRE Fig 3, 4, 6) مقرّبة بمعادلات.', 'Characteristic (cube) strength, then water/cement ratio, water, cement, total aggregate and fines proportion. The graphical curves (BRE Fig 3, 4, 6) are approximated by equations.'),
+    fields: [{ t: 'num', k: 'fck', l: B('المقاومة المميزة fck (N/mm² مكعب)','Characteristic strength fck (N/mm² cube)') }, { t: 'num', k: 's', l: B('s الانحراف المعياري (فارغ = 8)','s standard deviation (blank = 8)') }, { t: 'select', k: 'kk', l: B('نسبة العيوب المسموحة','Defective proportion allowed'), opts: [['10', '10% (k=1.28)'], ['5', '5% (k=1.64)'], ['2.5', '2.5% (k=1.96)'], ['1', '1% (k=2.33)']] }, { t: 'num', k: 'margin', l: B('هامش محدد (اختياري)','Specified margin (optional)') },
+      { t: 'select', k: 'cement', l: B('نوع الأسمنت','Cement type'), opts: [['opc', B('عادي / مقاوم للكبريتات','Ordinary / sulfate-resisting')], ['rhpc', B('سريع التصلد','Rapid-hardening')]] }, { t: 'select', k: 'age', l: B('العمر (يوم)','Age (days)'), opts: [['3', '3'], ['7', '7'], ['28', '28'], ['91', '91']] },
+      { t: 'select', k: 'coarse', l: B('ركام خشن','Coarse aggregate'), opts: [['uncrushed', B('غير مجروش (زلط)','Uncrushed (gravel)')], ['crushed', B('مجروش (دولوميت/بازلت)','Crushed (dolomite/basalt)')]] }, { t: 'select', k: 'fine', l: B('ركام ناعم','Fine aggregate'), opts: [['uncrushed', B('غير مجروش (رمل طبيعي)','Uncrushed (natural sand)')], ['crushed', B('مجروش','Crushed')]] },
+      { t: 'select', k: 'nmas', l: B('المقاس الأقصى (مم)','Max size (mm)'), opts: [['10', '10'], ['20', '20'], ['40', '40']] }, { t: 'select', k: 'slump', l: B('الهبوط (مم)','Slump (mm)'), opts: CC.BS_SLUMP.map((s, i) => [String(i), s]) },
+      { t: 'num', k: 'p600', l: B('المار من 600 ميكرون % للرمل','Sand passing 600 µm %') }, { t: 'num', k: 'rd', l: B('الكثافة النسبية للركام (SSD)','Aggregate relative density (SSD)') }, { t: 'num', k: 'sgCem', l: B('الكثافة النوعية للأسمنت','Cement specific gravity') }, { t: 'num', k: 'air', l: B('الهواء % (افتراضي 1.5)','Air % (default 1.5)') },
+      { t: 'select', k: 'exp', l: B('فئة التعرض EN 206','EN 206 exposure class'), opts: Object.keys(CC.EXPOSURE).map((k) => [k, k]) }, { t: 'num', k: 'wcMax', l: B('أقصى w/c (فارغ = من فئة التعرض)','Max w/c (blank = from exposure class)') }, { t: 'num', k: 'minC', l: B('أدنى أسمنت كجم/م³ (فارغ = من فئة التعرض)','Min cement kg/m³ (blank = from exposure class)') }, { t: 'num', k: 'fineOv', l: B('نسبة الناعم % (فارغ = تقدير)','Fines % (blank = estimate)') }, { t: 'num', k: 'vol', l: B('حجم الخلطة التجريبية (م³)','Trial batch volume (m³)') }],
     defs: { kk: '5', cement: 'opc', age: '28', coarse: 'uncrushed', fine: 'uncrushed', nmas: '20', slump: '1', p600: '60', rd: '2.65', sgCem: '3.15', exp: 'XC3', vol: '0.02' },
     compute(v) {
       const fck = NUM(v.fck), rd = NUM(v.rd); if (!(fck > 0 && rd > 0)) return null;
       const r = CC.bsDesign({ fck, s: NUM(v.s), k: CC.K_DEFECT[v.kk], margin: NUM(v.margin), cement: v.cement, age: +v.age, coarseCrushed: v.coarse === 'crushed', fineCrushed: v.fine === 'crushed', nmas: +v.nmas, slumpBand: +v.slump, p600: NUM(v.p600) || 60, rd, sgCem: NUM(v.sgCem) || 3.15, air: isFinite(NUM(v.air)) ? NUM(v.air) : 1.5, exposure: v.exp, wcMax: NUM(v.wcMax), minCement: NUM(v.minC), fineOv: NUM(v.fineOv) });
       const vol = NUM(v.vol) || 0.02; const q = (x) => r.r5(x);
-      let h = (r.note ? `<div class="warn">⚠ ${r.note}</div>` : '') + kpis([['w/c المستخدم', F(r.wc, 2), 'حر', 1], ['ماء حر', F(r.water, 0), 'كجم/م³'], ['أسمنت', F(r.cement, 0), 'كجم/م³', 1], ['ركام كلي', F(r.total, 0), 'كجم/م³ SSD'], ['ناعم', F(r.fine, 0) + '%', ''], ['وزن حجمي', F(r.density, 0), 'كجم/م³']]);
-      h += tbl(['المرحلة', 'الخطوة', 'القيمة'], [
-        ['1', 'الهامش M = k × s = ' + F(CC.K_DEFECT[v.kk], 2) + ' × ' + F(r.sd, 1), F(r.margin, 1) + ' N/mm²'],
-        ['1', 'المقاومة المستهدفة fm = fck + M', F(r.fm, 1) + ' N/mm²'],
-        ['1', 'مقاومة عند w/c = 0.5 (جدول 2)', F(r.base, 0) + ' N/mm²'], ['1', 'w/c من المقاومة (تقريب Fig 4)', F(r.wcStrength, 2)],
-        ['1', 'أقصى w/c للتعرض ' + v.exp, isFinite(r.wcMax) ? F(r.wcMax, 2) : '—'], ['1', 'w/c المستخدم (الأقل)', F(r.wc, 2)],
-        ['2', 'ماء حر (جدول 3)' + (r.mixed ? ' = ⅔ ناعم + ⅓ خشن' : ''), F(r.water, 0) + ' kg/m³'], ['2', 'أسمنت = ماء ÷ (w/c)', F(r.cement, 0) + ' kg/m³'], ['2', 'أدنى أسمنت للتعرض', isFinite(r.minC) ? F(r.minC, 0) + ' kg/m³' : '—'],
-        ['3', 'ركام كلي = حجم مطلق (هواء ' + F(r.air, 1) + '%)', F(r.total, 0) + ' kg/m³'], ['3', 'نسبة الناعم (تقدير تقريبي لـ Fig 6)', F(r.fineEst, 0) + '%'] , ['3', 'فئة المقاومة الدنيا للتعرض', r.minClass || '—']]);
-      h += `<h2 style="margin-top:14px">الكميات (تقريب لأقرب 5 كجم/م³ ومخلوط تجريبي ${vol} م³)</h2>` + tbl(['المكون', 'كجم/م³', 'خلطة تجريبية كجم'], [['أسمنت', q(r.cement), F(q(r.cement) * vol, 2)], ['ماء حر', q(r.water), F(q(r.water) * vol, 2)], ['ركام ناعم (SSD)', q(r.fa), F(q(r.fa) * vol, 2)], ['ركام خشن (SSD)', q(r.ca), F(q(r.ca) * vol, 2)]].concat(+v.nmas === 40 ? [['  منها 10 مم (⅓) / 20 مم (⅔)', '', F(q(r.ca) * vol / 3, 2) + ' / ' + F(q(r.ca) * vol * 2 / 3, 2)]] : []));
-      h += src('تحقق: w/c ≤ الحد ' + (r.ok.wc ? '✓' : '✗') + ' ، الأسمنت ≥ الحد ' + (r.ok.cement ? '✓' : '✗') + (r.minAir ? ' ، هواء أدنى ' + r.minAir + '% (تجمد/ذوبان)' : '') + '. الماء من جدول 3 (تحقق من 215 كجم/م³ في مثال BRE منشور)، قيم جدول 2 و3 ومنحنى Fig 4 وتقدير الناعم كُتبت من الذاكرة/تقريب ويجب مراجعتها على BRE "Design of normal concrete mixes". حدود التعرض من EN 206 Table F.1 (إرشادية، والملحق الوطني يحكم). صحّح الرطوبة والامتصاص كما في تصميم ACI.');
+      let h = (r.note ? `<div class="warn">⚠ ${r.note}</div>` : '') + kpis([[B('w/c المستخدم','w/c used'), F(r.wc, 2), B('حر','free'), 1], [B('ماء حر','Free water'), F(r.water, 0), B('كجم/م³','kg/m³')], [B('أسمنت','Cement'), F(r.cement, 0), B('كجم/م³','kg/m³'), 1], [B('ركام كلي','Total aggregate'), F(r.total, 0), B('كجم/م³ SSD','kg/m³ SSD')], [B('ناعم','Fines'), F(r.fine, 0) + '%', ''], [B('وزن حجمي','Density'), F(r.density, 0), B('كجم/م³','kg/m³')]]);
+      h += tbl([B('المرحلة','Stage'), B('الخطوة','Step'), B('القيمة','Value')], [
+        ['1', B('الهامش M = k × s = ','Margin M = k × s = ') + F(CC.K_DEFECT[v.kk], 2) + ' × ' + F(r.sd, 1), F(r.margin, 1) + ' N/mm²'],
+        ['1', B('المقاومة المستهدفة fm = fck + M','Target strength fm = fck + M'), F(r.fm, 1) + ' N/mm²'],
+        ['1', B('مقاومة عند w/c = 0.5 (جدول 2)','Strength at w/c = 0.5 (Table 2)'), F(r.base, 0) + ' N/mm²'], ['1', B('w/c من المقاومة (تقريب Fig 4)','w/c from strength (Fig 4 approx.)'), F(r.wcStrength, 2)],
+        ['1', B('أقصى w/c للتعرض ','Max w/c for exposure ') + v.exp, isFinite(r.wcMax) ? F(r.wcMax, 2) : '—'], ['1', B('w/c المستخدم (الأقل)','w/c used (lower)'), F(r.wc, 2)],
+        ['2', B('ماء حر (جدول 3)','Free water (Table 3)') + (r.mixed ? B(' = ⅔ ناعم + ⅓ خشن',' = ⅔ fine + ⅓ coarse') : ''), F(r.water, 0) + ' kg/m³'], ['2', B('أسمنت = ماء ÷ (w/c)','Cement = water ÷ (w/c)'), F(r.cement, 0) + ' kg/m³'], ['2', B('أدنى أسمنت للتعرض','Min cement for exposure'), isFinite(r.minC) ? F(r.minC, 0) + ' kg/m³' : '—'],
+        ['3', B('ركام كلي = حجم مطلق (هواء ','Total aggregate = absolute volume (air ') + F(r.air, 1) + '%)', F(r.total, 0) + ' kg/m³'], ['3', B('نسبة الناعم (تقدير تقريبي لـ Fig 6)','Fines proportion (approx. estimate of Fig 6)'), F(r.fineEst, 0) + '%'] , ['3', B('فئة المقاومة الدنيا للتعرض','Minimum strength class for exposure'), r.minClass || '—']]);
+      h += `<h2 style="margin-top:14px">${B('الكميات (تقريب لأقرب 5 كجم/م³ ومخلوط تجريبي ' + vol + ' م³)','Quantities (rounded to nearest 5 kg/m³, trial batch ' + vol + ' m³)')}</h2>` + tbl([B('المكون','Component'), B('كجم/م³','kg/m³'), B('خلطة تجريبية كجم','Trial batch kg')], [[B('أسمنت','Cement'), q(r.cement), F(q(r.cement) * vol, 2)], [B('ماء حر','Free water'), q(r.water), F(q(r.water) * vol, 2)], [B('ركام ناعم (SSD)','Fine aggregate (SSD)'), q(r.fa), F(q(r.fa) * vol, 2)], [B('ركام خشن (SSD)','Coarse aggregate (SSD)'), q(r.ca), F(q(r.ca) * vol, 2)]].concat(+v.nmas === 40 ? [[B('  منها 10 مم (⅓) / 20 مم (⅔)','  of which 10 mm (⅓) / 20 mm (⅔)'), '', F(q(r.ca) * vol / 3, 2) + ' / ' + F(q(r.ca) * vol * 2 / 3, 2)]] : []));
+      h += src(B('تحقق: w/c ≤ الحد ','Check: w/c ≤ limit ') + (r.ok.wc ? '✓' : '✗') + B(' ، الأسمنت ≥ الحد ',' , cement ≥ limit ') + (r.ok.cement ? '✓' : '✗') + (r.minAir ? B(' ، هواء أدنى ',' , minimum air ') + r.minAir + B('% (تجمد/ذوبان)','% (freeze/thaw)') : '') + B('. الماء من جدول 3 (تحقق من 215 كجم/م³ في مثال BRE منشور)، قيم جدول 2 و3 ومنحنى Fig 4 وتقدير الناعم كُتبت من الذاكرة/تقريب ويجب مراجعتها على BRE "Design of normal concrete mixes". حدود التعرض من EN 206 Table F.1 (إرشادية، والملحق الوطني يحكم). صحّح الرطوبة والامتصاص كما في تصميم ACI.', '. Water from Table 3 (checked against 215 kg/m³ in a published BRE example). Table 2 and 3 values, the Fig 4 curve and the fines estimate were written from memory/approximation and must be checked against BRE "Design of normal concrete mixes". Exposure limits are from EN 206 Table F.1 (indicative; the National Annex governs). Correct for moisture and absorption as in ACI design.'));
       return { status: r.ok.wc && r.ok.cement, html: h };
     } });
 
   /* ------------ framework ------------ */
-  const GROUPS = [['', ['project', 'clients']], ['اختبارات الركام', ['sieve', 'sg', 'bulk', 'c117', 'c142', 'c88', 'c131', 'd2419', 'd4791', 'c40']], ['الخرسانة', ['tech', 'c39', 'stats', 'cubes']], ['تصميم الخلطات', ['mix', 'trial', 'compare', 'bs']], ['المخرجات', ['report']]];
-  const BASE = { project: ['بيانات المشروع', 'INFO'], clients: ['سجل العملاء والمشاريع', 'LOG'], sieve: ['التحليل المنخلي', 'C136'], sg: ['الكثافة النوعية والامتصاص', 'C127/8'], bulk: ['الكثافة الوزنية والفراغات', 'C29'], mix: ['تصميم ACI', 'ACI 211.1'], trial: ['تصحيح الخلطة التجريبية', 'TRIAL'], compare: ['بإضافات / بدون إضافات', 'SCM'], report: ['التقرير / PDF', 'PDF'] };
-  const SHORT = { c117: 'المواد الأنعم من #200', c142: 'كتل الطين والهشة', c88: 'اختبار الأصالة', c131: 'التآكل (لوس أنجلوس)', d2419: 'المكافئ الرملي', d4791: 'المفلطحة والمستطيلة', c40: 'الشوائب العضوية', tech: 'ورقة متابعة الفني', c39: 'مقاومة الأسطوانات', stats: 'الإحصاء والقبول', cubes: 'مقاومة المكعبات', bs: 'تصميم BS / DOE' };
-  M.forEach((m) => { BASE[m.id] = [SHORT[m.id] || m.title, m.code]; });
+  const GROUPS = [['', ['project', 'clients']], [B('اختبارات الركام','Aggregate tests'), ['sieve', 'sg', 'bulk', 'c117', 'c142', 'c88', 'c131', 'd2419', 'd4791', 'c40']], [B('الخرسانة','Concrete'), ['tech', 'c39', 'stats', 'cubes']], [B('تصميم الخلطات','Mix design'), ['mix', 'trial', 'compare', 'bs']], [B('المخرجات','Outputs'), ['report']]];
+  const BASE = { project: [B('بيانات المشروع','Project data'), 'INFO'], clients: [B('سجل العملاء والمشاريع','Clients & projects log'), 'LOG'], sieve: [B('التحليل المنخلي','Sieve analysis'), 'C136'], sg: [B('الكثافة النوعية والامتصاص','Specific gravity & absorption'), 'C127/8'], bulk: [B('الكثافة الوزنية والفراغات','Bulk density & voids'), 'C29'], mix: [B('تصميم ACI','ACI mix design'), 'ACI 211.1'], trial: [B('تصحيح الخلطة التجريبية','Trial batch correction'), 'TRIAL'], compare: [B('بإضافات / بدون إضافات','With / without SCM'), 'SCM'], report: [B('التقرير / PDF','Report / PDF'), 'PDF'] };
+  const SHORT = { c117: B('المواد الأنعم من #200','Material finer than #200'), c142: B('كتل الطين والهشة','Clay lumps & friable'), c88: B('اختبار الأصالة','Soundness'), c131: B('التآكل (لوس أنجلوس)','Abrasion (Los Angeles)'), d2419: B('المكافئ الرملي','Sand equivalent'), d4791: B('المفلطحة والمستطيلة','Flat & elongated'), c40: B('الشوائب العضوية','Organic impurities'), tech: B('ورقة متابعة الفني','Technician follow-up sheet'), c39: B('مقاومة الأسطوانات','Cylinder strength'), stats: B('الإحصاء والقبول','Statistics & acceptance'), cubes: B('مقاومة المكعبات','Cube strength'), bs: B('تصميم BS / DOE','BS / DOE design') };
+  M.forEach((m) => { BASE[m.id] = [SHORT[m.id] || B(m.title, m.en), m.code]; });
 
   function defaults() {
     const d = {};
@@ -797,51 +797,51 @@ textarea{font:inherit}
     GROUPS.forEach(([g, ids]) => { if (g) nav.insertAdjacentHTML('beforeend', `<h6>${g}</h6>`); ids.forEach((id) => nav.insertAdjacentHTML('beforeend', `<button data-p="${id}" ${id === 'project' ? 'class="on"' : ''}>${BASE[id][0]} <span class="code">${BASE[id][1]}</span></button>`)); });
     const rep = $('#p-report');
     M.forEach((m) => {
-      rep.insertAdjacentHTML('beforebegin', `<section class="panel" id="p-${m.id}"><h1>${m.title} <small>${m.std}</small></h1><p class="sub">${m.desc}</p><div class="card"><div class="grid">${m.fields.map((f) => fieldHTML(m, f)).join('')}</div></div><div id="mo-${m.id}"></div></section>`);
+      rep.insertAdjacentHTML('beforebegin', `<section class="panel" id="p-${m.id}"><h1>${B(m.title, m.en)} <small>${m.std}</small></h1><p class="sub">${m.desc}</p><div class="card"><div class="grid">${m.fields.map((f) => fieldHTML(m, f)).join('')}</div></div><div id="mo-${m.id}"></div></section>`);
     });
-    rep.insertAdjacentHTML('beforebegin', `<section class="panel" id="p-clients"><h1>سجل العملاء والمشاريع <small>Clients · projects · report log</small></h1><p class="sub">بياناتك محفوظة على جهازك. النسخة الاحتياطية JSON تحفظ كل شيء.</p><div id="clients-ui"></div></section>`);
+    rep.insertAdjacentHTML('beforebegin', `<section class="panel" id="p-clients"><h1>${B('سجل العملاء والمشاريع','Clients & projects log')} <small>Clients · projects · report log</small></h1><p class="sub">${B('بياناتك محفوظة على جهازك. النسخة الاحتياطية JSON تحفظ كل شيء.','Your data is stored on your device. The JSON backup saves everything.')}</p><div id="clients-ui"></div></section>`);
   }
   const $ = (s) => document.querySelector(s);
 
-  function evalModules(api) { const out = {}; M.forEach((m) => { try { out[m.id] = m.compute(api.S().mod[m.id], api) } catch (e) { out[m.id] = { html: `<div class="warn">خطأ في الحساب: ${E(e.message)}</div>` }; } }); return out; }
+  function evalModules(api) { const out = {}; M.forEach((m) => { try { out[m.id] = m.compute(api.S().mod[m.id], api) } catch (e) { out[m.id] = { html: `<div class="warn">${B('خطأ في الحساب: ','Calculation error: ')}${E(e.message)}</div>` }; } }); return out; }
   function render(api) {
     const res = evalModules(api); const S = api.S();
-    M.forEach((m) => { const r = res[m.id]; const el = $('#mo-' + m.id); if (!el) return; el.innerHTML = r ? `<div class="card"><h2>النتيجة</h2>${r.html}<div class="row noprint"><button class="btn sec" data-savelog="${m.id}">حفظ في سجل التقارير</button></div></div>` : '<p class="note" style="padding:6px 4px">ادخل البيانات لتظهر النتيجة.</p>'; });
+    M.forEach((m) => { const r = res[m.id]; const el = $('#mo-' + m.id); if (!el) return; el.innerHTML = r ? `<div class="card"><h2>${B('النتيجة','Result')}</h2>${r.html}<div class="row noprint"><button class="btn sec" data-savelog="${m.id}">${B('حفظ في سجل التقارير','Save to report log')}</button></div></div>` : '<p class="note" style="padding:6px 4px">' + B('ادخل البيانات لتظهر النتيجة.','Enter data to see the result.') + '</p>'; });
     renderClients(api, res);
     return res;
   }
-  function reportParts(api, res) { res = res || evalModules(api); return M.filter((m) => res[m.id]).map((m) => `<h2>${m.title} (${m.std})</h2>` + res[m.id].html).join(''); }
+  function reportParts(api, res) { res = res || evalModules(api); return M.filter((m) => res[m.id]).map((m) => `<h2>${B(m.title, m.en)} (${m.std})</h2>` + res[m.id].html).join(''); }
 
   /* ---- clients / projects / log ---- */
-  const CL_FIELDS = [['name', 'اسم العميل'], ['phone', 'التليفون (لا يُطبع)'], ['consultant', 'الاستشاري'], ['contractor', 'المقاول']];
+  const CL_FIELDS = [['name', B('اسم العميل','Client name')], ['phone', B('التليفون (لا يُطبع)','Phone (not printed)')], ['consultant', B('الاستشاري','Consultant')], ['contractor', B('المقاول','Contractor')]];
   function renderClients(api, res) {
     const host = $('#clients-ui'); if (!host || host.dataset.lock) return; const S = api.S(); const focus = document.activeElement; if (host.contains(focus) && /INPUT|TEXTAREA|SELECT/.test(focus.tagName)) { host.querySelector('#cl-stats').innerHTML = statsHTML(S, res); return; }
     const ci = Math.min(S.ac || 0, S.clients.length - 1), c = S.clients[ci];
     let h = `<div class="card"><div class="kpis" id="cl-stats">${statsHTML(S, res)}</div><div class="row">
-      <button class="btn" data-cl="new">+ عميل جديد</button><button class="btn sec" data-cl="export">تصدير JSON (كل البيانات)</button><label class="btn sec" style="cursor:pointer;margin:0;display:inline-block;color:var(--tx)">استيراد JSON<input type="file" accept="application/json,.json" id="cl-import" style="display:none"></label></div></div>`;
+      <button class="btn" data-cl="new">${B('+ عميل جديد','+ New client')}</button><button class="btn sec" data-cl="export">${B('تصدير JSON (كل البيانات)','Export JSON (all data)')}</button><label class="btn sec" style="cursor:pointer;margin:0;display:inline-block;color:var(--tx)">${B('استيراد JSON','Import JSON')}<input type="file" accept="application/json,.json" id="cl-import" style="display:none"></label></div></div>`;
     if (S.clients.length) {
-      h += `<div class="card"><div class="tabs">${S.clients.map((x, i) => `<button data-cl="pick" data-i="${i}" class="${i === ci ? 'on' : ''}">${E(x.name || 'عميل ' + (i + 1))} (${x.projects.length})</button>`).join('')}</div>`;
-      h += `<div class="grid">${CL_FIELDS.map(([k, l]) => `<label>${l}<input data-s="clients.${ci}.${k}"></label>`).join('')}<label style="grid-column:1/-1">ملاحظات<input data-s="clients.${ci}.notes"></label></div><div class="row"><button class="btn sec" data-cl="use" data-i="${ci}">استخدم بيانات هذا العميل في التقارير</button><button class="btn sec" data-cl="del" data-i="${ci}" style="color:var(--bad)">حذف العميل</button></div></div>`;
-      h += `<div class="card"><h2>المشاريع والاختبارات المطلوبة</h2>${c.projects.map((p, pi) => `<div class="card" style="background:var(--panel2)"><div class="grid" style="grid-template-columns:1fr 1fr"><label>اسم المشروع<input data-s="clients.${ci}.projects.${pi}.name"></label><label>الموقع<input data-s="clients.${ci}.projects.${pi}.loc"></label></div>
+      h += `<div class="card"><div class="tabs">${S.clients.map((x, i) => `<button data-cl="pick" data-i="${i}" class="${i === ci ? 'on' : ''}">${E(x.name || B('عميل ','Client ') + (i + 1))} (${x.projects.length})</button>`).join('')}</div>`;
+      h += `<div class="grid">${CL_FIELDS.map(([k, l]) => `<label>${l}<input data-s="clients.${ci}.${k}"></label>`).join('')}<label style="grid-column:1/-1">${B('ملاحظات','Notes')}<input data-s="clients.${ci}.notes"></label></div><div class="row"><button class="btn sec" data-cl="use" data-i="${ci}">${B('استخدم بيانات هذا العميل في التقارير','Use this client data in reports')}</button><button class="btn sec" data-cl="del" data-i="${ci}" style="color:var(--bad)">${B('حذف العميل','Delete client')}</button></div></div>`;
+      h += `<div class="card"><h2>${B('المشاريع والاختبارات المطلوبة','Projects and required tests')}</h2>${c.projects.map((p, pi) => `<div class="card" style="background:var(--panel2)"><div class="grid" style="grid-template-columns:1fr 1fr"><label>${B('اسم المشروع','Project name')}<input data-s="clients.${ci}.projects.${pi}.name"></label><label>${B('الموقع','Location')}<input data-s="clients.${ci}.projects.${pi}.loc"></label></div>
         <div class="row">${M.map((m) => `<label style="display:inline-flex;align-items:center"><input type="checkbox" data-s="clients.${ci}.projects.${pi}.tests.${m.id}">${m.code}</label>`).join('')}</div>
-        <div class="row"><button class="btn sec" data-cl="useproj" data-i="${ci}" data-j="${pi}">استخدم في التقارير</button><button class="btn sec" data-cl="delproj" data-i="${ci}" data-j="${pi}" style="color:var(--bad)">حذف المشروع</button></div></div>`).join('')}<button class="btn" data-cl="newproj" data-i="${ci}">+ مشروع</button></div>`;
-    } else h += '<div class="card"><p class="note">لا يوجد عملاء بعد. اضغط "عميل جديد".</p></div>';
-    h += `<div class="card"><h2>سجل التقارير المحفوظة</h2>${S.reports.length ? tbl(['التاريخ', 'الاختبار', 'المشروع', 'العميل', ''], S.reports.map((r, i) => [E(r.ts), E(r.code), E(r.project), E(r.client), `<button class="btn sec" data-cl="open" data-i="${i}">فتح</button> <button class="btn sec" data-cl="delrep" data-i="${i}">حذف</button>`])) : '<p class="note">احفظ نتيجة أي اختبار من زر "حفظ في سجل التقارير".</p>'}<div id="cl-view" style="margin-top:12px"></div></div>`;
+        <div class="row"><button class="btn sec" data-cl="useproj" data-i="${ci}" data-j="${pi}">${B('استخدم في التقارير','Use in reports')}</button><button class="btn sec" data-cl="delproj" data-i="${ci}" data-j="${pi}" style="color:var(--bad)">${B('حذف المشروع','Delete project')}</button></div></div>`).join('')}<button class="btn" data-cl="newproj" data-i="${ci}">${B('+ مشروع','+ Project')}</button></div>`;
+    } else h += '<div class="card"><p class="note">' + B('لا يوجد عملاء بعد. اضغط "عميل جديد".','No clients yet. Press "New client".') + '</p></div>';
+    h += `<div class="card"><h2>${B('سجل التقارير المحفوظة','Saved reports log')}</h2>${S.reports.length ? tbl([B('التاريخ','Date'), B('الاختبار','Test'), B('المشروع','Project'), B('العميل','Client'), ''], S.reports.map((r, i) => [E(r.ts), E(r.code), E(r.project), E(r.client), `<button class="btn sec" data-cl="open" data-i="${i}">${B('فتح','Open')}</button> <button class="btn sec" data-cl="delrep" data-i="${i}">${B('حذف','Delete')}</button>`])) : '<p class="note">' + B('احفظ نتيجة أي اختبار من زر "حفظ في سجل التقارير".','Save any test result with the "Save to report log" button.') + '</p>'}<div id="cl-view" style="margin-top:12px"></div></div>`;
     host.innerHTML = h; api.syncInputs();
   }
   function statsHTML(S, res) {
     const withData = M.filter((m) => res && res[m.id]).length; const np = S.clients.reduce((a, c) => a + c.projects.length, 0);
-    return kp('العملاء', S.clients.length, '') + kp('المشاريع', np, '') + kp('اختبارات عليها بيانات الآن', withData, '', 1) + kp('تقارير محفوظة', S.reports.length, '');
+    return kp(B('العملاء','Clients'), S.clients.length, '') + kp(B('المشاريع','Projects'), np, '') + kp(B('اختبارات عليها بيانات الآن','Tests with data now'), withData, '', 1) + kp(B('تقارير محفوظة','Saved reports'), S.reports.length, '');
   }
   function download(name, text) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
   function init(api) {
     document.addEventListener('click', (e) => {
       const S = api.S(); const t = e.target.closest('[data-cl],[data-savelog]'); if (!t) return;
-      if (t.dataset.savelog) { const m = M.find((x) => x.id === t.dataset.savelog); const r = m.compute(S.mod[m.id], api); if (!r) return; S.reports.unshift({ ts: new Date().toISOString().slice(0, 16).replace('T', ' '), code: m.code, title: m.title, project: S.proj.name || '', client: (S.clients[S.ac] || {}).name || '', html: r.html }); api.save(); api.update(); t.textContent = 'تم الحفظ ✓'; return; }
+      if (t.dataset.savelog) { const m = M.find((x) => x.id === t.dataset.savelog); const r = m.compute(S.mod[m.id], api); if (!r) return; S.reports.unshift({ ts: new Date().toISOString().slice(0, 16).replace('T', ' '), code: m.code, title: m.title, project: S.proj.name || '', client: (S.clients[S.ac] || {}).name || '', html: r.html }); api.save(); api.update(); t.textContent = B('تم الحفظ ✓','Saved ✓'); return; }
       const a = t.dataset.cl, i = +t.dataset.i, j = +t.dataset.j;
       if (a === 'new') { S.clients.push({ name: '', phone: '', consultant: '', contractor: '', notes: '', projects: [{ name: '', loc: '', tests: {} }] }); S.ac = S.clients.length - 1; }
       else if (a === 'pick') S.ac = i;
-      else if (a === 'del') { if (!confirm('حذف العميل ومشاريعه؟')) return; S.clients.splice(i, 1); S.ac = 0; }
+      else if (a === 'del') { if (!confirm(B('حذف العميل ومشاريعه؟','Delete the client and their projects?'))) return; S.clients.splice(i, 1); S.ac = 0; }
       else if (a === 'newproj') S.clients[i].projects.push({ name: '', loc: '', tests: {} });
       else if (a === 'delproj') S.clients[i].projects.splice(j, 1);
       else if (a === 'use') { const c = S.clients[i]; S.proj.consultant = c.consultant; S.proj.contractor = c.contractor; api.syncInputs(); }
@@ -853,7 +853,7 @@ textarea{font:inherit}
     });
     document.addEventListener('change', (e) => {
       if (e.target.id !== 'cl-import') return; const f = e.target.files[0]; if (!f) return; const rd = new FileReader();
-      rd.onload = () => { try { const o = JSON.parse(rd.result); if (!o.state || o.app !== 'khorasana-bsasata') throw new Error('ملف غير صالح'); api.replaceState(o.state); alert('تم استيراد النسخة الاحتياطية'); } catch (err) { alert('فشل الاستيراد: ' + err.message); } }; rd.readAsText(f);
+      rd.onload = () => { try { const o = JSON.parse(rd.result); if (!o.state || o.app !== 'khorasana-bsasata') throw new Error(B('ملف غير صالح','Invalid file')); api.replaceState(o.state); alert(B('تم استيراد النسخة الاحتياطية','Backup imported')); } catch (err) { alert(B('فشل الاستيراد: ','Import failed: ') + err.message); } }; rd.readAsText(f);
     });
   }
   function examples() {
@@ -881,7 +881,7 @@ textarea{font:inherit}
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
   const KEY = 'khorasana-bsasata-v1';
   const SCM_DEF = { fa: { pct: 20, sg: 2.3 }, slag: { pct: 35, sg: 2.9 }, sf: { pct: 7, sg: 2.2 }, pz: { pct: 15, sg: 2.5 } };
-  const SCM_NAME = { fa: 'رماد متطاير', slag: 'خبث أفران GGBS', sf: 'ميكروسيليكا', pz: 'بوزولان طبيعي' };
+  const SCM_NAME = { fa: B('رماد متطاير','Fly ash'), slag: B('خبث أفران GGBS','GGBS slag'), sf: B('ميكروسيليكا','Silica fume'), pz: B('بوزولان طبيعي','Natural pozzolan') };
   const DEFAULTS = () => Object.assign(CCMods.defaults(), {
     proj: { name: '', sample: '', date: new Date().toISOString().slice(0, 10), client: '', contractor: '', consultant: '', loc: '', equip: '', tech: '', reviewer: '', approver: '', notes: '', lab: '' },
     sieve: { fine: Array(7).fill(''), finePan: '', coarse: Array(10).fill(''), coarsePan: '', grade: '57' },
