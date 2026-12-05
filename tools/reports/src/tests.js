@@ -19,7 +19,7 @@ ok(C.MODULES.every(m=>/^\.\.\/\w+\/index\.html$/.test(m.path)),'paths');ok(C.MOD
 const cat=C.catalogue([{id:'soil',records:[{id:'a',test:'x',name:['س','S'],std:'D1',project:'P',sample:'1',date:'2026-01-01'}]},{id:'bogus',records:[{id:'z'}]},{id:'qc',records:[{id:'a',name:['ق','Q']}]}]);
 eq(cat.length,2,'unknown module ignored');eq(cat[0].ref,'soil:a','cat ref');eq(cat[1].ref,'qc:a','same rec id other module distinct');eq(C.catalogue(null),[],'empty');
 /* refs */
-eq(C.testRno({date:'2026-12-05',sample:'S1'},'2026-01-01'),'MH-20261205-S1','rno');eq(C.testRno({},'2026-12-05'),'MH-20261205-X','rno default');
+eq(C.testRno({date:'2026-12-05',sample:'S1'},'2026-01-01'),'MH-20261205-S1','rno');eq(C.testRno({date:'2026-12-05',sample:'S1'},'2026-01-01','slump'),'MH-20261205-S1-SLUMP','rno with test code');ok(C.testRno({date:'d',sample:'S'},'', 'slump')!==C.testRno({date:'d',sample:'S'},'','c39'),'rno unique per test');eq(C.testRno({},'2026-12-05'),'MH-20261205-X','rno default');
 eq(C.combRef('2026-12-05',3),'MH-COMB-20261205-3','comb ref');
 /* cover and doc */
 const mk=(ref,mod,ar,en,meta,html)=>({ref,mod,modName:[ar+'م',en+'M'],name:[ar,en],std:'STD',meta,html});

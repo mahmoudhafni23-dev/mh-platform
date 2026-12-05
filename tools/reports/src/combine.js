@@ -41,11 +41,11 @@ const moveTo=(sel,ref,pos)=>{const i=sel.indexOf(ref);if(i<0)return sel.slice();
 /* ---- flatten module lists into one catalogue ---- */
 function catalogue(mods){const out=[];(mods||[]).forEach(m=>{const md=MODULES.find(x=>x.id===m.id);if(!md)return;(m.records||[]).forEach(r=>{out.push({ref:refOf(m.id,r.id),mod:m.id,modName:md.name,id:r.id,test:r.test,name:r.name,std:r.std,project:r.project,sample:r.sample,date:r.date,updated:r.updated||0})})});return out}
 /* ---- report number of a test, same rule the single report uses ---- */
-const testRno=(meta,today)=>'MH-'+compact(meta&&meta.date||today)+'-'+String((meta&&meta.sample)||'X');
+const testRno=(meta,today,test)=>'MH-'+compact(meta&&meta.date||today)+'-'+String((meta&&meta.sample)||'X')+(test?'-'+String(test).toUpperCase().replace(/[^A-Z0-9]/g,''):'');
 const combRef=(issue,n)=>'MH-COMB-'+compact(issue)+'-'+n;
 /* sections: [{ref,mod,modName,name,std,meta,html}] */
 function stdShort(x){const m=String(x||'').match(/\b(?:ASTM|AASHTO|ACI|BS EN|BS|DIN|ISO|EN)\s+[A-Z]{0,2}\s?\d[\w\/.\-]*/g)||[];const u=[];m.forEach(v=>{v=v.replace(/\s+/g,' ');if(u.indexOf(v)<0)u.push(v)});return u.length?u.slice(0,2).join(' \u00b7 '):String(x||'').split(' / ')[0].slice(0,40)}
-function contentsRows(sections,lg,today){return sections.map((s,i)=>({n:i+1,module:s.modName[L(lg)==='en'?1:0],test:s.name[L(lg)==='en'?1:0],std:stdShort(s.std),project:(s.meta&&s.meta.project)||'',sample:(s.meta&&s.meta.sample)||'',date:(s.meta&&s.meta.date)||'',rno:testRno(s.meta,today),prepared:(s.meta&&s.meta.tech)||'',reviewed:(s.meta&&s.meta.reviewer)||'',approved:(s.meta&&s.meta.approver)||''}))}
+function contentsRows(sections,lg,today){return sections.map((s,i)=>({n:i+1,module:s.modName[L(lg)==='en'?1:0],test:s.name[L(lg)==='en'?1:0],std:stdShort(s.std),project:(s.meta&&s.meta.project)||'',sample:(s.meta&&s.meta.sample)||'',date:(s.meta&&s.meta.date)||'',rno:testRno(s.meta,today,s.test),prepared:(s.meta&&s.meta.tech)||'',reviewed:(s.meta&&s.meta.reviewer)||'',approved:(s.meta&&s.meta.approver)||''}))}
 function coverHTML(sections,o){
  o=o||{};const lg=L(o.lang),issue=o.issue||'',rows=contentsRows(sections,lg,issue);
  const head='<div class="rhead"><img class="rlogo" src="../../media/logo.jpg" alt="MH"><div class="rlab"><b>'+esc(tr('lab',lg))+'</b><small>MAHMOUD HEFNY PLATFORM &middot; ENGINEERING &amp; MATERIALS TESTING</small></div><div class="rno"><b>'+esc(tr('title',lg))+'</b><br>'+esc(tr('ref',lg))+': <span dir="ltr">'+esc(o.ref||'')+'</span><br>'+esc(tr('issue',lg))+': <span dir="ltr">'+esc(issue)+'</span></div></div>';
