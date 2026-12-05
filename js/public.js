@@ -100,7 +100,7 @@ export async function home(el) {
   const ig = $('#instgo', el); if (ig) { if (window.__bip) ig.style.display = ''; ig.onclick = async () => { if (window.__bip) { window.__bip.prompt(); try { await window.__bip.userChoice; } catch (_) { } window.__bip = null; ig.style.display = 'none'; } } };
 }
 export const toolCard = tl => {
-  const badge = `<div class="badge ${tl.status === 'ready' ? 'gold' : tl.status === 'preview' ? 'prev' : ''}">${t('tool_' + tl.status)}</div>`;
+  const badge = (tl.status === 'ready' || tl.status === 'preview') ? '' : `<div class="badge">${t('tool_' + tl.status)}</div>`;
   const open = tl.status === 'ready' || tl.status === 'preview';
   if (tl.banner) return `<article class="card pcard"><div class="pban"><img src="${asset('media/' + esc(tl.banner))}" alt="">${badge}</div>
   <div class="pbody"><h3>${esc(L(tl, 'title'))}</h3><p>${esc(L(tl, 'desc'))}</p>
