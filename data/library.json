@@ -3044,6 +3044,72 @@
    "file": "pdfs/iso10010-explainer-ar.pdf",
    "pages": 10,
    "file_size": 400221
+  },
+  {
+   "code": "ISO 30405:2016",
+   "org": "ISO",
+   "topic": "quality",
+   "edition": "2016 (1st ed.)",
+   "title_ar": "إرشادات التوظيف في إدارة الموارد البشرية (ISO 30405)",
+   "title_en": "ISO 30405:2016 Human resource management - Guidelines on recruitment",
+   "desc_ar": "شرح تعليمي بالعامية المصرية لـ ISO 30405: مراحل التوظيف السبع من مجموعة المواهب المحتملة حتى الاستلام، خطة التوظيف وأدوات التقييم، القياس والتحليل والتحسين، وملاحق علامة صاحب العمل والمقاييس (جداول B.1 إلى B.3 كاملة) وأدوات الاستقطاب. الشكلان أُعيد رسمهما. شرح من إعداد محمود حفني وليس بديلاً عن النص الرسمي.",
+   "desc_en": "Colloquial Egyptian-Arabic explainer of ISO 30405:2016 recruitment guidelines: the seven stages, recruitment plan and assessment tools, measurement, analysis and improvement, and Annexes A to D with Tables B.1 to B.3 rebuilt and both figures redrawn.",
+   "keywords": "ISO 30405 التوظيف recruitment guidelines human resource management employer brand",
+   "official_url": "https://www.iso.org/standard/60023.html",
+   "source_ar": "الشرح مبني على نسخة المستخدم من ISO 30405:2016. لم يتم رفع الملف الأصلي لأنه نسخة ISO بترخيص مستخدم واحد. الأرقام منسوبة لبنود المواصفة.",
+   "importance": 4,
+   "explain": [
+    {
+     "h": "محتوى الشرح",
+     "items": [
+      "المراحل السبع: مجموعة المواهب المحتملة، المواهب، المتقدمين، التقييم، إدارة المرشحين، ما قبل الاستلام، الاستلام. (4.2 إلى 4.8)",
+      "بنود الوصف الوظيفي وخطة التوظيف وأدوات التقييم الأربعة. (4.3.2، 4.3.3)",
+      "مجموعات المتقدمين الثلاث وقوالب المقابلات الموحدة. (4.4، 4.5.3)",
+      "القياس بالكفاءة والفعالية والأثر وجداول B.1 إلى B.3. (5، الملحق B)",
+      "علامة صاحب العمل ومقاييسها. (الملحق A)"
+     ]
+    }
+   ],
+   "id": 41,
+   "published": true,
+   "created": "2026-12-05",
+   "updated": "2026-12-05",
+   "file": "pdfs/iso30405-explainer-ar.pdf",
+   "pages": 11,
+   "file_size": 384708
+  },
+  {
+   "code": "ISO/IEC 17025:2017",
+   "org": "ISO/IEC",
+   "topic": "quality",
+   "edition": "2017 (3rd ed.)",
+   "title_ar": "المتطلبات العامة لكفاءة مختبرات الفحص والمعايرة (ISO/IEC 17025)",
+   "title_en": "ISO/IEC 17025:2017 General requirements for the competence of testing and calibration laboratories",
+   "desc_ar": "شرح تعليمي بالعامية المصرية لـ ISO/IEC 17025:2017 بالكامل: الحياد والسرية، الهيكل، الموارد (أفراد، معدات، تتبع مترولوجي)، عمليات المعمل من مراجعة الطلبات حتى التقارير والشكاوى، نظام الإدارة (الخيار A و B)، والملحقين A و B مع إعادة رسم الشكل B.1. بنود المواصفة مذكورة مع كل نقطة. شرح من إعداد محمود حفني وليس بديلاً عن النص الرسمي.",
+   "desc_en": "Colloquial Egyptian-Arabic explainer of ISO/IEC 17025:2017 covering Clauses 3 to 8 and Annexes A and B, with clause references and Figure B.1 redrawn.",
+   "keywords": "ISO 17025 معمل كفاءة معايرة اختبار laboratory competence accreditation impartiality traceability uncertainty",
+   "official_url": "https://www.iso.org/standard/66912.html",
+   "source_ar": "الشرح مبني على نسختي المستخدم الإنجليزية والعربية المترجمة. لم يتم رفع الأصل لأنه نسخة برخصة مستخدم واحد.",
+   "importance": 4,
+   "explain": [
+    {
+     "h": "محتوى الشرح",
+     "items": [
+      "الحياد والسرية والمتطلبات الهيكلية. (4، 5)",
+      "الأفراد والمرافق والمعدات والتتبع المترولوجي. (6)",
+      "مراجعة العقود، اختيار الطرائق وتثبيتها، أخذ العينات، عدم اليقين، ضمان صلاحية النتائج. (7.1 إلى 7.7)",
+      "محتوى التقارير وبيان المطابقة والشكاوى والعمل غير المطابق. (7.8 إلى 7.11)",
+      "نظام الإدارة الخيار A و B. (8)"
+     ]
+    }
+   ],
+   "id": 42,
+   "published": true,
+   "created": "2026-12-05",
+   "updated": "2026-12-05",
+   "file": "pdfs/iso17025-explainer-ar.pdf",
+   "pages": 15,
+   "file_size": 436508
   }
  ]
 }
