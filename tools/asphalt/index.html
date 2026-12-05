@@ -264,7 +264,7 @@ MH.group('a_design',['تصميم خلطة مارشال','Marshall mix design'],6
 const SRC={
  marshall:'ASTM D6927-22, full free text: 6.3.2/6.4 specimen removed from the 60 +/- 1 C bath, loaded at 50 +/- 5 mm/min within 30 s; 6.5 flow recorded at the maximum load in units of 0.01 in. (0.25 mm); Table 1 stability correlation factors by specimen volume / thickness (4 in. diameter), corrected stability = measured stability x correlation ratio; 7.1 laboratory-molded thickness 63.5 +/- 2.5 mm; 8.1.5 stability reported to the nearest 50 N; 5.x replicate bulk specific gravities within 0.020 of the mean (D6926). https://doluongvietnam.vn/uploads/files/D%206927%20-%2022.pdf',
  gmb:'AASHTO T 166 (equivalent to ASTM D2726), full free INDOT text: Method A Gmb = A / (B - C) to 0.001, A = dry mass, B = saturated surface-dry mass, C = mass in water (3-5 min immersion, 25 +/- 1 C); water absorbed by volume = (B - A)/(B - C) x 100, method valid when <= 2.0 %. https://www.in.gov/indot/div/mt/aashto/testmethods/aashto_t166.pdf',
- gmm:'AASHTO T 209 (WAQTC FOP 2025, equivalent to ASTM D2041), full free WSDOT text: bowl in water Gmm = A/(A + B - C), dry sample, or ASSD/(ASSD + B - C) for mixes with uncoated aggregate; pycnometer / volumetric flask Gmm = A/(A + D - E) (D = flask + water at 25 C, E = flask + water + sample); report Gmm to 0.001 and density to 1 kg/m3; vacuum 3.4 kPa residual. https://www.wsdot.wa.gov/publications/manuals/fulltext/M46-01/t209.pdf',
+ gmm:'AASHTO T 209 (WAQTC FOP 2025, equivalent to ASTM D2041), full free WSDOT text: bowl in water Gmm = A/(A + B - C), dry sample, or ASSD/(ASSD + B - C) for mixes with uncoated aggregate; pycnometer / volumetric flask Gmm = A/(A + D - E) (D = flask + water at 25 C, E = flask + water + sample); report Gmm to 0.001 and density to 1 kg/m3; vacuum 4.0 +/- 0.6 kPa (30 +/- 5 mmHg) residual for 15 +/- 1 min (apparatus capable of 3.4 kPa / 25 mmHg); density of water at 25 C = 997.1 kg/m3; replicate results must not vary by more than 0.013; for portions of one large sample Gmm(avg) = sum(Ax x Gmmx)/sum(Ax). https://www.wsdot.wa.gov/publications/manuals/fulltext/M46-01/t209.pdf',
  vol:'McAsphalt Industries, Basic Asphalt Materials Mixture Design and Testing (Oct 2012, free), Mix Design Volumetric: Va = 100 x (Gmm - Gmb)/Gmm; VMA = 100 - (Gmb x Ps)/Gsb with Ps = aggregate % by total mix mass; VFA = 100 x (VMA - Va)/VMA; blend Gsb = sum(Pi) / sum(Pi/Gi). Same relations in Alberta TLT-301 (03) 8.2. https://fr.mcasphalt.com/wp-content/uploads/download-manager-files/McA%20Asphalt%20Technician%20Training%20Manual.pdf',
  binder:'AASHTO T 308 (WAQTC FOP 2025, equivalent to the ignition method), full free WSDOT text: Method B external balance; burn to constant mass, %change = (Mp - Mn)/Mp x 100 <= 0.01 % (0.02 % allowed by agency for loss-prone aggregate); corrected Pb = (Mi - Mf)/Mi x 100 - MC - Cf (MC moisture %, Cf aggregate correction factor for the mix). https://www.wsdot.wa.gov/publications/manuals/fulltext/M46-01/t308.pdf',
  grad:'AASHTO T 11 (full free INDOT text) for washing over the 75 um sieve, with C136-style sieve mass balance: % retained per sieve, cumulative % passing; the same computation pattern as Module 3 (ASTM C136). https://www.in.gov/indot/div/mt/aashto/testmethods/aashto_t11.pdf',
@@ -276,7 +276,7 @@ const SRC={
 /* D6927-22 Table 1: thickness (mm) -> stability correlation ratio (4 in. / 101.6 mm diameter specimens) */
 const T1=[[25.4,5.56],[27.0,5.00],[28.6,4.55],[30.2,4.17],[31.8,3.85],[33.3,3.57],[34.9,3.33],[36.5,3.03],[38.1,2.78],[39.7,2.50],[41.3,2.27],[42.9,2.08],[44.4,1.92],[46.0,1.79],[47.6,1.67],[49.2,1.56],[50.8,1.47],[52.4,1.39],[54.0,1.32],[55.6,1.25],[57.2,1.19],[58.7,1.14],[60.3,1.09],[61.9,1.04],[63.5,1.00],[65.1,0.96],[66.7,0.93],[68.3,0.89],[69.8,0.86],[71.4,0.83],[73.0,0.81],[74.6,0.78],[76.2,0.76]];
 const ratioOf=h=>MH.lin(T1,h);
-const GW=997.0; // water density kg/m3 at 25 C (module water table at 25 C = 997.05)
+const GW=997.1; // density of water at 25 C = 997.1 kg/m3 (WAQTC FOP T209 (25), Theoretical Maximum Density)
 const fmt=(x,n)=>ok(x)?(+x).toFixed(n==null?2:n):'—';
 const rowsOK=(d,id,cols)=>rowsOf(d,id,cols).filter(r=>!r.empty);
 const limF=(u)=>[f('lmin',['حد أدنى (اختياري، من مواصفة المشروع)','Min limit (optional, from the project spec)'],u,{}),f('lmax',['حد أقصى (اختياري، من مواصفة المشروع)','Max limit (optional, from the project spec)'],u,{})];
@@ -308,6 +308,7 @@ MH.def({id:'marshall',grp:'a_test',std:'ASTM D6927',ed:'D6927-22 (full free text
    R.step('Specimen '+(r.raw.id||r.i+1)+': ratio('+fmt(h,1)+' mm) = '+fmt(ratio,2)+' (Table 1, interpolated between listed thicknesses); corrected stability = '+fmt(st,0)+' x '+fmt(ratio,2)+' = '+fmt(corr,0)+' N -> reported '+fmt(rep,0)+' N');
    if(h<61||h>66)R.warn('العينة {id}: السماكة {h} مم خارج 63.5±2.5 مم (7.1)؛ التصحيح مطبق وأهلية القالب المخبري على المعمل','Specimen {id}: thickness {h} mm outside 63.5 +/- 2.5 mm (7.1); the correction is applied and lab-mold eligibility is the laboratory call',{id:r.raw.id||r.i+1,h:fmt(h,1)})});
   if(R.errors.length)return;
+  if(out.length<3)R.warn('عدد العينات {n} أقل من ثلاثة؛ D6927 6.1 يشترط ثلاث عينات على الأقل لكل خلطة','Specimen count {n} is below three; D6927 6.1 requires a minimum of three specimens per mixture',{n:out.length});
   R.tab('نتائج العينات','Specimen results',[['العينة','Specimen'],['الثبات المقاس','Measured'],['معامل التصحيح','Ratio'],['الثبات المصحح','Corrected'],['مقرَّب 50 N','Rounded 50 N'],['الانسياب 0.01in','Flow 0.01 in']],
    out.map(o=>[o.id,o.st,o.ratio,o.corr,o.rep,ok(o.fl)?o.fl:'—']),[0,0,2,0,0,1]);
   const mc=mean(out.map(o=>o.corr)),mcr=MH.roundTo(mc,50);
@@ -343,14 +344,15 @@ MH.def({id:'gmb',grp:'a_test',std:'ASTM D2726 / AASHTO T166',ed:'T166 (INDOT ful
    R.step('Specimen '+(r.raw.id||r.i+1)+': Gmb = A/(B-C) = '+fmt(A,1)+'/('+fmt(B,1)+' - '+fmt(C,1)+') = '+fmt(g,4)+' -> '+fmt(g,3)+'; absorbed water = ('+fmt(B,1)+' - '+fmt(A,1)+')/('+fmt(B,1)+' - '+fmt(C,1)+') x 100 = '+fmt(ab,2)+' %');
    if(ab>2)R.warn('العينة {id}: الامتصاص {a}% يتجاوز 2%؛ استخدم D1188 أو D6752 (T166)','Specimen {id}: absorption {a} % exceeds 2 %; use D1188 or D6752 (T166)',{id:r.raw.id||r.i+1,a:fmt(ab,2)})});
   if(R.errors.length)return;
+  if(out.length<3)R.warn('عدد العينات {n} أقل من ثلاثة؛ D6927 6.1 يشترط ثلاث عينات على الأقل لكل خلطة','Specimen count {n} is below three; D6927 6.1 requires a minimum of three specimens per mixture',{n:out.length});
   R.tab('نتائج العينات','Specimen results',[['العينة','Specimen'],['Gmb','Gmb'],['الكثافة','Density'],['الامتصاص %','Absorption %']],
    out.map(o=>[o.id,o.g,o.den,o.ab]),[0,3,0,2]);
   const m=mean(out.map(o=>o.g));
   R.kpi('متوسط Gmb','Mean Gmb',m,'',3,1);
   R.kpi('متوسط الكثافة','Mean density',m*GW,'kg/m³',0);
-  if(out.length>1){const rg=Math.max(...out.map(o=>o.g))-Math.min(...out.map(o=>o.g));
-   R.step('Replicate range = '+fmt(rg,4)+' (D6927/D6926 require agreement within 0.020 of the mean for replicate specimens at the same binder content)');
-   if(rg>0.040)R.warn('مدى العينات المكررة {r} يتجاوز 0.020 حول المتوسط بكثير؛ راجع القياسات','The replicate range {r} is well beyond 0.020 about the mean; review the measurements',{r:fmt(rg,4)})}
+  if(out.length>1){const dv=Math.max(...out.map(o=>Math.abs(o.g-m)));
+   R.step('Replicate agreement: max deviation from the mean = '+fmt(dv,4)+' (D6927 6.2 / D6926: replicate specimens at the same binder content shall agree within 0.020 of the mean)');
+   if(dv>0.020)R.warn('انحراف عينة عن المتوسط {r} يتجاوز 0.020 (D6927 6.2 / D6926)؛ راجع القياسات','A specimen deviates from the mean by {r}, beyond 0.020 (D6927 6.2 / D6926); review the measurements',{r:fmt(dv,4)})}
   R.check('Gmb','Gmb',m,d.f.lmin,d.f.lmax,'',3);
   R.eq('Gmb = A / (B - C)  (T166 Method A, to 0.001)','absorption % = (B - A)/(B - C) x 100 (limit 2.0 %)','density = Gmb x '+GW+' kg/m3 (water at 25 C)');
   R.src(SRC.gmb)},
@@ -361,8 +363,8 @@ MH.def({id:'gmm',grp:'a_test',std:'ASTM D2041 / AASHTO T209',ed:'T209 WAQTC FOP 
  verify:['معادلتا الوعاء والمطار القياسي ومثالاهما المحلولان مطابقان للنص الكامل المجاني WAQTC FOP T209 (المكافئ لـ D2041)','Bowl and pycnometer equations and their worked examples checked against the full free WAQTC FOP T209 text (equivalent to D2041)'],
  name:['الكثافة النوعية القصوى النظرية (رايس)','Maximum theoretical specific gravity (Rice, Gmm)'],
  desc:['حساب Gmm بطريقة الوعاء في الماء أو بالمطار القياسي بعد التفريغ الهوائي، لعينة واحدة أو عينات مكررة.','Gmm by the water-bowl or pycnometer method after vacuum de-airing, for one or more replicate samples.'],
- about:['تُفكك العينة وتُفرَّغ هوائياً (ضغط متبقٍ 3.4 kPa) ثم تُوزن: طريقة الوعاء Gmm = A/(A + B − C) حيث B وزن الوعاء المغمور وC وزن الوعاء مع العينة مغمورين؛ للخلطات المحتوية ركاماً غير متغلف تُستخدم كتلة السطح الجاف ASSD بدلاً من A. طريقة المطار Gmm = A/(A + D − E) حيث D كتلة المطار مملوءاً ماء عند 25°م وE كتلته مع العينة. يُسجل Gmm لثلاث خانات والكثافة لأقرب 1 kg/m³.','The sample is separated and vacuum de-aired (3.4 kPa residual), then weighed: bowl method Gmm = A/(A + B - C) with B the submerged bowl mass and C the submerged bowl-plus-sample mass; for mixes with uncoated aggregate the SSD mass ASSD replaces A. Pycnometer method Gmm = A/(A + D - E) with D the flask-plus-water mass at 25 C and E the flask-plus-water-plus-sample mass. Gmm is reported to 0.001 and density to 1 kg/m3.'],
- steps:[['فكك العينة وجففها أو سجّل كتلة السطح الجاف للركام غير المتغلف','Separate the sample and dry it, or record the SSD mass for uncoated aggregate'],['فرّغ الهواء حتى 3.4 kPa لمدة 15 دقيقة مع الرج','Apply vacuum to 3.4 kPa for 15 min with agitation'],['زن بالوعاء المغمور أو أكمل المطار بالماء وزن عند 25±1°م','Weigh in the submerged bowl, or fill the pycnometer and weigh at 25 +/- 1 C']],
+ about:['تُفكك العينة وتُفرَّغ هوائياً (ضغط متبقٍ 4.0±0.6 kPa أي 30±5 mmHg لمدة 15±1 دقيقة؛ الجهاز قادر على 3.4 kPa) ثم تُوزن: طريقة الوعاء Gmm = A/(A + B − C) حيث B وزن الوعاء المغمور وC وزن الوعاء مع العينة مغمورين؛ للخلطات المحتوية ركاماً غير متغلف تُستخدم كتلة السطح الجاف ASSD بدلاً من A. طريقة المطار Gmm = A/(A + D − E) حيث D كتلة المطار مملوءاً ماء عند 25°م وE كتلته مع العينة. يُسجل Gmm لثلاث خانات والكثافة لأقرب 1 kg/m³.','The sample is separated and vacuum de-aired (4.0 +/- 0.6 kPa / 30 +/- 5 mmHg residual, 15 +/- 1 min; apparatus capable of 3.4 kPa), then weighed: bowl method Gmm = A/(A + B - C) with B the submerged bowl mass and C the submerged bowl-plus-sample mass; for mixes with uncoated aggregate the SSD mass ASSD replaces A. Pycnometer method Gmm = A/(A + D - E) with D the flask-plus-water mass at 25 C and E the flask-plus-water-plus-sample mass. Gmm is reported to 0.001 and density to 1 kg/m3.'],
+ steps:[['فكك العينة وجففها أو سجّل كتلة السطح الجاف للركام غير المتغلف','Separate the sample and dry it, or record the SSD mass for uncoated aggregate'],['فرّغ الهواء حتى ضغط متبقٍ 4.0±0.6 kPa (30±5 mmHg) لمدة 15±1 دقيقة مع الرج','Apply vacuum to 4.0 +/- 0.6 kPa (30 +/- 5 mmHg) residual for 15 +/- 1 min with agitation'],['زن بالوعاء المغمور أو أكمل المطار بالماء وزن عند 25±1°م','Weigh in the submerged bowl, or fill the pycnometer and weigh at 25 +/- 1 C']],
  fields:[sel('meth',['الطريقة','Method'],[['bowl','وعاء في الماء (عينة جافة)','Bowl in water (dry sample)'],['bowls','وعاء في الماء (سطح جاف SSD، ركام غير متغلف)','Bowl in water (SSD, uncoated aggregate)'],['pyc','مطار/قارورة حجمية (عينة جافة)','Pycnometer / volumetric flask (dry sample)'],['pycs','مطار/قارورة حجمية (SSD)','Pycnometer / volumetric flask (SSD)']])].concat(limF('')),
  tables:[{id:'sp',title:['العينات','Samples'],cols:[tcol('id',['العينة','Sample']),ncol('A',['كتلة العينة A (أو ASSD)','Sample mass A (or ASSD)'],'g',{min:0}),ncol('B',['الوعاء مغمور B / المطار+ماء D','Bowl in water B / flask+water D'],'g',{min:0}),ncol('C',['الوعاء+العينة مغمورين C / المطار+ماء+عينة E','Bowl+sample in water C / flask+water+sample E'],'g',{min:0})],rows:2}],
  calc(d,R){
@@ -371,7 +373,7 @@ MH.def({id:'gmm',grp:'a_test',std:'ASTM D2041 / AASHTO T209',ed:'T209 WAQTC FOP 
   const out=[];
   rows.forEach(r=>{const A=N(r.raw.A),B=N(r.raw.B),C=N(r.raw.C);
    if(!ok(A)||!ok(B)||!ok(C)){R.err('الصف {row}: أكمل الكتل الثلاث','Row {row}: complete the three masses',{row:r.i+1});return}
-   const den=pyc?A+B-C:A+B-C;
+   const den=A+B-C;
    if(den<=0)return R.err('الصف {row}: المقام غير موجب؛ راجع الكتل','Row {row}: non-positive denominator; check the masses',{row:r.i+1});
    const g=A/(A+B-C),dn=g*GW;
    out.push({id:r.raw.id||r.i+1,g,dn});
@@ -381,7 +383,12 @@ MH.def({id:'gmm',grp:'a_test',std:'ASTM D2041 / AASHTO T209',ed:'T209 WAQTC FOP 
   const m=mean(out.map(o=>o.g));
   R.kpi('متوسط Gmm','Mean Gmm',m,'',3,1);
   R.kpi('الكثافة القصوى','Maximum density',MH.round(m*GW,0),'kg/m³',0);
-  if(out.length>1){const rg=Math.max(...out.map(o=>o.g))-Math.min(...out.map(o=>o.g));R.step('Replicate range = '+fmt(rg,4))}
+  if(out.length>1){const rg=Math.max(...out.map(o=>o.g))-Math.min(...out.map(o=>o.g));
+   R.step('Replicate variation = '+fmt(rg,4)+' (WAQTC T209: replicate results must not vary by more than 0.013)');
+   if(rg>0.013)R.warn('تباين العينات المكررة {r} يتجاوز 0.013 (WAQTC T209)؛ لا تُستخدم النتائج معاً','Replicate variation {r} exceeds 0.013 (WAQTC T209); the results must not be used together',{r:fmt(rg,4)});
+   let sa=0,sg=0;out.forEach((o,i)=>{const A=N(rowsOK(d,'sp',['A','B','C'])[i].raw.A);sa+=A;sg+=A*o.g});
+   R.kpi('متوسط Gmm موزون بالكتلة الجافة (لأجزاء عينة واحدة)','Mass-weighted Gmm (portions of one sample)',sg/sa,'',3);
+   R.step('Gmm(avg) = sum(Ax x Gmmx)/sum(Ax) = '+fmt(sg/sa,4)+' (WAQTC T209, for large samples tested a portion at a time)')}
   R.check('Gmm','Gmm',m,d.f.lmin,d.f.lmax,'',3);
   R.eq(pyc?'Gmm = A/(A + D - E)  (T209 pycnometer / volumetric flask)':'Gmm = A/(A + B - C)  (T209 bowl in water)','density = Gmm x '+GW+' kg/m3 (water at 25 C), reported to 1 kg/m3');
   R.src(SRC.gmm)},
@@ -472,7 +479,7 @@ MH.def({id:'binder',grp:'a_test',std:'AASHTO T308 (ignition)',ed:'T308 WAQTC FOP
   R.kpi('نسبة البيتومين Pb','Binder content Pb',Pb,'%',2,1);
   R.check('Pb','Pb',Pb,d.f.lmin,d.f.lmax,'%',2);
   },
- ex:{f:{meth:'ign',Mi:'2361.2',Mf:'2222.7',MC:'0',Cf:'0.30',lmin:'',lmax:''},t:{cm:[{id:'1',m:'2222.9'},{id:'2',m:'2222.7'}]}}});
+ ex:{f:{meth:'ign',Mi:'2361.2',Mf:'2222.7',MC:'0.04',Cf:'0.42',lmin:'',lmax:''},t:{cm:[{id:'1',m:'2222.9'},{id:'2',m:'2222.7'}]}}});
 
 /* ================= Extracted-aggregate gradation ================= */
 const SIEVES=[[37.5,'37.5'],[25,'25'],[19,'19'],[12.5,'12.5'],[9.5,'9.5'],[4.75,'4.75 (No.4)'],[2.36,'2.36 (No.8)'],[1.18,'1.18 (No.16)'],[0.6,'0.60 (No.30)'],[0.3,'0.30 (No.50)'],[0.15,'0.15 (No.100)'],[0.075,'0.075 (No.200)']];
@@ -515,9 +522,9 @@ MH.def({id:'tsr',grp:'a_test',std:'AASHTO T283',ed:'T283 (INDOT full text)',
  name:['الحساسية للرطوبة (نسبة القوة غير المباشرة TSR)','Moisture susceptibility (indirect tensile strength ratio, TSR)'],
  desc:['قوة الشد غير المباشر لمجموعتين (جافة ومرطبة) ونسبة TSR مع حد قبول اختياري.','Indirect tensile strength of two subsets (dry and conditioned) and the TSR ratio with an optional acceptance limit.'],
  about:['تُقسم العينات مجموعتين: جافة S1 ومرطبة S2 (إشباع بالتفريغ ثم حمام مائي حسب الطريقة). قوة الشد غير المباشر St = 2000×P/(π×t×D) بوحدة kPa عندما يكون P بالنيوتن والسماكة t والقطر D بالمم (بالوحدات الإنجليزية St = 2P/(πtD) psi). TSR = S2/S1 وتُسجل عادة كنسبة مئوية؛ حدود القبول (مثل 80%) من مواصفة المشروع.','Specimens are split into a dry subset S1 and a conditioned subset S2 (vacuum saturation then water-bath conditioning per the method). Indirect tensile strength St = 2000 x P/(pi x t x D) in kPa when P is in newtons and the thickness t and diameter D in mm (in English units St = 2P/(pi x t x D) psi). TSR = S2/S1, usually reported as a percentage; acceptance limits (such as 80 %) come from the project specification.'],
- steps:[['اطبع 6 قوالب على الأقل وقسّمها مجموعتين متقاربتين في الفراغات الهوائية','Compact at least 6 specimens and split them into two subsets of similar air voids'],['أشبع المجموعة المرطبة بالتفريغ ثم رطّبها حسب الطريقة','Vacuum-saturate the conditioned subset then condition it per the method'],['اسحق كل عينة قطرياً بمعدل 50 مم/دقيقة وسجل أقصى حمل','Load each specimen diametrally at 50 mm/min and record the peak load']],
+ steps:[['اطبع 6 قوالب على الأقل (قطر 150 مم وسماكة 63.5 مم للخلطات المخبرية) عند فراغات هوائية 7±0.5% وقسّمها مجموعتين متقاربتين','Compact at least 6 specimens (150 mm diameter x 63.5 mm for laboratory mixes) at 7 +/- 0.5 % air voids and split them into two subsets of similar air voids'],['أشبع المجموعة المرطبة بالتفريغ (10–26 in Hg) حتى تشبع 70–80% ثم جمّدها عند −18±3°م لمدة 24±1 ساعة وأتبعها بحمام مائي حسب الطريقة','Vacuum-saturate the conditioned subset (10-26 in Hg) to 70-80 % saturation, freeze at -18 +/- 3 C for 24 +/- 1 h, then water-bath condition per the method'],['اسحق كل عينة قطرياً بمعدل 50 مم/دقيقة وسجل أقصى حمل','Load each specimen diametrally at 50 mm/min and record the peak load']],
  fields:[f('lmin',['حد أدنى لـ TSR (اختياري، من مواصفة المشروع)','Min TSR (optional, from the project spec)'],'%',{})],
- tables:[{id:'sp',title:['العينات','Specimens'],cols:[tcol('id',['العينة','Specimen']),scol('sub',['المجموعة','Subset'],[['dry','جافة','Dry'],['wet','مرطبة','Conditioned']]),ncol('P',['أقصى حمل P','Peak load P'],'N',{min:0}),ncol('t',['السماكة t','Thickness t'],'mm',{min:0}),ncol('D',['القطر D','Diameter D'],'mm',{min:0,def:'101.6'})],rows:6}],
+ tables:[{id:'sp',title:['العينات','Specimens'],cols:[tcol('id',['العينة','Specimen']),scol('sub',['المجموعة','Subset'],[['dry','جافة','Dry'],['wet','مرطبة','Conditioned']]),ncol('P',['أقصى حمل P','Peak load P'],'N',{min:0}),ncol('t',['السماكة t','Thickness t'],'mm',{min:0}),ncol('D',['القطر D','Diameter D'],'mm',{min:0,def:'150'})],rows:6}],
  calc(d,R){
   const rows=rowsOK(d,'sp',['sub','P','t','D']);
   if(!rows.length)return R.err('أدخل عينة واحدة على الأقل','Enter at least one specimen');
@@ -641,8 +648,8 @@ MH.def({id:'design',grp:'a_design',std:'Marshall (D6927/D2726/D2041) + agency pr
    if(ok(o.Gmm)){o.Va=100*(o.Gmm-o.g)/o.Gmm;o.VMA=100-(o.g*o.Ps)/Gsb;o.VFA=o.VMA>0?100*(o.VMA-o.Va)/o.VMA:NaN}
    return o});
   G.forEach(o=>{const ss=spec.filter(s=>s.ac===o.ac);const gs=ss.map(s=>s.g);
-   const rg=Math.max(...gs)-Math.min(...gs);
-   if(ss.length>1&&rg>0.040)R.warn('النسبة {a}%: مدى Gmb بين العينات {r} يتجاوز 0.020 حول المتوسط (D6927/D6926)','At {a} %: the Gmb range {r} exceeds 0.020 about the mean (D6927/D6926)',{a:fmt(o.ac,1),r:fmt(rg,4)})});
+   const dv=Math.max(...gs.map(g=>Math.abs(g-o.g)));
+   if(ss.length>1&&dv>0.020)R.warn('النسبة {a}%: انحراف Gmb لعينة عن المتوسط {r} يتجاوز 0.020 (D6927 6.2 / D6926)','At {a} %: a specimen Gmb deviates from the mean by {r}, beyond 0.020 (D6927 6.2 / D6926)',{a:fmt(o.ac,1),r:fmt(dv,4)})});
   R.tab('النتائج لكل نسبة بيتومين','Results per binder content',[['البيتومين %','Binder %'],['n','n'],['Gmb','Gmb'],['الكثافة','Density'],['الثبات المصحح N','Corr. stability N'],['الانسياب','Flow'],['Va %','Va %'],['VMA %','VMA %'],['VFA %','VFA %']],
    G.map(o=>[o.ac,o.n,o.g,o.den,o.st,ok(o.fl)?o.fl:'—',ok(o.Va)?o.Va:'—',ok(o.VMA)?o.VMA:'—',ok(o.VFA)?o.VFA:'—']),[2,0,3,0,0,1,2,2,1]);
   const withV=G.filter(o=>ok(o.Va));
@@ -731,20 +738,20 @@ MH.inventory=[
 ];
 })(typeof window!=='undefined'?window:globalThis);
 </script><script>MH.testResults={
- "at": "2026-12-04T23:03:30.777Z",
- "pass": 60,
+ "at": "2026-12-05T00:02:21.887Z",
+ "pass": 68,
  "fail": 0,
  "results": {
   "marshall": {
-   "pass": 9,
+   "pass": 10,
    "fail": 0
   },
   "gmb": {
-   "pass": 6,
+   "pass": 7,
    "fail": 0
   },
   "gmm": {
-   "pass": 5,
+   "pass": 8,
    "fail": 0
   },
   "vol": {
@@ -768,7 +775,11 @@ MH.inventory=[
    "fail": 0
   },
   "design": {
-   "pass": 9,
+   "pass": 10,
+   "fail": 0
+  },
+  "fuzz": {
+   "pass": 2,
    "fail": 0
   }
  }

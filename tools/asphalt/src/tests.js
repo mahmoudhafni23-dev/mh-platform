@@ -22,17 +22,21 @@ let R;
  eq('marshall','5340 N limit passes',R.checks.some(c=>c[5]==='PASS'),true);
  const x=clone(MH.tests.marshall.ex);x.t.sp[0].h='70.0';R=run('marshall',x);
  eq('marshall','63.5+/-2.5 thickness warns',R.warns.some(w=>/63\.5/.test(MH.MHI.tr('en',w.k))),true);
- x.t.sp[0].h='80';R=run('marshall',x);eq('marshall','outside Table 1 rejected',R.errors.length>0,true);}
+ x.t.sp[0].h='80';R=run('marshall',x);eq('marshall','outside Table 1 rejected',R.errors.length>0,true);
+ const w=clone(MH.tests.marshall.ex);w.t.sp=w.t.sp.slice(0,2);R=run('marshall',w);
+ eq('marshall','fewer than 3 specimens warns (6.1)',R.warns.some(w2=>/minimum of three/.test(MH.MHI.tr('en',w2.k))),true);}
 
 /* ---- gmb: s1 Gmb = 1235.2/526.2 ---- */
 {R=run('gmb');eq('gmb','no errors',!R.errors.length,true);
  const g1=1235.2/(1241.8-715.6),g2=1233.9/(1240.5-714.2),g3=1236.0/(1242.3-716.0);
  near('gmb','mean Gmb',kp(R,'Mean Gmb'),(g1+g2+g3)/3,1e-9);
- near('gmb','mean density',kp(R,'Mean density'),(g1+g2+g3)/3*997.0,1e-6);
+ near('gmb','mean density',kp(R,'Mean density'),(g1+g2+g3)/3*997.1,1e-6);
  eq('gmb','absorption 1.25% no warn',!R.warns.some(w=>/exceeds 2/.test(MH.MHI.tr('en',w.k))),true);
  const x=clone(MH.tests.gmb.ex);x.t.sp[0].A='1230.0';R=run('gmb',x);
  eq('gmb','absorption >2% warns',R.warns.some(w=>/exceeds 2/.test(MH.MHI.tr('en',w.k))),true);
- const y=clone(MH.tests.gmb.ex);y.t.sp[1].C='1241.0';R=run('gmb',y);eq('gmb','B<=C rejected',R.errors.length>0,true);}
+ const y=clone(MH.tests.gmb.ex);y.t.sp[1].C='1241.0';R=run('gmb',y);eq('gmb','B<=C rejected',R.errors.length>0,true);
+ const z=clone(MH.tests.gmb.ex);z.t.sp[2].C='725.0';R=run('gmb',z);
+ eq('gmb','deviation from mean >0.020 warns (D6927 6.2)',R.warns.some(w=>/beyond 0.020/.test(MH.MHI.tr('en',w.k))),true);}
 
 /* ---- gmm: WSDOT example 1432.7/(1432.7+286.3-1134.9) = 2.453 ---- */
 {R=run('gmm');eq('gmm','no errors',!R.errors.length,true);
@@ -40,7 +44,13 @@ let R;
  near('gmm','mean Gmm',kp(R,'Mean Gmm'),(1432.7/(1432.7+286.3-1134.9)+1434.2/(1434.2+286.3-1134.9))/2,1e-9);
  const x=clone(MH.tests.gmm.ex);x.f.meth='pyc';R=run('gmm',x);
  eq('gmm','pycnometer mode runs',!R.errors.length,true);
- x.t.sp[0].C='2000';R=run('gmm',x);eq('gmm','negative denominator rejected',R.errors.length>0,true);}
+ x.t.sp[0].C='2000';R=run('gmm',x);eq('gmm','negative denominator rejected',R.errors.length>0,true);
+ const g1=1432.7/(1432.7+286.3-1134.9),g2=1434.2/(1434.2+286.3-1134.9);
+ R=run('gmm');
+ near('gmm','mass-weighted Gmm (WAQTC portions)',kp(R,'Mass-weighted Gmm'),(1432.7*g1+1434.2*g2)/(1432.7+1434.2),1e-9);
+ eq('gmm','variation 0.005 within 0.013, no warn',!R.warns.some(w=>/0\.013/.test(MH.MHI.tr('en',w.k))),true);
+ const v=clone(MH.tests.gmm.ex);v.t.sp[1].C='1100.0';R=run('gmm',v);
+ eq('gmm','variation >0.013 warns (WAQTC)',R.warns.some(w=>/0\.013/.test(MH.MHI.tr('en',w.k))),true);}
 
 /* ---- vol: Gmb 2.350 Gmm 2.450 Pb 5 Gsb 2.650 -> Va 4.0816, VMA 15.7547, VFA 74.09 ---- */
 {R=run('vol');eq('vol','no errors',!R.errors.length,true);
@@ -56,7 +66,7 @@ let R;
 
 /* ---- binder: WAQTC example masses -> 5.87 - 0.30 = 5.57; constant mass 0.009% ---- */
 {R=run('binder');eq('binder','no errors',!R.errors.length,true);
- near('binder','Pb',kp(R,'Binder content'),(2361.2-2222.7)/2361.2*100-0.30,1e-9);
+ near('binder','Pb (WAQTC example = 5.41)',kp(R,'Binder content'),(2361.2-2222.7)/2361.2*100-0.04-0.42,1e-9);
  eq('binder','constant mass ok, no warn',!R.warns.some(w=>/0\.01/.test(MH.MHI.tr('en',w.k))),true);
  const x=clone(MH.tests.binder.ex);x.t.cm=[{id:'1',m:'2230.0'},{id:'2',m:'2222.7'}];R=run('binder',x);
  eq('binder','change 0.33% warns',R.warns.some(w=>/0\.01/.test(MH.MHI.tr('en',w.k))),true);
@@ -110,7 +120,22 @@ let R;
  near('design','av4 OAC',kp(R,'Optimum binder content'),acAt,1e-9);
  x.f.oacm='pa';R=run('design',x);
  near('design','PennDOT OAC',kp(R,'Optimum binder content'),(5.5+acAt)/2,1e-9);
- eq('design','six charts present',R.chart&&R.chart.list&&R.chart.list.length===6,true);}
+ eq('design','six charts present',R.chart&&R.chart.list&&R.chart.list.length===6,true);
+ const dv=clone(MH.tests.design.ex);dv.t.sp[1].C='712';R=run('design',dv);
+ eq('design','per-content Gmb deviation >0.020 warns',R.warns.some(w=>/beyond 0.020/.test(MH.MHI.tr('en',w.k))),true);}
+
+/* ---- edge-case fuzz: random valid inputs never error and stay finite ---- */
+{let bad=0;for(let i=1;i<=25;i++){
+  const r=clone(MH.tests.marshall.ex);
+  r.t.sp.forEach((s2,j)=>{s2.st=String(6000+((i*137+j*971)%12000));s2.h=fmtz(25.4+((i*37+j*53)%508)/10);s2.fl=String(6+(i+j)%16)});
+  const R2=run('marshall',r);if(R2.errors.length||!isFinite(kp(R2,'Mean corrected stability')))bad++;}
+ eq('fuzz','marshall 25 random runs clean',bad,0);
+ function fmtz(x){return x.toFixed(1)}
+ bad=0;for(let i=1;i<=25;i++){
+  const r=clone(MH.tests.gmb.ex);
+  r.t.sp.forEach((s2,j)=>{const A=1100+((i*211+j*577)%400);const BC=480+((i*89+j*311)%120);s2.A=A.toFixed(1);s2.B=(A+6+(j%5)).toFixed(1);s2.C=(A+6+(j%5)-BC).toFixed(1)});
+  const R2=run('gmb',r);if(R2.errors.length||!isFinite(kp(R2,'Mean Gmb')))bad++;}
+ eq('fuzz','gmb 25 random runs clean',bad,0);}
 
 console.log('PASS '+P+' FAIL '+F);
 require('fs').writeFileSync(process.argv[2]||'/tmp/asphalt_results.json',JSON.stringify({at:new Date().toISOString(),pass:P,fail:F,results},null,1));
