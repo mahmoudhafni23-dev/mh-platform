@@ -99,7 +99,7 @@ function newCur(id){
   T.fields.forEach(f=>{if(f.def!==undefined)d.f[f.id]=f.def;else if(f.type==='select')d.f[f.id]=f.opts[0][0]});
   T.tables.forEach(tb=>{const rows=[];const n=Math.max(tb.rows||0,(tb.defRows||[]).length);for(let i=0;i<n;i++)rows.push(Object.assign({},(tb.defRows||[])[i]||{}));d.t[tb.id]=rows});
   const ap=store.projects.find(p=>p.id===store.active);
-  return {id,meta:{project:ap?ap.name:'',client:ap?ap.client:'',sample:'',date:today(),loc:'',tech:'',reviewer:'',edition:T.edition,notes:''},d,recId:null,calc:false};
+  return {id,meta:{project:ap?ap.name:'',client:ap?ap.client:'',contractor:ap?(ap.contractor||''):'',consultant:ap?(ap.consultant||''):'',sample:'',date:today(),loc:'',equip:'',tech:'',reviewer:'',approver:'',edition:T.edition,notes:''},d,recId:null,calc:false};
 }
 function draftSave(c){try{localStorage.setItem('mh.soil.draft.'+c.id,JSON.stringify({meta:c.meta,d:c.d,recId:c.recId}))}catch(e){}}
 function getCur(id){
@@ -129,7 +129,8 @@ function inputsHTML(T,c){
 const IMPORTS={uscs:['sieve','atterberg'],aashto:['sieve','atterberg'],sandcone:['proctor'],cbr:['proctor'],hydrometer:['gs','sieve'],proctor:['gs']};
 function metaHTML(c){
   const m=c.meta,inp=(k,l,ty,li)=>'<label>'+t(l)+'<input data-m="'+k+'"'+(ty?' type="'+ty+'"':'')+(li?' list="'+li+'"':'')+' value="'+esc(m[k])+'"></label>';
-  return '<div class="card"><h2>'+t('sec.meta')+'</h2><div class="grid">'+inp('project','m.project','text','dl-proj')+inp('client','m.client')+inp('sample','m.sample','text','dl-samp')+inp('date','m.date','date')+inp('loc','m.location')+inp('tech','m.tech')+inp('reviewer','m.reviewer')+inp('edition','m.edition')+'</div>'+
+  const v2t=(ar,en)=>lang()==='en'?en:ar,inpV=(k,ar,en)=>'<label>'+v2t(ar,en)+'<input data-m="'+k+'" value="'+esc(m[k]||'')+'"></label>';
+  return '<div class="card"><h2>'+t('sec.meta')+'</h2><div class="grid">'+inp('project','m.project','text','dl-proj')+inp('client','m.client')+inpV('contractor','المقاول','Contractor')+inpV('consultant','الاستشاري','Consultant')+inp('sample','m.sample','text','dl-samp')+inp('date','m.date','date')+inp('loc','m.location')+inpV('equip','الجهاز / المعدات','Equipment')+inp('tech','m.tech')+inp('reviewer','m.reviewer')+inpV('approver','المعتمد','Approver')+inp('edition','m.edition')+'</div>'+
    '<label style="margin-top:10px">'+t('m.notes')+'<textarea data-m="notes" rows="2">'+esc(m.notes)+'</textarea></label>'+
    '<datalist id="dl-proj">'+store.projects.map(p=>'<option value="'+esc(p.name)+'">').join('')+'</datalist><datalist id="dl-samp">'+sampleNames(m.project).map(x=>'<option value="'+esc(x)+'">').join('')+'</datalist></div>';
 }
@@ -218,23 +219,27 @@ function importLinked(){
 }
 
 /* ---------- reports ---------- */
+const v2tR=(ar,en)=>lang()==='en'?en:ar;
 function reportHTML(id,meta,d,res){
   const T=MH.tests[id];
-  const logo='<div class="logo">MH</div>';
-  let s='<div class="rpt"><div class="rhead"><div><b style="font-size:20px">'+esc(t('app.name'))+'</b><div class="note">'+esc(t('app.by'))+'</div></div>'+logo+'</div>';
+  const v2t=v2tR;
+  const rno='MH-'+String(meta.date||today()).replace(/-/g,'')+'-'+String(meta.sample||'X');
+  let s='<div class="rpt"><div class="rhead"><img class="rlogo" src="../../media/logo.jpg" alt="MH"><div class="rlab"><b>'+v2t('معمل محمود حفني','Mahmoud Hefny Lab')+'</b><small>MAHMOUD HEFNY PLATFORM &middot; ENGINEERING &amp; MATERIALS TESTING</small></div><div class="rno"><b>'+t('rp.title')+'</b><br>'+v2t('رقم التقرير','Report No.')+': <span dir="ltr">'+esc(rno)+'</span><br>'+v2t('تاريخ الإصدار','Issue date')+': <span dir="ltr">'+today()+'</span></div></div>';
   s+='<h1 class="rt">'+t('rp.title')+': '+t('tn.'+id)+'</h1>';
   const mr=(a,b)=>'<th class="l">'+t(a)+'</th><td class="l">'+esc(meta[b]||'—')+'</td>';
-  s+='<table class="meta"><tr>'+mr('m.project','project')+mr('m.client','client')+'</tr><tr>'+mr('m.sample','sample')+mr('m.date','date')+'</tr><tr>'+mr('m.location','loc')+'<th class="l">'+t('m.std')+'</th><td class="l" dir="ltr">'+esc(T.std)+'</td></tr><tr><th class="l">'+t('m.edition')+'</th><td class="l" dir="ltr">'+esc(meta.edition||T.edition)+'</td><th class="l">'+t('m.tech')+'</th><td class="l">'+esc(meta.tech||'—')+'</td></tr></table>';
+  const mrv=(ar,en,b)=>'<th class="l">'+v2t(ar,en)+'</th><td class="l">'+esc(meta[b]||'—')+'</td>';
+  s+='<table class="meta"><tr>'+mr('m.project','project')+mr('m.client','client')+'</tr><tr>'+mrv('المقاول','Contractor','contractor')+mrv('الاستشاري','Consultant','consultant')+'</tr><tr>'+mr('m.sample','sample')+mr('m.date','date')+'</tr><tr>'+mr('m.location','loc')+'<th class="l">'+t('m.std')+'</th><td class="l" dir="ltr">'+esc(T.std)+'</td></tr><tr><th class="l">'+t('m.edition')+'</th><td class="l" dir="ltr">'+esc(meta.edition||T.edition)+'</td>'+mrv('الجهاز / المعدات','Equipment','equip')+'</tr></table>';
   s+='<h2>'+t('sec.data')+'</h2>';
   const fl=T.fields.filter(f=>d.f[f.id]!==''&&d.f[f.id]!=null&&d.f[f.id]!==false).map(f=>{let v=d.f[f.id];if(f.type==='select'){const o=f.opts.find(o=>o[0]===v);v=o?o[1]:v}if(f.type==='check')v='✓';return '<tr><th class="l">'+esc(t(f.label))+'</th><td class="num l">'+esc(v)+(f.unit&&f.unit!=='-'&&f.type!=='select'?' '+esc(f.unit):'')+'</td></tr>'}).join('');
   if(fl)s+='<table class="meta">'+fl+'</table>';
   T.tables.forEach(tb=>{if(tb.when&&Object.keys(tb.when).some(k=>d.f[k]!==tb.when[k]))return;const rows=(d.t[tb.id]||[]).filter(r=>tb.cols.some(c=>String(r[c.id]||'').trim()!==''));if(!rows.length)return;
     s+='<h3>'+t(tb.label)+'</h3><table class="calc"><tr><th>#</th>'+tb.cols.map(c=>'<th>'+esc(t(c.label))+'</th>').join('')+'</tr>'+rows.map((r,i)=>'<tr><td>'+(i+1)+'</td>'+tb.cols.map(c=>'<td class="num">'+esc(r[c.id]==null?'':r[c.id])+'</td>').join('')+'</tr>').join('')+'</table>'});
   if(res.errors&&res.errors.length)s+='<div class="warn">'+res.errors.map(e=>esc(msg(e))).join('<br>')+'</div>';
-  else{s+=resultsHTML(id,res,true).replace(/<div class="card/g,'<div class="rcard')}
-  s+='<h2>'+t('sec.notes')+'</h2><div class="notes">'+esc(meta.notes||'')+'</div>';
-  s+='<table class="sig"><tr><th class="l">'+t('rp.tech')+': '+esc(meta.tech||'')+'</th><th class="l">'+t('rp.rev')+': '+esc(meta.reviewer||'')+'</th></tr><tr><td>'+t('rp.sig')+':<br><br></td><td>'+t('rp.sig')+':<br><br></td></tr></table>';
-  s+='<p class="note">'+t('rp.disc')+'</p></div>';
+  else{s+=resultsHTML(id,res,true).replace(/<div class="card/g,'<div class="rcard');
+   if(!res.tables.some(x=>x.checks))s+='<div class="rna">'+v2t('معايير القبول: غير منطبقة — لا توجد حدود قبول معيارية لهذا الاختبار في الأداة؛ تُعرض النتائج دون حكم قبول.','Acceptance criteria: not applicable - no standard acceptance limits exist for this test in the tool; results are shown without an acceptance verdict.')+'</div>'}
+  s+='<h2>'+t('sec.notes')+'</h2><div class="notes">'+(meta.notes?esc(meta.notes):'&mdash;')+'</div>';
+  s+='<table class="sig"><tr><th class="l">'+v2t('أعدّه','Prepared by')+': '+esc(meta.tech||'')+'</th><th class="l">'+t('rp.rev')+': '+esc(meta.reviewer||'')+'</th><th class="l">'+v2t('اعتمدَه','Approved by')+': '+esc(meta.approver||'')+'</th></tr><tr><td>'+t('rp.sig')+':<br><br></td><td>'+t('rp.sig')+':<br><br></td><td>'+t('rp.sig')+':<br><br></td></tr></table>';
+  s+='<div class="rfoot"><span>'+t('rp.disc')+'</span><span dir="ltr">'+esc(rno)+'</span></div></div>';
   return s;
 }
 function showReport(html,title){

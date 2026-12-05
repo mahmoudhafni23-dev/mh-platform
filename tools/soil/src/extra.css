@@ -33,3 +33,15 @@ details summary{cursor:pointer;color:var(--y);font-weight:700}details ol{margin:
 .tcard h3{padding-inline-end:84px}
 .tcard .code{position:static!important;align-self:flex-start;margin-bottom:2px}.tcard h3{padding-inline-end:0!important}
 @media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)!important}main,aside{min-width:0;max-width:100vw}table{max-width:100%}.tw,.tablewrap{overflow-x:auto}}
+
+/* ---- unified report template v2 (Module 9 phase 2, approved design) ---- */
+.rpt .rhead{border:2px solid var(--y);border-radius:10px;padding:10px 14px;background:#fffdf6;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.rpt .rhead .rlogo{width:52px;height:52px;border-radius:8px;object-fit:cover}
+.rpt .rhead .rlab{flex:1;text-align:center}
+.rpt .rhead .rlab b{font-size:19px}
+.rpt .rhead .rlab small{display:block;color:#666;font-size:9.5px;direction:ltr}
+.rpt .rhead .rno{text-align:end;font-size:11px;color:#444;line-height:1.6}
+.rpt .rna{color:#8a6b1f;font-size:12.5px;margin:6px 0;padding:6px 10px;border-right:4px solid var(--y);background:#fdf6e3;border-radius:4px}
+.rpt .rfoot{margin-top:10px;padding-top:6px;border-top:1px solid #ccc;font-size:10.5px;color:#777;display:flex;justify-content:space-between;gap:12px}
+.rpt .rfoot span[dir=ltr]{white-space:nowrap}
+@media print{.rcard,.rpt table.sig,.rpt table.meta{page-break-inside:avoid}}
