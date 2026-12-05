@@ -1,6 +1,7 @@
 /* extra UI strings for the asphalt testing platform (Module 6: asphalt & Marshall design) */
 (function(root){const M=root.MHI||require('./i18n.js');
 Object.assign(M.D,{
+'home.plate':['الموديول 7: اختبار تحميل اللوحة','Module 7: Plate load test'],'home.plateD':['3 أدوات: منحنى التحميل وEv1/Ev2 ومعامل ks (معاينة - غير معتمدة)','3 tools: load curve, Ev1/Ev2 and ks (preview - not approved)'],
 'app.name':['منصة الأسفلت','Asphalt Platform'],
 'ch.grad':['منحنى التدرج','Gradation curve'],
 'app.by':['منصة محمود حفني الهندسية','Mahmoud Hefny Engineering Platform'],
@@ -12,7 +13,7 @@ Object.assign(M.D,{
 'home.edition':['راجع إصدار المواصفة المعتمد في مشروعك. الحسابات أداة مساعدة ولا تعني اعتماد النتائج دون مراجعة المختص.','Check the standard edition your project requires. The calculations are an aid; results are not approved without review by the responsible engineer.'],
 'home.existing':['أدوات موجودة سابقاً (لم يُعد بناؤها)','Existing tools (not rebuilt)'],
 'home.m1':['الموديول 1: اختبارات الخرسانة','Module 1: Concrete testing'],'home.m1D':['11 أداة اختبار خرسانة معتمدة ومنشورة','11 approved, published concrete testing tools'],
-'home.soil':['منصة اختبارات التربة','Soil Testing Platform'],'home.soilD':['7 اختبارات تربة + USCS + AASHTO','7 soil tests + USCS + AASHTO'],'home.water':['الموديول 5: المياه والإضافات','Module 5: Water & admixtures'],'home.waterD':['9 أدوات مياه وإضافات (تجريبي قبل الاعتماد)','9 water & admixture tools (trial before approval)'],
+'home.soil':['منصة اختبارات التربة','Soil Testing Platform'],'home.soilD':['7 اختبارات تربة + USCS + AASHTO','7 soil tests + USCS + AASHTO'],'home.water':['الموديول 5: المياه والإضافات','Module 5: Water & admixtures'],'home.waterD':['9 أدوات مياه وإضافات','9 water & admixture tools'],
 'home.lab':['معمل الخرسانة والركام','Concrete & Aggregate Lab'],'home.labD':['منخلي، كثافة نوعية، وزن حجمي، تصميم خلطة ACI 211.1، تصحيح خلطة تجريبية','Sieve, specific gravity, bulk density, ACI 211.1 mix design, trial batch correction'],
 'home.backupDue':['لم تأخذ نسخة احتياطية منذ أكثر من 7 أيام.','No backup for more than 7 days.'],
 'nav.data':['البيانات والنسخ الاحتياطي','Data & Backup'],'nav.inventory':['جرد الأدوات والحالة','Inventory & status'],

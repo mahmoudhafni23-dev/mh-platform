@@ -1,6 +1,7 @@
 /* extra UI strings for the plate load test platform (Module 7: plate load) */
 (function(root){const M=root.MHI||require('./i18n.js');
 Object.assign(M.D,{
+'home.preview':['هذه المنصة معاينة منشورة - غير معتمدة بعد. نتائجها للمقارنة والتجربة فقط حتى تُراجع على نسخة المواصفة المعتمدة لديك. أداة ks تحديداً بانتظار التحقق من نص ASTM D1196 / AASHTO T222 الأصلي.','This platform is a published preview - not yet approved. Use its results for comparison and trial only until checked against your approved standard copies. The ks tool specifically is pending verification against the original ASTM D1196 / AASHTO T222 text.'],
 'app.name':['منصة تحميل اللوحة','Plate Load Test Platform'],
 'app.by':['منصة محمود حفني الهندسية','Mahmoud Hefny Engineering Platform'],
 'home.title':['منصة محمود حفني: اختبار تحميل اللوحة','Mahmoud Hefny: Plate Load Test'],

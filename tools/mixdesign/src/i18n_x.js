@@ -1,6 +1,7 @@
 /* extra UI strings for the mix design platform (Module 2) */
 (function(root){const M=root.MHI||require('./i18n.js');
 Object.assign(M.D,{
+'home.plate':['الموديول 7: اختبار تحميل اللوحة','Module 7: Plate load test'],'home.plateD':['3 أدوات: منحنى التحميل وEv1/Ev2 ومعامل ks (معاينة - غير معتمدة)','3 tools: load curve, Ev1/Ev2 and ks (preview - not approved)'],
 'app.name':['منصة تصميم الخلطات الخرسانية','Concrete Mix Design Platform'],
 'app.by':['منصة محمود حفني الهندسية','Mahmoud Hefny Engineering Platform'],
 'home.title':['منصة محمود حفني: تصميم الخلطات الخرسانية','Mahmoud Hefny: Concrete Mix Design'],

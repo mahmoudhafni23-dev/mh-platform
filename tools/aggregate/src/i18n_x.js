@@ -1,6 +1,7 @@
 /* extra UI strings for the aggregates testing platform (Module 3) */
 (function(root){const M=root.MHI||require('./i18n.js');
 Object.assign(M.D,{
+'home.plate':['الموديول 7: اختبار تحميل اللوحة','Module 7: Plate load test'],'home.plateD':['3 أدوات: منحنى التحميل وEv1/Ev2 ومعامل ks (معاينة - غير معتمدة)','3 tools: load curve, Ev1/Ev2 and ks (preview - not approved)'],
 'app.name':['منصة اختبارات الركام','Aggregates Testing Platform'],
 'ch.grad':['منحنى التدرج','Gradation curve'],
 'app.by':['منصة محمود حفني الهندسية','Mahmoud Hefny Engineering Platform'],

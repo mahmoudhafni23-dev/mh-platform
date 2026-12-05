@@ -68,8 +68,8 @@ export async function home(el) {
   if (latest.length) $('#latestGrid', el).innerHTML = latest.map(s => stdCard(s, S.favs || [])).join('');
   $('#hs', el).addEventListener('submit', e => { e.preventDefault(); location.hash = '#/library?q=' + encodeURIComponent($('input', e.target).value); });
 }
-export const toolCard = tl => `<article class="card"><div class="badge ${tl.status === 'ready' ? 'gold' : ''}">${t('tool_' + tl.status)}</div><h3 style="margin:.5rem 0">${esc(L(tl, 'title'))}</h3><p style="color:var(--tx2);margin:0 0 12px;font-size:.9rem">${esc(L(tl, 'desc'))}</p>
- ${tl.status === 'ready' ? `<a class="btn pri sm" href="#/tools/${esc(tl.slug)}">${esc(L(tl, 'btn') || t('open_tool'))}</a>` : ''}</article>`;
+export const toolCard = tl => `<article class="card"><div class="badge ${tl.status === 'ready' ? 'gold' : tl.status === 'preview' ? 'prev' : ''}">${t('tool_' + tl.status)}</div><h3 style="margin:.5rem 0">${esc(L(tl, 'title'))}</h3><p style="color:var(--tx2);margin:0 0 12px;font-size:.9rem">${esc(L(tl, 'desc'))}</p>
+ ${tl.status === 'ready' || tl.status === 'preview' ? `<a class="btn pri sm" href="#/tools/${esc(tl.slug)}">${esc(L(tl, 'btn') || t('open_tool'))}</a>` : ''}</article>`;
 
 export async function library(el, q) {
   const st = { q: q.get('q') || '', org: q.get('org') || '', topic: q.get('topic') || '', sort: q.get('sort') || 'newest', page: 1 };
@@ -152,7 +152,7 @@ export async function tools(el) {
 }
 export async function tool(el, slug) {
   const tl = S.cfg.tools.find(x => x.slug === slug);
-  if (!tl || tl.status !== 'ready') { location.hash = '#/tools'; return; }
+  if (!tl || (tl.status !== 'ready' && tl.status !== 'preview')) { location.hash = '#/tools'; return; }
   el.innerHTML = `<div class="wrap"><div class="crumb"><a href="#/tools">${t('tools')}</a> / ${esc(L(tl, 'title'))}</div>
   <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px"><h2 style="margin:0;flex:1">${esc(L(tl, 'title'))}</h2><a class="btn sm" target="_blank" rel="noopener" href="${esc(tl.url)}">${t('open_new_tab')}</a></div>
   <iframe class="viewer" style="height:82vh;background:#111" title="${esc(L(tl, 'title'))}" src="${esc(tl.url)}"></iframe></div>`;
