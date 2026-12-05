@@ -3739,6 +3739,40 @@
    "file": "pdfs/d4318-explainer-ar.pdf",
    "pages": 21,
    "file_size": 1528784
+  },
+  {
+   "code": "ASTM D1883-14",
+   "org": "ASTM",
+   "topic": "soil",
+   "edition": "D1883-14",
+   "title_ar": "نسبة التحمّل لكاليفورنيا CBR للتربة المدموكة معملياً (ASTM D1883)",
+   "title_en": "California Bearing Ratio (CBR) of Laboratory-Compacted Soils (ASTM D1883-14)",
+   "desc_ar": "شرح تعليمي بالعامية المصرية لاختبار CBR: النطاق والتعديل لمقاس 19 mm، المصطلحات، العدة كلها (ماكينة تحميل 0.05 in./min، قالب 6 in.، قرص فاصل، جهاز انتفاخ، أوزان تحميل إضافي، مكبس 1.954 in.) بجدولي 1 و2، تجهيز العينات عند المحتوى الأمثل أو مدى من محتويات الماء، النقع 96 ساعة، إجراء الاختراق وقراءات الأحمال، منحنى الحمل-الاختراق وتصحيح التقعر، حساب CBR عند 0.1 و0.2 in. والكثافة الجافة والانتفاخ، التقرير والدقة. الأشكال 1 إلى 4 وX1.1 مقصوصة من المصدر. مبني على دليل معمل جامعة خوارزمي. شرح من إعداد محمود حفني وليس بديلاً عن النص الرسمي.",
+   "desc_en": "Colloquial Egyptian-Arabic explainer of ASTM D1883-14 (CBR), lab-manual-based: scope and 19-mm scalping, terminology, full apparatus (Tables 1 and 2), specimen preparation at optimum water content or a range, 96-h soaking, penetration procedure, load-penetration curve and concave correction, CBR at 0.1/0.2 in., dry density and swell, report, precision. Figs 1 to 4 and X1.1 cropped from source.",
+   "keywords": "ASTM D1883 CBR California Bearing Ratio subgrade subbase نسبة تحمل كاليفورنيا",
+   "official_url": "https://www.astm.org/d1883-14.html",
+   "source_ar": "الشرح مبني على نسخة المعمل (دليل جامعة خوارزمي: آزمايشهاى مكانيك خاك، صفحات 47 إلى 56). لم يتم رفع الأصل. الأشكال مقصوصة من المصدر. مصنَّف lab-manual-based.",
+   "importance": 4,
+   "explain": [
+    {
+     "h": "محتوى الشرح",
+     "items": [
+      "CBR = الإجهاد المصحح عند 0.1 in. ÷ 1000 psi × 100، وعند 0.2 in. ÷ 1500 psi × 100، والمعتمد عادةً قيمة 0.1 in. (10.2)",
+      "معدل الاختراق 0.05 in./min (±20%) ومكبس قطره 1.954 in. (6.1، 6.8، 9.3)",
+      "القالب 6 in. بحجم 2124 ± 25 cm³ مع القرص الفاصل (6.3)",
+      "النقع 96 ± 2 ساعة بتحميل إضافي لا يقل عن 10 lbf (4.54 kg) (8.2.5)",
+      "الانتفاخ s = S/hi × 100 (10.4)",
+      "وزن الوحدة الجاف γd = 9.8066 ρd kN/m³ (10.3.1)"
+     ]
+    }
+   ],
+   "id": 62,
+   "published": true,
+   "created": "2026-12-05",
+   "updated": "2026-12-05",
+   "file": "pdfs/d1883-explainer-ar.pdf",
+   "pages": 16,
+   "file_size": 1665838
   }
  ]
 }
