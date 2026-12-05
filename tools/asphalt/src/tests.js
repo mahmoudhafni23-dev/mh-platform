@@ -170,6 +170,13 @@ let R;
   const R2=run('gmb',r);if(R2.errors.length||!isFinite(kp(R2,'Mean Gmb')))bad++;}
  eq('fuzz','gmb 25 random runs clean',bad,0);}
 
+/* ---- D6307-98 Method B (user full copy): Eq 4 %AC = ((MB-MA)/MB x 100) - CF; constant mass vs initial mass MB (13.14) ---- */
+{const x=clone(MH.tests.binder.ex);x.f.Mi='4500';x.f.Mf='4268.1';x.f.MC='0';x.f.Cf='0.40';x.t.cf=[];x.t.cm=[{id:'1',m:'4268.4'},{id:'2',m:'4268.1'}];
+ R=run('binder',x);eq('binder','D6307-98 Eq4 no errors',!R.errors.length,true);
+ near('binder','D6307-98 Eq 4 hand value 4.7533',kp(R,'Binder content'),(4500-4268.1)/4500*100-0.40,1e-9);
+ eq('binder','D6307-98 13.14 basis step shown',R.steps.some(t=>/D6307-98 13\.14/.test(t)),true);
+ eq('binder','change 0.3 g of 4500 g (0.007%) no constant-mass warn',!R.warns.some(w=>/0\.01/.test(MH.MHI.tr('en',w.k))),true);}
+
 console.log('PASS '+P+' FAIL '+F);
 require('fs').writeFileSync(process.argv[2]||'/tmp/asphalt_results.json',JSON.stringify({at:new Date().toISOString(),pass:P,fail:F,results},null,1));
 process.exit(F?1:0);
