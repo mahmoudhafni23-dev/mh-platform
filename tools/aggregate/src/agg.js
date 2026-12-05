@@ -9,8 +9,8 @@ MH.group('m_dur',['المتانة والشوائب','Durability & deleterious ma
 const SRC={
  t27:'AASHTO T 27 / T 11 (= ASTM C136 / C117) FOP, ITD: % retained and % passing on the initial-dry-mass basis, check sum tolerance 0.3 %, reporting to 1 % (0.1 % on the 75 µm sieve). https://apps.itd.idaho.gov/apps/manuals/LabOperations/Tests/FOP%20for%20AASHTO%20T%2027-T%2011.pdf',
  fm:'Fineness modulus: sum of cumulative % retained on the standard series (150 µm to 37.5 mm+) divided by 100, ASTM C136 §10 / C125 definition; common text e.g. https://civilengineeringforum.me',
- c127:'ASTM C127 / AASHTO T 85 formulas (FHWA mixture manual https://www.fhwa.dot.gov/publications/research/infrastructure/pavements/asphalt/mixture.pdf) - same formulas as the approved Module 2 tool',
- c128:'ASTM C128 / AASHTO T 84 formulas (ITD FOP for AASHTO T 84 https://apps.itd.idaho.gov/apps/manuals/LabOperations/Tests/FOP%20for%20AASHTO%20T%2084-CK.pdf ; FDOT FM 1-T084) - same formulas as the approved Module 2 tool',
+ c127:'ASTM C127 / AASHTO T 85 formulas (FHWA mixture manual https://www.fhwa.dot.gov/publications/research/infrastructure/pavements/asphalt/mixture.pdf) - same formulas as the mix design tool',
+ c128:'ASTM C128 / AASHTO T 84 formulas (ITD FOP for AASHTO T 84 https://apps.itd.idaho.gov/apps/manuals/LabOperations/Tests/FOP%20for%20AASHTO%20T%2084-CK.pdf ; FDOT FM 1-T084) - same formulas as the mix design tool',
  c29:'ASTM C29/C29M: bulk density M = (G - T)/V; voids % = 100 x [(S x W) - M]/(S x W), W = 998 kg/m3 (water density per C29). https://www.civilengineeringforum.me/astm-c29-rodded-unit-weight-of-coarse-aggregates/ (worked example reproduced below)',
  c131:'ASTM C131-06 text (gradings table, charge, 500 revolutions, loss as % of original mass): https://dl.azmanco.com/standards/ASTM-C/ASTM-C-Series-Full/C/C131.pdf ; AASHTO T 96 worked example (SCDOT): https://www.tctc.edu/media/3216/cal2-section-3-la-rev2.pdf',
  c88:'ASTM C88 / AASHTO T 104 practice: per-fraction loss = (initial - after)/initial x 100; weighted average on the as-received grading; fractions below 5 % of the sample are not tested and take the loss of the next size per the cited rule (Kentucky KM 64-610-1408, which follows C88): https://transportation.ky.gov/Materials/Documents/K610_08_08.pdf',
@@ -209,7 +209,7 @@ function sgCalc(kind,d,R,ps){
   R.sum={od:mean(out.map(r=>r[1])),ab:mean(out.map(r=>r[4])),n:out.length};
 }
 MH.def({id:'c127',grp:'m_sg',std:'ASTM C127 · AASHTO T 85',ed:'C127-24 (verify against your copy)',
- verify:['الصيغ مطابقة لـ FHWA وAASHTO T 85 (نفس معادلات أداة الموديول 2 المعتمدة)','Formulas match FHWA and AASHTO T 85 (same equations as the approved Module 2 tool)'],
+ verify:['الصيغ مطابقة لـ FHWA وAASHTO T 85 (نفس معادلات أداة تصميم الخلطات)','Formulas match FHWA and AASHTO T 85 (same equations as the mix design tool)'],
  name:['الكثافة النوعية والامتصاص - ركام خشن','Specific gravity & absorption - coarse'],
  desc:['SG الجاف والمشبع والظاهري ونسبة الامتصاص للركام الخشن.','OD, SSD, apparent SG and absorption of coarse aggregate.'],
  about:['A: كتلة جافة بالفرن. B: كتلة مشبعة جافة السطح في الهواء. C: كتلة ظاهرية مغمورة في الماء.','A: oven-dry mass. B: SSD mass in air. C: apparent mass immersed in water.'],
@@ -222,7 +222,7 @@ MH.def({id:'c127',grp:'m_sg',std:'ASTM C127 · AASHTO T 85',ed:'C127-24 (verify 
 
 /* ================= TOOL: c128 (fine SG) ================= */
 MH.def({id:'c128',grp:'m_sg',std:'ASTM C128 · AASHTO T 84',ed:'C128-22 (verify against your copy)',
- verify:['الصيغ مطابقة لـ ITD T 84 وFDOT FM 1-T084 (نفس معادلات أداة الموديول 2 المعتمدة)','Formulas match ITD T 84 and FDOT FM 1-T084 (same equations as the approved Module 2 tool)'],
+ verify:['الصيغ مطابقة لـ ITD T 84 وFDOT FM 1-T084 (نفس معادلات أداة تصميم الخلطات)','Formulas match ITD T 84 and FDOT FM 1-T084 (same equations as the mix design tool)'],
  name:['الكثافة النوعية والامتصاص - ركام ناعم','Specific gravity & absorption - fine'],
  desc:['SG الجاف والمشبع والظاهري ونسبة الامتصاص للركام الناعم بطريقة البكنومتر.','OD, SSD, apparent SG and absorption of fine aggregate by pycnometer.'],
  about:['S: كتلة مشبعة جافة السطح (500 غ عادة). A: كتلة جافة بالفرن. B: كتلة البكنومتر مملوءاً بالماء. C: كتلة البكنومتر مع العينة والماء.','S: SSD mass (usually 500 g). A: oven-dry mass. B: pycnometer filled with water. C: pycnometer with sample and water.'],
