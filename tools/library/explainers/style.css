@@ -1,0 +1,36 @@
+
+  @page { size: A4; margin: 18mm 16mm 20mm 16mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Noto Naskh Arabic", "Noto Sans Arabic", serif; font-size: 11.5pt; line-height: 1.75; color: #1c1c1e; margin: 0; }
+  .footer { position: fixed; bottom: 0; left: 0; right: 0; text-align: center; font-size: 8.5pt; color: #8a8a8e; border-top: 0.5pt solid #d4af37; padding-top: 2mm; font-family: "Noto Sans Arabic", sans-serif; }
+  h1, h2, h3, h4 { font-family: "Noto Kufi Arabic", "Noto Sans Arabic", sans-serif; color: #6b5310; line-height: 1.5; }
+  h2 { font-size: 15pt; border-bottom: 1.5pt solid #d4af37; padding-bottom: 1.5mm; margin-top: 9mm; page-break-after: avoid; }
+  h3 { font-size: 12.5pt; margin: 6mm 0 2mm; color: #3d3d3f; page-break-after: avoid; }
+  p { margin: 2mm 0; text-align: justify; }
+  ul, ol { margin: 1.5mm 0; padding-right: 7mm; }
+  li { margin: 1mm 0; }
+  table { border-collapse: collapse; width: 100%; margin: 3mm 0; font-size: 10pt; font-family: "Noto Sans Arabic", sans-serif; page-break-inside: avoid; }
+  th { background: #2b2b2e; color: #f5e6c4; padding: 1.6mm 2mm; border: 0.5pt solid #999; font-weight: 600; }
+  td { padding: 1.4mm 2mm; border: 0.5pt solid #bbb; text-align: center; }
+  tr:nth-child(even) td { background: #faf6ea; }
+  .num { font-family: "Noto Sans Arabic", sans-serif; direction: ltr; unicode-bidi: embed; }
+  .cover { text-align: center; padding-top: 40mm; page-break-after: always; }
+  .cover img { width: 34mm; border-radius: 8mm; }
+  .cover h1 { font-size: 24pt; color: #2b2b2e; margin: 8mm 0 2mm; }
+  .cover .sub { font-size: 14pt; color: #6b5310; margin-bottom: 14mm; }
+  .cover .by { font-size: 13pt; color: #3d3d3f; }
+  .cover .disc { margin: 16mm auto 0; max-width: 140mm; font-size: 10pt; color: #6a6a6e; border: 0.75pt solid #d4af37; border-radius: 3mm; padding: 4mm 6mm; text-align: justify; background: #fdfaf2; }
+  .note { background: #fdfaf2; border-right: 3pt solid #d4af37; padding: 2.5mm 4mm; margin: 3mm 0; font-size: 10.5pt; border-radius: 1mm; }
+  .toc td { text-align: right; border: none; border-bottom: 0.4pt dotted #bbb; }
+  .toc td.n { width: 12mm; color: #6b5310; font-weight: 600; }
+  code, .ltr { direction: ltr; unicode-bidi: embed; font-family: "Noto Sans Arabic", sans-serif; font-size: 10pt; }
+  .pagebreak { page-break-before: always; }
+
+  .fig{text-align:center;margin:4mm 0;page-break-inside:avoid}
+  .fig svg{max-width:100%;height:auto}
+  .cap{font-size:9.5pt;color:#6a6a6e;font-family:"Noto Sans Arabic",sans-serif;margin-top:1mm}
+  .steps{counter-reset:s;list-style:none;padding:0}
+  .steps li{counter-increment:s;position:relative;padding-right:10mm;margin:2mm 0}
+  .steps li:before{content:counter(s);position:absolute;right:0;top:0.5mm;width:6.5mm;height:6.5mm;border-radius:50%;background:#d4af37;color:#2b2b2e;font:700 9.5pt "Noto Sans Arabic",sans-serif;text-align:center;line-height:6.5mm}
+  .warn{background:#fff3f0;border-right:3pt solid #c0392b;padding:2.5mm 4mm;margin:3mm 0;font-size:10.5pt;border-radius:1mm}
+  .ref{font-size:9pt;color:#8a8a8e;font-family:"Noto Sans Arabic",sans-serif;direction:ltr;unicode-bidi:embed}
