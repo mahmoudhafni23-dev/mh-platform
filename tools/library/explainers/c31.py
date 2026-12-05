@@ -1,15 +1,14 @@
 from common import *
 F1='''<svg width="520" height="250" viewBox="0 0 520 250" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans Arabic,sans-serif" font-size="12">
-<g transform="translate(40,10)"><rect x="0" y="0" width="100" height="200" fill="#fff" stroke="#333" stroke-width="2"/>
+<g transform="translate(110,10)"><rect x="0" y="0" width="100" height="200" fill="#fff" stroke="#333" stroke-width="2"/>
 <rect x="0" y="134" width="100" height="66" fill="#d9d4c8"/><rect x="0" y="67" width="100" height="67" fill="#cfc8b8"/><rect x="0" y="0" width="100" height="67" fill="#e6e1d6"/>
 <line x1="0" y1="67" x2="100" y2="67" stroke="#999" stroke-dasharray="3 3"/><line x1="0" y1="134" x2="100" y2="134" stroke="#999" stroke-dasharray="3 3"/>
 <text x="50" y="35" text-anchor="middle">Layer 3</text><text x="50" y="105" text-anchor="middle">Layer 2</text><text x="50" y="172" text-anchor="middle">Layer 1</text>
 <rect x="46" y="-10" width="8" height="85" fill="#666"/><circle cx="50" cy="75" r="4" fill="#666"/>
-<text x="110" y="-2">Rod: rounded tip,</text><text x="110" y="12">goes ~25 mm into the layer below</text>
-<text x="50" y="228" text-anchor="middle">150 x 300 mm cylinder: 3 layers, 25 rod strokes each</text></g>
-<g transform="translate(330,10)"><text x="0" y="14" font-weight="700">After each layer</text>
-<text x="0" y="40">Tap the mold 10-15 times</text><text x="0" y="56">with a rubber mallet</text>
-<text x="0" y="86">(open hand for light-gage</text><text x="0" y="102">single-use molds)</text></g></svg>'''
+<text x="50" y="228" text-anchor="middle">150 x 300 mm: 3 layers x 25 strokes</text></g>
+<g transform="translate(290,10)"><text x="0" y="14" font-weight="700">Rod</text><text x="0" y="30">Rounded tip, goes ~25 mm</text><text x="0" y="46">into the layer below</text><text x="0" y="76" font-weight="700">After each layer</text>
+<text x="0" y="92">Tap the mold 10-15 times</text><text x="0" y="108">with a rubber mallet</text>
+<text x="0" y="138">(open hand for light-gage</text><text x="0" y="154">single-use molds)</text></g></svg>'''
 body=f'''
 <h2>١. المواصفة دي بتقول إيه؟</h2>
 <p>الـ {ltr('ASTM C31/C31M')} هي الممارسة القياسية لعمل ومعالجة عينات الخرسانة (اسطوانات وكمرات) <b>في الموقع</b> من عينة تمثيلية للخرسانة الطازجة لمشروع إنشائي. (بند 1.1)</p>
