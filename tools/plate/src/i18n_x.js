@@ -1,4 +1,4 @@
-/* extra UI strings for the plate load test platform (Module 7: plate load) */
+/* extra UI strings for the plate load test platform (plate load) */
 (function(root){const M=root.MHI||require('./i18n.js');
 Object.assign(M.D,{
 'home.preview':['النتائج للمقارنة والتجربة، وتُراجع على نسخة المواصفة المعتمدة لديك. معامل ks يعتمد على صيغة ويسترجارد المرجعية ويُقارن بالنص الأصلي للمواصفة.','Results are for comparison and trial; check them against your own copy of the standard. The ks value uses the Westergaard reference form; compare it with the original standard text.'],
@@ -6,14 +6,14 @@ Object.assign(M.D,{
 'app.by':['منصة محمود حفني - للمواصفات الهندسية وشرح الأكواد','Mahmoud Hefny Platform - Engineering Standards & Codes'],
 'home.title':['منصة محمود حفني: اختبار تحميل اللوحة','Mahmoud Hefny: Plate Load Test'],
 'home.sub':['تقييم اختبار تحميل اللوحة بخطوات شفافة: منحنى الإجهاد والهبوط من قراءات المراحل، معامل رد فعل التربة k حسب ASTM D1196/AASHTO T222 وCRD-C 655 مع تصحيح انحناء اللوحة والتشبع، معادلات FDOT (E وk)، معامل الانفعال Ev1/Ev2 حسب DIN 18134 وASTM D1195، ومعامل ويسترجارد ks عند هبوط 1.25 مم. كل معامل يظهر بمعادلته وافتراضاته ونطاق تطبيقه، وحدود القبول يدخلها المستخدم فقط.','Plate load test evaluation with transparent steps: the stress-settlement curve from stage readings, the modulus of soil reaction k per ASTM D1196/AASHTO T222 and CRD-C 655 with plate-bending and saturation corrections, the FDOT E and k equations, the DIN 18134 / ASTM D1195 strain modulus Ev1/Ev2, and the Westergaard ks at 1.25 mm settlement. Every coefficient shows its equation, assumptions and applicability; acceptance limits are entered by the user only.'],
-'home.asph':['الموديول 6: الأسفلت','Module 6: Asphalt'],'home.asphD':['9 أدوات أسفلت معتمدة ومنشورة','9 approved, published asphalt tools'],
-'home.cem':['الموديول 4: اختبارات الأسمنت','Module 4: Cement testing'],'home.cemD':['6 أدوات أسمنت معتمدة ومنشورة','6 approved, published cement tools'],
-'home.agg':['الموديول 3: اختبارات الركام','Module 3: Aggregates testing'],'home.aggD':['10 أدوات ركام معتمدة ومنشورة','10 approved, published aggregate tools'],'home.mix':['الموديول 2: تصميم الخلطات','Module 2: Mix design'],'home.mixD':['7 أدوات تصميم وتصحيح خلطات معتمدة ومنشورة','7 approved, published mix design tools'],
+'home.asph':['الأسفلت','Asphalt'],'home.asphD':['9 أدوات أسفلت معتمدة ومنشورة','9 approved, published asphalt tools'],
+'home.cem':['اختبارات الأسمنت','Cement testing'],'home.cemD':['6 أدوات أسمنت معتمدة ومنشورة','6 approved, published cement tools'],
+'home.agg':['اختبارات الركام','Aggregates testing'],'home.aggD':['10 أدوات ركام معتمدة ومنشورة','10 approved, published aggregate tools'],'home.mix':['تصميم الخلطات','Mix design'],'home.mixD':['7 أدوات تصميم وتصحيح خلطات معتمدة ومنشورة','7 approved, published mix design tools'],
 'home.note':['الحسابات تتم على جهازك وتُحفظ تلقائياً في متصفحك. خذ نسخة احتياطية (JSON أو Excel) من صفحة «البيانات والنسخ الاحتياطي» لنقلها بين الأجهزة.','Calculations run on your device and are autosaved in your browser. Take a backup (JSON or Excel) from the Data & Backup page to move between devices.'],
 'home.edition':['راجع إصدار المواصفة المعتمد في مشروعك. الحسابات أداة مساعدة ولا تعني اعتماد النتائج دون مراجعة المختص.','Check the standard edition your project requires. The calculations are an aid; results are not approved without review by the responsible engineer.'],
 'home.existing':['منصات أخرى','Other platforms'],
-'home.m1':['الموديول 1: اختبارات الخرسانة','Module 1: Concrete testing'],'home.m1D':['11 أداة اختبار خرسانة معتمدة ومنشورة','11 approved, published concrete testing tools'],
-'home.soil':['منصة اختبارات التربة','Soil Testing Platform'],'home.soilD':['7 اختبارات تربة + USCS + AASHTO','7 soil tests + USCS + AASHTO'],'home.water':['الموديول 5: المياه والإضافات','Module 5: Water & admixtures'],'home.waterD':['9 أدوات مياه وإضافات معتمدة ومنشورة','9 approved, published water & admixture tools'],
+'home.m1':['اختبارات الخرسانة','Concrete testing'],'home.m1D':['11 أداة اختبار خرسانة معتمدة ومنشورة','11 approved, published concrete testing tools'],
+'home.soil':['منصة اختبارات التربة','Soil Testing Platform'],'home.soilD':['7 اختبارات تربة + USCS + AASHTO','7 soil tests + USCS + AASHTO'],'home.water':['المياه والإضافات','Water & admixtures'],'home.waterD':['9 أدوات مياه وإضافات معتمدة ومنشورة','9 approved, published water & admixture tools'],
 'home.lab':['معمل الخرسانة والركام','Concrete & Aggregate Lab'],'home.labD':['منخلي، كثافة نوعية، وزن حجمي، تصميم خلطة ACI 211.1، تصحيح خلطة تجريبية','Sieve, specific gravity, bulk density, ACI 211.1 mix design, trial batch correction'],
 'home.backupDue':['لم تأخذ نسخة احتياطية منذ أكثر من 7 أيام.','No backup for more than 7 days.'],
 'nav.data':['البيانات والنسخ الاحتياطي','Data & Backup'],'nav.inventory':['جرد الأدوات والحالة','Inventory & status'],

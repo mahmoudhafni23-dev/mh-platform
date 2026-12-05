@@ -1,7 +1,7 @@
-/* extra UI strings for the mix design platform (Module 2) */
+/* extra UI strings for the mix design platform */
 (function(root){const M=root.MHI||require('./i18n.js');
 Object.assign(M.D,{
-'home.plate':['الموديول 7: اختبار تحميل اللوحة','Module 7: Plate load test'],'home.plateD':['3 أدوات: منحنى التحميل وEv1/Ev2 ومعامل ks','3 tools: load curve, Ev1/Ev2 and ks'],
+'home.plate':['اختبار تحميل اللوحة','Plate load test'],'home.plateD':['3 أدوات: منحنى التحميل وEv1/Ev2 ومعامل ks','3 tools: load curve, Ev1/Ev2 and ks'],
 'app.name':['منصة تصميم الخلطات الخرسانية','Concrete Mix Design Platform'],
 'app.by':['منصة محمود حفني - للمواصفات الهندسية وشرح الأكواد','Mahmoud Hefny Platform - Engineering Standards & Codes'],
 'home.title':['منصة محمود حفني: تصميم الخلطات الخرسانية','Mahmoud Hefny: Concrete Mix Design'],
@@ -9,7 +9,7 @@ Object.assign(M.D,{
 'home.note':['الحسابات تتم على جهازك وتُحفظ تلقائياً في متصفحك. خذ نسخة احتياطية (JSON أو Excel) من صفحة «البيانات والنسخ الاحتياطي» لنقلها بين الأجهزة.','Calculations run on your device and are autosaved in your browser. Take a backup (JSON or Excel) from the Data & Backup page to move between devices.'],
 'home.edition':['راجع إصدار المواصفة المعتمد في مشروعك. الحسابات أداة مساعدة ولا تعني اعتماد النتائج دون مراجعة المختص.','Check the standard edition your project requires. The calculations are an aid; results are not approved without review by the responsible engineer.'],
 'home.existing':['أدوات موجودة سابقاً (لم يُعد بناؤها)','Existing tools (not rebuilt)'],
-'home.m1':['الموديول 1: اختبارات الخرسانة','Module 1: Concrete testing'],'home.m1D':['11 أداة اختبار خرسانة معتمدة ومنشورة','11 approved, published concrete testing tools'],
+'home.m1':['اختبارات الخرسانة','Concrete testing'],'home.m1D':['11 أداة اختبار خرسانة معتمدة ومنشورة','11 approved, published concrete testing tools'],
 'home.soil':['منصة اختبارات التربة','Soil Testing Platform'],'home.soilD':['7 اختبارات تربة + USCS + AASHTO','7 soil tests + USCS + AASHTO'],
 'home.lab':['معمل الخرسانة والركام','Concrete & Aggregate Lab'],'home.labD':['منخلي، كثافة نوعية، وزن حجمي، تصميم خلطة ACI 211.1، تصحيح خلطة تجريبية','Sieve, specific gravity, bulk density, ACI 211.1 mix design, trial batch correction'],
 'home.backupDue':['لم تأخذ نسخة احتياطية منذ أكثر من 7 أيام.','No backup for more than 7 days.'],

@@ -13,9 +13,9 @@ MH.group('q_doc',['مستندات الجودة','Quality documents'],8);
 MH.group('q_stat',['الضبط الإحصائي','Statistical quality control'],8);
 const SRC={
  c566:'ASTM C566/C127/C128 moisture and absorption definitions (free sources as in the mix design platform) and ACI 211.1-91 §6.3.8 batch-adjustment practice (see that platform sources)',
- c138:'ASTM C138/C138M-24a: density = mass of measure / volume of measure; yield (m3) = total batch mass / density; cement content (kg/m3) = batch cement mass / yield (free sources as listed on the Module 1 platform)',
- c39:'ASTM C39/C39M: compressive strength = maximum load / loaded area; cylinder area = pi.d^2/4 (checked against the free sources listed on the Module 1 platform)',
- a214:'ACI 214R-11 Guide to Evaluation of Strength Test Results of Concrete: mean, sample standard deviation s (n-1 divisor), coefficient of variation V = s/x-bar x 100, moving average and control-chart practice (definitions cross-checked cell by cell against the user\'s reference workbook citing the same ACI 214R-11 tables, as on the Module 2 platform)',
+ c138:'ASTM C138/C138M-24a: density = mass of measure / volume of measure; yield (m3) = total batch mass / density; cement content (kg/m3) = batch cement mass / yield (free sources as listed on the concrete testing platform)',
+ c39:'ASTM C39/C39M: compressive strength = maximum load / loaded area; cylinder area = pi.d^2/4 (checked against the free sources listed on the concrete testing platform)',
+ a214:'ACI 214R-11 Guide to Evaluation of Strength Test Results of Concrete: mean, sample standard deviation s (n-1 divisor), coefficient of variation V = s/x-bar x 100, moving average and control-chart practice (definitions cross-checked cell by cell against the user\'s reference workbook citing the same ACI 214R-11 tables, as on the mix design platform)',
  c94:'ASTM C94/C94M and AASHTO M 157 commonly specify discharge within 90 min of batching or 300 drum revolutions - VERIFY against your project copy; the limit applied here is the one you enter',
  arith:'Direct arithmetic (no standard formula): stated with each step',
  stats:'Least-squares straight line (numerical method): slope b = (n.Sxy - Sx.Sy)/(n.Sxx - Sx^2), intercept a = (Sy - b.Sx)/n, R^2 from the correlation coefficient',
@@ -159,7 +159,7 @@ MH.def({id:'wc',grp:'q_calc',std:'تعريف w/c وw/cm (ACI 211.1) / w/c and w/
  }});
 
 /* ============ 6. yield: concrete yield ============ */
-MH.def({id:'yield',grp:'q_calc',std:'ASTM C138 (كثافة) + حساب مباشر / ASTM C138 (density) + direct arithmetic',ed:'C138/C138M-24a (كما في الموديول 1) / C138/C138M-24a (as in Module 1)',
+MH.def({id:'yield',grp:'q_calc',std:'ASTM C138 (كثافة) + حساب مباشر / ASTM C138 (density) + direct arithmetic',ed:'C138/C138M-24a (كما في أداة الخرسانة) / C138/C138M-24a (as in the concrete testing tool)',
  verify:['المحصول = كتلة الباتش الكلية ÷ الكثافة الطازجة (C138)، والمحصول النسبي = الفعلي ÷ التصميمي × 100 — مطابق لتعريف الكثافة C138 وحساب مباشر','Yield = total batch mass / fresh density (C138); relative yield = actual / design x 100 - matches the C138 density definition plus direct arithmetic'],
  name:['محصول الخرسانة','Concrete yield'],
  desc:['المحصول الفعلي للباتش من كتلته الكلية وكثافة الخرسانة الطازجة، والمحصول النسبي ومحتوى الأسمنت الفعلي.','Actual batch yield from its total mass and the fresh density, plus relative yield and actual cement content.'],
@@ -201,8 +201,8 @@ MH.def({id:'vol',grp:'q_calc',std:'هندسة (لا مواصفة) / Geometry (no
  }});
 
 /* ============ 8. comp: compressive strength ============ */
-MH.def({id:'comp',grp:'q_calc',std:'ASTM C39 (+ BS EN 12390-3 للمكعب) / ASTM C39 (+ BS EN 12390-3 for cubes)',ed:'C39/C39M (كما في الموديول 1) / C39/C39M (as in Module 1)',
- verify:['f = P/A للأسطوانة A = πd²/4 مطابقة لـ C39 كما تحققت في الموديول 1؛ المكعب A = a² حسب BS EN 12390-3 (مُسمّى صراحة)','f = P/A with cylinder A = pi.d2/4 matches C39 as verified in Module 1; cube A = a2 per BS EN 12390-3 (named explicitly)'],
+MH.def({id:'comp',grp:'q_calc',std:'ASTM C39 (+ BS EN 12390-3 للمكعب) / ASTM C39 (+ BS EN 12390-3 for cubes)',ed:'C39/C39M (كما في أداة الخرسانة) / C39/C39M (as in the concrete testing tool)',
+ verify:['f = P/A للأسطوانة A = πd²/4 مطابقة لـ C39 كما تحققت في أداة الخرسانة؛ المكعب A = a² حسب BS EN 12390-3 (مُسمّى صراحة)','f = P/A with cylinder A = pi.d2/4 matches C39 as verified in the concrete testing tool; cube A = a2 per BS EN 12390-3 (named explicitly)'],
  name:['مقاومة الضغط','Compressive strength'],
  desc:['مقاومة الضغط لكل عينة ومتوسطها من الحمل الأقصى والأبعاد، والمقارنة بمقاومة المشروع المطلوبة.','Compressive strength of each specimen and its average from the maximum load and dimensions, compared with the required project strength.'],
  about:['f = P/A. للأسطوانة A = πd²/4 (C39). للمكعب A = a² (BS EN 12390-3، مُسمّى صراحة وليس ASTM). أدخل صفاً لكل عينة؛ يُحسب المتوسط ويُقارن بالحد الأدنى للمشروع (من الحقول أو من سجل حدود قبول المشروع).','f = P/A. Cylinder: A = pi.d2/4 (C39). Cube: A = a2 (BS EN 12390-3, named explicitly, not ASTM). One row per specimen; the average is computed and compared with the project minimum (from the fields or the project limits record).'],
@@ -258,7 +258,7 @@ function logStats(rows,key){
  if(!vs.length)return null;
  return {n:vs.length,m:mean(vs),min:Math.min.apply(null,vs),max:Math.max.apply(null,vs),sd:vs.length>1?sd(vs):NaN};
 }
-MH.def({id:'slumplog',grp:'q_log',std:'ASTM C143 (قياس) + إحصاءات وصفية / ASTM C143 (measurement) + descriptive statistics',ed:'C143/C143M-20 (كما في الموديول 1) / C143/C143M-20 (as in Module 1)',
+MH.def({id:'slumplog',grp:'q_log',std:'ASTM C143 (قياس) + إحصاءات وصفية / ASTM C143 (measurement) + descriptive statistics',ed:'C143/C143M-20 (كما في أداة الخرسانة) / C143/C143M-20 (as in the concrete testing tool)',
  verify:['إحصاءات وصفية مباشرة (متوسط/مدى/انحراف) على قراءات مقاسة حسب C143؛ لا حدود مدمجة','Direct descriptive statistics (mean/range/SD) on readings measured per C143; no built-in limits'],
  name:['سجل متابعة الهبوط','Slump monitoring log'],
  desc:['سجل قراءات الهبوط لكل عربة/دفعة مع الوقت، إحصاءاتها، وعدد القراءات خارج حدود المشروع.','Log slump readings per truck/batch with time, their statistics, and the count outside the project limits.'],
@@ -289,7 +289,7 @@ MH.def({id:'slumplog',grp:'q_log',std:'ASTM C143 (قياس) + إحصاءات و�
  }});
 
 /* ============ 11. templog: concrete temperature log ============ */
-MH.def({id:'templog',grp:'q_log',std:'ASTM C1064 (قياس) + إحصاءات وصفية / ASTM C1064 (measurement) + descriptive statistics',ed:'C1064/C1064M-23 (كما في الموديول 1) / C1064/C1064M-23 (as in Module 1)',
+MH.def({id:'templog',grp:'q_log',std:'ASTM C1064 (قياس) + إحصاءات وصفية / ASTM C1064 (measurement) + descriptive statistics',ed:'C1064/C1064M-23 (كما في أداة الخرسانة) / C1064/C1064M-23 (as in the concrete testing tool)',
  verify:['إحصاءات وصفية مباشرة على قراءات مقاسة حسب C1064؛ لا حدود مدمجة','Direct descriptive statistics on readings measured per C1064; no built-in limits'],
  name:['سجل حرارة الخرسانة','Concrete temperature log'],
  desc:['سجل حرارة الخرسانة الطازجة (والجو اختيارياً) لكل دفعة مع الإحصاءات وفحص حدود المشروع.','Log fresh concrete temperature (and optionally ambient) per batch with statistics and project-limit checks.'],

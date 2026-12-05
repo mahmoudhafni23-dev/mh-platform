@@ -1,19 +1,19 @@
-/* extra UI strings for the QC & statistics platform (Module 8) */
+/* extra UI strings for the QC & statistics platform */
 (function(root){const M=root.MHI||require('./i18n.js');
 Object.assign(M.D,{
 'app.name':['منصة ضبط الجودة والإحصاء','Quality Control & Statistics Platform'],
 'app.by':['منصة محمود حفني - للمواصفات الهندسية وشرح الأكواد','Mahmoud Hefny Platform - Engineering Standards & Codes'],
 'home.title':['منصة محمود حفني: أدوات ضبط الجودة والإحصاء','Mahmoud Hefny: Quality Control & Statistics'],
 'home.sub':['26 أداة لضبط الجودة اليومي في الموقع والمعمل: حسابات يومية (باتش، رطوبة وامتصاص ركام، مياه إضافة، w/c، محصول، حجم، مقاومة ضغط)، سجلات يومية (تطور المقاومة، هبوط، حرارة، تذاكر خلط، زمن التسليم)، مستندات جودة (قبول/رفض، NCR، طلب فحص، موافقات مواد، معايرات، سجل معدات، حدود المشروع، تقرير يومي)، وضبط إحصائي (متوسط وانحراف وCV، خرائط تحكم ومتوسط متحرك، اتجاه، مقارنة خلطات، قيم شاذة). كل أداة تعرض معادلاتها ومصادرها وحالة تحققها، ولا توجد حدود قبول مضمنة: حدود المشروع يدخلها المستخدم فقط.','26 quality-control tools for site and lab: daily calculations (batch, aggregate moisture and absorption, added water, w/c, yield, volume, compressive strength), daily logs (strength development, slump, temperature, batch tickets, delivery time), quality documents (accept/reject, NCR, inspection request, material approvals, calibrations, equipment register, project limits, daily report), and statistical QC (mean, SD, CV, control charts with moving average, trend, mix comparison, outliers). Every tool shows its equations, sources and verification status; no acceptance limits are built in - project limits are entered by the user only.'],
-'home.plate':['الموديول 7: اختبار تحميل اللوحة','Module 7: Plate load test'],'home.plateD':['3 أدوات: منحنى الإجهاد والهبوط، Ev1/Ev2، معامل ويسترجارد ks','3 tools: stress-settlement curve, Ev1/Ev2, Westergaard ks'],
-'home.asph':['الموديول 6: الأسفلت','Module 6: Asphalt'],'home.asphD':['9 أدوات أسفلت معتمدة ومنشورة','9 approved, published asphalt tools'],
-'home.cem':['الموديول 4: اختبارات الأسمنت','Module 4: Cement testing'],'home.cemD':['6 أدوات أسمنت معتمدة ومنشورة','6 approved, published cement tools'],
-'home.agg':['الموديول 3: اختبارات الركام','Module 3: Aggregates testing'],'home.aggD':['10 أدوات ركام معتمدة ومنشورة','10 approved, published aggregate tools'],'home.mix':['الموديول 2: تصميم الخلطات','Module 2: Mix design'],'home.mixD':['7 أدوات تصميم وتصحيح خلطات معتمدة ومنشورة','7 approved, published mix design tools'],
+'home.plate':['اختبار تحميل اللوحة','Plate load test'],'home.plateD':['3 أدوات: منحنى الإجهاد والهبوط، Ev1/Ev2، معامل ويسترجارد ks','3 tools: stress-settlement curve, Ev1/Ev2, Westergaard ks'],
+'home.asph':['الأسفلت','Asphalt'],'home.asphD':['9 أدوات أسفلت معتمدة ومنشورة','9 approved, published asphalt tools'],
+'home.cem':['اختبارات الأسمنت','Cement testing'],'home.cemD':['6 أدوات أسمنت معتمدة ومنشورة','6 approved, published cement tools'],
+'home.agg':['اختبارات الركام','Aggregates testing'],'home.aggD':['10 أدوات ركام معتمدة ومنشورة','10 approved, published aggregate tools'],'home.mix':['تصميم الخلطات','Mix design'],'home.mixD':['7 أدوات تصميم وتصحيح خلطات معتمدة ومنشورة','7 approved, published mix design tools'],
 'home.note':['الحسابات تتم على جهازك وتُحفظ تلقائياً في متصفحك. خذ نسخة احتياطية (JSON أو Excel) من صفحة «البيانات والنسخ الاحتياطي» لنقلها بين الأجهزة.','Calculations run on your device and are autosaved in your browser. Take a backup (JSON or Excel) from the Data & Backup page to move between devices.'],
 'home.edition':['راجع إصدار المواصفة المعتمد في مشروعك. الحسابات أداة مساعدة ولا تعني اعتماد النتائج دون مراجعة المختص.','Check the standard edition your project requires. The calculations are an aid; results are not approved without review by the responsible engineer.'],
 'home.existing':['منصات أخرى','Other platforms'],
-'home.m1':['الموديول 1: اختبارات الخرسانة','Module 1: Concrete testing'],'home.m1D':['11 أداة اختبار خرسانة معتمدة ومنشورة','11 approved, published concrete testing tools'],
-'home.soil':['منصة اختبارات التربة','Soil Testing Platform'],'home.soilD':['7 اختبارات تربة + USCS + AASHTO','7 soil tests + USCS + AASHTO'],'home.water':['الموديول 5: المياه والإضافات','Module 5: Water & admixtures'],'home.waterD':['9 أدوات مياه وإضافات معتمدة ومنشورة','9 approved, published water & admixture tools'],
+'home.m1':['اختبارات الخرسانة','Concrete testing'],'home.m1D':['11 أداة اختبار خرسانة معتمدة ومنشورة','11 approved, published concrete testing tools'],
+'home.soil':['منصة اختبارات التربة','Soil Testing Platform'],'home.soilD':['7 اختبارات تربة + USCS + AASHTO','7 soil tests + USCS + AASHTO'],'home.water':['المياه والإضافات','Water & admixtures'],'home.waterD':['9 أدوات مياه وإضافات معتمدة ومنشورة','9 approved, published water & admixture tools'],
 'home.lab':['معمل الخرسانة والركام','Concrete & Aggregate Lab'],'home.labD':['منخلي، كثافة نوعية، وزن حجمي، تصميم خلطة ACI 211.1، تصحيح خلطة تجريبية','Sieve, specific gravity, bulk density, ACI 211.1 mix design, trial batch correction'],
 'home.backupDue':['لم تأخذ نسخة احتياطية منذ أكثر من 7 أيام.','No backup for more than 7 days.'],
 'nav.data':['البيانات والنسخ الاحتياطي','Data & Backup'],'nav.inventory':['جرد الأدوات والحالة','Inventory & status'],
