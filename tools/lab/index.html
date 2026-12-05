@@ -942,9 +942,9 @@ textarea{font:inherit}
   Object.keys(CC.COARSE_GRADES).forEach((k) => gradeSel.insertAdjacentHTML('beforeend', `<option value="${k}">${CC.COARSE_GRADES[k].label}</option>`));
   function sizeLabel(s) { return s >= 1 ? s : s * 1000 + ' µm'; }
   function buildTbl(host, kind, sizes) {
-    host.innerHTML = `<table><thead><tr><th>المنخل (مم)</th><th>المحجوز (جم)</th></tr></thead><tbody>` +
+    host.innerHTML = `<table><thead><tr><th>${B('المنخل (مم)','Sieve (mm)')}</th><th>${B('المحجوز (جم)','Retained (g)')}</th></tr></thead><tbody>` +
       sizes.map((s, i) => `<tr><td class="num">${s}</td><td><input data-sv="${kind}.${i}" inputmode="decimal"></td></tr>`).join('') +
-      `<tr><td>القاع Pan</td><td><input data-sv="${kind}.pan" inputmode="decimal"></td></tr></tbody></table>`;
+      `<tr><td>${B('القاع Pan','Pan')}</td><td><input data-sv="${kind}.pan" inputmode="decimal"></td></tr></tbody></table>`;
   }
   function buildCoarse() {
     const g = CC.COARSE_GRADES[S.sieve.grade];
@@ -969,11 +969,11 @@ textarea{font:inherit}
       const pts = sa.rows.slice().sort((a, b) => a.size - b.size).map((r) => `${X(r.size)},${Y(r.passing)}`).join(' ');
       g += `<polyline points="${pts}" fill="none" stroke="#35d0ff" stroke-width="2.5"/>` + sa.rows.map((r) => `<circle cx="${X(r.size)}" cy="${Y(r.passing)}" r="3.5" fill="#35d0ff"/>`).join('');
     }
-    g += `<text x="${W / 2}" y="${H - 4}" fill="#9aa3b5" font-size="10.5" text-anchor="middle">Sieve size, mm (log) · % passing · منحنى التدرج</text>`;
+    g += `<text x="${W / 2}" y="${H - 4}" fill="#9aa3b5" font-size="10.5" text-anchor="middle">Sieve size, mm (log) · % passing · ${window.B('منحنى التدرج','Gradation curve')}</text>`;
     return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="background:var(--inp);border-radius:10px;direction:ltr">${g}</svg>`;
   }
   function sieveTable(sa, kind) {
-    return `<table><thead><tr><th>المنخل</th><th>محجوز جم</th><th>محجوز %</th><th>تراكمي %</th><th>مار %</th><th>حدود C33</th><th></th></tr></thead><tbody>` +
+    return `<table><thead><tr><th>${B('المنخل','Sieve')}</th><th>${B('محجوز جم','Ret. g')}</th><th>${B('محجوز %','Ret. %')}</th><th>${B('تراكمي %','Cum. %')}</th><th>${B('مار %','Pass %')}</th><th>${B('حدود C33','C33 limits')}</th><th></th></tr></thead><tbody>` +
       sa.rows.map((r) => `<tr><td class="num">${r.size}</td><td class="num">${f(r.mass, 0)}</td><td class="num">${f(r.pctRet, 1)}</td><td class="num">${f(r.cumRet, 1)}</td><td class="num"><b>${f(r.passing, 1)}</b></td><td class="num">${r.lim ? r.lim[0] + '–' + r.lim[1] : '—'}</td><td>${r.status === 'ok' ? '<span class="ok">✓</span>' : r.status === 'fail' ? '<span class="bad">✗</span>' : ''}</td></tr>`).join('') +
       `<tr><td>Pan</td><td class="num">${f(sa.pan, 0)}</td><td colspan="5"></td></tr></tbody></table>`;
   }
@@ -984,15 +984,15 @@ textarea{font:inherit}
     return { fine, coarse, g };
   }
   function sieveOut(sa, kind, g) {
-    if (!sa.total) return '<p class="note">ادخل الأوزان لتظهر النتائج.</p>';
+    if (!sa.total) return '<p class="note">' + B('ادخل الأوزان لتظهر النتائج.','Enter the weights to see the results.') + '</p>';
     let h = '';
     if (kind === 'fine') {
       const fm = CC.fineModulus(sa);
-      h += `<div class="kpis"><div class="kpi y"><span>معامل النعومة FM</span><b>${f(fm, 2)}</b><small>${fm >= 2.3 && fm <= 3.1 ? '<span class="ok">ضمن 2.3–3.1 (C33)</span>' : '<span class="bad">خارج 2.3–3.1</span>'}</small></div><div class="kpi"><span>الوزن الكلي</span><b>${f(sa.total, 0)}</b><small>جم</small></div><div class="kpi"><span>مطابقة C33</span><b class="${sa.ok ? 'ok' : 'bad'}">${sa.ok ? 'مطابق' : 'غير مطابق'}</b></div></div>`;
-      h += `<p class="note">C33 يحدد أيضاً ألا يزيد المحجوز بين منخلين متتاليين عن 45%، وألا يتغير FM أكثر من 0.2 عن القيمة الأساسية. تحقق منهما بنفسك.</p>`;
+      h += `<div class="kpis"><div class="kpi y"><span>${B('معامل النعومة FM','Fineness modulus FM')}</span><b>${f(fm, 2)}</b><small>${fm >= 2.3 && fm <= 3.1 ? '<span class="ok">' + B('ضمن 2.3–3.1 (C33)','within 2.3–3.1 (C33)') + '</span>' : '<span class="bad">' + B('خارج 2.3–3.1','outside 2.3–3.1') + '</span>'}</small></div><div class="kpi"><span>${B('الوزن الكلي','Total weight')}</span><b>${f(sa.total, 0)}</b><small>${B('جم','g')}</small></div><div class="kpi"><span>${B('مطابقة C33','C33 conformity')}</span><b class="${sa.ok ? 'ok' : 'bad'}">${sa.ok ? B('مطابق','Conforms') : B('غير مطابق','Does not conform')}</b></div></div>`;
+      h += `<p class="note">${B('C33 يحدد أيضاً ألا يزيد المحجوز بين منخلين متتاليين عن 45%، وألا يتغير FM أكثر من 0.2 عن القيمة الأساسية. تحقق منهما بنفسك.','C33 also specifies that the amount retained between two consecutive sieves must not exceed 45%, and that FM must not vary by more than 0.2 from the base value. Check both yourself.')}</p>`;
     } else {
       const nm = CC.nominalMaxSize(sa);
-      h += `<div class="kpis"><div class="kpi y"><span>المقاس الاعتباري الأقصى</span><b>${isFinite(nm) ? nm : '—'}</b><small>مم (ASTM C125)</small></div><div class="kpi"><span>الوزن الكلي</span><b>${f(sa.total, 0)}</b><small>جم</small></div><div class="kpi"><span>مطابقة ${g.label.split(' (')[0]}</span><b class="${sa.ok ? 'ok' : 'bad'}">${sa.ok ? 'مطابق' : 'غير مطابق'}</b></div></div>`;
+      h += `<div class="kpis"><div class="kpi y"><span>${B('المقاس الاعتباري الأقصى','Nominal maximum size')}</span><b>${isFinite(nm) ? nm : '—'}</b><small>${B('مم (ASTM C125)','mm (ASTM C125)')}</small></div><div class="kpi"><span>${B('الوزن الكلي','Total weight')}</span><b>${f(sa.total, 0)}</b><small>${B('جم','g')}</small></div><div class="kpi"><span>${B('مطابقة ','Conformity ')}${g.label.split(' (')[0]}</span><b class="${sa.ok ? 'ok' : 'bad'}">${sa.ok ? B('مطابق','Conforms') : B('غير مطابق','Does not conform')}</b></div></div>`;
     }
     return h + sieveTable(sa, kind);
   }
@@ -1003,7 +1003,7 @@ textarea{font:inherit}
     const fi = CC.fineSG(n(S.sg.f.A), n(S.sg.f.B), n(S.sg.f.S), n(S.sg.f.C));
     return { c, f: fi };
   }
-  const sgTable = (r) => !r ? '<p class="note">ادخل القيم (SSD لازم يكون أكبر من الوزن المغمور).</p>' : `<table><tr><th class="l">الكثافة النوعية OD</th><td class="num"><b>${f(r.od, 3)}</b></td></tr><tr><th class="l">الكثافة النوعية SSD</th><td class="num">${f(r.ssd, 3)}</td></tr><tr><th class="l">الكثافة الظاهرية</th><td class="num">${f(r.app, 3)}</td></tr><tr><th class="l">الامتصاص %</th><td class="num"><b>${f(r.abs, 2)}</b></td></tr></table>`;
+  const sgTable = (r) => !r ? '<p class="note">' + B('ادخل القيم (SSD لازم يكون أكبر من الوزن المغمور).','Enter the values (SSD must be greater than the submerged weight).') + '</p>' : `<table><tr><th class="l">${B('الكثافة النوعية OD','Specific gravity OD')}</th><td class="num"><b>${f(r.od, 3)}</b></td></tr><tr><th class="l">${B('الكثافة النوعية SSD','Specific gravity SSD')}</th><td class="num">${f(r.ssd, 3)}</td></tr><tr><th class="l">${B('الكثافة الظاهرية','Apparent specific gravity')}</th><td class="num">${f(r.app, 3)}</td></tr><tr><th class="l">${B('الامتصاص %','Absorption %')}</th><td class="num"><b>${f(r.abs, 2)}</b></td></tr></table>`;
 
   /* ----- mix design ----- */
   function mixInputs(over) {
@@ -1015,30 +1015,30 @@ textarea{font:inherit}
   function mixValid(o) { return [o.slump, o.nmas, o.fc, o.fm, o.druw, o.sgCA, o.sgFA, o.sgCem].every(isFinite) && (o.scm.pct === 0 || isFinite(o.scm.sg)); }
   const kpi = (l, v, u, y) => `<div class="kpi ${y ? 'y' : ''}"><span>${l}</span><b>${v}</b><small>${u || ''}</small></div>`;
   function mixHTML(d, withInputs) {
-    if (!d) return '<p class="note">أكمل المدخلات.</p>';
+    if (!d) return '<p class="note">' + B('أكمل المدخلات.','Complete the inputs.') + '</p>';
     if (d.error) return `<div class="warn">${d.error}</div>`;
     const sc = d.inputs.scm.pct > 0;
     let h = d.warn.map((w) => `<div class="warn">⚠ ${w}</div>`).join('');
-    h += `<div class="kpis">${kpi('ماء الخلط', f(d.water, 0), 'كجم/م³')}${kpi('أسمنت', f(d.cement, 0), 'كجم/م³', 1)}${sc ? kpi(SCM_NAME[S.mix.scmType], f(d.scm, 0), 'كجم/م³') : ''}${kpi('زلط (جاف)', f(d.caDry, 0), 'كجم/م³')}${kpi('رمل (جاف)', f(d.faDry, 0), 'كجم/م³')}${kpi('w/cm', f(d.wcm, 2), 'المستخدم', 1)}${kpi('الهواء', f(d.air, 1) + '%', '')}</div>`;
-    h += `<table><thead><tr><th class="l">الخطوة</th><th>القيمة</th><th class="l">المصدر</th></tr></thead><tbody>
-      <tr><td class="l">f'cr المطلوبة</td><td class="num">${f(d.fcr, 1)} MPa</td><td class="l note">ACI 318-19 over-design (الهامش 3.5 ميغاباسكال؛ ACI 318-14 كان 3.45) / margin 3.5 MPa (318-14: 3.45)</td></tr>
-      <tr><td class="l">w/c من جدول المقاومة</td><td class="num">${f(d.wcStrength, 3)}</td><td class="l note">ACI 211.1 جدول w/c (استيفاء خطي)</td></tr>
-      <tr><td class="l">الماء من الجدول (قبل التعديلات)</td><td class="num">${f(d.waterBase, 0)} kg/m³</td><td class="l note">ACI 211.1 جدول الماء (استيفاء بين مدى الهبوط)</td></tr>
-      <tr><td class="l">معامل حجم الزلط الجاف المدموك</td><td class="num">${f(d.caVolFactor, 3)}</td><td class="l note">ACI 211.1 جدول الزلط حسب FM والمقاس</td></tr>
-      <tr><td class="l">الوزن الحجمي النظري (SSD)</td><td class="num">${f(d.density, 0)} kg/m³</td><td class="l note">مجموع المكونات</td></tr></tbody></table>`;
+    h += `<div class="kpis">${kpi(B('ماء الخلط','Mixing water'), f(d.water, 0), B('كجم/م³','kg/m³'))}${kpi(B('أسمنت','Cement'), f(d.cement, 0), B('كجم/م³','kg/m³'), 1)}${sc ? kpi(SCM_NAME[S.mix.scmType], f(d.scm, 0), B('كجم/م³','kg/m³')) : ''}${kpi(B('زلط (جاف)','Gravel (dry)'), f(d.caDry, 0), B('كجم/م³','kg/m³'))}${kpi(B('رمل (جاف)','Sand (dry)'), f(d.faDry, 0), B('كجم/م³','kg/m³'))}${kpi('w/cm', f(d.wcm, 2), B('المستخدم','used'), 1)}${kpi(B('الهواء','Air'), f(d.air, 1) + '%', '')}</div>`;
+    h += `<table><thead><tr><th class="l">${B('الخطوة','Step')}</th><th>${B('القيمة','Value')}</th><th class="l">${B('المصدر','Source')}</th></tr></thead><tbody>
+      <tr><td class="l">${B("f'cr المطلوبة","Required f'cr")}</td><td class="num">${f(d.fcr, 1)} MPa</td><td class="l note">${B('ACI 318-19 over-design (الهامش 3.5 ميغاباسكال؛ ACI 318-14 كان 3.45) / margin 3.5 MPa (318-14: 3.45)','ACI 318-19 over-design (margin 3.5 MPa; ACI 318-14 was 3.45)')}</td></tr>
+      <tr><td class="l">${B('w/c من جدول المقاومة','w/c from strength table')}</td><td class="num">${f(d.wcStrength, 3)}</td><td class="l note">${B('ACI 211.1 جدول w/c (استيفاء خطي)','ACI 211.1 w/c table (linear interpolation)')}</td></tr>
+      <tr><td class="l">${B('الماء من الجدول (قبل التعديلات)','Water from table (before adjustments)')}</td><td class="num">${f(d.waterBase, 0)} kg/m³</td><td class="l note">${B('ACI 211.1 جدول الماء (استيفاء بين مدى الهبوط)','ACI 211.1 water table (interpolated between slump ranges)')}</td></tr>
+      <tr><td class="l">${B('معامل حجم الزلط الجاف المدموك','Dry-rodded gravel volume factor')}</td><td class="num">${f(d.caVolFactor, 3)}</td><td class="l note">${B('ACI 211.1 جدول الزلط حسب FM والمقاس','ACI 211.1 gravel table by FM and size')}</td></tr>
+      <tr><td class="l">${B('الوزن الحجمي النظري (SSD)','Theoretical density (SSD)')}</td><td class="num">${f(d.density, 0)} kg/m³</td><td class="l note">${B('مجموع المكونات','Sum of components')}</td></tr></tbody></table>`;
     const bv = n(S.mix.batchVol) || 1;
-    h += `<h2 style="margin-top:16px">الكميات لكل 1 م³ (تصحيح الرطوبة بالموقع)</h2><table><thead><tr><th class="l">المكون</th><th>تصميم (جاف / صافي)</th><th>بالموقع (مصحح)</th><th>الحجم المطلق م³</th></tr></thead><tbody>
-      <tr><td class="l">أسمنت</td><td class="num">${f(d.cement, 1)}</td><td class="num">${f(d.field.cement, 1)}</td><td class="num">${f(d.vol.cement, 4)}</td></tr>
+    h += `<h2 style="margin-top:16px">${B('الكميات لكل 1 م³ (تصحيح الرطوبة بالموقع)','Quantities per 1 m³ (site moisture correction)')}</h2><table><thead><tr><th class="l">${B('المكون','Component')}</th><th>${B('تصميم (جاف / صافي)','Design (dry / net)')}</th><th>${B('بالموقع (مصحح)','Site (corrected)')}</th><th>${B('الحجم المطلق م³','Absolute volume m³')}</th></tr></thead><tbody>
+      <tr><td class="l">${B('أسمنت','Cement')}</td><td class="num">${f(d.cement, 1)}</td><td class="num">${f(d.field.cement, 1)}</td><td class="num">${f(d.vol.cement, 4)}</td></tr>
       ${sc ? `<tr><td class="l">${SCM_NAME[S.mix.scmType]}</td><td class="num">${f(d.scm, 1)}</td><td class="num">${f(d.field.scm, 1)}</td><td class="num">${f(d.vol.scm, 4)}</td></tr>` : ''}
-      <tr><td class="l">ماء</td><td class="num">${f(d.water, 1)}</td><td class="num"><b>${f(d.field.water, 1)}</b></td><td class="num">${f(d.vol.water, 4)}</td></tr>
-      <tr><td class="l">زلط</td><td class="num">${f(d.caDry, 1)}</td><td class="num">${f(d.field.ca, 1)}</td><td class="num">${f(d.vol.ca, 4)}</td></tr>
-      <tr><td class="l">رمل</td><td class="num">${f(d.faDry, 1)}</td><td class="num">${f(d.field.fa, 1)}</td><td class="num">${f(d.vol.fa, 4)}</td></tr>
-      <tr><td class="l">هواء</td><td></td><td></td><td class="num">${f(d.vol.air, 4)}</td></tr></tbody></table>
-      <p class="note">نسب الخلط بالوزن (أسمنت : رمل : زلط) = 1 : ${f(d.ratios.byCement[1], 2)} : ${f(d.ratios.byCement[2], 2)} ، w/cm = ${f(d.wcm, 2)}. ماء الموقع = ماء التصميم − (رطوبة − امتصاص) × وزن الركام الجاف.</p>`;
+      <tr><td class="l">${B('ماء','Water')}</td><td class="num">${f(d.water, 1)}</td><td class="num"><b>${f(d.field.water, 1)}</b></td><td class="num">${f(d.vol.water, 4)}</td></tr>
+      <tr><td class="l">${B('زلط','Gravel')}</td><td class="num">${f(d.caDry, 1)}</td><td class="num">${f(d.field.ca, 1)}</td><td class="num">${f(d.vol.ca, 4)}</td></tr>
+      <tr><td class="l">${B('رمل','Sand')}</td><td class="num">${f(d.faDry, 1)}</td><td class="num">${f(d.field.fa, 1)}</td><td class="num">${f(d.vol.fa, 4)}</td></tr>
+      <tr><td class="l">${B('هواء','Air')}</td><td></td><td></td><td class="num">${f(d.vol.air, 4)}</td></tr></tbody></table>
+      <p class="note">${B('نسب الخلط بالوزن (أسمنت : رمل : زلط) = 1 : ','Mix ratios by weight (cement : sand : gravel) = 1 : ')}${f(d.ratios.byCement[1], 2)} : ${f(d.ratios.byCement[2], 2)} ، w/cm = ${f(d.wcm, 2)}. ${B('ماء الموقع = ماء التصميم − (رطوبة − امتصاص) × وزن الركام الجاف.','Site water = design water − (moisture − absorption) × dry aggregate weight.')}</p>`;
     if (withInputs !== false) {
-      h += `<div class="card" style="margin-top:14px"><h2>حاسبة الدفعة</h2><label style="max-width:200px">حجم الدفعة (م³)<input id="batchVol" value="${esc(S.mix.batchVol || '1')}" inputmode="decimal"></label><table style="margin-top:8px"><thead><tr><th class="l">المكون</th><th>كجم للدفعة (بالموقع)</th></tr></thead><tbody>
-      <tr><td class="l">أسمنت</td><td class="num">${f(d.field.cement * bv, 1)}</td></tr>${sc ? `<tr><td class="l">${SCM_NAME[S.mix.scmType]}</td><td class="num">${f(d.field.scm * bv, 1)}</td></tr>` : ''}
-      <tr><td class="l">ماء</td><td class="num">${f(d.field.water * bv, 1)}</td></tr><tr><td class="l">زلط (رطب)</td><td class="num">${f(d.field.ca * bv, 1)}</td></tr><tr><td class="l">رمل (رطب)</td><td class="num">${f(d.field.fa * bv, 1)}</td></tr></tbody></table></div>`;
+      h += `<div class="card" style="margin-top:14px"><h2>${B('حاسبة الدفعة','Batch calculator')}</h2><label style="max-width:200px">${B('حجم الدفعة (م³)','Batch volume (m³)')}<input id="batchVol" value="${esc(S.mix.batchVol || '1')}" inputmode="decimal"></label><table style="margin-top:8px"><thead><tr><th class="l">${B('المكون','Component')}</th><th>${B('كجم للدفعة (بالموقع)','kg per batch (site)')}</th></tr></thead><tbody>
+      <tr><td class="l">${B('أسمنت','Cement')}</td><td class="num">${f(d.field.cement * bv, 1)}</td></tr>${sc ? `<tr><td class="l">${SCM_NAME[S.mix.scmType]}</td><td class="num">${f(d.field.scm * bv, 1)}</td></tr>` : ''}
+      <tr><td class="l">${B('ماء','Water')}</td><td class="num">${f(d.field.water * bv, 1)}</td></tr><tr><td class="l">${B('زلط (رطب)','Gravel (wet)')}</td><td class="num">${f(d.field.ca * bv, 1)}</td></tr><tr><td class="l">${B('رمل (رطب)','Sand (wet)')}</td><td class="num">${f(d.field.fa * bv, 1)}</td></tr></tbody></table></div>`;
     }
     return h;
   }
@@ -1053,18 +1053,18 @@ textarea{font:inherit}
     return { d, r: CC.trialCorrection(d, m, meas, tgt, n(t.k) || 6), m, meas, tgt };
   }
   function trialHTML(T) {
-    if (!T || !T.r) return '<p class="note">ادخل الكميات والقياسات لتظهر النتيجة.</p>';
+    if (!T || !T.r) return '<p class="note">' + B('ادخل الكميات والقياسات لتظهر النتيجة.','Enter the quantities and measurements to see the result.') + '</p>';
     const r = T.r, c = r.corrected, p = r.per;
     let h = r.airNote ? `<div class="warn">⚠ ${r.airNote}</div>` : '';
-    h += `<div class="kpis">${kpi('ناتج الخلطة (Yield)', f(r.yieldM3, 4), 'م³')}${kpi('Yield / حجم الخلطة', f(r.yieldRatio, 3), r.yieldRatio < 0.98 ? 'ناقص' : r.yieldRatio > 1.02 ? 'زائد' : 'مقبول')}${kpi('تغيير الماء للهبوط', (r.dW >= 0 ? '+' : '') + f(r.dW, 1), 'كجم/م³', 1)}${kpi('w/cm المصحح', f(c.wcm, 2), 'ثابت على التصميم')}</div>`;
-    h += `<table><thead><tr><th class="l">المكون (كجم/م³)</th><th>من الخلطة التجريبية</th><th>المصحح للخلطة التالية</th></tr></thead><tbody>
-      <tr><td class="l">ماء</td><td class="num">${f(p.water, 1)}</td><td class="num"><b>${f(c.water, 1)}</b></td></tr>
-      <tr><td class="l">أسمنت</td><td class="num">${f(p.cement, 1)}</td><td class="num"><b>${f(c.cement, 1)}</b></td></tr>
-      ${c.scm > 0 ? `<tr><td class="l">إضافة معدنية</td><td class="num">${f(p.scm, 1)}</td><td class="num"><b>${f(c.scm, 1)}</b></td></tr>` : ''}
-      <tr><td class="l">زلط (جاف)</td><td class="num">${f(p.ca, 1)}</td><td class="num"><b>${f(c.ca, 1)}</b></td></tr>
-      <tr><td class="l">رمل (جاف)</td><td class="num">${f(p.fa, 1)}</td><td class="num"><b>${f(c.fa, 1)}</b></td></tr>
-      <tr><td class="l">الوزن الحجمي (SSD)</td><td class="num">${f(T.meas.density, 0)} (مقاس)</td><td class="num">${f(c.density, 0)} (نظري)</td></tr></tbody></table>
-      <p class="note">الطريقة: Yield = مجموع الأوزان ÷ الوزن الحجمي المقاس. تغيير الماء = (الهبوط المستهدف − المقاس) ÷ 25 × المعامل. الأسمنت = الماء الجديد ÷ w/cm التصميم. الزلط ثابت بمعامل الحجم، والرمل يكمل الحجم المطلق عند الهواء المستهدف.</p>`;
+    h += `<div class="kpis">${kpi(B('ناتج الخلطة (Yield)','Batch yield'), f(r.yieldM3, 4), B('م³','m³'))}${kpi(B('Yield / حجم الخلطة','Yield / batch volume'), f(r.yieldRatio, 3), r.yieldRatio < 0.98 ? B('ناقص','low') : r.yieldRatio > 1.02 ? B('زائد','high') : B('مقبول','acceptable'))}${kpi(B('تغيير الماء للهبوط','Water change for slump'), (r.dW >= 0 ? '+' : '') + f(r.dW, 1), B('كجم/م³','kg/m³'), 1)}${kpi(B('w/cm المصحح','Corrected w/cm'), f(c.wcm, 2), B('ثابت على التصميم','held at design'))}</div>`;
+    h += `<table><thead><tr><th class="l">${B('المكون (كجم/م³)','Component (kg/m³)')}</th><th>${B('من الخلطة التجريبية','From trial batch')}</th><th>${B('المصحح للخلطة التالية','Corrected for next batch')}</th></tr></thead><tbody>
+      <tr><td class="l">${B('ماء','Water')}</td><td class="num">${f(p.water, 1)}</td><td class="num"><b>${f(c.water, 1)}</b></td></tr>
+      <tr><td class="l">${B('أسمنت','Cement')}</td><td class="num">${f(p.cement, 1)}</td><td class="num"><b>${f(c.cement, 1)}</b></td></tr>
+      ${c.scm > 0 ? `<tr><td class="l">${B('إضافة معدنية','Mineral admixture')}</td><td class="num">${f(p.scm, 1)}</td><td class="num"><b>${f(c.scm, 1)}</b></td></tr>` : ''}
+      <tr><td class="l">${B('زلط (جاف)','Gravel (dry)')}</td><td class="num">${f(p.ca, 1)}</td><td class="num"><b>${f(c.ca, 1)}</b></td></tr>
+      <tr><td class="l">${B('رمل (جاف)','Sand (dry)')}</td><td class="num">${f(p.fa, 1)}</td><td class="num"><b>${f(c.fa, 1)}</b></td></tr>
+      <tr><td class="l">${B('الوزن الحجمي (SSD)','Density (SSD)')}</td><td class="num">${f(T.meas.density, 0)} ${B('(مقاس)','(measured)')}</td><td class="num">${f(c.density, 0)} ${B('(نظري)','(theoretical)')}</td></tr></tbody></table>
+      <p class="note">${B('الطريقة: Yield = مجموع الأوزان ÷ الوزن الحجمي المقاس. تغيير الماء = (الهبوط المستهدف − المقاس) ÷ 25 × المعامل. الأسمنت = الماء الجديد ÷ w/cm التصميم. الزلط ثابت بمعامل الحجم، والرمل يكمل الحجم المطلق عند الهواء المستهدف.','Method: Yield = total weights ÷ measured density. Water change = (target slump − measured) ÷ 25 × factor. Cement = new water ÷ design w/cm. Gravel is held by volume factor, and sand completes the absolute volume at the target air.')}</p>`;
     return h;
   }
 
@@ -1076,12 +1076,12 @@ textarea{font:inherit}
     if (base.error || w.error) return null; return { base, w };
   }
   function cmpHTML(D) {
-    if (!D) return '<p class="note">أكمل مدخلات صفحة تصميم الخلطة أولاً.</p>';
+    if (!D) return '<p class="note">' + B('أكمل مدخلات صفحة تصميم الخلطة أولاً.','Complete the mix design page inputs first.') + '</p>';
     const { base: b, w } = D; const pc = n(S.cmp.pc), ps = n(S.cmp.ps);
     const cost = (d) => isFinite(pc) && (isFinite(ps) || d.scm === 0) ? (d.cement * pc + d.scm * (ps || 0)) / 1000 : NaN;
-    const rows = [['أسمنت بورتلاندي (كجم/م³)', b.cement, w.cement, 0], [SCM_NAME[S.cmp.type] + ' (كجم/م³)', b.scm, w.scm, 0], ['إجمالي المواد الرابطة', b.cm, w.cm, 0], ['ماء الخلط', b.water, w.water, 0], ['w/cm', b.wcm, w.wcm, 3], ['زلط جاف', b.caDry, w.caDry, 0], ['رمل جاف', b.faDry, w.faDry, 0], ['الهواء %', b.air, w.air, 1], ['الوزن الحجمي SSD', b.density, w.density, 0], ['تكلفة المواد الرابطة لكل م³', cost(b), cost(w), 0]];
-    let h = '<table><thead><tr><th class="l">البند</th><th>بدون إضافات</th><th>بإضافات</th><th>الفرق</th></tr></thead><tbody>' + rows.map(([l, x, y, d]) => `<tr><td class="l">${l}</td><td class="num">${f(x, d)}</td><td class="num">${f(y, d)}</td><td class="num">${isFinite(x) && isFinite(y) ? (y - x > 0 ? '+' : '') + f(y - x, d) : '—'}</td></tr>`).join('') + '</tbody></table>';
-    h += `<p style="margin-top:12px"><b>توفير الأسمنت:</b> <span class="num">${f(b.cement - w.cement, 0)} كجم/م³ (${f(((b.cement - w.cement) / b.cement) * 100, 0)}%)</span></p><p class="note">المقارنة على نفس w/cm ونفس الهبوط. تأثير الإضافة على المقاومة المبكرة وزمن الشك والمتانة لازم يتأكد بتجارب. السعر اختياري ويظهر فقط لو اتدخل.</p>`;
+    const rows = [[B('أسمنت بورتلاندي (كجم/م³)','Portland cement (kg/m³)'), b.cement, w.cement, 0], [SCM_NAME[S.cmp.type] + B(' (كجم/م³)',' (kg/m³)'), b.scm, w.scm, 0], [B('إجمالي المواد الرابطة','Total cementitious'), b.cm, w.cm, 0], [B('ماء الخلط','Mixing water'), b.water, w.water, 0], ['w/cm', b.wcm, w.wcm, 3], [B('زلط جاف','Dry gravel'), b.caDry, w.caDry, 0], [B('رمل جاف','Dry sand'), b.faDry, w.faDry, 0], [B('الهواء %','Air %'), b.air, w.air, 1], [B('الوزن الحجمي SSD','Density SSD'), b.density, w.density, 0], [B('تكلفة المواد الرابطة لكل م³','Binder cost per m³'), cost(b), cost(w), 0]];
+    let h = '<table><thead><tr><th class="l">' + B('البند','Item') + '</th><th>' + B('بدون إضافات','Without SCM') + '</th><th>' + B('بإضافات','With SCM') + '</th><th>' + B('الفرق','Difference') + '</th></tr></thead><tbody>' + rows.map(([l, x, y, d]) => `<tr><td class="l">${l}</td><td class="num">${f(x, d)}</td><td class="num">${f(y, d)}</td><td class="num">${isFinite(x) && isFinite(y) ? (y - x > 0 ? '+' : '') + f(y - x, d) : '—'}</td></tr>`).join('') + '</tbody></table>';
+    h += `<p style="margin-top:12px"><b>${B('توفير الأسمنت:','Cement saving:')}</b> <span class="num">${f(b.cement - w.cement, 0)} ${B('كجم/م³','kg/m³')} (${f(((b.cement - w.cement) / b.cement) * 100, 0)}%)</span></p><p class="note">${B('المقارنة على نفس w/cm ونفس الهبوط. تأثير الإضافة على المقاومة المبكرة وزمن الشك والمتانة لازم يتأكد بتجارب. السعر اختياري ويظهر فقط لو اتدخل.','The comparison is at the same w/cm and slump. The effect of the admixture on early strength, setting time and durability must be confirmed by tests. Price is optional and shows only if entered.')}</p>`;
     return w.warn.length ? w.warn.map((x) => `<div class="warn">⚠ ${x}</div>`).join('') + h : h;
   }
 
@@ -1090,22 +1090,22 @@ textarea{font:inherit}
     const rowsKV = (a) => '<table>' + a.map(([k, v]) => `<tr><th class="l" style="width:35%">${k}</th><td class="l">${esc(v) || '—'}</td></tr>`).join('') + '</table>';
     const rno = 'MH-' + String(P.date || '').replace(/-/g, '') + '-' + String(P.sample || 'X');
     const todayD = new Date().toISOString().slice(0, 10);
-    let h = `<div class="rhead"><img class="rlogo" src="../../media/logo.jpg" alt="MH"><div class="rlab"><b>معمل محمود حفني</b><small>MAHMOUD HEFNY PLATFORM &middot; ENGINEERING &amp; MATERIALS TESTING</small></div><div class="rno"><b>تقرير اختبارات وتصميم خلطة</b><br>رقم التقرير: <span dir="ltr">${esc(rno)}</span><br>تاريخ الإصدار: <span dir="ltr">${todayD}</span></div></div>`;
-    h += rowsKV([['المشروع', P.name], ['العميل', P.client], ['المقاول', P.contractor], ['الاستشاري', P.consultant], ['رقم العينة', P.sample], ['تاريخ الاختبار', P.date], ['الموقع', P.loc], ['الجهاز / المعدات', P.equip], ['المعمل / المهندس', P.lab]]);
-    if (sv.fine.total) h += `<h2>التحليل المنخلي، ركام ناعم (C136 / C33)</h2>` + sieveTable(sv.fine) + `<p>معامل النعومة FM = <b>${f(CC.fineModulus(sv.fine), 2)}</b> · المطابقة: ${sv.fine.ok ? 'مطابق' : 'غير مطابق'}</p>` + curveSVG(CC.FINE_SIEVES, sv.fine, CC.FINE_LIMITS).replace('background:#0f1218', 'background:#fff;border:1px solid #ddd').replace(/fill="#9aa3b5"/g, 'fill="#444"').replace(/stroke="#2a2f3b"|stroke="#222733"/g, 'stroke="#ddd"');
-    if (sv.coarse.total) h += `<h2>التحليل المنخلي، ركام خشن (${esc(sv.g.label)})</h2>` + sieveTable(sv.coarse) + `<p>المقاس الاعتباري الأقصى = <b>${CC.nominalMaxSize(sv.coarse)}</b> مم · المطابقة: ${sv.coarse.ok ? 'مطابق' : 'غير مطابق'}</p>`;
-    if (sgv.c || sgv.f) h += `<h2>الكثافة النوعية والامتصاص</h2><table><thead><tr><th class="l"></th><th>OD</th><th>SSD</th><th>ظاهرية</th><th>امتصاص %</th></tr></thead><tbody>` + [['زلط C127', sgv.c], ['رمل C128', sgv.f]].filter((x) => x[1]).map(([l, r]) => `<tr><td class="l">${l}</td><td>${f(r.od, 3)}</td><td>${f(r.ssd, 3)}</td><td>${f(r.app, 3)}</td><td>${f(r.abs, 2)}</td></tr>`).join('') + '</tbody></table>';
-    if (bk) h += `<h2>الكثافة الوزنية (C29)</h2><p>الكثافة الوزنية = <b>${f(bk.density, 0)}</b> كجم/م³ · الفراغات = <b>${f(bk.voids, 1)}</b> %</p>`;
+    let h = `<div class="rhead"><img class="rlogo" src="../../media/logo.jpg" alt="MH"><div class="rlab"><b>${B('معمل محمود حفني','Mahmoud Hefny Laboratory')}</b><small>MAHMOUD HEFNY PLATFORM &middot; ENGINEERING &amp; MATERIALS TESTING</small></div><div class="rno"><b>${B('تقرير اختبارات وتصميم خلطة','Tests and Mix Design Report')}</b><br>${B('رقم التقرير: ','Report No.: ')}<span dir="ltr">${esc(rno)}</span><br>${B('تاريخ الإصدار: ','Issue date: ')}<span dir="ltr">${todayD}</span></div></div>`;
+    h += rowsKV([[B('المشروع','Project'), P.name], [B('العميل','Client'), P.client], [B('المقاول','Contractor'), P.contractor], [B('الاستشاري','Consultant'), P.consultant], [B('رقم العينة','Sample No.'), P.sample], [B('تاريخ الاختبار','Test date'), P.date], [B('الموقع','Location'), P.loc], [B('الجهاز / المعدات','Equipment'), P.equip], [B('المعمل / المهندس','Lab / Engineer'), P.lab]]);
+    if (sv.fine.total) h += `<h2>${B('التحليل المنخلي، ركام ناعم (C136 / C33)','Sieve analysis, fine aggregate (C136 / C33)')}</h2>` + sieveTable(sv.fine) + `<p>${B('معامل النعومة FM = ','Fineness modulus FM = ')}<b>${f(CC.fineModulus(sv.fine), 2)}</b> · ${B('المطابقة: ','Conformity: ')}${sv.fine.ok ? B('مطابق','Conforms') : B('غير مطابق','Does not conform')}</p>` + curveSVG(CC.FINE_SIEVES, sv.fine, CC.FINE_LIMITS).replace('background:#0f1218', 'background:#fff;border:1px solid #ddd').replace(/fill="#9aa3b5"/g, 'fill="#444"').replace(/stroke="#2a2f3b"|stroke="#222733"/g, 'stroke="#ddd"');
+    if (sv.coarse.total) h += `<h2>${B('التحليل المنخلي، ركام خشن (','Sieve analysis, coarse aggregate (')}${esc(sv.g.label)})</h2>` + sieveTable(sv.coarse) + `<p>${B('المقاس الاعتباري الأقصى = ','Nominal maximum size = ')}<b>${CC.nominalMaxSize(sv.coarse)}</b> ${B('مم','mm')} · ${B('المطابقة: ','Conformity: ')}${sv.coarse.ok ? B('مطابق','Conforms') : B('غير مطابق','Does not conform')}</p>`;
+    if (sgv.c || sgv.f) h += `<h2>${B('الكثافة النوعية والامتصاص','Specific gravity and absorption')}</h2><table><thead><tr><th class="l"></th><th>OD</th><th>SSD</th><th>${B('ظاهرية','Apparent')}</th><th>${B('امتصاص %','Absorption %')}</th></tr></thead><tbody>` + [[B('زلط C127','Gravel C127'), sgv.c], [B('رمل C128','Sand C128'), sgv.f]].filter((x) => x[1]).map(([l, r]) => `<tr><td class="l">${l}</td><td>${f(r.od, 3)}</td><td>${f(r.ssd, 3)}</td><td>${f(r.app, 3)}</td><td>${f(r.abs, 2)}</td></tr>`).join('') + '</tbody></table>';
+    if (bk) h += `<h2>${B('الكثافة الوزنية (C29)','Bulk density (C29)')}</h2><p>${B('الكثافة الوزنية = ','Bulk density = ')}<b>${f(bk.density, 0)}</b> ${B('كجم/م³','kg/m³')} · ${B('الفراغات = ','Voids = ')}<b>${f(bk.voids, 1)}</b> %</p>`;
     if (d && !d.error) {
       const m = S.mix;
-      h += `<h2>تصميم الخلطة ACI 211.1</h2>` + rowsKV([['الهبوط', m.slump + ' مم'], ['المقاس الاعتباري الأقصى', m.nmas + ' مم'], ["f'c", m.fc + ' MPa'], ['هواء محبوس', m.ae ? 'نعم (' + m.exposure + ')' : 'لا'], ['إضافة معدنية', m.scmOn ? SCM_NAME[m.scmType] + ' ' + m.scmPct + '%' : 'بدون']]) + mixHTML(d, false);
+      h += `<h2>${B('تصميم الخلطة ACI 211.1','ACI 211.1 mix design')}</h2>` + rowsKV([[B('الهبوط','Slump'), m.slump + B(' مم',' mm')], [B('المقاس الاعتباري الأقصى','Nominal maximum size'), m.nmas + B(' مم',' mm')], ["f'c", m.fc + ' MPa'], [B('هواء محبوس','Entrained air'), m.ae ? B('نعم (','Yes (') + m.exposure + ')' : B('لا','No')], [B('إضافة معدنية','Mineral admixture'), m.scmOn ? SCM_NAME[m.scmType] + ' ' + m.scmPct + '%' : B('بدون','None')]]) + mixHTML(d, false);
     }
-    if (T && T.r) h += `<h2>تصحيح الخلطة التجريبية</h2>` + trialHTML(T);
-    if (D) h += `<h2>مقارنة بإضافات وبدون</h2>` + cmpHTML(D);
+    if (T && T.r) h += `<h2>${B('تصحيح الخلطة التجريبية','Trial batch correction')}</h2>` + trialHTML(T);
+    if (D) h += `<h2>${B('مقارنة بإضافات وبدون','Comparison with / without SCM')}</h2>` + cmpHTML(D);
     if (parts) h += parts;
-    h += `<h2>الملاحظات</h2><div class="notes">${P.notes ? esc(P.notes) : '&mdash;'}</div>`;
-    h += `<table class="sig"><tr><th class="l">أعدّه: ${esc(P.tech) || ''}</th><th class="l">راجعه: ${esc(P.reviewer) || ''}</th><th class="l">اعتمدَه: ${esc(P.approver) || ''}</th></tr><tr><td>التوقيع:<br><br></td><td>التوقيع:<br><br></td><td>التوقيع:<br><br></td></tr></table>`;
-    h += `<div class="rfoot"><span>النتائج تقدير حسابي أول مبني على جداول ACI 211.1 وASTM. يجب التحقق بخلطات تجريبية واختبارات معملية معتمدة قبل الاستخدام الإنشائي. هذه الأداة ليست نسخة رسمية من أي مواصفة.</span><span dir="ltr">${esc(rno)}</span></div>`;
+    h += `<h2>${B('الملاحظات','Notes')}</h2><div class="notes">${P.notes ? esc(P.notes) : '&mdash;'}</div>`;
+    h += `<table class="sig"><tr><th class="l">${B('أعدّه: ','Prepared by: ')}${esc(P.tech) || ''}</th><th class="l">${B('راجعه: ','Reviewed by: ')}${esc(P.reviewer) || ''}</th><th class="l">${B('اعتمدَه: ','Approved by: ')}${esc(P.approver) || ''}</th></tr><tr><td>${B('التوقيع:','Signature:')}<br><br></td><td>${B('التوقيع:','Signature:')}<br><br></td><td>${B('التوقيع:','Signature:')}<br><br></td></tr></table>`;
+    h += `<div class="rfoot"><span>${B('النتائج تقدير حسابي أول مبني على جداول ACI 211.1 وASTM. يجب التحقق بخلطات تجريبية واختبارات معملية معتمدة قبل الاستخدام الإنشائي. هذه الأداة ليست نسخة رسمية من أي مواصفة.','Results are a first calculated estimate based on ACI 211.1 and ASTM tables. They must be verified with trial batches and accredited laboratory tests before structural use. This tool is not an official copy of any standard.')}</span><span dir="ltr">${esc(rno)}</span></div>`;
     return h;
   }
 
