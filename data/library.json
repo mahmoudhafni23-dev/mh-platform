@@ -242,8 +242,8 @@
   },
   {
    "slug": "water-admixtures",
-   "title_ar": "منصة المياه والإضافات (الموديول 5 - نسخة تجريبية قبل الاعتماد)",
-   "title_en": "Water & Admixtures Platform (Module 5 - trial before approval)",
+   "title_ar": "منصة المياه والإضافات (الموديول 5)",
+   "title_en": "Water & Admixtures Platform (Module 5)",
    "desc_ar": "اختبارات مياه الخلط والإضافات بخطوات شفافة: pH (D1293)، الكلوريدات (D512)، الكبريتات (D516/EPA 375.4)، المواد الصلبة الكلية والكثافة (C1603)، كثافة الإضافات وتوافقها (C494)، وحاسبات الجرعة والاستهلاك وw/c وتصحيح مياه الخلطة (ACI 211.1)، مع حدود C1602 المسبقة القابلة للتعديل وتقارير وحفظ تلقائي ونسخ احتياطي.",
    "desc_en": "Water and admixture test calculators with transparent steps: pH (D1293), chloride (D512), sulfate (D516/EPA 375.4), total solids and density (C1603), admixture density and uniformity (C494), plus dosage, consumption, w/c and mix-water correction calculators (ACI 211.1), with editable C1602 preset limits, reports, autosave and backup.",
    "btn_ar": "دخول للمنصة ←",
