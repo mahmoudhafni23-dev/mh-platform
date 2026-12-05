@@ -3407,6 +3407,39 @@
    "file": "pdfs/d2216-explainer-ar.pdf",
    "pages": 8,
    "file_size": 356420
+  },
+  {
+   "code": "ASTM D3282-93 (AASHTO)",
+   "org": "ASTM",
+   "topic": "soil",
+   "edition": "D3282-93 (2004)",
+   "title_ar": "تصنيف الترب وخلطات التربة والركام لأغراض إنشاء الطرق (ASTM D3282 / AASHTO M145)",
+   "title_en": "Classification of Soils and Soil-Aggregate Mixtures for Highway Construction Purposes (ASTM D3282-93)",
+   "desc_ar": "شرح تعليمي بالعامية المصرية لتصنيف AASHTO: المصطلحات السبعة، الجدولان 1 و2 كاملين بكل المجموعات والفرعيات، شكل 1 لمديات حد السيولة ومعامل اللدونة معاد رسمه، شكل 2 لمخطط معامل المجموعة من المصدر، معادلة معامل المجموعة بأمثلتها الأربعة المحسوبة، وصف كل مجموعة، قواعد A-2-6/A-2-7 والحالات الخاصة، ومناقشة المعامل. شرح من إعداد محمود حفني وليس بديلاً عن النص الرسمي.",
+   "desc_en": "Colloquial Egyptian-Arabic explainer of ASTM D3282-93 (AASHTO classification): the seven definitions, Tables 1 and 2 in full with every group and subgroup, Fig. 1 LL-PI ranges redrawn, Fig. 2 group index chart from the source, the group index formula with its four worked examples, every group description, A-2-6/A-2-7 rules and special cases, and the group index discussion.",
+   "keywords": "ASTM D3282 AASHTO M145 تصنيف التربة الطرق group index A-1 A-2 A-3 A-4 A-5 A-6 A-7 soil classification highway",
+   "official_url": "https://www.astm.org/d3282-93r04.html",
+   "source_ar": "الشرح مبني على نسخة المستخدم من D3282-93 (2004). لم يتم رفع الأصل. شكل 2 مقصوص من المصدر بإذن إعادة الطبع المذكور فيه من AASHTO.",
+   "importance": 4,
+   "explain": [
+    {
+     "h": "محتوى الشرح",
+     "items": [
+      "الجدولان 1 و2 كاملين: حدود نافذ No. 200 (35%) وحد السيولة 40 ومعامل اللدونة 10/11 لكل مجموعة وفرعية. (9، جداول 1 و2)",
+      "القراءة من الشمال لليمين بالاستبعاد، والقيم الحدية تُقرَّب لأرقام صحيحة. (9.1.1، ملحوظة 5)",
+      "شكل 1 معاد رسمه: فصل A-7-5 عن A-7-6 بخط PI = LL - 30. (شكل 1، جدول 2 حاشية A)",
+      "معامل المجموعة (F-35)[0.2+0.005(LL-40)]+0.01(F-15)(PI-10) مع 4 أمثلة محسوبة. (11.1، 11.2)",
+      "قواعد خاصة: A-2-6/A-2-7 من جزء PI بس، والسالب وغير اللدنة يُبلَّغ عنها صفر، والمقارنة داخل المجموعة فقط. (11.1.2، 11.1.6، ملحوظة 8)"
+     ]
+    }
+   ],
+   "id": 52,
+   "published": true,
+   "created": "2026-12-05",
+   "updated": "2026-12-05",
+   "file": "pdfs/d3282-explainer-ar.pdf",
+   "pages": 10,
+   "file_size": 423730
   }
  ]
 }
