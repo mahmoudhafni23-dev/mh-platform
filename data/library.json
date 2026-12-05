@@ -3440,6 +3440,39 @@
    "file": "pdfs/d3282-explainer-ar.pdf",
    "pages": 10,
    "file_size": 423730
+  },
+  {
+   "code": "ASTM D854-02",
+   "org": "ASTM",
+   "topic": "soil",
+   "edition": "D854-02",
+   "title_ar": "الوزن النوعي لحبيبات التربة بالبيكنومتر المائي (ASTM D854)",
+   "title_en": "Specific Gravity of Soil Solids by Water Pycnometer (ASTM D854-02)",
+   "desc_ar": "شرح تعليمي بالعامية المصرية لاختبار الوزن النوعي: الطريقتان A (الرطبة، المفضلة) وB (المجففة) ومتى تكون A إجبارية، العدة كاملة، معايرة البيكنومتر بخمس قياسات وحدود انحرافها، إزالة الهوا بالغليان أو الفاكيوم أو الاتنين، جدول كثافة المية ومعامل K كاملاً من 15 لـ 30.9°م، المعادلات الخمس، التقرير، والدقة بجدولي 3 و4. شرح من إعداد محمود حفني وليس بديلاً عن النص الرسمي.",
+   "desc_en": "Colloquial Egyptian-Arabic explainer of ASTM D854-02: Methods A (moist, preferred) and B (oven-dry) and when A is mandatory, full apparatus, pycnometer calibration with five measurements and its tolerance limits, deairing by heat, vacuum or both, the complete water density and K table from 15 to 30.9 C, all five equations, report, and precision with Tables 3 and 4.",
+   "keywords": "ASTM D854 الوزن النوعي حبيبات التربة بيكنومتر specific gravity soil solids pycnometer Gs",
+   "official_url": "https://www.astm.org/d0854-02.html",
+   "source_ar": "الشرح مبني على نسخة المستخدم من D854-02. لم يتم رفع الأصل.",
+   "importance": 4,
+   "explain": [
+    {
+     "h": "محتوى الشرح",
+     "items": [
+      "الطريقة A للعينات الرطبة مفضلة وإجبارية للترب العضوية وعالية اللدونة والمدارية والهالويزيت. (1.2.1)",
+      "معايرة البيكنومتر: 5 قياسات كتلة بانحراف ≤0.02 جم و5 حجم بانحراف ≤0.05 مل. (8.1، 8.8)",
+      "إزالة الهوا: غليان ساعتين أو فاكيوم ساعتين أو الاتنين ساعة بعد الغليان. (9.5)",
+      "المعادلات: Vp وMpw,t وGt وG20=K·Gt والمتوسط مع C127. (8.7، 10.1 إلى 10.4)",
+      "جدول كثافة المية وK كاملاً من 15.0 إلى 30.9°م، والدقة: 0.02-0.03 داخل المعمل و0.02-0.08 بين المعامل. (جدول 2، جداول 3 و4)"
+     ]
+    }
+   ],
+   "id": 53,
+   "published": true,
+   "created": "2026-12-05",
+   "updated": "2026-12-05",
+   "file": "pdfs/d854-explainer-ar.pdf",
+   "pages": 14,
+   "file_size": 434918
   }
  ]
 }
