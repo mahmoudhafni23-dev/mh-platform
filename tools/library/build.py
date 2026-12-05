@@ -5,6 +5,7 @@ from entries1 import ENTRIES as E1
 from entries2 import ENTRIES as E2
 from entries3 import ENTRIES as E3
 from entries4 import EXTRA_301
+from entries5 import ENTRIES as E5
 P = os.path.join(os.path.dirname(__file__), '..', '..', 'data', 'library.json')
 d = json.load(open(P, encoding='utf-8'))
 std = [s for s in d['standards'] if s.get('id') == 1]   # keep ACI 301M entry, regenerate the rest
@@ -13,11 +14,16 @@ std[0].update(EXTRA_301); std[0]['importance'] = 5
 std[0]['title_ar'] = std[0]['title_ar']
 today = '2026-12-05'
 nid = 2
-for e in E1 + E2 + E3:
+for e in E1 + E2 + E3 + E5:
     s = dict(e); s['id'] = nid; nid += 1
     s.update(published=True, created=today, updated=today)
     s.setdefault('official_url', '')
     std.append(s)
+FILES = {'ASTM C31/C31M-23': ('pdfs/c31-explainer-ar.pdf', 8), 'ASTM C39/C39M-01': ('pdfs/c39-explainer-ar.pdf', 8)}
+for s in std:
+    if s['code'] in FILES:
+        s['file'], s['pages'] = FILES[s['code']]
+        s['file_size'] = os.path.getsize(os.path.join(os.path.dirname(__file__), '..', '..', s['file']))
 d['standards'] = std
 d['updated'] = today
 json.dump(d, open(P, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
