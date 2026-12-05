@@ -49,7 +49,7 @@ function linfit(pts){const n=pts.length;if(n<2)return null;let sx=0,sy=0,sxx=0,s
  return {a,b,r2};}
 
 /* ============ 1. batch: concrete batch calculator ============ */
-MH.def({id:'batch',grp:'q_calc',std:'تناسب مباشر من الخلطة المعتمدة / Direct scaling of the approved mix',ed:'حساب مباشر (لا معادلة مواصفة)',verify:['تناسب حسابي مباشر: كمية الباتش = كمية المتر المكعب × الحجم × (1 + الهالك%) — لا معادلة مواصفة','Direct arithmetic: batch quantity = per-m3 quantity x volume x (1 + waste%); no standard formula'],
+MH.def({id:'batch',grp:'q_calc',std:'تناسب مباشر من الخلطة المعتمدة / Direct scaling of the approved mix',ed:'حساب مباشر (لا معادلة مواصفة) / Direct arithmetic (no standard formula)',verify:['تناسب حسابي مباشر: كمية الباتش = كمية المتر المكعب × الحجم × (1 + الهالك%) — لا معادلة مواصفة','Direct arithmetic: batch quantity = per-m3 quantity x volume x (1 + waste%); no standard formula'],
  name:['حاسبة الباتش (كميات الخلطة)','Concrete batch calculator'],
  desc:['حساب كميات كل مادة لحجم صبة معيّن من كميات المتر المكعب المعتمدة، مع نسبة هالك اختيارية.','Batch quantities for a pour volume from the approved per-m3 quantities, with an optional waste factor.'],
  about:['أدخل حجم الصبة ونسبة الهالك (إن وجدت) وكميات الخلطة المعتمدة لكل متر مكعب (أسمنت، ماء، ركام، إضافات...). الكمية = كمية المتر المكعب × الحجم × (1 + الهالك/100). هذا تناسب حسابي مباشر وليس معادلة مواصفة.','Enter the pour volume, the waste percentage (if any) and the approved per-m3 mix quantities (cement, water, aggregates, admixtures...). Quantity = per-m3 quantity x volume x (1 + waste/100). This is direct arithmetic, not a standard formula.'],
@@ -92,9 +92,9 @@ MH.def({id:'moist',grp:'q_calc',std:'ASTM C566 / C127 / C128 + ACI 211.1 §6.3.8
   if(ok(ca))R.kpi('كمية الركام الكبير الرطبة','Wet coarse aggregate',cw,'kg',1,1);
   R.kpi('ماء الخلط بعد التصحيح','Corrected mix water',w0-dwc,'kg',1,1);
   R.tab('الملخص','Summary',[['البند','Item'],['القيمة','Value'],['الوحدة','Unit']],[
-   ['تصحيح الماء (يُطرح من ماء الخلط)','Water correction (deducted from mix water)',fmt(dwc,1)+' kg'],
-   ['ماء الخلط التصميمي','Design mix water',fmt(w0,1)+' kg'],
-   ['ماء الخلط بعد التصحيح','Corrected mix water',fmt(w0-dwc,1)+' kg']]);
+   [MH.L('تصحيح الماء (يُطرح من ماء الخلط)','Water correction (deducted from mix water)'),fmt(dwc,1),'kg'],
+   [MH.L('ماء الخلط التصميمي','Design mix water'),fmt(w0,1),'kg'],
+   [MH.L('ماء الخلط بعد التصحيح','Corrected mix water'),fmt(w0-dwc,1),'kg']]);
   if(dwc<0)R.note('التصحيح سالب: الركام أجف من حالة الامتصاص؛ أضف '+fmt(-dwc,1)+' كجم ماء بدلاً من الطرح','Negative correction: the aggregate is drier than the absorption state; add '+fmt(-dwc,1)+' kg water instead of deducting');
   R.eq('Wwet = Wdry x (1 + M/100)','dW = Wdry x (M - A)/100');R.src(SRC.c566,'c566');
  }});
@@ -246,7 +246,7 @@ MH.def({id:'sdev',grp:'q_log',std:'نِسَب مئوية من مقاومة ال�
    rows.map(r=>[r.age,r.f,r.f/fr*100]),[0,2,1]);
   const last=rows[rows.length-1];
   R.kpi('أعلى مقاومة مسجلة','Highest recorded strength',Math.max.apply(null,rows.map(r=>r.f)),'MPa',1,1);
-  R.kpiT('نسبة آخر قراءة من المرجعية','Latest reading vs reference',fmt(last.f/fr*100,1)+' % عند '+fmt(last.age,0)+' يوم');
+  R.kpiT('نسبة آخر قراءة من المرجعية','Latest reading vs reference',fmt(last.f/fr*100,1)+' % '+MH.L('عند','at')+' '+fmt(last.age,0)+' '+MH.L('يوم','days'));
   const L=lim2(d,{},'str');if(limNote(R,L))R.check('مقاومة العمر المرجعي','Reference-age strength',fr,L.lo,L.hi,'MPa',1);
   R.chartXY({title:['تطور المقاومة مع العمر','Strength development with age'],xl:['العمر (يوم)','Age (days)'],yl:['المقاومة (MPa)','Strength (MPa)'],series:[{pts:rows.map(r=>[r.age,r.f]),color:'#C9A64B',dots:1}]});
   R.eq('ratio = f(age) / f(reference) x 100');R.src(SRC.arith,'arith');

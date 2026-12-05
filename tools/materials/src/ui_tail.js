@@ -187,7 +187,7 @@ function exportXlsAll(){
   const P=store.projects,pn=id=>(P.find(p=>p.id===id)||{}).name||'',sn=(pid,sid)=>{const p=P.find(p=>p.id===pid);const s=p&&p.samples.find(s=>s.id===sid);return s?s.no:''};
   const tb=[{title:'Projects',head:['id','name','client','contractor','consultant','location'],rows:P.map(p=>[p.id,p.name,p.client||'',p.contractor||'',p.consultant||'',p.loc||''])},
    {title:'Records',head:['project','sample','test','standard','date','result','updated'],rows:store.records.map(r=>[pn(r.projectId),sn(r.projectId,r.sampleId),tnk(r.test),(MH.tests[r.test]||{}).std||'',r.meta.date||'',r.summary||'',new Date(r.updated).toISOString()])},
-   {title:'Inputs',head:['project','sample','test','field/table','value'],rows:[].concat(...store.records.map(r=>[].concat(Object.keys(r.data.f).map(k=>[pn(r.projectId),sn(r.projectId,r.sampleId),r.test,k,r.data.f[k]]),...Object.keys(r.data.t).map(k=>r.data.t[k].map((row,i)=>[pn(r.projectId),sn(r.projectId,r.sampleId),r.test,k+'['+(i+1)+']',JSON.stringify(row)]))))) }];
+   {title:'Inputs',head:['project','sample','test','field/table','value'],rows:[].concat(...store.records.map(r=>[].concat(Object.keys(r.data.f||{}).map(k=>[pn(r.projectId),sn(r.projectId,r.sampleId),r.test,k,r.data.f[k]]),...Object.keys(r.data.t||{}).map(k=>r.data.t[k].map((row,i)=>[pn(r.projectId),sn(r.projectId,r.sampleId),r.test,k+'['+(i+1)+']',JSON.stringify(row)]))))) }];
   const b64=btoa(unescape(encodeURIComponent(JSON.stringify(store))));
   download('mh-materials-backup-'+today()+'.xls',xlsDoc(tb,b64),'application/vnd.ms-excel');store.lastBackup=Date.now();persist();
 }
