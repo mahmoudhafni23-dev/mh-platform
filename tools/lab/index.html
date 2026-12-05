@@ -648,7 +648,7 @@ textarea{font:inherit}
     fields: [{ t: 'select', k: 'g', l: B('التدرج','Grading'), opts: [['A', 'A'], ['B', 'B'], ['C', 'C'], ['D', 'D'], ['1', '1 (C535)'], ['2', '2 (C535)'], ['3', '3 (C535)']] }, { t: 'num', k: 'A', l: B('A: الوزن الابتدائي (جم)','A: initial mass (g)') }, { t: 'num', k: 'B', l: B('B: المتبقي على #12 (جم)','B: retained on #12 (g)') }, { t: 'num', k: 'L100', l: B('فقد بعد 100 لفة % (اختياري)','Loss after 100 revolutions % (optional)') }, { t: 'num', k: 'lim', l: B('الحد الأقصى %','Max limit %') }],
     defs: { g: 'A', lim: '40' },
     compute(v) {
-      const g = CC.LA_GRADINGS[v.g]; const r = CC.c131(NUM(v.A), NUM(v.B)); const info = `<div class="note">${B('التدرج','Grading')} ${v.g}: ${B(`${g.spheres} كرة، شحنة ${g.charge} جم، ${g.rev} لفة (30–33 لفة/د). العينة ${g.total} جم`,`${g.spheres} spheres, ${g.charge} g charge, ${g.rev} revolutions (30-33 rpm). Sample ${g.total} g`)}: ${g.fr.join(' ، ')}</div>`;
+      const g = CC.LA_GRADINGS[v.g]; const r = CC.c131(NUM(v.A), NUM(v.B)); const info = `<div class="note">${B('التدرج','Grading')} ${v.g}: ${B(`${g.spheres} كرة، شحنة ${g.charge} جم، ${g.rev} لفة (30–33 لفة/د). العينة ${g.total} جم`,`${g.spheres} spheres, ${g.charge} g charge, ${g.rev} revolutions (30-33 rpm). Sample ${g.total} g`)}: ${g.fr.join(B(' ، ', ', '))}</div>`;
       if (!r) return null;
       const lim = NUM(v.lim); const ok = isFinite(lim) ? r.loss <= lim : null; const l100 = NUM(v.L100);
       const cu = isFinite(l100) && r.loss > 0 ? l100 / r.loss : NaN;
@@ -1034,7 +1034,7 @@ textarea{font:inherit}
       <tr><td class="l">${B('زلط','Gravel')}</td><td class="num">${f(d.caDry, 1)}</td><td class="num">${f(d.field.ca, 1)}</td><td class="num">${f(d.vol.ca, 4)}</td></tr>
       <tr><td class="l">${B('رمل','Sand')}</td><td class="num">${f(d.faDry, 1)}</td><td class="num">${f(d.field.fa, 1)}</td><td class="num">${f(d.vol.fa, 4)}</td></tr>
       <tr><td class="l">${B('هواء','Air')}</td><td></td><td></td><td class="num">${f(d.vol.air, 4)}</td></tr></tbody></table>
-      <p class="note">${B('نسب الخلط بالوزن (أسمنت : رمل : زلط) = 1 : ','Mix ratios by weight (cement : sand : gravel) = 1 : ')}${f(d.ratios.byCement[1], 2)} : ${f(d.ratios.byCement[2], 2)} ، w/cm = ${f(d.wcm, 2)}. ${B('ماء الموقع = ماء التصميم − (رطوبة − امتصاص) × وزن الركام الجاف.','Site water = design water − (moisture − absorption) × dry aggregate weight.')}</p>`;
+      <p class="note">${B('نسب الخلط بالوزن (أسمنت : رمل : زلط) = 1 : ','Mix ratios by weight (cement : sand : gravel) = 1 : ')}${f(d.ratios.byCement[1], 2)} : ${f(d.ratios.byCement[2], 2)}${B(' ، ',', ')}w/cm = ${f(d.wcm, 2)}. ${B('ماء الموقع = ماء التصميم − (رطوبة − امتصاص) × وزن الركام الجاف.','Site water = design water − (moisture − absorption) × dry aggregate weight.')}</p>`;
     if (withInputs !== false) {
       h += `<div class="card" style="margin-top:14px"><h2>${B('حاسبة الدفعة','Batch calculator')}</h2><label style="max-width:200px">${B('حجم الدفعة (م³)','Batch volume (m³)')}<input id="batchVol" value="${esc(S.mix.batchVol || '1')}" inputmode="decimal"></label><table style="margin-top:8px"><thead><tr><th class="l">${B('المكون','Component')}</th><th>${B('كجم للدفعة (بالموقع)','kg per batch (site)')}</th></tr></thead><tbody>
       <tr><td class="l">${B('أسمنت','Cement')}</td><td class="num">${f(d.field.cement * bv, 1)}</td></tr>${sc ? `<tr><td class="l">${SCM_NAME[S.mix.scmType]}</td><td class="num">${f(d.field.scm * bv, 1)}</td></tr>` : ''}
@@ -1116,13 +1116,13 @@ textarea{font:inherit}
     $('#sv-coarse-out').innerHTML = sieveOut(sv.coarse, 'coarse', sv.g) + curveSVG(CC.COARSE_SIEVES.filter((s) => s <= Math.max(...Object.keys(sv.g.lim).map(Number)) * 1.7), sv.coarse, sv.g.lim);
     const sgv = calcSG(); $('#sg-c-out').innerHTML = sgTable(sgv.c); $('#sg-f-out').innerHTML = sgTable(sgv.f);
     const bk = CC.bulkDensity(n(S.bulk.tare), n(S.bulk.gross), n(S.bulk.vol), n(S.bulk.sg));
-    $('#bulk-out').innerHTML = bk ? `<div class="kpis">${kpi('الكثافة الوزنية', f(bk.density, 0), 'كجم/م³', 1)}${kpi('الفراغات', isFinite(bk.voids) ? f(bk.voids, 1) + '%' : '—', 'يحتاج SG')}</div>` : '<p class="note">ادخل الأوزان والحجم.</p>';
+    $('#bulk-out').innerHTML = bk ? `<div class="kpis">${kpi(B('الكثافة الوزنية','Bulk density'), f(bk.density, 0), B('كجم/م³','kg/m³'), 1)}${kpi(B('الفراغات','Voids'), isFinite(bk.voids) ? f(bk.voids, 1) + '%' : '—', B('يحتاج SG','needs SG'))}</div>` : '<p class="note">' + B('ادخل الأوزان والحجم.','Enter the weights and volume.') + '</p>';
     const o = mixInputs(); const d = mixValid(o) ? CC.mixDesign(o) : null;
     const act = document.activeElement; const keep = act && act.id === 'batchVol';
-    if (!keep) $('#mix-out').innerHTML = `<div class="card"><h2>4. النتائج</h2>${mixHTML(d)}</div>`;
-    const T = trialData(); $('#trial-out').innerHTML = `<div class="card"><h2>النتيجة</h2>${trialHTML(T)}</div>`;
+    if (!keep) $('#mix-out').innerHTML = `<div class="card"><h2>${B('4. النتائج','4. Results')}</h2>${mixHTML(d)}</div>`;
+    const T = trialData(); $('#trial-out').innerHTML = `<div class="card"><h2>${B('النتيجة','Result')}</h2>${trialHTML(T)}</div>`;
     const D = cmpData(); $('#cmp-out').innerHTML = `<div class="card">${cmpHTML(D)}</div>`;
-    const mres = CCMods.render(api); if ($('#p-report').classList.contains('on')) $('#reportBody').innerHTML = reportHTML(S.proj, sv, sgv, bk, d, T, D, CCMods.reportParts(api, mres));
+    const mres = CCMods.render(api); if ($('#p-report').classList.contains('on')) $('#reportBody').dir = B('rtl', 'ltr'); $('#reportBody').innerHTML = reportHTML(S.proj, sv, sgv, bk, d, T, D, CCMods.reportParts(api, mres));
   }
 
   /* ----- actions ----- */
@@ -1131,7 +1131,7 @@ textarea{font:inherit}
   $('#applyBulk').onclick = () => { const b = CC.bulkDensity(n(S.bulk.tare), n(S.bulk.gross), n(S.bulk.vol), n(S.bulk.sg)); if (b) { S.mix.druw = f(b.density, 0); save(); syncInputs(); update(); go('mix'); } };
   $('#fromSieve').onclick = () => { const fm = CC.fineModulus(calcSieves().fine); if (isFinite(fm)) { S.mix.fm = f(fm, 2); save(); syncInputs(); update(); } };
   $('#fillTrial').onclick = () => { const o = mixInputs(); const d = mixValid(o) && CC.mixDesign(o); if (!d || d.error) return; const v = n(S.trial.vol) || 0.02, t = S.trial; t.w = f(d.water * v, 2); t.c = f(d.cement * v, 2); t.s = f(d.scm * v, 2); t.ca = f(d.caDry * v, 2); t.fa = f(d.faDry * v, 2); t.tslump = S.mix.slump; save(); syncInputs(); update(); };
-  $('#btnClear').onclick = () => { if (confirm('مسح كل البيانات المحفوظة؟')) { S = DEFAULTS(); save(); syncInputs(); update(); } };
+  $('#btnClear').onclick = () => { if (confirm(B('مسح كل البيانات المحفوظة؟','Clear all saved data?'))) { S = DEFAULTS(); save(); syncInputs(); update(); } };
   $('#btnExample').onclick = () => {
     S = DEFAULTS();
     S.proj = { name: 'مشروع تجريبي', sample: 'S-101', date: S.proj.date, contractor: 'المقاول', consultant: 'الاستشاري', lab: 'معمل الجودة' };
@@ -1149,6 +1149,25 @@ textarea{font:inherit}
   const th = localStorage.getItem('cc-theme') || 'dark'; document.documentElement.dataset.theme = th;
   $('#btnTheme').onclick = () => { const t = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'; document.documentElement.dataset.theme = t; try { localStorage.setItem('cc-theme', t); } catch (e) {} };
   syncInputs(); update();
+
+  /* ----- language (global EN/ع toggle, shared key cc-lang) ----- */
+  (function applyStaticLang() {
+    const en = window.MHLANG() === 'en';
+    document.documentElement.lang = en ? 'en' : 'ar'; document.documentElement.dir = en ? 'ltr' : 'rtl';
+    document.title = en ? 'MH Lab | Mahmoud Hefny Platform - Engineering Standards & Codes' : document.title;
+    if (en) $$('[data-en]').forEach((el) => { el.textContent = el.getAttribute('data-en'); });
+    const bt = $('#btnTheme'); if (bt) bt.title = B('فاتح / داكن', 'Light / Dark');
+    const bl = $('#bLang'); if (bl) { bl.textContent = en ? 'عربي' : 'English'; bl.onclick = () => { try { localStorage.setItem('cc-lang', en ? 'ar' : 'en'); } catch (e) {} location.reload(); }; }
+  })();
+  const xesc = (v) => String(v == null ? '' : v).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  $('#btnXls2').onclick = () => {
+    go('report'); update(); const root = $('#reportBody'); if (!root) return;
+    const tbs = $$('table', root).map((tb) => ({ title: (tb.previousElementSibling && /^H[23]$/.test(tb.previousElementSibling.tagName) ? tb.previousElementSibling.textContent : B('تقرير المعمل', 'Lab report')), head: [...(tb.rows[0] ? tb.rows[0].cells : [])].map((c) => c.textContent), rows: [...tb.rows].slice(1).map((r) => [...r.cells].map((c) => c.textContent)) }));
+    const css = '<style>td,th{border:1px solid #999;padding:3px;mso-number-format:"\\@"}th{background:#E0C477}</style>';
+    const body = tbs.map((tb) => '<table><tr><th colspan="' + Math.max(1, tb.head.length) + '">' + xesc(tb.title) + '</th></tr><tr>' + tb.head.map((h) => '<th>' + xesc(h) + '</th>').join('') + '</tr>' + tb.rows.map((r) => '<tr>' + r.map((c) => '<td>' + xesc(c) + '</td>').join('') + '</tr>').join('') + '</table><br>').join('');
+    const html = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8">' + css + '</head><body>' + body + '</body></html>';
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + html], { type: 'application/vnd.ms-excel' })); a.download = 'lab-report-' + new Date().toISOString().slice(0, 10) + '.xls'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  };
   window.__S = () => S;
 })();
 </script>
