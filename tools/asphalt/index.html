@@ -490,6 +490,7 @@ MH.def({id:'binder',grp:'a_test',std:'AASHTO T308 / ASTM D6307 (ignition) / ASTM
    Pb=(Mi-Mf)/Mi*100-MC-Cf;
    R.step('Pb = (Mi - Mf)/Mi x 100 - MC - Cf = ('+fmt(Mi,1)+' - '+fmt(Mf,1)+')/'+fmt(Mi,1)+' x 100 - '+fmt(MC,2)+' - '+fmt(Cf,2)+' = '+fmt(Pb,2)+' %');
    R.eq('Pb = (Mi - Mf)/Mi x 100 - MC - Cf  (T308 Method B)','constant mass: %change = (Mp - Mn)/Mp x 100 <= 0.01 % (0.02 % by agency)');
+   R.note('توثيق: حساب الطريقة B موثق حالياً من النص الكامل المجاني AASHTO T308؛ صفحات إجراء وحساب ASTM D6307 Method B (النسخة المصورة) لم تصل بعد — المطابقة مع D6307 غير مكتملة حتى وصول الصفحات الناقصة','Documentation: the Method B calculation is currently evidenced from the full free AASHTO T308 text; the ASTM D6307 Method B procedure/calculation pages (scanned copy) have not arrived yet - the match with D6307 is incomplete until the missing pages arrive');
    R.src(SRC.binder);
   }else{
    const W1=Mi;

@@ -693,8 +693,9 @@ textarea{font:inherit}
     defs: { method: 'aci' },
     compute(v) {
       const x = String(v.vals || '').split(/[\s,;،]+/).map(NUM).filter(isFinite); const fc = NUM(v.fc); const r = CC.stats(x, fc, v.method); if (!r) return null;
+      const smallN = r.n < 15 ? '<div class="warn">⚠ عينة صغيرة (n = ' + r.n + ' أقل من 15): الانحراف المعياري والمؤشرات المبنية عليه وصفية وغير ممثلة إحصائياً؛ تتطلب ACI 301 1.7.3.3 وACI 318 26.12 ما لا يقل عن 15 اختباراً (ويُفضل 30) لاعتماد σ في القبول.</div>' : '';
       const cvq = r.cv < 10 ? 'ممتاز' : r.cv < 15 ? 'جيد' : r.cv < 20 ? 'متوسط' : 'ضعيف'; const checks = r.checks || [];
-      let h = kpis([['عدد النتائج', r.n, ''], ['المتوسط', F(r.mean, 1), 'MPa', 1], ['الانحراف المعياري', F(r.sd, 2), 'MPa'], ['معامل التغير', F(r.cv, 1) + '%', isFinite(r.cv) ? cvq : ''], ['الأدنى', F(r.min, 1), 'MPa'], ['الأعلى', F(r.max, 1), 'MPa']]);
+      let h = smallN + kpis([['عدد النتائج', r.n, ''], ['المتوسط', F(r.mean, 1), 'MPa', 1], ['الانحراف المعياري', F(r.sd, 2), 'MPa'], ['معامل التغير', F(r.cv, 1) + '%', isFinite(r.cv) ? cvq : ''], ['الأدنى', F(r.min, 1), 'MPa'], ['الأعلى', F(r.max, 1), 'MPa']]);
       if (checks.length) h += tbl(['الفحص', 'القيمة', 'النتيجة'], checks.map((c) => [E(c.name), F(c.val, 1), c.ok == null ? 'يحتاج 3 نتائج' : c.ok ? '<span class="ok">✓</span>' : '<span class="bad">✗</span>']));
       h += chartSVG(x, fc, r) + src('ACI 318: متوسط أي 3 نتائج متتالية ≥ f\'c، ولا نتيجة أقل من f\'c − 3.5 (أو 0.9 f\'c فوق 35). EN 206: كل نتيجة ≥ fck − 4، والمتوسط ≥ fck + 4 (3 نتائج) أو ≥ fck + 1.48σ (15 فأكثر). الانحراف هنا من نفس النتائج؛ المواصفة تتطلب σ من 35 نتيجة للإنتاج المستمر. معامل التغير الجيد تصنيف تقريبي.');
       return { status: checks.length ? r.ok : null, html: h };
