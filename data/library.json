@@ -314,8 +314,8 @@
    "desc_ar": "شرح تعليمي مبسط بالعربية لمواصفة ACI 301M-20 (المواصفات القياسية للخرسانة الإنشائية): فئات التعرض وحدود الخلطات، قواعد قبول المقاومة والكورات، المعالجة، وصفحة ملخصة لأهم أرقام القبول. من إعداد محمود حفني، شرح تعليمي وليس ترجمة حرفية ولا بديلاً عن النص الرسمي.",
    "desc_en": "Simplified Arabic explainer of ACI 301M-20 (Specifications for Structural Concrete): exposure classes and mixture limits, strength and core acceptance rules, curing, and a one-page summary of key acceptance numbers. Prepared by Mahmoud Hefny. Educational explainer, not a literal translation and not a substitute for the official text.",
    "keywords": "ACI 301 شرح عربي خرسانة إنشائية فئات التعرض قبول المقاومة الكورات المعالجة",
-   "file": "pdfs/aci-301m-20-explainer-ar.pdf",
-   "pages": 17,
+   "file": "pdfs/aci301-explainer-ar.pdf",
+   "pages": 115,
    "importance": 5,
    "published": true,
    "created": "2026-12-05",
@@ -392,7 +392,8 @@
       "شرحنا الكامل (17 صفحة) يغطي الأقسام 1 إلى 14 وقائمتي المتطلبات الإلزامية والاختيارية وصفحة ملخصة بأهم أرقام القبول. افتح الملف من زر العرض أعلاه."
      ]
     }
-   ]
+   ],
+   "file_size": 1765187
   },
   {
    "code": "ACI 211.1-22",
@@ -4437,6 +4438,39 @@
    "file": "pdfs/iec31010-explainer-ar.pdf",
    "pages": 107,
    "file_size": 4822299
+  },
+  {
+   "code": "ACI 301M-20",
+   "org": "ACI",
+   "topic": "concrete",
+   "edition": "2020 (SI)",
+   "title_ar": "مواصفات إنشاء الخرسانة (ACI 301M-20)",
+   "title_en": "ACI 301M-20: Specifications for Concrete Construction (SI)",
+   "desc_ar": "شرح تعليمي بالعامية المصرية لـ ACI 301M-20 بالكامل (الطبعة الدولية بالوحدات المترية): صفحة العنوان والتمهيد وبنود التوافق، القسم 1 المتطلبات العامة (النطاق والتفسير وكل التعريفات بملاحظاتها والمواصفات المرجعية ACI/ASTM/AASHTO/AWS/CRSI والتقديمات واجتماع ما قبل التنفيذ وضبط الجودة)، القسم 2 القوالب والتعشيقات، القسم 3 التسليح (بجداول الغطاء الخرساني 3.3.2.3(a)(b)(c) وجدول أقطار الثني 3.3.2.8)، القسم 4 الخرسانة (فئات التعرض F/S/W/C وجداول 4.2.2.6(b) و(b)1 و(c) و(c)1 و(d) و(e) وحدود المواد الأسمنتية 4.2.1.1(b) وجداول مقاومة الضغط المطلوبة f'cr)، القسم 5 المتطلبات المعماري والتشطيبات SF-1/2/3، القسم 6 الخرسانة المعمارية، القسم 7 الخفيفة، القسم 8 الكتلية، القسم 9 سابقة الإجهاد اللاحق (المجاري والشد والجراوت وجدول 9.3.7.1)، القسم 10 البلاطات المسلحة بالكابلات، القسم 11 البلاطات، القسم 12 الخرسانة المرشوشة، القسم 13 مسبقة الصب، القسم 14 المعمارية مسبقة الصب، وملاحق ملاحظات للمحدد G1 لـ G5 وقائمة المتطلبات الإلزامية وقائمة المتطلبات الاختيارية كاملة بكل بنودها، والمراجع المعيارية والمؤلفة. مبني على نص ACI 301M-20 (الأصل غير مستضاف). شرح من إعداد محمود حفني وليس بديلاً عن النص الرسمي.",
+   "desc_en": "Colloquial Egyptian-Arabic explainer of ACI 301M-20 (SI edition), based on the ACI standard text (original not hosted): title page, foreword and compliance notes, Section 1 general requirements (scope, interpretation, all definitions with notes, ACI/ASTM/AASHTO/AWS/CRSI referenced standards, submittals, preconstruction conference, quality assurance), Section 2 formwork and embedments, Section 3 reinforcement (concrete cover tables 3.3.2.3(a)(b)(c), bend diameter table 3.3.2.8), Section 4 concrete (exposure classes F/S/W/C with tables 4.2.2.6(b), (b)1, (c), (c)1, (d), (e), SCM limits 4.2.1.1(b), required average strength f'cr tables), Section 5 architectural and SF-1/2/3 finishes, Section 6 architectural concrete, Section 7 lightweight, Section 8 mass concrete, Section 9 post-tensioned (ducts, stressing, grouting, Table 9.3.7.1), Section 10 post-tensioned slabs, Section 11 slabs, Section 12 shotcrete, Section 13 precast, Section 14 architectural precast, the Notes to Specifier G1-G5, the complete Mandatory Requirements and Optional Checklists with every row, and cited and authored references.",
+   "keywords": "ACI 301 301M-20 concrete construction specifications غطاء خرساني قوالب تسليح خرسانة سابقة الإجهاد مسبقة الصب مرشوشة كتلية معمارية فئات التعرض ACI 318 CRSI PT",
+   "official_url": "https://www.concrete.org/publications/internationalconcreteabstractsportal.aspx?id=51734180&m=details",
+   "source_ar": "الشرح مبني على نص ACI 301M-20 (الأصل غير مستضاف).",
+   "importance": 4,
+   "explain": [
+    {
+     "h": "محتوى الشرح",
+     "items": [
+      "تحديد فئات التعرض F/S/W/C وتطبيق متطلبات w/cm والمقاومة ونوع الأسمنت والكلوريدات لكل فئة (جداول 4.2.2.6)",
+      "قيم الغطاء الخرساني لكل ظروف التعرض وأنواع الأعضاء مصبوبة في الموقع أو مسبقة الصب (جداول 3.3.2.3)",
+      "قواعد التقديمات والتوثيق وضبط وضمان الجودة والتفتيش في القسم 1",
+      "متطلبات الإجهاد اللاحق: المجاري والتثبيتات والشد والحقن بالجراوت (القسم 9)",
+      "قوائم التحقق الإلزامية والاختيارية لمراجعة وثائق العقد بند ببند"
+     ]
+    }
+   ],
+   "id": 83,
+   "published": true,
+   "created": "2026-12-05",
+   "updated": "2026-12-05",
+   "file": "pdfs/aci301-explainer-ar.pdf",
+   "pages": 115,
+   "file_size": 1765187
   }
  ]
 }
