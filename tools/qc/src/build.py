@@ -2,7 +2,7 @@ import re,sys,json,os
 d=lambda f:open(f).read()
 tpl='''<!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Plate Load Test Platform | MH</title>
+<title>QC & Statistics Platform | MH</title>
 <style>%s
 %s
 %s

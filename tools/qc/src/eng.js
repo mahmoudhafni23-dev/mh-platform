@@ -99,6 +99,6 @@ MH.run=function(id,d0,meta){
   return R;
 };
 MH.E=E;
+MH.qlimits=MH.qlimits||(()=>null);
 if(typeof module!=='undefined')module.exports=MH;else root.MH=MH;
 })(typeof window!=='undefined'?window:globalThis);
-MH.qlimits=()=>null;
