@@ -4939,6 +4939,39 @@
    "file": "pdfs/ctme6-explainer-ar.pdf",
    "pages": 60,
    "file_size": 4828029
+  },
+  {
+   "code": "NRMCA CTME (Part 7)",
+   "org": "NRMCA",
+   "topic": "concrete",
+   "edition": "Oct 2019",
+   "title_ar": "دليل NRMCA CTME - الجزء 7 من 7 (الأخير): التعامل مع الخرسانة وصبها وتشطيبها والخرسانة في الطقس الحار والبارد",
+   "title_en": "NRMCA CTME Student Guide - Part 7 of 7 (final): Handling, Placing and Finishing Concrete + Concrete in Extreme Weather",
+   "desc_ar": "شرح تعليمي بالعامية المصرية للجزء السابع والأخير (من 7) من دليل NRMCA CTME (pdf 352-402): الفصل 19 التعامل مع الخرسانة وصبها وتشطيبها (التخطيط وتسلسل الخلط، تحضير الموقع حسب ACI 302.1R، معدات الصب، التشطيب بالبلطات والجونب، الفواصل، المعالجة، التفاوتات والعيوب الشائعة)، الفصل 20 الخرسانة في الطقس الحار والبارد (تعريف ACI 305R للحار، تأثيرات الحرارة، التبخر وشكل 9، تبريد الخرسانة بالتبريد والجليد والنيتروجين السائل، تعريف ACI 306R للبارد، مثبطات التجمد، الحماية والتسخين، جدول 1 للحماية، معادلات الملحق وحسابات الحرارة). مع كل الأشكال والجداول وأسئلة المراجعة وملاحظات المراجعة على أخطاء الأصل.",
+   "desc_en": "Colloquial Egyptian-Arabic explainer of Part 7 (final, of 7) of the NRMCA CTME Student Guide (pdf 352-402), based on the guide text (original not hosted): Chapter 19 handling, placing and finishing concrete (planning, ACI 302.1R site prep, placing equipment, finishing operations, joints, curing, tolerances and common defects), Chapter 20 concrete in extreme weather (ACI 305R hot weather, evaporation nomograph, cooling with chilled water, ice and liquid nitrogen, ACI 306R cold weather, antifreeze admixtures, protection and heating, Table 1 protection periods, appendix heat-balance equations), with all original figures, tables, review questions and review notes flagging the original's misprints.",
+   "keywords": "NRMCA CTME handling placing finishing ACI 302.1R joints curing tolerances hot weather ACI 305R evaporation nomograph cold weather ACI 306R antifreeze liquid nitrogen cooling heat balance صب تشطيب فواصل معالجة طقس حار بارد نيتروجين سائل",
+   "official_url": "",
+   "source_ar": "شرح مبني على نص دليل NRMCA CTME (الأصل غير مستضاف).",
+   "importance": 4,
+   "explain": [
+    {
+     "h": "محتوى الشرح",
+     "items": [
+      "الطقس الحار حسب ACI 305R = معدل تبخر المية الحرة فوق 1.0 كجم/م²/ساعة - الفصل 20",
+      "شكل 9 (نوموغراف التبخر) بيقدر معدل التبخر من حرارة الهوا والخرسانة والرطوبة وسرعة الرياح - الفصل 20",
+      "الطقس البارد حسب ACI 306R = درجة حرارة الهوا ≤ 5°C لأكتر من نص يوم أو ≤ 10°C لأكتر من 24 ساعة - الفصل 20",
+      "جدول 1 ACI 306R بيحدد مدد حماية الخرسانة من الصقيع حسب نوع الأسمنت وفئة الخدمة - الفصل 20",
+      "تسلسل التشطيب = السحب والبلطة العائمة وبعدين التجلية بالمجرفة مع فواصل التحكم - الفصل 19"
+     ]
+    }
+   ],
+   "id": 98,
+   "published": true,
+   "created": "2026-12-05",
+   "updated": "2026-12-05",
+   "file": "pdfs/ctme7-explainer-ar.pdf",
+   "pages": 34,
+   "file_size": 2099963
   }
  ]
 }
