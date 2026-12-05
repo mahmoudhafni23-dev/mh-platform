@@ -2977,6 +2977,73 @@
    "file": "pdfs/gaziantep-ce499-explainer-ar.pdf",
    "pages": 9,
    "file_size": 386169
+  },
+  {
+   "code": "ISO/IEC 17065:2012",
+   "org": "ISO",
+   "topic": "quality",
+   "edition": "2012 (1st ed.)",
+   "title_ar": "متطلبات الجهات المانحة لشهادات المنتجات والعمليات والخدمات (ISO/IEC 17065)",
+   "title_en": "ISO/IEC 17065:2012 Conformity assessment - Requirements for bodies certifying products, processes and services",
+   "desc_ar": "شرح تعليمي بالعامية المصرية لـ ISO/IEC 17065: المصطلحات، المتطلبات العامة (الاتفاقية والحياد والسرية)، الهيكل وآلية الحياد، الموارد والتعهيد، عملية الشهادة من الطلب لحد المراقبة والإيقاف، الشكاوى والتظلمات، نظام الإدارة (خيار A وB)، والملحقان. بكل بند منسوب لرقمه. شرح من إعداد محمود حفني وليس بديلاً عن النص الرسمي.",
+   "desc_en": "Colloquial Egyptian-Arabic explainer of ISO/IEC 17065:2012: terms, general requirements, structure, resources and outsourcing, the certification process 7.2 to 7.13, management system options A and B, and the annexes, all clause-cited. Not a substitute for the official text.",
+   "keywords": "ISO 17065 جهات منح شهادات المنتجات certification body product certification impartiality",
+   "official_url": "https://www.iso.org/standard/46568.html",
+   "source_ar": "الشرح مبني على نسخة المستخدم الإنجليزية من ISO/IEC 17065:2012. لم يتم رفع الملف الأصلي لأنه نسخة برخصة ISO. الأرقام منسوبة لبنود المواصفة.",
+   "importance": 4,
+   "explain": [
+    {
+     "h": "محتوى الشرح",
+     "items": [
+      "العميل واتفاقية الشهادة وبنودها الإلزامية وعلامات المطابقة. (3.1، 4.1.2)",
+      "إدارة الحياد: ما لا يجوز للجهة عمله وفترة السنتين للاستشارة. (4.2.6، 4.2.10)",
+      "التعهيد: شروط الجهات المنفذة وإبلاغ العميل مقدماً. (6.2.2.4)",
+      "مسار الشهادة: طلب، مراجعة طلب، تقييم، مراجعة، قرار، وثائق، مراقبة. (7.2 إلى 7.9)",
+      "الإيقاف والسحب والشكاوى والتظلمات ومهلة السنتين. (7.11، 7.13)",
+      "نظام الإدارة خيار A (8.2 إلى 8.8) أو خيار B بنظام ISO 9001. (8.1)"
+     ]
+    }
+   ],
+   "id": 39,
+   "published": true,
+   "created": "2026-12-05",
+   "updated": "2026-12-05",
+   "file": "pdfs/iso17065-explainer-ar.pdf",
+   "pages": 12,
+   "file_size": 414648
+  },
+  {
+   "code": "ISO 10010:2022",
+   "org": "ISO",
+   "topic": "quality",
+   "edition": "2022",
+   "title_ar": "إرشادات لفهم وتقييم وتحسين ثقافة الجودة في المنظمة (ISO 10010)",
+   "title_en": "ISO 10010:2022 Quality management - Guidance to understand, evaluate and improve organizational quality culture",
+   "desc_ar": "شرح تعليمي بالعامية المصرية لـ ISO 10010: إطار ثقافة الجودة، السياق، تحديد الثقافة المرغوبة والحالية، تحليل السبب الجذري بخمس خطوات «ليه؟»، الاستراتيجية بنُهجها الأربعة، الترسيخ والاستدامة، وجدولا الملحق A كاملين. الشكلان أُعيد رسمهما. شرح من إعداد محمود حفني وليس بديلاً عن النص الرسمي.",
+   "desc_en": "Colloquial Egyptian-Arabic explainer of ISO 10010:2022 quality culture guidance: framework, context, desired and current culture, root cause steps, strategy approaches, embedding and sustaining, and both Annex A tables in full, with both figures redrawn.",
+   "keywords": "ISO 10010 ثقافة الجودة quality culture guidance organizational culture",
+   "official_url": "https://www.iso.org/standard/74403.html",
+   "source_ar": "الشرح مبني على نسخة المستخدم من ISO 10010:2022. لم يتم رفع الملف الأصلي لأنه نسخة برخصة ISO. الأرقام منسوبة لبنود المواصفة.",
+   "importance": 4,
+   "explain": [
+    {
+     "h": "محتوى الشرح",
+     "items": [
+      "الدورة الخمسية: السياق، المرغوبة، الحالية، الإجراءات، الترسيخ والاستدامة. (شكل 1، 4 إلى 9)",
+      "أدوات القياس والتحليل وتحليل السبب الجذري بسبع خطوات. (6.2، 6.4.3)",
+      "أربعة نُهج لاستراتيجية ثقافة الجودة: متابعة وامتثال وابتكار وريادة. (7.2.2)",
+      "أبطال ثقافة الجودة والتدريب والتواصل وإدارة التغيير. (9.2 إلى 9.4)",
+      "استبيان من 13 عبارة وجدول 13 زوجاً مرغوب وغير مرغوب. (A.1، A.2)"
+     ]
+    }
+   ],
+   "id": 40,
+   "published": true,
+   "created": "2026-12-05",
+   "updated": "2026-12-05",
+   "file": "pdfs/iso10010-explainer-ar.pdf",
+   "pages": 10,
+   "file_size": 400221
   }
  ]
 }
