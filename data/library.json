@@ -3143,6 +3143,39 @@
    "file": "pdfs/iso9001-explainer-ar.pdf",
    "pages": 17,
    "file_size": 487499
+  },
+  {
+   "code": "ISO 10005:2018",
+   "org": "ISO",
+   "topic": "quality",
+   "edition": "2018 (3rd ed.)",
+   "title_ar": "إرشادات خطط الجودة (ISO 10005)",
+   "title_en": "ISO 10005:2018 Quality management - Guidelines for quality plans",
+   "desc_ar": "شرح تعليمي بالعامية المصرية لـ ISO 10005:2018 بالكامل: التغييرات عن إصدار 2005 وجدول المصطلحات، والمقدمة، والبنود 1 إلى 7 (استخدام خطة الجودة، تطويرها، محتواها في 6.1 إلى 6.17، تشغيلها)، والملاحق A (ثلاثة أمثلة منها جدول QPL-005 كامل ومخطط التدفق A.1 معاد رسمه) وB (الشكل B.1) وC (جدول C.1 مع ISO 9001) وD (جدول D.1 مع مبادئ الجودة). شرح من إعداد محمود حفني وليس بديلاً عن النص الرسمي.",
+   "desc_en": "Colloquial Egyptian-Arabic explainer of ISO 10005:2018 covering Clauses 1 to 7 including 6.1 to 6.17, Annex A examples (QPL-005 table rebuilt, Figure A.1 redrawn), Figure B.1 redrawn and Tables C.1 and D.1.",
+   "keywords": "ISO 10005 quality plan خطة الجودة QPL specific case documented information audit",
+   "official_url": "https://www.iso.org/standard/70397.html",
+   "source_ar": "الشرح مبني على نسختي المستخدم الإنجليزية. لم يتم رفع الأصل لأنه نسخة برخصة (IHS/ANSI).",
+   "importance": 4,
+   "explain": [
+    {
+     "h": "محتوى الشرح",
+     "items": [
+      "التغييرات عن 2005 والمقدمة ونهج العملية. (0.1 إلى 0.4)",
+      "استخدام خطة الجودة وطلبها من المزودين. (4)",
+      "تطوير الخطة: السياق والمدخلات والنطاق والإعداد. (5)",
+      "محتوى الخطة: 16 موضوعاً من النطاق إلى التدقيق. (6.2 إلى 6.17)",
+      "تشغيل الخطة ومراجعتها وتنقيحها، والملاحق A إلى D. (7)"
+     ]
+    }
+   ],
+   "id": 44,
+   "published": true,
+   "created": "2026-12-05",
+   "updated": "2026-12-05",
+   "file": "pdfs/iso10005-explainer-ar.pdf",
+   "pages": 31,
+   "file_size": 569829
   }
  ]
 }
