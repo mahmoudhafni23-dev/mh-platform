@@ -50,9 +50,8 @@ export async function home(el) {
     const card = el.querySelector(sel);
     if (j && j.count != null && card) { card.querySelector('.sval').textContent = wnum(j.count); card.querySelector('.ssub').textContent = t(subKey); }
   }).catch(() => {});
-  const day0 = new Date().toISOString().slice(0, 10);
-  gcGlobal('.s-visits', 'https://mahmoudhefni.goatcounter.com/counter/TOTAL.json?start=' + day0 + '&end=' + day0, 'stat_visits_g');
-  gcGlobal('.s-dls', 'https://mahmoudhefni.goatcounter.com/counter/download.json', 'stat_downloads_g');
+  gcGlobal('.s-visits', 'https://mahmoudhefni.goatcounter.com/counter/%2Fmh-platform%2F.json', 'stat_visits_g');
+  gcGlobal('.s-dls', 'https://mahmoudhefni.goatcounter.com/counter/%2Fdownload.json', 'stat_downloads_g');
   el.innerHTML = `
   <section class="hero">${id.cover ? `<div class="cover" style="background-image:url(${asset('media/' + esc(id.cover))})"></div>` : ''}
    <div class="wrap"><div>
