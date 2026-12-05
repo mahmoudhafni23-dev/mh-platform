@@ -3975,6 +3975,39 @@
    "file": "pdfs/d5550-explainer-ar.pdf",
    "pages": 8,
    "file_size": 362993
+  },
+  {
+   "code": "ASTM D1195/D1195M-09",
+   "org": "ASTM",
+   "topic": "soil",
+   "edition": "D1195/D1195M-09",
+   "title_ar": "اختبار تحميل الصفيحة الاستاتيكي المتكرر للتربة ومكونات الرصف (ASTM D1195)",
+   "title_en": "Repetitive Static Plate Load Tests of Soils and Flexible Pavement Components (ASTM D1195/D1195M-09)",
+   "desc_ar": "شرح تعليمي بالعامية المصرية لاختبار تحميل الصفيحة المتكرر بند بند: الأجهزة (جهاز تحميل، كوريك هيدروليكي، صفائح 152 إلى 762 مم، مقاييس هبوط وكمرة قياس)، الإجراء (التثبيت، 6 تكرارات لكل حمل، أحمال بهبوط 1 و5.1 و10.2 مم، نقطة النهاية 0.03 مم/د)، السجل، الحسابات والرسم، الدقة. مبني على نص المواصفة ASTM D1195/D1195M-09 (المصدر: تجميعة معمل جامعية، الأصل غير مستضاف). شرح من إعداد محمود حفني وليس بديلاً عن النص الرسمي.",
+   "desc_en": "Colloquial Egyptian-Arabic explainer of ASTM D1195/D1195M-09, based on the ASTM standard text (source: a university lab compilation, original not hosted): apparatus, seating, six load repetitions per load level, end point rate 0.03 mm/min, record, end-point deflection plots, precision.",
+   "keywords": "ASTM D1195 repetitive static plate load test pavement subgrade deflection bearing plate تحميل الصفيحة",
+   "official_url": "https://www.astm.org/d1195_d1195m-09.html",
+   "source_ar": "الشرح مبني على نص المواصفة ASTM D1195/D1195M-09 (المصدر: تجميعة معمل جامعية، صفحات 139 إلى 141). الأصل غير مستضاف.",
+   "importance": 4,
+   "explain": [
+    {
+     "h": "محتوى الشرح",
+     "items": [
+      "الحمل يتكرر 6 مرات لكل مستوى حمل مع التفريغ بينها (5.5)",
+      "مستويات الهبوط المستهدفة حوالي 1.0 و5.1 و10.2 مم (5.5 إلى 5.7)",
+      "نقطة النهاية القياسية 0.03 مم/د لمدة 3 دقايق متتالية (5.8)",
+      "الصفائح من 152 إلى 762 مم والفرق بين المتجاورة لا يزيد عن 152 مم (4.3)",
+      "الدقة والانحياز لم يتحددا (8.1)"
+     ]
+    }
+   ],
+   "id": 69,
+   "published": true,
+   "created": "2026-12-05",
+   "updated": "2026-12-05",
+   "file": "pdfs/d1195-explainer-ar.pdf",
+   "pages": 5,
+   "file_size": 308521
   }
  ]
 }
