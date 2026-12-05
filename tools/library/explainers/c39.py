@@ -8,11 +8,11 @@ F1='''<svg width="460" height="300" viewBox="0 0 460 300" xmlns="http://www.w3.o
 <line x1="180" y1="92" x2="180" y2="222" stroke="#c0392b" stroke-dasharray="4 3"/>
 <rect x="115" y="222" width="130" height="16" fill="#9a9a9e" stroke="#444"/>
 <rect x="60" y="238" width="240" height="26" fill="#8a8a8e"/><text x="180" y="256" text-anchor="middle" fill="#fff">Lower platen</text>
-<text x="255" y="70" fill="#222">Spherically seated block</text><line x1="196" y1="64" x2="250" y2="66" stroke="#222"/>
+<text x="250" y="70" fill="#222">Spherically seated block</text><line x1="196" y1="64" x2="250" y2="66" stroke="#222"/>
 <text x="255" y="160" fill="#222">Specimen</text><line x1="226" y1="156" x2="250" y2="156" stroke="#222"/>
 <text x="255" y="232" fill="#222">Plain bottom block</text>
-<text x="10" y="160" fill="#c0392b" font-size="11">Axis</text>
-<path d="M30 130 L30 90 M24 100 L30 90 L36 100" stroke="#222" fill="none"/><text x="8" y="80" fill="#222">Load</text>
+<text x="150" y="290" fill="#c0392b" font-size="11">Axis (dashed)</text>
+<path d="M400 150 L400 110 M394 120 L400 110 L406 120" stroke="#222" fill="none"/><text x="385" y="100" fill="#222">Load</text>
 </svg>'''
 def frac(x,kind):
     b=f'<rect x="{x}" y="10" width="44" height="80" fill="#e6e1d6" stroke="#333"/>'
@@ -23,7 +23,7 @@ def frac(x,kind):
        'e':'<path d="M{1} 10 L{1} 90 M{0} 30 L{0} 70 M{2} 30 L{2} 70" stroke="#c0392b" fill="none" stroke-width="2"/>'}[kind]
     return b+d.format(x+4,x+22,x+40,x+34)
 lab={'a':'Cone','b':'Cone and split','c':'Cone and shear','d':'Shear','e':'Columnar'}
-F2='<svg width="560" height="140" viewBox="0 0 560 140" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans Arabic,sans-serif" font-size="11">'+''.join(frac(20+i*108,k)+f'<text x="{42+i*108}" y="112" text-anchor="middle" fill="#222">({k}) {lab[k]}</text>' for i,k in enumerate('abcde'))+'</svg>'
+F2='<svg width="560" height="130" viewBox="0 0 560 130" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans Arabic,sans-serif" font-size="11">'+''.join(frac(20+i*108,k)+f'<text x="{42+i*108}" y="112" text-anchor="middle" fill="#222">({k}) {lab[k]}</text>' for i,k in enumerate('abcde'))+'</svg>'
 body=f'''
 <h2>١. المواصفة دي بتقول إيه؟</h2>
 <p>الـ {ltr('ASTM C39/C39M')} هي طريقة اختبار مقاومة الضغط للعينات الأسطوانية الخرسانية: يعني الاسطوانات اللي بتتصب في الموقع أو المعمل، والكور (Cores) اللي بتتقطع من المنشأ. بنحط الاسطوانة في ماكينة الضغط وبنحمّلها لحد ما تنهار، وبنقسم أقصى حمل على مساحة المقطع. (بند 1 و3)</p>
