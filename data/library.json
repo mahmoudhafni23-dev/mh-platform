@@ -3341,6 +3341,39 @@
    "file": "pdfs/d2487-explainer-ar.pdf",
    "pages": 23,
    "file_size": 495482
+  },
+  {
+   "code": "ASTM D2488-00/-17 (visual-manual)",
+   "org": "ASTM",
+   "topic": "soil",
+   "edition": "D2488-00 (+D2488-17 preview)",
+   "title_ar": "وصف وتعريف التربة بالطريقة البصرية اليدوية (ASTM D2488)",
+   "title_en": "Description and Identification of Soils, Visual-Manual Procedure (ASTM D2488)",
+   "desc_ar": "شرح تعليمي بالعامية المصرية: الوصف (زاوية وشكل ولون ورائحة ورطوبة وتفاعل HCl وتماسك وتلاحم وبنية)، اختبارات قوة الجفاف والـdilatancy والمتانة واللدونة، تعريف التربة الناعمة والخشنة، مخططات التدفق كجداول كاملة، الجداول 1 إلى 13، والملحقات X1 إلى X5. مبني على D2488-00 الكاملة مع الفروق الظاهرة من معاينة D2488-17. شرح من إعداد محمود حفني وليس بديلاً عن النص الرسمي.",
+   "desc_en": "Colloquial Egyptian-Arabic explainer of ASTM D2488: descriptive criteria, dry strength, dilatancy, toughness and plasticity tests, fine and coarse soil identification, flow charts as full tables, Tables 1-13, Appendices X1-X5. Based on the full D2488-00 with differences noted from the 6-page D2488-17 preview.",
+   "keywords": "ASTM D2488 visual manual soil identification dry strength dilatancy toughness وصف التربة",
+   "official_url": "https://www.astm.org/d2488-17.html",
+   "source_ar": "الشرح مبني على نسخ المستخدم (D2488-00 كاملة، وD2488-17 معاينة 6 صفحات). لم يتم رفع الأصل.",
+   "importance": 4,
+   "explain": [
+    {
+     "h": "محتوى الشرح",
+     "items": [
+      "معلومات الوصف: الزاوية والشكل واللون والرطوبة والتماسك. (10)",
+      "اختبارات قوة الجفاف والـdilatancy والمتانة واللدونة. (14.2 إلى 14.5)",
+      "تعريف التربة الناعمة والخشنة برموزها. (14 و15)",
+      "التقرير وقائمة الفحص. (16، جدول 13)",
+      "الرمز الحدي وتقدير النسب. (X3 وX4)"
+     ]
+    }
+   ],
+   "id": 50,
+   "published": true,
+   "created": "2026-12-05",
+   "updated": "2026-12-05",
+   "file": "pdfs/d2488-explainer-ar.pdf",
+   "pages": 20,
+   "file_size": 492050
   }
  ]
 }
