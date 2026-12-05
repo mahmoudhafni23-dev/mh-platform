@@ -2,7 +2,7 @@
    Shell assets are precached; data JSON is network-first so library
    updates appear as soon as they are published; everything else
    same-origin is cache-first with background fill. */
-const VER = 'mh-shell-v202612051450';
+const VER = 'mh-shell-v202612051500';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest',
   'css/app.css',
@@ -11,7 +11,7 @@ const SHELL = [
   'logo.svg', 'apple-touch-icon.png',
   'media/logo.jpg', 'media/logo-full.jpg', 'media/avatar.jpg', 'media/cover.jpg',
   'media/icon-192.png', 'media/icon-512.png', 'media/icon-512-maskable.png',
-  'fonts/cairo-arabic-400-normal.woff2', 'fonts/cairo-arabic-600-normal.woff2',
+  'fonts/amiri-arabic-400-normal.woff2', 'fonts/cairo-arabic-400-normal.woff2', 'fonts/cairo-arabic-600-normal.woff2',
   'fonts/cairo-arabic-700-normal.woff2', 'fonts/cairo-arabic-800-normal.woff2',
   'fonts/cairo-latin-400-normal.woff2', 'fonts/cairo-latin-700-normal.woff2',
   'fonts/inter-latin-400-normal.woff2', 'fonts/inter-latin-600-normal.woff2', 'fonts/inter-latin-700-normal.woff2'
