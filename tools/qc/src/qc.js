@@ -258,7 +258,7 @@ function logStats(rows,key){
  if(!vs.length)return null;
  return {n:vs.length,m:mean(vs),min:Math.min.apply(null,vs),max:Math.max.apply(null,vs),sd:vs.length>1?sd(vs):NaN};
 }
-MH.def({id:'slumplog',grp:'q_log',std:'ASTM C143 (قياس) + إحصاءات وصفية','ASTM C143 (measurement) + descriptive statistics',ed:'C143/C143M-20 (كما في الموديول 1) / C143/C143M-20 (as in Module 1)',
+MH.def({id:'slumplog',grp:'q_log',std:'ASTM C143 (قياس) + إحصاءات وصفية / ASTM C143 (measurement) + descriptive statistics',ed:'C143/C143M-20 (كما في الموديول 1) / C143/C143M-20 (as in Module 1)',
  verify:['إحصاءات وصفية مباشرة (متوسط/مدى/انحراف) على قراءات مقاسة حسب C143؛ لا حدود مدمجة','Direct descriptive statistics (mean/range/SD) on readings measured per C143; no built-in limits'],
  name:['سجل متابعة الهبوط','Slump monitoring log'],
  desc:['سجل قراءات الهبوط لكل عربة/دفعة مع الوقت، إحصاءاتها، وعدد القراءات خارج حدود المشروع.','Log slump readings per truck/batch with time, their statistics, and the count outside the project limits.'],
@@ -289,7 +289,7 @@ MH.def({id:'slumplog',grp:'q_log',std:'ASTM C143 (قياس) + إحصاءات و�
  }});
 
 /* ============ 11. templog: concrete temperature log ============ */
-MH.def({id:'templog',grp:'q_log',std:'ASTM C1064 (قياس) + إحصاءات وصفية','ASTM C1064 (measurement) + descriptive statistics',ed:'C1064/C1064M-23 (كما في الموديول 1) / C1064/C1064M-23 (as in Module 1)',
+MH.def({id:'templog',grp:'q_log',std:'ASTM C1064 (قياس) + إحصاءات وصفية / ASTM C1064 (measurement) + descriptive statistics',ed:'C1064/C1064M-23 (كما في الموديول 1) / C1064/C1064M-23 (as in Module 1)',
  verify:['إحصاءات وصفية مباشرة على قراءات مقاسة حسب C1064؛ لا حدود مدمجة','Direct descriptive statistics on readings measured per C1064; no built-in limits'],
  name:['سجل حرارة الخرسانة','Concrete temperature log'],
  desc:['سجل حرارة الخرسانة الطازجة (والجو اختيارياً) لكل دفعة مع الإحصاءات وفحص حدود المشروع.','Log fresh concrete temperature (and optionally ambient) per batch with statistics and project-limit checks.'],
@@ -319,7 +319,7 @@ MH.def({id:'templog',grp:'q_log',std:'ASTM C1064 (قياس) + إحصاءات و�
  }});
 
 /* ============ 12. ticket: batch ticket review ============ */
-MH.def({id:'ticket',grp:'q_log',std:'موازنة كتلية + C94/M157 (ملاحظة مرجعية)','Mass balance + C94/M157 (reference note)',ed:'حساب مباشر؛ C94 راجع نسختك / direct arithmetic; C94 check your copy',
+MH.def({id:'ticket',grp:'q_log',std:'موازنة كتلية + C94/M157 (ملاحظة مرجعية) / Mass balance + C94/M157 (reference note)',ed:'حساب مباشر؛ C94 راجع نسختك / direct arithmetic; C94 check your copy',
  verify:['w/c الفعلي = (ماء الخلطة + المضاف) ÷ الأسمنتيات الفعلي — موازنة كتلية مباشرة؛ زمن التسليم = فرق الأزمنة؛ ملاحظة C94 نص مرجعي للتحقق من نسختك وليست حداً مدمجاً','Actual w/c = (batched + added water) / actual cementitious - direct mass balance; delivery time = clock difference; the C94 note is reference text to verify against your copy, not a built-in limit'],
  name:['مراجعة تذكرة التشغيل (الباتش)','Batch ticket review'],
  desc:['مراجعة تذكرة عربة: w/c الفعلي مقابل التصميمي، الماء المضاف بالموقع، وزمن التسليم مقابل حد المشروع.','Review a truck ticket: actual vs design w/c, water added on site, and delivery time against the project limit.'],
@@ -353,7 +353,7 @@ MH.def({id:'ticket',grp:'q_log',std:'موازنة كتلية + C94/M157 (ملا�
  }});
 
 /* ============ 13. deltime: delivery time tracker ============ */
-MH.def({id:'deltime',grp:'q_log',std:'فرق أزمنة + C94/M157 (ملاحظة مرجعية)','Clock differences + C94/M157 (reference note)',ed:'حساب مباشر؛ C94 راجع نسختك / direct arithmetic; C94 check your copy',
+MH.def({id:'deltime',grp:'q_log',std:'فرق أزمنة + C94/M157 (ملاحظة مرجعية) / Clock differences + C94/M157 (reference note)',ed:'حساب مباشر؛ C94 راجع نسختك / direct arithmetic; C94 check your copy',
  verify:['الأزمنة = فروق الساعة (معالجة منتصف الليل)؛ لا حدود مدمجة؛ ملاحظة C94 نص مرجعي للتحقق من نسختك','Times are clock differences (midnight wrap handled); no built-in limits; the C94 note is reference text to verify against your copy'],
  name:['متابعة زمن تسليم الخرسانة','Concrete delivery time tracker'],
  desc:['زمن كل عربة من الخلط إلى نهاية التفريغ، إحصاءات الأسطول، وعدد العربات المتجاوزة لحد المشروع.','Each truck\u2019s time from batching to discharge end, fleet statistics, and the count exceeding the project limit.'],
@@ -601,3 +601,145 @@ MH.def({id:'dailyrep',grp:'q_doc',std:'تجميع سجلات يومية / Daily 
   const smp=rows.filter(r=>String(r.raw.smp||'').trim());R.kpi('عينات/تذاكر مرتبطة','Linked samples/tickets',smp.length,'-',0);
   R.src(SRC.arith,'arith');
  }});
+
+/* ============ 21. sstat: descriptive strength statistics ============ */
+function valsOf(d,tid,col){return rowsOK(d,tid,[col]).map(r=>N(r.raw[col])).filter(ok)}
+MH.def({id:'sstat',grp:'q_stat',std:'ACI 214R-11 (تعريفات) / ACI 214R-11 (definitions)',ed:'ACI 214R-11 (راجع نسختك) / (check your copy)',
+ verify:['المتوسط والانحراف المعياري للعينة (مقسوم على n−1) ومعامل التغير V = s/x̄ × 100 مطابقة لتعريفات ACI 214R-11 كما طوبقت خلية خلية مع ملف الإكسل المرجعي في منصة تصميم الخلطات','Mean, sample standard deviation (n-1 divisor) and coefficient of variation V = s/x-bar x 100 match the ACI 214R-11 definitions as cross-checked cell by cell against the reference workbook on the mix design platform'],
+ name:['الإحصاء الوصفي للمقاومة','Descriptive strength statistics'],
+ desc:['المتوسط، الانحراف المعياري، معامل التغير، المدى، لمجموعة نتائج مقاومة.','Mean, standard deviation, coefficient of variation and range of a strength result set.'],
+ about:['أدخل نتائج المقاومة (MPa). يُحسب المتوسط x̄، والانحراف المعياري للعينة s (مقسوماً على n−1 حسب ACI 214R)، ومعامل التغير V = s/x̄ × 100، وأدنى وأقصى قيمة والمدى. هذه إحصاءات وصفية وليست حدود قبول.','Enter the strength results (MPa). The mean x-bar, the sample standard deviation s (n-1 divisor per ACI 214R), the coefficient of variation V = s/x-bar x 100, the minimum, maximum and range are computed. These are descriptive statistics, not acceptance limits.'],
+ steps:[['أدخل نتائج المقاومة لكل اختبار','Enter the strength result of each test'],['راجع الإحصاءات الوصفية','Review the descriptive statistics']],
+ fields:[],
+ tables:[{id:'sp',title:['النتائج','Results'],add:true,cols:[ncol('f',['المقاومة','Strength'],'MPa',{min:0})],rows:10}],
+ ex:{t:{sp:[{f:'38.5'},{f:'41.2'},{f:'39.8'},{f:'40.5'},{f:'37.9'},{f:'42.1'},{f:'40.0'},{f:'39.1'}]}},
+ calc(d,R){
+  const vs=valsOf(d,'sp','f');
+  if(vs.length<2)return R.err('أدخل نتيجتين على الأقل','Enter at least two results');
+  const m=mean(vs),s=sd(vs);
+  R.kpi('عدد النتائج n','Count n',vs.length,'-',0);
+  R.kpi('المتوسط x̄','Mean x-bar',m,'MPa',2,1);
+  R.kpi('الانحراف المعياري s','Standard deviation s',s,'MPa',2,1);
+  R.kpi('معامل التغير V','Coefficient of variation V',s/m*100,'%',1,1);
+  R.kpi('المدى (أدنى - أقصى)','Range (min - max)',Math.min.apply(null,vs)+' - '+Math.max.apply(null,vs),'MPa',1);
+  R.step('s = sqrt(SUM(x - x-bar)^2 / (n - 1)) = '+fmt(s,3)+' MPa; V = s/x-bar x 100 = '+fmt(s/m*100,2)+' %');
+  R.note('إحصاءات وصفية فقط؛ حدود القبول تأتي من مواصفة المشروع وليس من هذه الأداة','Descriptive statistics only; acceptance limits come from the project specification, not from this tool');
+  R.eq('s = sqrt(SUM(x-xbar)^2/(n-1))','V = s/xbar x 100');R.src(SRC.a214,'a214');
+ }});
+
+/* ============ 22. schart: moving average + control charts ============ */
+MH.def({id:'schart',grp:'q_stat',std:'ACI 214R-11 (متوسط متحرك وخرائط تحكم) / ACI 214R-11 (moving average and control charts)',ed:'ACI 214R-11 (راجع نسختك) / (check your copy)',
+ verify:['المتوسط المتحرك بنافذة k وحدود التحكم x̄±3s إحصائية صرفة (Shewhart) وتُميَّز صراحة عن حدود قبول المشروع؛ مطابقة لممارسة ACI 214R-11','The k-window moving average and the x-bar +/- 3s control limits are purely statistical (Shewhart) and are explicitly distinguished from project acceptance limits; matching ACI 214R-11 practice'],
+ name:['المتوسط المتحرك وخرائط التحكم','Moving average and control charts'],
+ desc:['خريطة القيم الفردية والمتوسط المتحرك مع حدود تحكم إحصائية (±3s)، مميَّزة عن حدود قبول المشروع.','Individuals and moving-average charts with statistical control limits (±3s), distinguished from project acceptance limits.'],
+ about:['ارسم نتائج المقاومة المتتابعة: القيم الفردية، والمتوسط المتحرك بنافذة k (3 افتراضياً حسب ممارسة ACI 214R). تُرسم خطوط المنتصف x̄ وحدود التحكم x̄ ± 3s — وهي حدود إحصائية لسلوك العملية وليست حدود قبول؛ حدود القبول (مثل f′c) تُدخل منفصلة وتظهر بخط مختلف. النقاط خارج ±3s إشارة تحقق إحصائية وليست رفضاً آلياً.','Plot successive strength results: individual values and the k-window moving average (3 by default per ACI 214R practice). The center line x-bar and the x-bar +/- 3s control limits are drawn - statistical limits on process behavior, NOT acceptance limits; acceptance limits (like f′c) are entered separately and drawn with a different line. Points beyond +/- 3s are a statistical warning, not an automatic rejection.'],
+ steps:[['أدخل النتائج بترتيبها الزمني','Enter the results in time order'],['اختر نافذة المتوسط المتحرك','Choose the moving-average window'],['أدخل حد القبول الأدنى من مواصفة المشروع لمقارنته بصرياً','Enter the project minimum acceptance limit for visual comparison']],
+ fields:[f('k',['نافذة المتوسط المتحرك','Moving-average window'],'-',{def:'3',min:2,max:10}),f('fcl',['حد القبول الأدنى f′c (اختياري، من مواصفة المشروع)','Min acceptance limit f′c (optional, from the project spec)'],'MPa',{min:0})],
+ tables:[{id:'sp',title:['النتائج بترتيب الزمن','Results in time order'],add:true,cols:[tcol('lbl',['الاختبار / التاريخ','Test / date']),ncol('f',['المقاومة','Strength'],'MPa',{min:0})],rows:12}],
+ ex:{f:{k:'3',fcl:'30'},t:{sp:[{lbl:'1',f:'38.5'},{lbl:'2',f:'41.2'},{lbl:'3',f:'39.8'},{lbl:'4',f:'40.5'},{lbl:'5',f:'37.9'},{lbl:'6',f:'42.1'},{lbl:'7',f:'33.0'},{lbl:'8',f:'39.1'}]}},
+ calc(d,R){
+  const rows=rowsOK(d,'sp',['f']).filter(r=>ok(N(r.raw.f)));
+  if(rows.length<3)return R.err('أدخل 3 نتائج على الأقل','Enter at least three results');
+  const vs=rows.map(r=>N(r.raw.f));const k=Math.round(N(d.f.k)||3);
+  const m=mean(vs),s=sd(vs),ucl=m+3*s,lcl=m-3*s;
+  const ma=vs.map((_,i)=>i<k-1?NaN:mean(vs.slice(i-k+1,i+1)));
+  R.kpi('المتوسط x̄','Mean x-bar',m,'MPa',2,1);
+  R.kpi('الانحراف المعياري s','Standard deviation s',s,'MPa',2);
+  R.kpi('حد التحكم الأعلى x̄+3s','Upper control limit x-bar+3s',ucl,'MPa',2);
+  R.kpi('حد التحكم الأدنى x̄-3s','Lower control limit x-bar-3s',lcl,'MPa',2);
+  const outPts=vs.map((v,i)=>({v,i})).filter(p=>p.v>ucl+1e-9||p.v<lcl-1e-9);
+  R.tab('القيم والمتوسط المتحرك ('+k+')','Values and moving average ('+k+')',[['#','#'],['الاختبار','Test'],['القيمة','Value'],['المتوسط المتحرك','Moving avg'],['خارج ±3s؟','Beyond ±3s?']],
+   rows.map((r,i)=>[i+1,r.raw.lbl||String(i+1),vs[i],ok(ma[i])?ma[i]:'—',(vs[i]>ucl+1e-9||vs[i]<lcl-1e-9)?'⚠':'']),[0,0,2,2,0]);
+  if(outPts.length)R.warn('{n} نقطة خارج حدود التحكم الإحصائية (x̄±3s): إشارة تحقق في العملية وليست رفضاً آلياً','{n} points beyond the statistical control limits (x-bar +/- 3s): a process warning, not an automatic rejection',{n:outPts.length});
+  R.assumeT('حدود التحكم x̄±3s إحصائية (سلوك العملية) ومختلفة عن حدود قبول المشروع','The x-bar +/- 3s control limits are statistical (process behavior) and different from project acceptance limits');
+  const fcl=N(d.f.fcl);
+  const hl=[{y:m,color:'#888888',dash:[6,4]},{y:ucl,color:'#e07070',dash:[4,4]},{y:lcl,color:'#e07070',dash:[4,4]}];
+  if(ok(fcl))hl.push({y:fcl,color:'#35d07f',dash:[8,3]});
+  R.chartXY({title:['خريطة التحكم: فردية (ذهبي)، متوسط متحرك (أخضر)، x̄±3s (أحمر متقطع)'+(ok(fcl)?'، حد القبول (أخضر متقطع)':''),'Control chart: individuals (gold), moving average (green), x-bar +/- 3s (red dashed)'+(ok(fcl)?', acceptance limit (green dashed)':'')],
+   xl:['التسلسل','Sequence'],yl:['المقاومة (MPa)','Strength (MPa)'],
+   series:[{pts:vs.map((v,i)=>[i+1,v]),color:'#C9A64B',dots:1},{pts:vs.map((v,i)=>[i+1,ma[i]]).filter(p=>ok(p[1])),color:'#35d07f'}],hlines:hl});
+  R.eq('MA(k) = mean of last k results','UCL/LCL = x-bar +/- 3s (statistical)');R.src(SRC.a214,'a214');
+ }});
+
+/* ============ 23. strend: strength trend analysis ============ */
+MH.def({id:'strend',grp:'q_stat',std:'مربعات صغرى (طريقة عددية) / Least squares (numerical method)',ed:'—',
+ verify:['خط الاتجاه بأقل مربعات (معادلات الميل والمقطع وR² مذكورة صراحة)؛ طريقة عددية عامة وليست معادلة مواصفة','Trend line by least squares (slope, intercept and R2 equations stated); a general numerical method, not a standard formula'],
+ name:['تحليل اتجاه المقاومة','Strength trend analysis'],
+ desc:['خط اتجاه المقاومة مع الزمن/التسلسل بالمربعات الصغرى: الميل، المقطع، معامل التحديد R².','Strength trend line over time/sequence by least squares: slope, intercept, coefficient of determination R².'],
+ about:['أدخل الزمن (أيام من بداية المتابعة أو رقم تسلسلي) والمقاومة. يُلاءم خط مستقيم بالمربعات الصغرى ويُحسب ميله (MPa لكل وحدة زمن) وR². ميل سالب مع R² عالٍ إشارة تدهور في العملية تستحق التحقيق.','Enter the time (days from monitoring start or a sequence number) and the strength. A straight line is fitted by least squares; its slope (MPa per time unit) and R2 are computed. A negative slope with high R2 is a process deterioration signal worth investigating.'],
+ steps:[['أدخل أزواج (الزمن، المقاومة) بترتيبها','Enter the (time, strength) pairs in order'],['راجع الميل وR² والتفسير','Review the slope, R2 and interpretation']],
+ fields:[f('thr',['عتبة R² للدلالة (قابلة للتعديل)','R² significance threshold (adjustable)'],'-',{def:'0.5',min:0.05,max:1})],
+ tables:[{id:'sp',title:['البيانات','Data'],add:true,cols:[ncol('x',['الزمن / التسلسل','Time / sequence'],'-',{min:0}),ncol('f',['المقاومة','Strength'],'MPa',{min:0})],rows:10}],
+ ex:{f:{thr:'0.5'},t:{sp:[{x:'1',f:'41.0'},{x:'2',f:'40.2'},{x:'3',f:'39.0'},{x:'4',f:'38.1'},{x:'5',f:'37.0'},{x:'6',f:'36.2'}]}},
+ calc(d,R){
+  const rows=rowsOK(d,'sp',['x','f']).filter(r=>ok(N(r.raw.x))&&ok(N(r.raw.f)));
+  if(rows.length<3)return R.err('أدخل 3 نقاط على الأقل','Enter at least three points');
+  const pts=rows.map(r=>[N(r.raw.x),N(r.raw.f)]);const lf=linfit(pts);
+  R.kpi('ميل الاتجاه','Trend slope',lf.b,'MPa/unit',3,1);
+  R.kpi('المقطع عند الصفر','Intercept at zero',lf.a,'MPa',2);
+  R.kpi('معامل التحديد R²','R²',lf.r2,'-',3);
+  R.step('slope b = (n.Sxy - Sx.Sy)/(n.Sxx - Sx^2) = '+fmt(lf.b,4)+'; intercept a = '+fmt(lf.a,3)+'; R2 = '+fmt(lf.r2,3));
+  const thr=N(d.f.thr)||0.5;
+  if(ok(lf.r2)&&lf.r2>=thr){
+   if(lf.b<0)R.warn('اتجاه هابط ذو دلالة (R²={r} ≥ {t}): المقاومة تتناقص بمعدل {b} MPa لكل وحدة زمن — حقق في العملية','Significant downward trend (R2={r} >= {t}): strength is decreasing by {b} MPa per time unit - investigate the process',{r:fmt(lf.r2,2),t:fmt(thr,2),b:fmt(Math.abs(lf.b),3)});
+   else R.note('اتجاه صاعد ذو دلالة (R²={r} ≥ {t}) بمعدل {b} MPa لكل وحدة زمن','Significant upward trend (R2={r} >= {t}) at {b} MPa per time unit',{r:fmt(lf.r2,2),t:fmt(thr,2),b:fmt(lf.b,3)})}
+  else R.note('لا اتجاه ذا دلالة عند العتبة R²={t} (R²={r})؛ التشتت عشوائي غالباً','No significant trend at the R2={t} threshold (R2={r}); the scatter is likely random',{t:fmt(thr,2),r:fmt(lf.r2,3)});
+  R.assumeT('عتبة الدلالة R²={t} قابلة للتعديل وليست معياراً من مواصفة','The R2={t} significance threshold is adjustable and is not a specification criterion',{t:fmt(thr,2)});
+  R.chartXY({title:['النتائج (ذهبي) وخط الاتجاه (أخضر)','Results (gold) and trend line (green)'],xl:['الزمن / التسلسل','Time / sequence'],yl:['المقاومة (MPa)','Strength (MPa)'],
+   series:[{pts:pts,color:'#C9A64B',dots:1},{pts:[[pts[0][0],lf.a+lf.b*pts[0][0]],[pts[pts.length-1][0],lf.a+lf.b*pts[pts.length-1][0]]],color:'#35d07f'}]});
+  R.eq('b = (n.Sxy - Sx.Sy)/(n.Sxx - Sx^2)','a = (Sy - b.Sx)/n','R2 = r^2');R.src(SRC.stats,'stats');
+ }});
+
+/* ============ 24. smix: comparison between mix designs ============ */
+MH.def({id:'smix',grp:'q_stat',std:'إحصاء وصفي مقارن / Comparative descriptive statistics',ed:'—',
+ verify:['مقارنة وصفية (متوسط، انحراف، معامل تغير، فرق المتوسطات) بلا اختبار دلالة مفترض؛ للفصل الإحصائي الرسمي استخدم اختباراً مقبولاً خارجياً','Descriptive comparison (mean, SD, CV, difference of means) with no assumed significance test; use an accepted external test for formal statistical separation'],
+ name:['مقارنة بين خلطتين','Comparison between two mix designs'],
+ desc:['قارن إحصاءات مجموعتي نتائج (خلطة أ وخلطة ب): المتوسط والانحراف ومعامل التغير وفرق المتوسطات.','Compare the statistics of two result sets (mix A and mix B): mean, SD, CV and the difference of means.'],
+ about:['أدخل نتائج كل خلطة. تُعرض إحصاءات كل مجموعة وفرق المتوسطات ونسبته. المقارنة وصفية: فرق المتوسطات وحده لا يثبت فروقاً معنوية؛ عند الحاجة لحكم رسمي استخدم اختبار دلالة مقبولاً (راجع ACI 214R أو مرجعاً إحصائياً).','Enter each mix\u2019s results. Each set\u2019s statistics, the difference of means and its ratio are shown. The comparison is descriptive: a difference of means alone does not prove significance; when a formal judgment is needed use an accepted significance test (see ACI 214R or a statistics reference).'],
+ steps:[['أدخل نتائج الخلطة أ','Enter mix A results'],['أدخل نتائج الخلطة ب','Enter mix B results'],['قارن الإحصاءات وفرق المتوسطات','Compare the statistics and the difference of means']],
+ fields:[txt('na',['اسم الخلطة أ','Mix A name']),txt('nb',['اسم الخلطة ب','Mix B name'])],
+ tables:[{id:'a',title:['نتائج الخلطة أ','Mix A results'],add:true,cols:[ncol('f',['المقاومة','Strength'],'MPa',{min:0})],rows:6},
+  {id:'b',title:['نتائج الخلطة ب','Mix B results'],add:true,cols:[ncol('f',['المقاومة','Strength'],'MPa',{min:0})],rows:6}],
+ ex:{f:{na:'MX-40',nb:'MX-40P'},t:{a:[{f:'40.1'},{f:'39.5'},{f:'41.0'},{f:'40.4'}],b:[{f:'42.3'},{f:'43.0'},{f:'41.8'},{f:'42.6'}]}},
+ calc(d,R){
+  const A=valsOf(d,'a','f'),B=valsOf(d,'b','f');
+  if(A.length<2||B.length<2)return R.err('أدخل نتيجتين على الأقل لكل خلطة','Enter at least two results per mix');
+  const na=String(d.f.na||'A'),nb=String(d.f.nb||'B');
+  const sA={n:A.length,m:mean(A),s:sd(A)},sB={n:B.length,m:mean(B),s:sd(B)};
+  R.tab('الإحصاءات','Statistics',[['المجموعة','Set'],['n','n'],['المتوسط','Mean'],['الانحراف s','SD s'],['V %','CV %']],
+   [[na+' / A',sA.n,sA.m,sA.s,sA.s/sA.m*100],[nb+' / B',sB.n,sB.m,sB.s,sB.s/sB.m*100]],[0,0,2,2,1]);
+  const df=sB.m-sA.m;
+  R.kpi('فرق المتوسطات (ب − أ)','Difference of means (B - A)',df,'MPa',2,1);
+  R.kpi('نسبة الفرق','Difference ratio',df/sA.m*100,'%',1);
+  R.step('B - A = '+fmt(sB.m,2)+' - '+fmt(sA.m,2)+' = '+fmt(df,2)+' MPa ('+fmt(df/sA.m*100,1)+'%)');
+  R.note('مقارنة وصفية؛ فرق المتوسطات لا يثبت دلالة إحصائية وحده. عند الحاجة لحكم رسمي استخدم اختبار دلالة مقبولاً خارج المنصة','Descriptive comparison; a difference of means alone does not establish statistical significance. For a formal judgment use an accepted significance test outside the platform');
+  R.eq('d = mean(B) - mean(A)');R.src(SRC.arith,'arith');
+ }});
+
+/* ============ 25. sout: abnormal result identification ============ */
+MH.def({id:'sout',grp:'q_stat',std:'قاعدة فحص ±3s (ممارسة شائعة) + ASTM E178 (للفحص الرسمي) / ±3s screening (common practice) + ASTM E178 (formal)',ed:'راجع نسختك لـ E178 / check your copy for E178',
+ verify:['قاعدة الفرز |z| > 3 ممارسة إحصائية شائعة مُسمّاة صراحة وليست معيار مواصفة؛ تُحال الفحوص الرسمية إلى ASTM E178 دون نسخ جداوله','The |z| > 3 screening rule is explicitly named common statistical practice, not a specification criterion; formal testing is referred to ASTM E178 without copying its tables'],
+ name:['كشف النتائج الشاذة','Abnormal result identification'],
+ desc:['فرز النتائج الشاذة إحصائياً بقاعدة |z| > 3 مع عرض درجة z لكل قيمة وإحالة الفحص الرسمي إلى ASTM E178.','Screen statistically abnormal results with the |z| > 3 rule, showing each value\u2019s z score and referring formal testing to ASTM E178.'],
+ about:['تُحسب درجة z = (x − x̄)/s لكل نتيجة؛ ما تجاوز |z| = 3 يُعلَّم كقيمة شاذة تحتاج تحقيقاً (خطأ تسجيل؟ عينة تالفة؟ خلل خلطة؟). هذه قاعدة فرز شائعة وليست معيار قبول؛ للفصل الرسمي في استبعاد قيمة استخدم ASTM E178 على نسختك. لا تُحذف أي قيمة آلياً.','z = (x - x-bar)/s is computed for each result; any |z| beyond 3 is flagged as an abnormal value needing investigation (recording error? damaged specimen? batching fault?). This is a common screening rule, not an acceptance criterion; for a formal decision to discard a value use ASTM E178 on your copy. No value is removed automatically.'],
+ steps:[['أدخل نتائج المجموعة','Enter the set results'],['راجع درجات z والقيم المعلَّمة','Review the z scores and flagged values'],['حقق في سبب كل قيمة معلَّمة قبل أي استبعاد','Investigate the cause of each flagged value before any discard']],
+ fields:[],
+ tables:[{id:'sp',title:['النتائج','Results'],add:true,cols:[tcol('lbl',['الاختبار','Test']),ncol('f',['المقاومة','Strength'],'MPa',{min:0})],rows:10}],
+ ex:{t:{sp:[{lbl:'1',f:'38.5'},{lbl:'2',f:'41.2'},{lbl:'3',f:'39.8'},{lbl:'4',f:'40.5'},{lbl:'5',f:'28.0'},{lbl:'6',f:'42.1'},{lbl:'7',f:'40.0'},{lbl:'8',f:'39.1'}]}},
+ calc(d,R){
+  const rows=rowsOK(d,'sp',['f']).filter(r=>ok(N(r.raw.f)));
+  if(rows.length<4)return R.err('أدخل 4 نتائج على الأقل','Enter at least four results');
+  const vs=rows.map(r=>N(r.raw.f));const m=mean(vs),s=sd(vs);
+  let nflag=0;
+  const body=rows.map((r,i)=>{const z=(vs[i]-m)/s;const fl=Math.abs(z)>3;if(fl)nflag++;
+   return [r.raw.lbl||String(i+1),vs[i],z,fl?'⚠ شاذة':'']});
+  R.tab('درجات z','Z scores',[['الاختبار','Test'],['القيمة','Value'],['z','z'],['الحالة','Flag']],body,[0,2,2,0]);
+  R.kpi('المتوسط x̄','Mean x-bar',m,'MPa',2);
+  R.kpi('الانحراف s','SD s',s,'MPa',2);
+  R.kpi('قيم معلَّمة (|z|>3)','Flagged values (|z|>3)',nflag,'-',0,nflag>0?1:0);
+  if(nflag)R.warn('{n} قيمة تجاوزت قاعدة الفرز |z|>3؛ حقق في سببها قبل أي استبعاد، وللفصل الرسمي استخدم ASTM E178','{n} values beyond the |z|>3 screening rule; investigate their cause before any discard, and use ASTM E178 for a formal decision',{n:nflag});
+  else R.note('لا قيم خارج قاعدة الفرز |z|>3 في هذه المجموعة','No values beyond the |z|>3 screening rule in this set');
+  R.assumeT('قاعدة |z|>3 فرز شائع وليست معيار مواصفة؛ القيم الصغيرة المجموعات (n<10) تقل فيها حساسية القاعدة','The |z|>3 rule is common screening, not a specification criterion; small sets (n<10) reduce its sensitivity');
+  R.eq('z = (x - x-bar)/s');R.src(SRC.outl,'outl');
+ }});
+})(typeof window!=='undefined'?window:globalThis);
