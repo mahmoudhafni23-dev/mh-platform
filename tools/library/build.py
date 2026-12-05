@@ -34,3 +34,15 @@ d['standards'] = std
 d['updated'] = today
 json.dump(d, open(P, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print(len(std), 'standards')
+
+# Stamp the service worker cache version so installed clients pick up this build.
+# The SW precaches the app shell cache-first; without a VER change, old JS stays
+# pinned on devices that already installed the PWA.
+import re as _re, datetime as _dt
+SWP = os.path.join(os.path.dirname(__file__), '..', '..', 'sw.js')
+sw = open(SWP, encoding='utf-8').read()
+ver = 'mh-shell-v' + _dt.datetime.now().strftime('%Y%m%d%H%M')
+sw2 = _re.sub(r"mh-shell-v[0-9A-Za-z-]+", ver, sw, count=1)
+if sw2 != sw:
+    open(SWP, 'w', encoding='utf-8').write(sw2)
+print('sw VER =', ver)
