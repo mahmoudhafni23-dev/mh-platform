@@ -267,7 +267,7 @@ function refsPage(){
   let s='<div class="top"><div><h1>'+t('nav.refs')+'</h1><p class="sub">'+t('refs.sub')+'</p></div><div class="row noprint"><button class="btn sec" id="refsPrint">'+t('b.print')+'</button></div></div>';
   s+='<div class="card note">'+t('refs.note')+'</div>';
   MH.order.forEach(id=>{const T=MH.tests[id];let R=null;try{R=MH.run(id,T.ex,{})}catch(e){}
-    const tr=(MH.testResults||{})[id];
+    const TR0=(MH.testResults||{}),tr=TR0[id]||(TR0.results||{})[id];
     s+='<div class="card"><h2>'+esc(tn(id))+' <small dir="ltr">'+esc(T.std)+'</small></h2>';
     s+='<p class="note" dir="ltr">'+esc(T.edition)+'</p>';
     s+='<p><b>'+t('inv.verified')+':</b> '+esc(T.verify?T.verify[LG()]:t('inv.notYet'))+'</p>';
@@ -281,7 +281,7 @@ function refsPage(){
   return s;
 }
 /* ---- inventory ---- */
-function testedOf(id){const r=(MH.testResults||{})[id];return r?r:null}
+function testedOf(id){const T0=(MH.testResults||{}),r=T0[id]||(T0.results||{})[id];return r?r:null}
 function inventoryRows(){
   const out=[];
   MH.inventory.forEach(m=>{m.items.forEach(it=>{

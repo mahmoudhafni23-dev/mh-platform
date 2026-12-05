@@ -224,7 +224,7 @@ function bindData(){
   else{const e=$('#persistv');if(e)e.textContent='—'}
 }
 /* ---- inventory ---- */
-function testedOf(id){const r=(MH.testResults||{})[id];return r?r:null}
+function testedOf(id){const T0=(MH.testResults||{}),r=T0[id]||(T0.results||{})[id];return r?r:null}
 function inventoryRows(){
   const out=[];
   MH.inventory.forEach(m=>{m.items.forEach(it=>{
