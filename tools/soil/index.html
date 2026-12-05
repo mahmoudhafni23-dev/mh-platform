@@ -975,7 +975,14 @@ function bindProjects(){
   $('#psearch').oninput=e=>{psearch=e.target.value;$('#plist').innerHTML=projectsList()};
   $('#pNew').onclick=()=>modal(t('b.new'),[['name',t('ui.pName')],['client',t('ui.pClient')],['loc',t('ui.pLoc')]],v=>{if(!v.name)return false;const p={id:uid(),name:v.name,client:v.client,loc:v.loc,samples:[],created:Date.now()};store.projects.push(p);store.active=p.id;persist();go('projects')});
   $('#pExp').onclick=()=>{const b=new Blob([JSON.stringify(store,null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='mh-soil-backup-'+today()+'.json';document.body.appendChild(a);a.click();a.remove()};
-  $('#pImp').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const j=JSON.parse(rd.result);if(!Array.isArray(j.projects)||!Array.isArray(j.records))throw 0;store=Object.assign({lang:store.lang},j);persist();toast(t('ui.backupOk'));go('projects')}catch(x){toast(t('ui.backupBad'))}};rd.readAsText(f)};
+  $('#pImp').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const j=JSON.parse(rd.result);if(!j||!Array.isArray(j.projects)||!Array.isArray(j.records)||!j.projects.every(p=>p&&p.id&&Array.isArray(p.samples))||!j.records.every(r=>r&&r.id&&r.test&&r.data))throw 0;
+   const en=store.lang==='en',snap=()=>{try{localStorage.setItem(KEY+'.snap',JSON.stringify({ts:Date.now(),n:store.records.length,json:JSON.stringify(store)}))}catch(x){}};
+   if(confirm(en?'Merge the backup into your current data? Nothing is deleted. OK = merge, Cancel = more options.':'دمج النسخة الاحتياطية مع بياناتك الحالية؟ لن يُحذف شيء. موافق = دمج، إلغاء = خيارات أخرى.')){snap();let nr=0;
+    j.projects.forEach(p=>{const ex=store.projects.find(x=>x.id===p.id);if(!ex)store.projects.push(p);else p.samples.forEach(s=>{if(!ex.samples.some(x=>x.id===s.id))ex.samples.push(s)})});
+    j.records.forEach(r=>{const ex=store.records.find(x=>x.id===r.id);if(!ex){store.records.push(r);nr++}else if((r.updated||0)>(ex.updated||0)){Object.assign(ex,r);nr++}});
+    persist();toast(t('ui.backupOk')+' (+'+nr+')');go('projects')}
+   else if(confirm(en?'Replace ALL current data with the backup? A safety copy of your current data is saved first. OK = replace, Cancel = do nothing.':'استبدال كل بياناتك الحالية بالنسخة الاحتياطية؟ تُحفظ نسخة أمان من بياناتك الحالية أولاً. موافق = استبدال، إلغاء = لا شيء.')){snap();store=Object.assign({lang:store.lang},j);persist();toast(t('ui.backupOk'));go('projects')}
+  }catch(x){toast(t('ui.backupBad'))}};rd.readAsText(f)};
   $('#main').onclick=e=>{
     const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,id=b.dataset.id;
     const P=store.projects.find(x=>x.id===id);
