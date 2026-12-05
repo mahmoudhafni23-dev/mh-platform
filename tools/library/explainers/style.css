@@ -13,7 +13,7 @@
   th { background: #2b2b2e; color: #f5e6c4; padding: 1.6mm 2mm; border: 0.5pt solid #999; font-weight: 600; }
   td { padding: 1.4mm 2mm; border: 0.5pt solid #bbb; text-align: center; }
   tr:nth-child(even) td { background: #faf6ea; }
-  .num { font-family: "Noto Sans Arabic", sans-serif; direction: ltr; unicode-bidi: embed; }
+  .num { font-family: "Noto Sans Arabic", sans-serif; direction: ltr; unicode-bidi: isolate; }
   .cover { text-align: center; padding-top: 40mm; page-break-after: always; }
   .cover img { width: 34mm; border-radius: 8mm; }
   .cover h1 { font-size: 24pt; color: #2b2b2e; margin: 8mm 0 2mm; }
@@ -23,7 +23,7 @@
   .note { background: #fdfaf2; border-right: 3pt solid #d4af37; padding: 2.5mm 4mm; margin: 3mm 0; font-size: 10.5pt; border-radius: 1mm; }
   .toc td { text-align: right; border: none; border-bottom: 0.4pt dotted #bbb; }
   .toc td.n { width: 12mm; color: #6b5310; font-weight: 600; }
-  code, .ltr { direction: ltr; unicode-bidi: embed; font-family: "Noto Sans Arabic", sans-serif; font-size: 10pt; }
+  code, .ltr { direction: ltr; unicode-bidi: isolate; font-family: "Noto Sans Arabic", sans-serif; font-size: 10pt; }
   .pagebreak { page-break-before: always; }
 
   .fig{text-align:center;margin:4mm 0 8mm;page-break-inside:avoid;overflow:visible}
