@@ -4371,6 +4371,39 @@
    "file": "pdfs/iso19011-explainer-ar.pdf",
    "pages": 43,
    "file_size": 1002445
+  },
+  {
+   "code": "ISO/IEC 17021-1:2015",
+   "org": "ISO",
+   "topic": "quality",
+   "edition": "2015 (1st ed.)",
+   "title_ar": "متطلبات الجهات اللي بتدقق وتمنح شهادات نظم الإدارة (ISO/IEC 17021-1)",
+   "title_en": "ISO/IEC 17021-1:2015 Requirements for bodies providing audit and certification of management systems",
+   "desc_ar": "شرح تعليمي بالعامية المصرية لـ ISO/IEC 17021-1:2015 بالكامل: التمهيد والمقدمة، البنود 1 إلى 3 (كل التعريفات الـ17 بملاحظاتها وأمثلتها)، البند 4 المبادئ، البند 5 المتطلبات العامة (القانونية والحياد والمسؤولية)، البند 6 الهيكل، البند 7 الموارد والكفاءة، البند 8 المعلومات، البند 9 العمليات (من الطلب وبرنامج التدقيق لحد القرار والمراقبة وإعادة المنح والتظلمات والشكاوى والسجلات)، البند 10 نظام إدارة جهة المنح، الملاحق A (مع الجدول A.1) وB وC (مع الشكل C.1) وD وE (مع الشكل E.1)، والمراجع. مبني على نص المواصفة ISO (الأصل غير مستضاف). شرح من إعداد محمود حفني وليس بديلاً عن النص الرسمي.",
+   "desc_en": "Colloquial Egyptian-Arabic explainer of ISO/IEC 17021-1:2015, based on the ISO standard text (original not hosted): foreword, introduction, Clauses 1-3 (all 17 terms with notes and examples), principles, general, structural and resource requirements, information requirements, process requirements (application to certification decision, surveillance, recertification, appeals, complaints, records), management system options, Annexes A (Table A.1), B, C (Figure C.1), D, E (Figure E.1) and the bibliography.",
+   "keywords": "ISO/IEC 17021-1 certification body audit certification management systems impartiality competence surveillance recertification جهة المنح شهادة نظم الإدارة الحياد الكفاءة التدقيق المراقبة إعادة المنح",
+   "official_url": "https://www.iso.org/standard/61651.html",
+   "source_ar": "الشرح مبني على نص ISO/IEC 17021-1:2015 (المصدر: نسخة المستخدم المرخصة، صفحات الملف 1 إلى 56). الأصل غير مستضاف.",
+   "importance": 4,
+   "explain": [
+    {
+     "h": "محتوى الشرح",
+     "items": [
+      "حياد جهة المنح وإدارة تضارب المصالح، ومنع الاستشارات والتدقيق الداخلي لعملائها (4.2 و5.2)",
+      "كفاءة الأفراد وتقييمهم ومراقبتهم والإسناد الخارجي (7)",
+      "التدقيق على مرحلتين، مراقبة سنوية، وإعادة منح في السنة الثالثة (9.1 إلى 9.6)",
+      "قرار المنح من أشخاص مختلفين عن المدققين، التعليق والسحب والتظلمات والشكاوى (9.5 إلى 9.8)",
+      "نظام إدارة جهة المنح: الخيار A العام أو الخيار B وفق ISO 9001 (10)"
+     ]
+    }
+   ],
+   "id": 81,
+   "published": true,
+   "created": "2026-12-05",
+   "updated": "2026-12-05",
+   "file": "pdfs/iso17021-1-explainer-ar.pdf",
+   "pages": 46,
+   "file_size": 1178320
   }
  ]
 }
