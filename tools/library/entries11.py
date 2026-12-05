@@ -86,3 +86,9 @@ _e("ASTM C29/C29M-07 (AASHTO T19)","ASTM","aggregates","C29/C29M-07","الكثا
  "ASTM C29 AASHTO T19 bulk density unit weight voids الكثافة الظاهرية الفراغات rodding jigging","https://www.astm.org/c0029_c0029m-07.html",
  ["الوعاء وسعته حسب المقاس الاسمي وسماكة المعدن. (5.3، جداول 1 و2)","معايرة الوعاء سنوياً وجدول كثافة الماء. (8، جدول 3)","اختيار الإجراء: قضيب للمقاس حتى 37.5 مم وهز للأكبر والتجريف عند النص فقط. (9)","M=(G-T)/V ونسبة الفراغات وSSD. (13)","الدقة وحدود الفرق بين نتيجتين. (15)"],
  src="الشرح مبني على نسختي المستخدم (نسخة بترخيص جامعة). لم يتم رفع الأصل.")
+_e("ASTM D2487-06 (USCS)","ASTM","soil","D2487-06","تصنيف التربة للأغراض الهندسية - النظام الموحد USCS (ASTM D2487)","Classification of Soils for Engineering Purposes - Unified Soil Classification System (ASTM D2487)",
+ "شرح تعليمي بالعامية المصرية: التعاريف، جدول التصنيف كامل، مخططات التدفق للتربة الناعمة والعضوية والخشنة كجداول كاملة، مخطط اللدونة ومنحنى التوزيع معاد رسمهما، المعادلتان Cu وCc، التربة العضوية والخث، التقرير، والملحقات X1 إلى X5. شرح من إعداد محمود حفني وليس بديلاً عن النص الرسمي.",
+ "Colloquial Egyptian-Arabic explainer of ASTM D2487-06 (USCS): definitions, full classification table, flow charts (Figs. 1-3) rebuilt as tables, redrawn plasticity chart and gradation plot, Cu/Cc, organic soils and peat, report, appendices X1-X5.",
+ "ASTM D2487 USCS soil classification unified GW GP CL CH ML MH plasticity chart تصنيف التربة","https://www.astm.org/d2487-06.html",
+ ["التعاريف: طين وطمي ورمل وزلط وخث. (3)","الجدول 1 ومخططات التدفق للتربة الناعمة والخشنة. (4، 10 إلى 12)","مخطط اللدونة وخطا A وU. (الشكل 4)","Cu وCc وحدود GW وSW. (12.3)","الملحقات: أمثلة وصف وطريقة رطبة وجافة ورموز مختصرة. (X1 إلى X5)"],
+ src="الشرح مبني على نسخة المستخدم. لم يتم رفع الأصل.")

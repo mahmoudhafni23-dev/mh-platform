@@ -3308,6 +3308,39 @@
    "file": "pdfs/c29-explainer-ar.pdf",
    "pages": 8,
    "file_size": 374132
+  },
+  {
+   "code": "ASTM D2487-06 (USCS)",
+   "org": "ASTM",
+   "topic": "soil",
+   "edition": "D2487-06",
+   "title_ar": "تصنيف التربة للأغراض الهندسية - النظام الموحد USCS (ASTM D2487)",
+   "title_en": "Classification of Soils for Engineering Purposes - Unified Soil Classification System (ASTM D2487)",
+   "desc_ar": "شرح تعليمي بالعامية المصرية: التعاريف، جدول التصنيف كامل، مخططات التدفق للتربة الناعمة والعضوية والخشنة كجداول كاملة، مخطط اللدونة ومنحنى التوزيع معاد رسمهما، المعادلتان Cu وCc، التربة العضوية والخث، التقرير، والملحقات X1 إلى X5. شرح من إعداد محمود حفني وليس بديلاً عن النص الرسمي.",
+   "desc_en": "Colloquial Egyptian-Arabic explainer of ASTM D2487-06 (USCS): definitions, full classification table, flow charts (Figs. 1-3) rebuilt as tables, redrawn plasticity chart and gradation plot, Cu/Cc, organic soils and peat, report, appendices X1-X5.",
+   "keywords": "ASTM D2487 USCS soil classification unified GW GP CL CH ML MH plasticity chart تصنيف التربة",
+   "official_url": "https://www.astm.org/d2487-06.html",
+   "source_ar": "الشرح مبني على نسخة المستخدم. لم يتم رفع الأصل.",
+   "importance": 4,
+   "explain": [
+    {
+     "h": "محتوى الشرح",
+     "items": [
+      "التعاريف: طين وطمي ورمل وزلط وخث. (3)",
+      "الجدول 1 ومخططات التدفق للتربة الناعمة والخشنة. (4، 10 إلى 12)",
+      "مخطط اللدونة وخطا A وU. (الشكل 4)",
+      "Cu وCc وحدود GW وSW. (12.3)",
+      "الملحقات: أمثلة وصف وطريقة رطبة وجافة ورموز مختصرة. (X1 إلى X5)"
+     ]
+    }
+   ],
+   "id": 49,
+   "published": true,
+   "created": "2026-12-05",
+   "updated": "2026-12-05",
+   "file": "pdfs/d2487-explainer-ar.pdf",
+   "pages": 23,
+   "file_size": 495482
   }
  ]
 }
