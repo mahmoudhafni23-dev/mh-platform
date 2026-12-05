@@ -401,7 +401,7 @@ MH.def({id:'stat',grp:'m_qc',std:'ACI 214R-11 / ACI 318-19 §26.12.3',ed:'ACI 21
   if(fc<=35&&ok(sd)){rAll=rate(sd,RTH.s[proc]);R.step('Overall rating by s = '+fmt(sd,2)+' MPa (f′c ≤ 35), thresholds '+RTH.s[proc].join(' / ')+' -> '+rAll[1])}
   else if(fc>35&&ok(V)){rAll=rate(V,RTH.V[proc]);R.step('Overall rating by V = '+fmt(V,2)+' % (f′c > 35), thresholds '+RTH.V[proc].join(' / ')+' -> '+rAll[1])}
   if(rAll)R.kpiT('تقييم العملية الإجمالية','Overall control rating',rAll[1]+' / '+rAll[0],rAll[0]==='ممتاز'||rAll[0]==='جيد جدًا'?1:0);
-  const rtab=(title,th,u)=>R.tab(title[0],title[1],[['النوع','Type'],['ممتاز','Excellent'],['جيد جدًا','Very good'],['جيد','Good'],['مقبول','Acceptable'],['ضعيف','Poor']],[[proc==='field'?'إنتاج فعلي (موقع/محطة)':'خلطة تجريبية (معمل)','< '+th[0],th[0]+' – '+th[1],th[1]+' – '+th[2],th[2]+' – '+th[3],'> '+th[3]]],[0,0,0,0,0,0]);
+  const rtab=(title,th,u)=>R.tab(title[0],title[1],[['النوع','Type'],['ممتاز','Excellent'],['جيد جدًا','Very good'],['جيد','Good'],['مقبول','Acceptable'],['ضعيف','Poor']],[[MH.L(proc==='field'?'إنتاج فعلي (موقع/محطة)':'خلطة تجريبية (معمل)',proc==='field'?'Field production (plant/site)':'Lab trial batch'),'< '+th[0],th[0]+' – '+th[1],th[1]+' – '+th[2],th[2]+' – '+th[3],'> '+th[3]]],[0,0,0,0,0,0]);
   rtab(['حدود تقييم المختبر المطبقة (V1 %) — ACI 214R Table 4.3','Applied lab-control thresholds (V1 %) — ACI 214R Table 4.3'],RTH.v1[proc]);
   if(fc<=35)rtab(['حدود التقييم الإجمالي المطبقة (s, MPa) — ACI 214R Table 4.3','Applied overall thresholds (s, MPa) — ACI 214R Table 4.3'],RTH.s[proc]);
   else rtab(['حدود التقييم الإجمالي المطبقة (V %) — ACI 214R Table 4.4','Applied overall thresholds (V %) — ACI 214R Table 4.4'],RTH.V[proc]);

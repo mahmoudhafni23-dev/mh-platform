@@ -668,7 +668,7 @@ MH.def({id:'stat',grp:'m_qc',std:'ACI 214R-11 / ACI 318-19 §26.12.3',ed:'ACI 21
   if(fc<=35&&ok(sd)){rAll=rate(sd,RTH.s[proc]);R.step('Overall rating by s = '+fmt(sd,2)+' MPa (f′c ≤ 35), thresholds '+RTH.s[proc].join(' / ')+' -> '+rAll[1])}
   else if(fc>35&&ok(V)){rAll=rate(V,RTH.V[proc]);R.step('Overall rating by V = '+fmt(V,2)+' % (f′c > 35), thresholds '+RTH.V[proc].join(' / ')+' -> '+rAll[1])}
   if(rAll)R.kpiT('تقييم العملية الإجمالية','Overall control rating',rAll[1]+' / '+rAll[0],rAll[0]==='ممتاز'||rAll[0]==='جيد جدًا'?1:0);
-  const rtab=(title,th,u)=>R.tab(title[0],title[1],[['النوع','Type'],['ممتاز','Excellent'],['جيد جدًا','Very good'],['جيد','Good'],['مقبول','Acceptable'],['ضعيف','Poor']],[[proc==='field'?'إنتاج فعلي (موقع/محطة)':'خلطة تجريبية (معمل)','< '+th[0],th[0]+' – '+th[1],th[1]+' – '+th[2],th[2]+' – '+th[3],'> '+th[3]]],[0,0,0,0,0,0]);
+  const rtab=(title,th,u)=>R.tab(title[0],title[1],[['النوع','Type'],['ممتاز','Excellent'],['جيد جدًا','Very good'],['جيد','Good'],['مقبول','Acceptable'],['ضعيف','Poor']],[[MH.L(proc==='field'?'إنتاج فعلي (موقع/محطة)':'خلطة تجريبية (معمل)',proc==='field'?'Field production (plant/site)':'Lab trial batch'),'< '+th[0],th[0]+' – '+th[1],th[1]+' – '+th[2],th[2]+' – '+th[3],'> '+th[3]]],[0,0,0,0,0,0]);
   rtab(['حدود تقييم المختبر المطبقة (V1 %) — ACI 214R Table 4.3','Applied lab-control thresholds (V1 %) — ACI 214R Table 4.3'],RTH.v1[proc]);
   if(fc<=35)rtab(['حدود التقييم الإجمالي المطبقة (s, MPa) — ACI 214R Table 4.3','Applied overall thresholds (s, MPa) — ACI 214R Table 4.3'],RTH.s[proc]);
   else rtab(['حدود التقييم الإجمالي المطبقة (V %) — ACI 214R Table 4.4','Applied overall thresholds (V %) — ACI 214R Table 4.4'],RTH.V[proc]);
@@ -1234,7 +1234,7 @@ function exportXlsAll(){
   const P=store.projects,pn=id=>(P.find(p=>p.id===id)||{}).name||'',sn=(pid,sid)=>{const p=P.find(p=>p.id===pid);const s=p&&p.samples.find(s=>s.id===sid);return s?s.no:''};
   const tb=[{title:'Projects',head:['id','name','client','contractor','consultant','location'],rows:P.map(p=>[p.id,p.name,p.client||'',p.contractor||'',p.consultant||'',p.loc||''])},
    {title:'Records',head:['project','sample','test','standard','date','result','updated'],rows:store.records.map(r=>[pn(r.projectId),sn(r.projectId,r.sampleId),tnk(r.test),(MH.tests[r.test]||{}).std||'',r.meta.date||'',r.summary||'',new Date(r.updated).toISOString()])},
-   {title:'Inputs',head:['project','sample','test','field/table','value'],rows:[].concat(...store.records.map(r=>[].concat(Object.keys(r.data.f).map(k=>[pn(r.projectId),sn(r.projectId,r.sampleId),r.test,k,r.data.f[k]]),...Object.keys(r.data.t).map(k=>r.data.t[k].map((row,i)=>[pn(r.projectId),sn(r.projectId,r.sampleId),r.test,k+'['+(i+1)+']',JSON.stringify(row)]))))) }];
+   {title:'Inputs',head:['project','sample','test','field/table','value'],rows:[].concat(...store.records.map(r=>[].concat(Object.keys(r.data.f||{}).map(k=>[pn(r.projectId),sn(r.projectId,r.sampleId),r.test,k,r.data.f[k]]),...Object.keys(r.data.t||{}).map(k=>r.data.t[k].map((row,i)=>[pn(r.projectId),sn(r.projectId,r.sampleId),r.test,k+'['+(i+1)+']',JSON.stringify(row)]))))) }];
   const b64=btoa(unescape(encodeURIComponent(JSON.stringify(store))));
   download('mh-mixdesign-backup-'+today()+'.xls',xlsDoc(tb,b64),'application/vnd.ms-excel');store.lastBackup=Date.now();persist();
 }
