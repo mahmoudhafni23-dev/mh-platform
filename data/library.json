@@ -3638,6 +3638,39 @@
    "file": "pdfs/d1587-explainer-ar.pdf",
    "pages": 8,
    "file_size": 442440
+  },
+  {
+   "code": "ASTM D2573-01",
+   "org": "ASTM",
+   "topic": "soil",
+   "edition": "D2573-01",
+   "title_ar": "اختبار القص بالريشة الحقلية في التربة المتماسكة (ASTM D2573)",
+   "title_en": "Field Vane Shear Test in Cohesive Soil (ASTM D2573-01)",
+   "desc_ar": "شرح تعليمي بالعامية المصرية لاختبار الريشة الحقلي: حدود الاستخدام (طين وطمي مشبع أقل من 200 kPa)، المصطلحات، أبعاد الريشة ونسبة المساحة VA أقل من 12%، جهاز العزم والقضبان ووصلة الاحتكاك، المعايرة، الإجراء بالتفصيل (دفعة واحدة، 0.1 deg/s، 5 إلى 10 لفات)، المعادلات 1 إلى 3، التقرير، والملحق X1 لمعامل تصحيح الريشة بالمعادلات X1.1 إلى X1.4 والشكلين 1 و2 وشكل X1.1. فيه ملاحظات مراجعة على أخطاء مطبعية في المصدر. شرح من إعداد محمود حفني وليس بديلاً عن النص الرسمي.",
+   "desc_en": "Colloquial Egyptian-Arabic explainer of ASTM D2573-01 field vane test: applicability, terms, vane dimensions and area ratio, torque equipment, calibration, procedure, Eq 1 to 3, reporting, and Appendix X1 vane correction (Eq X1.1 to X1.4) with Figs 1, 2 and X1.1. Flags source misprints.",
+   "keywords": "ASTM D2573 field vane shear undrained shear strength sensitivity ريشة حقلية قص غير مصرف",
+   "official_url": "https://www.astm.org/d2573-01.html",
+   "source_ar": "الشرح مبني على نسخة المستخدم (ملف التجميعة، صفحات 58 إلى 65). لم يتم رفع الأصل. الأشكال مقصوصة من المصدر.",
+   "importance": 4,
+   "explain": [
+    {
+     "h": "محتوى الشرح",
+     "items": [
+      "الاختبار للطين والطمي المشبع بمقاومة أقل من 200 kPa، مش للرمل. (1.1، 5.1، 5.4)",
+      "الريشة: D من 35 إلى 100 mm، H من 1D إلى 2.5D، ونسبة المساحة VA أقل من 12%. (6.1)",
+      "دفع الريشة دفعة واحدة، والدوران خلال 5 دقايق بمعدل 0.1 deg/s. (8.4، 8.6)",
+      "إعادة العجن 5 إلى 10 لفات سريعة والقياس خلال دقيقة. (8.7)",
+      "(Su)fv = 6Tmax/(7πD³) للريشة المستطيلة، والحساسية ST = (su)fv/(sur)fv، ومعامل التصحيح µv في الملحق X1. (9.1، 9.4، X1)"
+     ]
+    }
+   ],
+   "id": 59,
+   "published": true,
+   "created": "2026-12-05",
+   "updated": "2026-12-05",
+   "file": "pdfs/d2573-explainer-ar.pdf",
+   "pages": 14,
+   "file_size": 546385
   }
  ]
 }
