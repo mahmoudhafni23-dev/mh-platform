@@ -224,17 +224,85 @@ RAW = r'''
 <h1>١٣. الكلمات المفتاحية (بند ١٣)</h1>
 <p>[[13.1]] [[compacted specimens; consolidated; direct-shear test; drained test conditions; intact; Mohr strength envelope; reconstituted specimens; shear strength]]</p>
 <h1>ملخص التغييرات (من المصدر)</h1>
-<p>لجنة [[D18]] حددت مواقع التغييرات المختارة عن [[D3080-04]] (اعتُمد [[November 1, 2011]]). العدد <b>٧٥ بنداً</b>. باختصار:</p>
+<p>لجنة [[D18]] حددت مواقع التغييرات المختارة عن [[D3080-04]] (اعتُمد [[November 1, 2011]]). العدد <b>٧٥ بنداً</b>، منقولة كما هي بالإنجليزي:</p>
 {ul}
-(١) تحرير واسع للتوضيح وإعادة ترقيم البنود والملحوظات. (٢) تغيير رقم المواصفة وتعديلها لوحدتين مزدوجتين. (٣) بند [[1.1]] يوضح إن الطريقة تغطي اختباراً واحداً. (٤) إضافة [[1.6]] (سلسلة اختبارات) و[[1.8]] (الوحدات). (٥) إضافة مرجع في بند [[2]] وتعريفات [[3.2.2]] و[[3.2.4]] و[[3.2.5]] و[[3.2.6]]. (٦) تعديل [[4.1]] بخصوص معدل الانفعال، وإضافة جملة معدل القص في [[5.2]]، وملحوظة [[1]] عن الاختبارات السريعة، ومتطلب في [[5.5]]، وبند [[5.6]] عن تغير مساحة التماس.|
-(٧) الأجهزة: متطلب جديد لصندوق القص ([[6.2]]) وفحص الأحجار ([[6.3]])، تغيير "permeability" لـ"hydraulic conductivity" في ملحوظة [[4]] وإرشاد عناية الأحجار، خيار المسمار في التحميل العمودي ([[6.4.1]])، نقل متطلب معدل القص إلى ملحوظة [[5]] (مع إرشاد في ملحوظة [[6]])، عنوان [[6.4.3]]، بند [[6.5]] لقياس القوة العمودية، تغيير دقة SI في [[6.7]]، وظيفة الوعاء [[6.8]]، وماء الاختبار [[6.10]].|
-(٨) بند [[7]] أعيد تنظيمه وتقسيمه لعينات سليمة ومعاد تكوينها ومدموكة؛ تغيير "undisturbed" لـ"intact"؛ توضيح إن الطريقة لاختبار واحد لكن العينة تكفي سلسلة ([[7.1]])؛ طريقة تشذيب العينات؛ طريقة معالجة المادة وتغيير رموز USCS ([[7.2]])؛ توضيح تكوين العينة ([[7.3]])؛ متطلب جديد ([[7.4]]).|
-(٩) بند [[8]]: مرونة في الطريقة ([[8.1]])، تغيير مواصفة قرص المعايرة ([[8.2]])، بند [[8.3]] جديد، ومتى يلزم التصحيح ([[8.6]]).|
-(١٠) بند [[9]]: توافق [[9.1]] مع [[7]]، توضيح ملحوظة [[10]]، متطلبات [[9.2]] و[[9.4]] (moment break) وتوضيح حمل التثبيت [[9.6]] وملحوظة [[12]] ومتطلب [[9.7]]؛ توضيح [[9.8]] وإحالة [[D2435]]؛ [[9.8.1]] خطوة جديدة وملحوظة [[13]]؛ [[9.8.2]] للزيادات الوسيطة؛ [[9.8.3]] متطلبات بيانات زمن-تشوه؛ [[9.8.4]] متطلب جديد لاختبارات زائدة التماسك؛ [[9.8.5]] نقل معلومة من ملحوظة سابقة؛ [[9.9]] تغيير مواصفة الفجوة وملحوظة [[14]].|
-(١١) بند [[9.10]] أعيد تنظيمه تماماً مع شرح لطريقة التفسير وترقيم المعادلات؛ [[9.10.1]] طريقة لوغاريتم الزمن؛ [[9.10.2]] طريقة جذر الزمن وتغيير المعادلة ٢؛ [[9.10.3]] القيم الافتراضية حسب نوع المادة وحالة OCR العالي؛ ملحوظة [[15]]؛ [[9.10.4]] (كانت مادة إلزامية في ملحوظة)؛ [[9.10.5]] مصطلحات جديدة.|
-(١٢) بند [[9.11]] أعيد تنظيمه للقص وتحديد معدل القص؛ [[9.11.3]] زيادة معدل جمع البيانات؛ [[9.11.4]] (كان معلومة والآن إلزامي)؛ [[9.11.5]] تغيير متطلب الإنهاء؛ ملحوظة [[17]]؛ توضيح [[9.12]]؛ متطلب [[9.13]].|
-(١٣) بند [[10.1]] للتوضيح؛ [[10.2]] توضيح الوحدات والأرقام المعنوية؛ تصحيح رمز المعادلة ٥؛ تغيير رمز معدل الإزاحة في المعادلة ٦؛ تغيير المعادلة والرموز في [[10.2.4]]؛ متطلب [[10.4]]؛ تغيير متطلبات التقرير في بند [[11]] في عدة أماكن؛ تغيير بند [[12]] لبيان الدقة القياسي؛ تغيير عنوان الشكل ١.
+<span dir="ltr" style="display:block;text-align:left">(1) Extensive editorial changes to clarify text and renumber sections to accommodate more substantial changes. The following items are only the substantial changes. Section and note numbers are referenced to this revision. Summary of changes do not state specific relocations of section material or notes.</span>|
+<span dir="ltr" style="display:block;text-align:left">(2) Changed standard number and modifications to make dual units.</span>|
+<span dir="ltr" style="display:block;text-align:left">(3) Section 1.1 to clarify the Method covers only one test.</span>|
+<span dir="ltr" style="display:block;text-align:left">(4) Added section 1.6 on test series.</span>|
+<span dir="ltr" style="display:block;text-align:left">(5) Added section 1.8 on Units.</span>|
+<span dir="ltr" style="display:block;text-align:left">(6) Add reference in Section 2.</span>|
+<span dir="ltr" style="display:block;text-align:left">(7) Added definitions 3.2.2, 3.2.4, 3.2.5, and 3.2.6.</span>|
+<span dir="ltr" style="display:block;text-align:left">(8) Modified section 4.1 relative to strain rate.</span>|
+<span dir="ltr" style="display:block;text-align:left">(9) Section 5.2 added statement on shear rate.</span>|
+<span dir="ltr" style="display:block;text-align:left">(10) Added Note 1 relative to fast tests.</span>|
+<span dir="ltr" style="display:block;text-align:left">(11) Section 5.5 added requirement.</span>|
+<span dir="ltr" style="display:block;text-align:left">(12) Added section 5.6 on contact area changes.</span>|
+<span dir="ltr" style="display:block;text-align:left">(13) Section 6.2 added requirement to shear box.</span>|
+<span dir="ltr" style="display:block;text-align:left">(14) Section 6.3 new requirement to check stones.</span>|
+<span dir="ltr" style="display:block;text-align:left">(15) Note 4 (and throughout) change permeability to hydraulic conductivity.</span>|
+<span dir="ltr" style="display:block;text-align:left">(16) Note 4 added guidance on stone care.</span>|
+<span dir="ltr" style="display:block;text-align:left">(17) Section 6.4.1 added option to use screw driven load frame for normal force.</span>|
+<span dir="ltr" style="display:block;text-align:left">(18) Section 6.4.2 moved shear rate requirement to suggestion in Note 5</span>|
+<span dir="ltr" style="display:block;text-align:left">(19) Added guidance to Note 6.</span>|
+<span dir="ltr" style="display:block;text-align:left">(20) Section 6.4.3 added title.</span>|
+<span dir="ltr" style="display:block;text-align:left">(21) Added Section 6.5 specifying normal force measurement.</span>|
+<span dir="ltr" style="display:block;text-align:left">(22) Section 6.7 changed SI resolution.</span>|
+<span dir="ltr" style="display:block;text-align:left">(23) Section 6.8 added function.</span>|
+<span dir="ltr" style="display:block;text-align:left">(24) Added section 6.10 for specification of test water.</span>|
+<span dir="ltr" style="display:block;text-align:left">(25) Section 7 changed title and reorganized some of the sections.</span>|
+<span dir="ltr" style="display:block;text-align:left">(26) Section 7 separated into Intact, Reconstituted and Compacted sections.</span>|
+<span dir="ltr" style="display:block;text-align:left">(27) Section 7.1 changed undisturbed to intact throughout standard.</span>|
+<span dir="ltr" style="display:block;text-align:left">(28) Section 7.1 clarified that standard is for one test but sample should be large enough for test series.</span>|
+<span dir="ltr" style="display:block;text-align:left">(29) Section 7.1 added method to trim specimens.</span>|
+<span dir="ltr" style="display:block;text-align:left">(30) Section 7.2 added method to process material and changed USCS symbols.</span>|
+<span dir="ltr" style="display:block;text-align:left">(31) Section 7.3 clarified method to form specimen.</span>|
+<span dir="ltr" style="display:block;text-align:left">(32) Section 7.4 added requirement.</span>|
+<span dir="ltr" style="display:block;text-align:left">(33) Section 8.1 added some flexibility to method which was previously in note.</span>|
+<span dir="ltr" style="display:block;text-align:left">(34) Section 8.2 changed specification on calibration disk.</span>|
+<span dir="ltr" style="display:block;text-align:left">(35) Added section 8.3 and renumbered subsequent sections.</span>|
+<span dir="ltr" style="display:block;text-align:left">(36) Added section 8.6 specifying when correction is necessary.</span>|
+<span dir="ltr" style="display:block;text-align:left">(37) Section 9.1 altered method to be consistent with section 7.</span>|
+<span dir="ltr" style="display:block;text-align:left">(38) Added clarification to Note 10.</span>|
+<span dir="ltr" style="display:block;text-align:left">(39) Section 9.2 added requirement.</span>|
+<span dir="ltr" style="display:block;text-align:left">(40) Section 9.4 added moment break.</span>|
+<span dir="ltr" style="display:block;text-align:left">(41) Section 9.6 added clarification to seating load.</span>|
+<span dir="ltr" style="display:block;text-align:left">(42) Note 12 added clarification.</span>|
+<span dir="ltr" style="display:block;text-align:left">(43) Section 9.7 added requirement.</span>|
+<span dir="ltr" style="display:block;text-align:left">(44) Section 9.8 added clarification and reference to D2435.</span>|
+<span dir="ltr" style="display:block;text-align:left">(45) Section 9.8.1 new procedural step.</span>|
+<span dir="ltr" style="display:block;text-align:left">(46) Added Note 13 for clarification.</span>|
+<span dir="ltr" style="display:block;text-align:left">(47) Added Section 9.8.2 for intermediate consolidation increments.</span>|
+<span dir="ltr" style="display:block;text-align:left">(48) Section 9.8.3 added requirements for time deformation data.</span>|
+<span dir="ltr" style="display:block;text-align:left">(49) Section 9.8.4 new requirement for overconsolidated tests</span>|
+<span dir="ltr" style="display:block;text-align:left">(50) Section 9.8.5 moved information from prior note.</span>|
+<span dir="ltr" style="display:block;text-align:left">(51) Section 9.9 changed gap specification.</span>|
+<span dir="ltr" style="display:block;text-align:left">(52) Added Note 14 identifying potential problem.</span>|
+<span dir="ltr" style="display:block;text-align:left">(53) Section 9.10 completely reorganized and added some discussion to clarify method of interpretation. Added numbering of equations.</span>|
+<span dir="ltr" style="display:block;text-align:left">(54) Section 9.10.1 specification for the log time method.</span>|
+<span dir="ltr" style="display:block;text-align:left">(55) Section 9.10.2 specification for the root time method and changed equation 2.</span>|
+<span dir="ltr" style="display:block;text-align:left">(56) Section 9.10.3 added default time based on material type and high OCR specimen.</span>|
+<span dir="ltr" style="display:block;text-align:left">(57) Added Note 15 with rationale and clarification.</span>|
+<span dir="ltr" style="display:block;text-align:left">(58) Added section 9.10.4 which was mandatory material in a note.</span>|
+<span dir="ltr" style="display:block;text-align:left">(59) Section 9.10.5 new terms in same equation.</span>|
+<span dir="ltr" style="display:block;text-align:left">(60) Section 9.11 reorganized for shearing and add specification of shear rate.</span>|
+<span dir="ltr" style="display:block;text-align:left">(61) Section 9.11.3 increase rate of data collection.</span>|
+<span dir="ltr" style="display:block;text-align:left">(62) Add section 9.11.4 which was information in a note and is now required.</span>|
+<span dir="ltr" style="display:block;text-align:left">(63) Section 9.11.5 change termination requirement.</span>|
+<span dir="ltr" style="display:block;text-align:left">(64) Added note 17 for clarification.</span>|
+<span dir="ltr" style="display:block;text-align:left">(65) Section 9.12 add clarification.</span>|
+<span dir="ltr" style="display:block;text-align:left">(66) Section 9.13 add requirement.</span>|
+<span dir="ltr" style="display:block;text-align:left">(67) Add Section 10.1 for clarification.</span>|
+<span dir="ltr" style="display:block;text-align:left">(68) Section 10.2 clarify units and significant digits.</span>|
+<span dir="ltr" style="display:block;text-align:left">(69) Equation 5 fix equation symbol.</span>|
+<span dir="ltr" style="display:block;text-align:left">(70) Equation 6 change symbol for displacement rate.</span>|
+<span dir="ltr" style="display:block;text-align:left">(71) Section 10.2.4 change equation and symbols.</span>|
+<span dir="ltr" style="display:block;text-align:left">(72) Section 10.4 add requirement,</span>|
+<span dir="ltr" style="display:block;text-align:left">(73) Section 11 change reporting requirements in several locations.</span>|
+<span dir="ltr" style="display:block;text-align:left">(74) Section 12 change to standard precision caveat.</span>|
+<span dir="ltr" style="display:block;text-align:left">(75) Change title of Figure 1.</span>
 {/ul}
+<p>[[Current edition approved Nov. 1, 2011. Published January 2012. Originally approved in 1972. Last previous edition approved in 2004 as D3080-04. DOI: 10.1520/D3080_D3080M-11.]] المواصفة الأصلية ٩ صفحات.</p>
 {note}<b>ملحوظات مراجعة على النص المصدر (نقلتها كما هي):</b> (١) جدولا [[7.2]] و[[9.10.3]] مكتوب فيهما الرمز "[[SP_SM]]" بشرطة سفلية، والمقصود غالباً [[SP-SM]]. (٢) بند [[11.2.4]] بيحيل لـ [[7.2]] عن بيانات توزيع الحبيبات، والمقصود غالباً ملحوظة [[7]] في [[7.1]]. (٣) جدول [[7.2]] صف "[[SW, SP]]" من غير قيد نسبة الدقائق، بينما جدول [[9.10.3]] مكتوب "[[SW, SP (<5% fines)]]". (٤) ملخص التغييرات بيشير لبنود ومواقع بترقيم قديم في بعضها.{/note}
 {warn}<b>المصدر:</b> الشرح مبني على نص المواصفة [[ASTM D3080/D3080M-11]] (المصدر: تجميعة معمل جامعية، والأصل غير مستضاف هنا). الشكل ١ مقصوص من الأصل، والمعادلات والجداول معادة الكتابة حرفياً، وبنودها مذكورة.{/warn}
 '''
