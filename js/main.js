@@ -1,4 +1,4 @@
-import { S, t, esc, L, $, $$, ic, api, applyIdentity, logoUrl, setLang, setTheme, toast } from './core.js';
+import { S, t, esc, L, $, $$, ic, api, applyIdentity, logoUrl, asset, setLang, setTheme, toast } from './core.js';
 import * as P from './public.js';
 import { admin } from './admin.js';
 
@@ -18,18 +18,20 @@ function greeting() {
   const ov = document.createElement('div');
   ov.className = 'greet';
   ov.innerHTML = `<div class="greet-card" role="dialog" aria-label="${esc(t('greet_dua'))}">
-    <button class="greet-x" aria-label="close">✕</button>
-    <img src="${logoUrl()}" alt="">
-    <p class="greet-txt">${esc(t('greet_dua'))}</p>
-    ${S.lang !== 'ar' && t('greet_dua_en') ? `<p class="greet-sub">${esc(t('greet_dua_en'))}</p>` : ''}
+    <div class="greet-logo"><img src="${asset('media/logo-full.jpg?v=3')}" alt=""></div>
+    <p class="greet-bism">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</p>
+    <hr class="greet-hr">
+    <p class="greet-dua">اللَّهُمَّ انْفَعْنَا بِمَا عَلَّمْتَنَا<br>وَعَلِّمْنَا مَا يَنْفَعُنَا<br>وَزِدْنَا عِلْمًا وَعَمَلًا وَتَوْفِيقًا</p>
+    <p class="greet-had">« مَن سلَك طريقًا يلتمِس فيه علمًا، سهَّل اللهُ له طريقًا إلى الجنّة »</p>
+    <button class="greet-go" type="button">ابدأ الاستفادة — حفظكم الله 🤲</button>
   </div>`;
   let done = false;
-  const close = () => { if (done) return; done = true; try { sessionStorage.setItem('mh-greet-v2', '1'); } catch (_) { } ov.classList.remove('show'); setTimeout(() => ov.remove(), 450); };
-  ov.querySelector('.greet-x').onclick = close;
+  try { sessionStorage.setItem('mh-greet-v2', '1'); } catch (_) { }
+  const close = () => { if (done) return; done = true; ov.classList.remove('show'); setTimeout(() => ov.remove(), 450); };
+  ov.querySelector('.greet-go').onclick = close;
   ov.onclick = e => { if (e.target === ov) close(); };
   document.body.appendChild(ov);
   setTimeout(() => ov.classList.add('show'), 800);
-  setTimeout(close, 9500);
 }
 function shell() {
   const id = S.cfg.identity, r = (location.hash.slice(1) || '/').split('?')[0].split('/')[1] || '';
