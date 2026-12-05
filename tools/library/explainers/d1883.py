@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""ASTM D1883-14 explainer (Arabic, colloquial Egyptian) - CBR of Laboratory-Compacted Soils. Lab-manual-based."""
+"""ASTM D1883-14 explainer (Arabic, colloquial Egyptian) - CBR of Laboratory-Compacted Soils. Based on the ASTM standard text."""
 from common import page, ltr, tbl, steps, ul, note, warn, fig
 from d1883_a import T1, T2
 OUT = "/tmp/d1883.pdf"
@@ -138,7 +138,7 @@ body = f'''<style>h1,h3{{break-after:avoid;page-break-after:avoid}}</style>
 <p>{L('California Bearing Ratio; CBR; pavement subgrade; subbase; strength; pavement design')} (بند {L('13.1')}).</p>
 <h1>١٤. الملحق X1 (غير إلزامي)</h1>
 <p>بند {L('X1.1')}: يشير إلى شكل {L('X1.1')} (جهد الدمك) لمزيد من المعلومات، وهو معروض فوق في بند الدقة.</p>
-{warn('<b>ملاحظة المصدر:</b> الشرح ده مبني على نسخة المعمل (دليل جامعة خوارزمي) لمواصفة ' + L('ASTM D1883-14') + '؛ مفيش نسخة D1883 تانية في المكتبة. الأشكال مقصوصة من الأصل وبنودها مذكورة؛ الجداول أعيد رسمها حرفياً.')}
+{warn('<b>المصدر:</b> الشرح مبني على نص المواصفة ' + L('ASTM D1883-14') + ' (المصدر: تجميعة معمل جامعية، والأصل غير مستضاف هنا). الأشكال مقصوصة من الأصل وبنودها مذكورة؛ الجداول أعيد رسمها حرفياً.')}
 '''
-page('ASTM D1883-14', 'نسبة التحمّل لكاليفورنيا CBR للتربة المدموكة معملياً', 'شرح بالعامية المصرية (مبني على دليل المعمل)', body, 'ASTM D1883-14', OUT)
+page('ASTM D1883-14', 'نسبة التحمّل لكاليفورنيا CBR للتربة المدموكة معملياً', 'شرح بالعامية المصرية', body, 'ASTM D1883-14', OUT)
 print("wrote", OUT)
