@@ -70,9 +70,28 @@ let R;
  eq('binder','constant mass ok, no warn',!R.warns.some(w=>/0\.01/.test(MH.MHI.tr('en',w.k))),true);
  const x=clone(MH.tests.binder.ex);x.t.cm=[{id:'1',m:'2230.0'},{id:'2',m:'2222.7'}];R=run('binder',x);
  eq('binder','change 0.33% warns',R.warns.some(w=>/0\.01/.test(MH.MHI.tr('en',w.k))),true);
- x.f.meth='ext';x.f.M2='2222.7';R=run('binder',x);
- near('binder','extraction Pb',kp(R,'Binder content'),(2361.2-2222.7)/2361.2*100,1e-9);
- eq('binder','extraction pending warn',R.warns.some(w=>/general practice/.test(MH.MHI.tr('en',w.k))),true);}
+ /* extraction D2172-01 Eq 4: W1=2000, moisture 0.5% -> W2=10; W3=1880; ashing G=0.8, V1=1000, V2=900 -> W4=8; Pb = (1990-1888)/1990 x 100 */
+ x.f.meth='ext';x.f.Mi='2000';R=run('binder',x);
+ eq('binder','extraction no errors',!R.errors.length,true);
+ near('binder','ashing W4 = G x V1/(V1-V2)',0.8*1000/(1000-900),8,1e-12);
+ near('binder','extraction Pb (ashing)',kp(R,'Binder content'),((2000-10)-(1880+8))/(2000-10)*100,1e-9);
+ x.f.w4m='cen';x.f.W4='8';R=run('binder',x);
+ near('binder','extraction Pb (centrifuge direct W4)',kp(R,'Binder content'),((2000-10)-(1880+8))/(2000-10)*100,1e-9);
+ /* volumetric: wm=0, M2=120, V1 = 1000 - (1301.03-120)/1.327 = 110; K = 2.7/1.67; W4 = K x (120 - 1.03 x 110) */
+ x.f.wm='0';x.f.w4m='vol';R=run('binder',x);
+ eq('binder','volumetric no errors',!R.errors.length,true);
+ const V1e=1000-(1301.03-120)/1.327,Kk=2.7/(2.7-1.03),W4v=Kk*(120-1.03*V1e);
+ near('binder','volumetric V1',V1e,110,1e-9);
+ near('binder','extraction Pb (volumetric)',kp(R,'Binder content'),((2000-0)-(1880+W4v))/(2000-0)*100,1e-9);
+ /* Note 6: felt-ring gain added to W4 */
+ x.f.w4m='ash';x.f.wm='0.5';x.f.W4x='0.034';R=run('binder',x);
+ near('binder','Note 6 felt-ring gain added',kp(R,'Binder content'),((2000-10)-(1880+8+0.034))/(2000-10)*100,1e-9);
+ /* Note 13: plant-control omission warns */
+ x.f.W4x='0';x.f.w4m='none';R=run('binder',x);
+ near('binder','plant-control Pb',kp(R,'Binder content'),((2000-10)-1880)/(2000-10)*100,1e-9);
+ eq('binder','plant-control omission warns (Note 13)',R.warns.some(w=>/plant control/.test(MH.MHI.tr('en',w.k))),true);
+ x.f.V2='1200';x.f.w4m='ash';R=run('binder',x);
+ eq('binder','V1<=V2 rejected',R.errors.length>0,true);}
 
 /* ---- grad: total 1180 g; passing 19mm = 96.186 ---- */
 {R=run('grad');eq('grad','no errors',!R.errors.length,true);
