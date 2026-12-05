@@ -206,7 +206,7 @@ const U={
 const t=k=>U[k][lang==='en'?1:0];
 const ro=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())};
 function readKey(key){try{const s=JSON.parse(localStorage.getItem(key)||'null');return s&&s.records?s.records.length:0}catch(e){return 0}}
-function frame(m){return new Promise(res=>{const f=document.createElement('iframe');f.style.cssText='position:absolute;width:1px;height:1px;left:-9999px;border:0';f.src=m.path;let n=0;const tick=()=>{try{const w=f.contentWindow;if(w&&w.MH&&w.MH.ui&&w.MH.ui.rpt)return res(w)}catch(e){}if(++n>100)return res(null);setTimeout(tick,100)};f.onload=tick;document.body.appendChild(f)})}
+function frame(m){return new Promise(res=>{const f=document.createElement('iframe');f.style.cssText='position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none;z-index:-1;border:0';f.src=m.path;let n=0;const tick=()=>{try{const w=f.contentWindow;if(w&&w.MH&&w.MH.ui&&w.MH.ui.rpt)return res(w)}catch(e){}if(++n>100)return res(null);setTimeout(tick,100)};f.onload=tick;document.body.appendChild(f)})}
 async function load(){
  info=t('loading');draw();
  const todo=C.MODULES.filter(m=>readKey(m.key)>0);
