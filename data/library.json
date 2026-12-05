@@ -3572,6 +3572,39 @@
    "file": "pdfs/d1140-explainer-ar.pdf",
    "pages": 8,
    "file_size": 353655
+  },
+  {
+   "code": "ASTM D1586-99",
+   "org": "ASTM",
+   "topic": "soil",
+   "edition": "D1586-99",
+   "title_ar": "اختبار الاختراق القياسي (SPT) وأخذ العينات بالمِعَوَّل المنشق (ASTM D1586)",
+   "title_en": "Penetration Test and Split-Barrel Sampling of Soils - SPT (ASTM D1586-99)",
+   "desc_ar": "شرح تعليمي بالعامية المصرية لاختبار الاختراق القياسي: المصطلحات الـ 12 (N-value، cathead، لفات الحبل)، معدات الحفر المقبولة، مواسير العينة، أبعاد المِعَوَّل المنشق بشكل 2 كاملاً، المطرقة 140 رطل وسقوطها 30 بوصة، طرق الحفر الممنوعة، منسوب سائل الحفر، خطوات الاختبار وحدود الإيقاف (50/100/10)، عدد اللفات المسموح (2 1/4)، شكل 1 للفات الحبل، وبندا التقرير كاملين (8.1 و8.2) والدقة والانحياز. شرح من إعداد محمود حفني وليس بديلاً عن النص الرسمي.",
+   "desc_en": "Colloquial Egyptian-Arabic explainer of ASTM D1586-99 (SPT): all 12 terms, drilling equipment, sampler dimensions (Fig 2), 140-lb hammer with 30-in drop, prohibited drilling methods, drilling-fluid level, test steps and stop limits, rope-turn rules (Fig 1), both report clauses, and precision/bias.",
+   "keywords": "ASTM D1586 SPT اختراق قياسي معول منشق split barrel hammer cathead N-value",
+   "official_url": "https://www.astm.org/d1586.html",
+   "source_ar": "الشرح مبني على نسخة المستخدم (ملف التجميعة، صفحات 21 إلى 25). لم يتم رفع الأصل. الشكلان 1 و2 مقصوصان من المصدر.",
+   "importance": 4,
+   "explain": [
+    {
+     "h": "محتوى الشرح",
+     "items": [
+      "قيمة N = مجموع طرقات تاني وتالت زيادة 6-in.، والأولى دقة تثبيت. (7.3)",
+      "المطرقة 140 +/- 2 lb تسقط 30 +/- 1 in. سقوطاً حراً. (5.4.1، 7.4)",
+      "حدود الإيقاف: 50 طرقة في زيادة واحدة، أو 100 إجمالاً، أو 10 طرقات بدون تقدم. (7.2)",
+      "أقصى لفات حبل على الـ cathead: 2 1/4، و 2 3/4 ممنوعة. (7.4.2.3)",
+      "منسوب سائل الحفر يفضل عند أو فوق منسوب المية الجوفية طول الوقت. (6.4)"
+     ]
+    }
+   ],
+   "id": 57,
+   "published": true,
+   "created": "2026-12-05",
+   "updated": "2026-12-05",
+   "file": "pdfs/d1586-explainer-ar.pdf",
+   "pages": 9,
+   "file_size": 473036
   }
  ]
 }
