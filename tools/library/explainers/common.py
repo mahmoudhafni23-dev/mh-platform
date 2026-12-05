@@ -4,7 +4,7 @@ CSS=open(os.path.join(HERE,'style.css')).read()
 def ltr(t): return f'<span class="ltr">{t}</span>'
 def page(code,title_ar,subtitle,body,source_note,out_pdf):
     h=f'''<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>شرح {code} — محمود حفني</title><style>{CSS}</style></head><body>
-<div class="cover"><img src="assets/mh.png" alt="MH"><h1>{title_ar}</h1><div class="sub">{ltr(code)} — {subtitle}</div>
+<div class="cover"><img src="assets/logo.jpg" alt="MH"><h1>{title_ar}</h1><div class="sub">{ltr(code)} — {subtitle}</div>
 <div class="by">إعداد: م. محمود حفني</div><div class="by">مهندس جيولوجي — اختبارات مواد وضبط جودة</div>
 <div class="disc"><b>تنبيه:</b> هذا الملف شرح تعليمي بالعامية المصرية كتبته بنفسي بالاستناد إلى نسختي من المواصفة ({source_note}). الأرقام والحدود منقولة بدقة مع رقم البند، والرسومات مرسومة من جديد. الشرح ليس ترجمة حرفية ولا يغني عن المواصفة الرسمية، ولازم ترجع للنص الأصلي من ASTM أو الجهة المصدرة قبل أي قرار رسمي أو تقرير معتمد.</div></div>
 {body}</body></html>'''
