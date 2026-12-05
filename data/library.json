@@ -193,10 +193,10 @@
    "slug": "plt",
    "title_ar": "منصة اختبار تحميل اللوحة (الموديول 7)",
    "title_en": "Plate Load Test Platform (Module 7)",
-   "desc_ar": "منحنى الإجهاد-الهبوط ومعامل رد فعل التربة k (D1196 / AASHTO T222 / CRD-C 655 / FDOT)، معامل الانفعال Ev1/Ev2 (DIN 18134 / D1195)، ومعامل ويسترجارد ks. أداة ks بانتظار التحقق من نص D1196 / AASHTO T222 الأصلي.",
-   "desc_en": "Stress-settlement curve and modulus of soil reaction k (D1196 / AASHTO T222 / CRD-C 655 / FDOT), strain modulus Ev1/Ev2 (DIN 18134 / D1195), and Westergaard ks. The ks tool is pending verification against the original D1196 / AASHTO T222 text.",
+   "desc_ar": "منحنى الإجهاد-الهبوط ومعامل رد فعل التربة k (D1196 / AASHTO T222 / CRD-C 655 / FDOT)، معامل الانفعال Ev1/Ev2 (DIN 18134 / D1195)، ومعامل ويسترجارد ks.",
+   "desc_en": "Stress-settlement curve and modulus of soil reaction k (D1196 / AASHTO T222 / CRD-C 655 / FDOT), strain modulus Ev1/Ev2 (DIN 18134 / D1195), and Westergaard ks.",
    "url": "tools/plate/index.html",
-   "status": "preview",
+   "status": "ready",
    "banner": "banner-plate.jpg"
   },
   {
