@@ -3875,6 +3875,40 @@
    "file": "pdfs/d2435-explainer-ar.pdf",
    "pages": 20,
    "file_size": 1715956
+  },
+  {
+   "code": "ASTM D3080/D3080M-11",
+   "org": "ASTM",
+   "topic": "soil",
+   "edition": "D3080/D3080M-11",
+   "title_ar": "القص المباشر للتربة تحت ظروف التماسك والتصريف (ASTM D3080)",
+   "title_en": "Direct Shear Test of Soils Under Consolidated Drained Conditions (ASTM D3080/D3080M-11)",
+   "desc_ar": "شرح تعليمي بالعامية المصرية لاختبار القص المباشر: النطاق، التعريفات (الانهيار والإجهاد الاسمي وما قبل القص)، الأهمية وحدود الطريقة، الأجهزة (صندوق القص والأحجار المسامية وأجهزة التحميل والقياس)، تجهيز العينات السليمة والمعاد تكوينها والمدموكة وجدول زمن الوقوف، معايرة الجهاز، الإجراء ومراحل التماسك، تحديد معدل القص بالمعادلتين t_f = 50·t50 و t_f = 11.6·t90 أو القيم الافتراضية، القص المصرَّف حتى 10% إزاحة، الحسابات (المعادلات 1 إلى 7)، والتقرير. الشكل 1 مقصوص من المصدر. مبني على نص المواصفة ASTM D3080/D3080M-11 (المصدر: تجميعة معمل جامعية، الأصل غير مستضاف). شرح من إعداد محمود حفني وليس بديلاً عن النص الرسمي.",
+   "desc_en": "Colloquial Egyptian-Arabic explainer of ASTM D3080/D3080M-11, based on the ASTM standard text (source: a university lab compilation, original not hosted): scope and limits, definitions, apparatus, specimen preparation (intact, reconstituted, compacted) and standing times, calibration, consolidation, shear-rate selection (tf = 50 t50, tf = 11.6 t90, default times), drained shearing to at least 10% displacement, equations 1-7 and report. Figure 1 cropped from the source.",
+   "keywords": "ASTM D3080 direct shear consolidated drained shear box القص المباشر مقاومة القص",
+   "official_url": "https://www.astm.org/d3080_d3080m-11.html",
+   "source_ar": "الشرح مبني على نص المواصفة ASTM D3080/D3080M-11 (المصدر: تجميعة معمل جامعية، صفحات 95 إلى 104). الأصل غير مستضاف. الشكل مقصوص من المصدر والمعادلات والجداول معادة الكتابة.",
+   "importance": 4,
+   "explain": [
+    {
+     "h": "محتوى الشرح",
+     "items": [
+      "مقاومة القص المصرَّفة لعينة واحدة؛ ٣ اختبارات أو أكثر بأحمال مختلفة لمغلف موهر (1.1، 1.6)",
+      "أقل قطر 50 mm أو 10 أضعاف أكبر حبيبة، وأقل سمك 13 mm أو 6 أضعاف أكبر حبيبة، ونسبة 2:1 (6.2)",
+      "زمن الانهيار: t_f = 50·t50 (لوغاريتم الزمن) أو t_f = 11.6·t90 (جذر الزمن) أو القيم الافتراضية من USCS (9.10)",
+      "معدل الإزاحة R_d = d_f / t_f مع d_f = 10 mm أو 5 mm (9.10.4، 9.10.5)",
+      "القص حتى 10% إزاحة جانبية نسبية على الأقل، وقراءات كل 2% بعد 3% (9.11.3، 9.11.5)",
+      "الإجهاد الاسمي τ = Fs/A و σn = Fn/A، والحالة بعد القص مش مطلوبة (10.2، ملحوظة 19)"
+     ]
+    }
+   ],
+   "id": 66,
+   "published": true,
+   "created": "2026-12-05",
+   "updated": "2026-12-05",
+   "file": "pdfs/d3080-explainer-ar.pdf",
+   "pages": 15,
+   "file_size": 508900
   }
  ]
 }
