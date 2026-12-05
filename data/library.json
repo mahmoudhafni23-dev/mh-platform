@@ -4140,6 +4140,39 @@
    "file": "pdfs/d7382-explainer-ar.pdf",
    "pages": 20,
    "file_size": 749470
+  },
+  {
+   "code": "ASTM D1556-07",
+   "org": "ASTM",
+   "topic": "soil",
+   "edition": "D1556-07",
+   "title_ar": "كثافة ووزن وحدة التربة في الموقع بطريقة مخروط الرمل (ASTM D1556)",
+   "title_en": "Density and Unit Weight of Soil in Place by Sand-Cone Method (ASTM D1556-07)",
+   "desc_ar": "شرح تعليمي بالعامية المصرية لطريقة مخروط الرمل بند بند: النطاق وحدود التطبيق، الأجهزة (المخروط، لوحة القاعدة، الرمل بمعامل انتظام أقل من 2 وأقل من 3% مار من No. 60، الموازين)، الإجراء (حفر الحفرة بالإيد، ملء الحفرة بالرمل، الحد الأدنى لحجم الحفرة)، الحسابات والمعادلات 1 إلى 4، التقرير، الدقة، الملحقان A1 (معايرة الجهاز) وA2 (معايرة رمل الكثافة) وملخص التغييرات (3 بنود). مع الشكل 1 والجدول 1 من المصدر. مبني على نص المواصفة ASTM D1556-07 (المصدر: تجميعة معمل جامعية، الأصل غير مستضاف). شرح من إعداد محمود حفني وليس بديلاً عن النص الرسمي.",
+   "desc_en": "Colloquial Egyptian-Arabic explainer of ASTM D1556-07, based on the ASTM standard text (source: a university lab compilation, original not hosted): scope and limits, sand-cone apparatus, density sand requirements (Cu below 2.0, under 3% passing No. 60), hand-excavated test hole, minimum hole volumes, Equations 1-4, report, precision, Annexes A1 (apparatus calibration) and A2 (sand calibration) and the summary of changes. Includes Fig 1 and Table 1 of the source.",
+   "keywords": "ASTM D1556 sand cone in-place density unit weight field density test hole مخروط الرمل كثافة الموقع",
+   "official_url": "https://www.astm.org/d1556-07.html",
+   "source_ar": "الشرح مبني على نص المواصفة ASTM D1556-07 (المصدر: تجميعة معمل جامعية، صفحات 183 إلى 189). الأصل غير مستضاف.",
+   "importance": 4,
+   "explain": [
+    {
+     "h": "محتوى الشرح",
+     "items": [
+      "حفرة بالإيد تتملى برمل حر الانسياب معروف الكثافة ويتحدد حجمها (4.1)",
+      "رمل معامل انتظامه أقل من 2.0 وأقل من 3% مار من No. 60 وأقصى مقاس 2 مم (6.2)",
+      "الحد الأدنى لحجم الحفرة 1415 و2125 و2830 سم3 حسب أقصى مقاس حبيبة (جدول 1)",
+      "الكثافة الجافة = الكتلة الجافة ÷ حجم الحفرة، والحجم = كتلة الرمل ÷ كثافته الظاهرية (8.2 إلى 8.4)",
+      "معايرة المخروط والرمل بتلات تحديدات تباينها لا يزيد عن 1% (A1.2.3.6، A2.3.5)"
+     ]
+    }
+   ],
+   "id": 74,
+   "published": true,
+   "created": "2026-12-05",
+   "updated": "2026-12-05",
+   "file": "pdfs/d1556-explainer-ar.pdf",
+   "pages": 13,
+   "file_size": 472903
   }
  ]
 }
