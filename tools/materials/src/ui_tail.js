@@ -138,7 +138,7 @@ function importLinked(){}
 const v2t=(ar,en)=>lang()==='en'?en:ar;
 function reportHTML(id,meta,d,res){
   const T=MH.tests[id];
-  const rno='MH-'+String(meta.date||today()).replace(/-/g,'')+'-'+String(meta.sample||'X');
+  const rno='MH-'+String(meta.date||today()).replace(/-/g,'')+'-'+String(meta.sample||'X')+'-'+String(id).toUpperCase().replace(/[^A-Z0-9]/g,'');
   let s='<div class="rpt"><div class="rhead"><img class="rlogo" src="../../media/logo.jpg" alt="MH"><div class="rlab"><b>'+v2t('معمل محمود حفني','Mahmoud Hefny Lab')+'</b><small>MAHMOUD HEFNY PLATFORM &middot; ENGINEERING &amp; MATERIALS TESTING</small></div><div class="rno"><b>'+t('rp.title')+'</b><br>'+v2t('رقم التقرير','Report No.')+': <span dir="ltr">'+esc(rno)+'</span><br>'+v2t('تاريخ الإصدار','Issue date')+': <span dir="ltr">'+today()+'</span></div></div>';
   s+='<h1 class="rt">'+t('rp.title')+': '+esc(tn(id))+'</h1>';
   const mr=(a,b)=>'<th class="l">'+t(a)+'</th><td class="l">'+esc(meta[b]||'—')+'</td>';

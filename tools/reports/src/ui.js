@@ -43,7 +43,7 @@ let last=null;
 async function gen(){
  busy=true;const msg=$('#rMsg');msg.textContent=t('loading');
  const sections=[];let bad=0;
- for(const ref of sel){const c=find(ref),w=wins[c.mod];let o=null;try{o=w.MH.ui.rpt.html(c.id,lang)}catch(e){}if(!o){bad++;continue}sections.push({ref,mod:c.mod,modName:c.modName,name:o.name&&o.name[0]?o.name:c.name,std:o.std||c.std,meta:o.meta,html:o.html})}
+ for(const ref of sel){const c=find(ref),w=wins[c.mod];let o=null;try{o=w.MH.ui.rpt.html(c.id,lang)}catch(e){}if(!o){bad++;continue}sections.push({ref,test:c.test,mod:c.mod,modName:c.modName,name:o.name&&o.name[0]?o.name:c.name,std:o.std||c.std,meta:o.meta,html:o.html})}
  const issue=ro(),n=1,ref=C.combRef(issue,sections.length);const title=($('#rTitle')||{}).value||'';window.__title=title;
  const o={lang,issue,ref,title};last={sections,o};
  $('#reportOut').innerHTML='<div class="calc-wrap">'+C.docHTML(sections,o)+'</div>';
