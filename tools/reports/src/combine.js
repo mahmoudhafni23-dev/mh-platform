@@ -44,7 +44,8 @@ function catalogue(mods){const out=[];(mods||[]).forEach(m=>{const md=MODULES.fi
 const testRno=(meta,today)=>'MH-'+compact(meta&&meta.date||today)+'-'+String((meta&&meta.sample)||'X');
 const combRef=(issue,n)=>'MH-COMB-'+compact(issue)+'-'+n;
 /* sections: [{ref,mod,modName,name,std,meta,html}] */
-function contentsRows(sections,lg,today){return sections.map((s,i)=>({n:i+1,module:s.modName[L(lg)==='en'?1:0],test:s.name[L(lg)==='en'?1:0],std:s.std||'',project:(s.meta&&s.meta.project)||'',sample:(s.meta&&s.meta.sample)||'',date:(s.meta&&s.meta.date)||'',rno:testRno(s.meta,today),prepared:(s.meta&&s.meta.tech)||'',reviewed:(s.meta&&s.meta.reviewer)||'',approved:(s.meta&&s.meta.approver)||''}))}
+function stdShort(x){const m=String(x||'').match(/\b(?:ASTM|AASHTO|ACI|BS EN|BS|DIN|ISO|EN)\s+[A-Z]{0,2}\s?\d[\w\/.\-]*/g)||[];const u=[];m.forEach(v=>{v=v.replace(/\s+/g,' ');if(u.indexOf(v)<0)u.push(v)});return u.length?u.slice(0,2).join(' \u00b7 '):String(x||'').split(' / ')[0].slice(0,40)}
+function contentsRows(sections,lg,today){return sections.map((s,i)=>({n:i+1,module:s.modName[L(lg)==='en'?1:0],test:s.name[L(lg)==='en'?1:0],std:stdShort(s.std),project:(s.meta&&s.meta.project)||'',sample:(s.meta&&s.meta.sample)||'',date:(s.meta&&s.meta.date)||'',rno:testRno(s.meta,today),prepared:(s.meta&&s.meta.tech)||'',reviewed:(s.meta&&s.meta.reviewer)||'',approved:(s.meta&&s.meta.approver)||''}))}
 function coverHTML(sections,o){
  o=o||{};const lg=L(o.lang),issue=o.issue||'',rows=contentsRows(sections,lg,issue);
  const head='<div class="rhead"><img class="rlogo" src="../../media/logo.jpg" alt="MH"><div class="rlab"><b>'+esc(tr('lab',lg))+'</b><small>MAHMOUD HEFNY PLATFORM &middot; ENGINEERING &amp; MATERIALS TESTING</small></div><div class="rno"><b>'+esc(tr('title',lg))+'</b><br>'+esc(tr('ref',lg))+': <span dir="ltr">'+esc(o.ref||'')+'</span><br>'+esc(tr('issue',lg))+': <span dir="ltr">'+esc(issue)+'</span></div></div>';
@@ -71,6 +72,6 @@ function xlsDoc(tables){
 }
 function coverTable(sections,o){o=o||{};const lg=L(o.lang),rows=contentsRows(sections,lg,o.issue||'');
  return {title:tr('contents',lg)+' ('+(o.ref||'')+')',head:[tr('no',lg),tr('module',lg),tr('test',lg),tr('std',lg),tr('project',lg),tr('sample',lg),tr('date',lg),tr('rno',lg),tr('prepared',lg),tr('reviewed',lg),tr('approved',lg)],rows:rows.map(r=>[String(r.n),r.module,r.test,r.std,r.project,r.sample,r.date,r.rno,r.prepared,r.reviewed,r.approved])}}
-const api={MODULES,esc,tr,refOf,has,add,remove,move,moveTo,catalogue,testRno,combRef,contentsRows,coverHTML,docHTML,xlsDoc,coverTable};
+const api={stdShort,MODULES,esc,tr,refOf,has,add,remove,move,moveTo,catalogue,testRno,combRef,contentsRows,coverHTML,docHTML,xlsDoc,coverTable};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.MHCOMB=api;
 })(typeof window!=='undefined'?window:globalThis);

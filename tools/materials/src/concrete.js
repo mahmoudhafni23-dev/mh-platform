@@ -4,7 +4,7 @@ const MH=root.MH||require('./eng.js');
 const {f,sel,txt,tcol,ncol,scol,N,ok,blank,mean,sd,rowsOf,dtime,fmin,pdate,fdate,DAY}=MH;
 MH.group('c_fresh',['اختبارات الخرسانة الطازجة','Fresh concrete tests'],1);
 MH.group('c_hard',['اختبارات الخرسانة المتصلدة','Hardened concrete tests'],1);
-const limF=(unit,ar,en)=>[f('lmin',[ar?'الحد الأدنى للمشروع (اختياري)':'Project minimum (optional)',en||'Project minimum (optional)'],unit),f('lmax',['الحد الأقصى للمشروع (اختياري)','Project maximum (optional)'],unit)];
+const limF=(unit,ar,en)=>[f('lmin',['الحد الأدنى للمشروع (اختياري)',en||'Project minimum (optional)'],unit),f('lmax',['الحد الأقصى للمشروع (اختياري)','Project maximum (optional)'],unit)];
 const LIM='لا توجد حدود مشروع مُدخلة، لذلك لا يُصدر الجدول حكماً بالقبول. أدخل الحدود من مواصفة المشروع.';
 const LIMe='No project limits entered, so no acceptance statement is made. Enter the limits from the project specification.';
 const noLim=(R,d)=>{if(blank(d.f.lmin)&&blank(d.f.lmax))R.note(LIM,LIMe)};

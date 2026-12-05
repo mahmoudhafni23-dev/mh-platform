@@ -283,7 +283,7 @@ MH.def({id:'slumplog',grp:'q_log',std:'ASTM C143 (قياس) + إحصاءات و�
   R.tab('السجل مع الحالة','Log with status',[['الوقت','Time'],['العربة','Truck'],['الهبوط (مم)','Slump (mm)'],['الحالة','Status']],body,[0,0,0,0]);
   if(L&&(ok(L.lo)||ok(L.hi))){R.kpi('قراءات خارج الحدود','Out-of-limits readings',out,'-',0,out>0?1:0);
    if(out>0)R.warn('{n} قراءة خارج حدود القبول المدخلة','{n} readings outside the entered acceptance limits',{n:out})}
-  R.chartXY({title:['الهبوط مع تسلسل القراءات (الذهبي) وحدود المشروع','Slump by reading sequence (gold) with project limits'],xl:['القراءة #','Reading #'],yl:['الهبوط (مم)','Slump (mm)'],series:[{pts:rows.map((r,i)=>[i+1,N(r.raw.sl)]),color:'#C9A64B',dots:1}],
+  R.chartXY({xint:1,title:['الهبوط مع تسلسل القراءات (الذهبي) وحدود المشروع','Slump by reading sequence (gold) with project limits'],xl:['القراءة #','Reading #'],yl:['الهبوط (مم)','Slump (mm)'],series:[{pts:rows.map((r,i)=>[i+1,N(r.raw.sl)]),color:'#C9A64B',dots:1}],
    hlines:(L&&ok(L.lo)?[{y:L.lo,color:'#e07070',dash:[4,4]}]:[]).concat(L&&ok(L.hi)?[{y:L.hi,color:'#e07070',dash:[4,4]}]:[])});
   R.eq('mean, range, sample SD (descriptive)');R.src(SRC.arith,'arith');
  }});
@@ -312,7 +312,7 @@ MH.def({id:'templog',grp:'q_log',std:'ASTM C1064 (قياس) + إحصاءات و�
    return [r.raw.tm||'—',r.raw.tk||String(i+1),v,ok(N(r.raw.ta))?N(r.raw.ta):'—',st]});
   R.tab('السجل مع الحالة','Log with status',[['الوقت','Time'],['العربة','Truck'],['الخرسانة °C','Concrete °C'],['الجو °C','Ambient °C'],['الحالة','Status']],body);
   if(L&&(ok(L.lo)||ok(L.hi))&&out>0)R.warn('{n} قراءة خارج حدود القبول المدخلة','{n} readings outside the entered acceptance limits',{n:out});
-  R.chartXY({title:['حرارة الخرسانة (الذهبي) والجو (الأزرق)','Concrete (gold) and ambient (blue) temperatures'],xl:['القراءة #','Reading #'],yl:['°C','°C'],
+  R.chartXY({xint:1,title:['حرارة الخرسانة (الذهبي) والجو (الأزرق)','Concrete (gold) and ambient (blue) temperatures'],xl:['القراءة #','Reading #'],yl:['°C','°C'],
    series:[{pts:rows.map((r,i)=>[i+1,N(r.raw.tc)]),color:'#C9A64B',dots:1}].concat(rows.some(r=>ok(N(r.raw.ta)))?[{pts:rows.filter(r=>ok(N(r.raw.ta))).map((r,i)=>[i+1,N(r.raw.ta)]),color:'#7090e0',dots:1}]:[]),
    hlines:(L&&ok(L.lo)?[{y:L.lo,color:'#e07070',dash:[4,4]}]:[]).concat(L&&ok(L.hi)?[{y:L.hi,color:'#e07070',dash:[4,4]}]:[])});
   R.eq('mean, max, sample SD (descriptive)');R.src(SRC.arith,'arith');
@@ -688,7 +688,7 @@ MH.def({id:'strend',grp:'q_stat',std:'مربعات صغرى (طريقة عددي
    else R.note('اتجاه صاعد ذو دلالة (R²={r} ≥ {t}) بمعدل {b} MPa لكل وحدة زمن','Significant upward trend (R2={r} >= {t}) at {b} MPa per time unit',{r:fmt(lf.r2,2),t:fmt(thr,2),b:fmt(lf.b,3)})}
   else R.note('لا اتجاه ذا دلالة عند العتبة R²={t} (R²={r})؛ التشتت عشوائي غالباً','No significant trend at the R2={t} threshold (R2={r}); the scatter is likely random',{t:fmt(thr,2),r:fmt(lf.r2,3)});
   R.assumeT('عتبة الدلالة R²={t} قابلة للتعديل وليست معياراً من مواصفة','The R2={t} significance threshold is adjustable and is not a specification criterion',{t:fmt(thr,2)});
-  R.chartXY({title:['النتائج (ذهبي) وخط الاتجاه (أخضر)','Results (gold) and trend line (green)'],xl:['الزمن / التسلسل','Time / sequence'],yl:['المقاومة (MPa)','Strength (MPa)'],
+  R.chartXY({xint:1,title:['النتائج (ذهبي) وخط الاتجاه (أخضر)','Results (gold) and trend line (green)'],xl:['الزمن / التسلسل','Time / sequence'],yl:['المقاومة (MPa)','Strength (MPa)'],
    series:[{pts:pts,color:'#C9A64B',dots:1},{pts:[[pts[0][0],lf.a+lf.b*pts[0][0]],[pts[pts.length-1][0],lf.a+lf.b*pts[pts.length-1][0]]],color:'#35d07f'}]});
   R.eq('b = (n.Sxy - Sx.Sy)/(n.Sxx - Sx^2)','a = (Sy - b.Sx)/n','R2 = r^2');R.src(SRC.stats,'stats');
  }});

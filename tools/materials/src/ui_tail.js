@@ -7,7 +7,9 @@ const nowHM=()=>{const d=new Date();return ('0'+d.getHours()).slice(-2)+':'+('0'
 MH.link=(pn,sn)=>{const p=store.projects.find(p=>p.name.toLowerCase()===String(pn||'').trim().toLowerCase());const sm=p&&p.samples.find(s=>s.no.toLowerCase()===String(sn||'').trim().toLowerCase());if(!sm)return [];return store.records.filter(r=>r.sampleId===sm.id&&MH.tests[r.test]).map(r=>({test:r.test,name:tnk(r.test),summary:r.summary,date:r.meta.date||''}))};
 
 /* ---- tables / results ---- */
+const TOK={'true':['حقيقي','True'],shear:['انزلاقي','Shear'],collapse:['انهيار','Collapse'],ok:['سليم','OK'],other:['أخرى','Other']};
 function cellHTML(c,tb,i){
+  if(typeof c==='string'&&TOK.hasOwnProperty(c))return '<td>'+esc(TOK[c][lang()==='en'?1:0])+'</td>';
   if(c&&typeof c==='object'&&c.k)return '<td>'+esc(t(c.k))+'</td>';
   if(typeof c==='number'&&isFinite(c))return '<td class="num">'+c.toFixed(tb.dec&&tb.dec[i]!=null?tb.dec[i]:2)+'</td>';
   if(c==='PASS')return '<td class="ok">'+t('lg.pass')+'</td>';

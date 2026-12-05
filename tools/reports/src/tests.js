@@ -35,4 +35,8 @@ ok(C.docHTML(secs,{lang:'ar'}).includes('1 من 2'),'band ar');ok(d.includes('..
 /* excel */
 const ct=C.coverTable(secs,{lang:'en',issue:'x',ref:'R'});eq(ct.head.length,11,'cover cols');eq(ct.rows[0].length,11,'row cols');eq(ct.rows[1][2],'QC','excel order');
 const x=C.xlsDoc([ct,{title:'t<',head:['a'],rows:[['<b>']]}]);ok(x.includes('&lt;b&gt;')&&!x.includes('<b>'),'xls escaped');ok(x.startsWith('<html'),'xls html');
+eq(C.stdShort('ASTM C143 (قياس) + إحصاءات وصفية / ASTM C143 (measurement) + descriptive statistics'),'ASTM C143','short std 1');
+eq(C.stdShort('ASTM C39/C39M (أسطوانات) · BS EN 12390-3 (مكعبات) / ASTM C39/C39M (cylinders) · BS EN 12390-3 (cubes)'),'ASTM C39/C39M · BS EN 12390-3','short std 2');
+eq(C.stdShort('ASTM C136/C136M · AASHTO T 27'),'ASTM C136/C136M · AASHTO T 27','short std 3');eq(C.stdShort('ASTM C191'),'ASTM C191','short std 4');eq(C.stdShort(''),'','short std empty');eq(C.stdShort('Own spec'),'Own spec','short std fallback');
+eq(C.contentsRows([mk('a','soil','ت','S',{},'')].map(x=>Object.assign(x,{std:'ASTM C191 (x) / ASTM C191 (y)'})),'en','')[0].std,'ASTM C191','cover uses short std');
 console.log(p+' passed, '+f+' failed');process.exit(f?1:0);
