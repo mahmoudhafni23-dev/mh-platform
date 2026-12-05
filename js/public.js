@@ -46,12 +46,14 @@ export async function home(el) {
     const fresh = stats.updated ? (Date.now() - new Date(stats.updated).getTime()) < 7 * 864e5 : false;
     return { visits: v.n || 0, downloads: get('mh_dls').n || 0, fresh };
   })();
-  const gcGlobal = (sel, url, subKey) => fetch(url).then(r => r.ok ? r.json() : null).then(j => {
+  const gcStatic = fetch('data/gc-stats.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null);
+  const gcGlobal = (sel, url, subKey, field) => Promise.all([fetch(url).then(r => r.ok ? r.json() : null).catch(() => null), gcStatic]).then(([j, st]) => {
     const card = el.querySelector(sel);
-    if (j && j.count != null && card) { card.querySelector('.sval').textContent = wnum(j.count); card.querySelector('.ssub').textContent = t(subKey); }
+    const n = Math.max(j && j.count != null ? +j.count : -1, st && st[field] != null ? +st[field] : -1);
+    if (n >= 0 && card) { card.querySelector('.sval').textContent = wnum(n); card.querySelector('.ssub').textContent = t(subKey); }
   }).catch(() => {});
-  gcGlobal('.s-visits', 'https://mahmoudhefni.goatcounter.com/counter/%2Fmh-platform%2F.json', 'stat_visits_g');
-  gcGlobal('.s-dls', 'https://mahmoudhefni.goatcounter.com/counter/download.json', 'stat_downloads_g');
+  gcGlobal('.s-visits', 'https://mahmoudhefni.goatcounter.com/counter/%2Fmh-platform%2F.json', 'stat_visits_g', 'visits');
+  gcGlobal('.s-dls', 'https://mahmoudhefni.goatcounter.com/counter/download.json', 'stat_downloads_g', 'downloads');
   el.innerHTML = `
   <section class="hero">${id.cover ? `<div class="cover" style="background-image:url(${asset('media/' + esc(id.cover))})"></div>` : ''}
    <div class="wrap"><div>
