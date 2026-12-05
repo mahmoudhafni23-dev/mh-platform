@@ -2,7 +2,7 @@
    Shell assets are precached; data JSON is network-first so library
    updates appear as soon as they are published; everything else
    same-origin is cache-first with background fill. */
-const VER = 'mh-shell-v202612051500';
+const VER = 'mh-shell-v202612051510';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest',
   'css/app.css',
