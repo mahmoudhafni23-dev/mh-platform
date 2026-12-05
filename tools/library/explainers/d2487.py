@@ -84,22 +84,68 @@ for typ,o2,cu,pair,ot in (('gravel','sand',4,'gravel','sand'),('sand','gravel',6
     add(('GC-GM' if typ=='gravel' else 'SC-SM'),'أكثر من 12 % ناعم، الناعم = CL-ML',[('< 15 % '+o2,'Silty, clayey '+typ),('≥ 15 % '+o2,'Silty, clayey %s with %s'%(typ,o2))])
 T3g=tbl(['الرمز والشرط','نسبة الجزء الآخر (رمل أو زلط)','اسم المجموعة'],cg[:len(cg)//2])
 T3s=tbl(['الرمز والشرط','نسبة الجزء الآخر (رمل أو زلط)','اسم المجموعة'],cg[len(cg)//2:])
-T1main=tbl(['الجزء','المعيار (على المار من منخل 3 in. (75 mm))','رمز المجموعة','اسم المجموعة'],[
- ['ركام خشن (أكتر من 50 % محجوز على No. 200) — زلط (أكتر من 50 % من الجزء الخشن محجوز على No. 4) — زلط نظيف، أقل من 5 % ناعم',L('Cu ≥ 4 and 1 ≤ Cc ≤ 3'),L('GW'),L('Well-graded gravel')],
- ['','Cu < 4 و/أو 1 > Cc > 3',L('GP'),L('Poorly graded gravel')],
- ['زلط فيه ناعم، أكتر من 12 % ناعم','الناعم يصنف ML أو MH',L('GM'),L('Silty gravel')],
- ['','الناعم يصنف CL أو CH',L('GC'),L('Clayey gravel')],
- ['رمل (50 % أو أكتر من الجزء الخشن يمر من No. 4) — رمل نظيف، أقل من 5 % ناعم',L('Cu ≥ 6 and 1 ≤ Cc ≤ 3'),L('SW'),L('Well-graded sand')],
- ['','Cu < 6 و/أو 1 > Cc > 3',L('SP'),L('Poorly graded sand')],
- ['رمل فيه ناعم، أكتر من 12 % ناعم','الناعم يصنف ML أو MH',L('SM'),L('Silty sand')],
- ['','الناعم يصنف CL أو CH',L('SC'),L('Clayey sand')],
- ['ركام ناعم (50 % أو أكتر يمر من No. 200) — طمي وطين، LL أقل من 50، غير عضوي','PI > 7 وعلى أو فوق خط A',L('CL'),L('Lean clay')],
- ['','PI < 4 أو تحت خط A',L('ML'),L('Silt')],
- ['عضوي','LL (بعد التجفيف بالفرن) / LL (من غير تجفيف) < 0.75',L('OL'),L('Organic clay / Organic silt')],
- ['طمي وطين، LL 50 أو أكتر، غير عضوي','PI على أو فوق خط A',L('CH'),L('Fat clay')],
- ['','PI تحت خط A',L('MH'),L('Elastic silt')],
- ['عضوي','LL (بعد التجفيف بالفرن) / LL (من غير تجفيف) < 0.75',L('OH'),L('Organic clay / Organic silt')],
- ['تربة عضوية جداً','مادة عضوية أساساً، لون غامق، رائحة عضوية',L('PT'),L('Peat')]])
+_ST='<style>table.cl{direction:ltr;font-size:8.5pt;border-collapse:collapse;width:100%}table.cl th,table.cl td{text-align:center;padding:3px 3px;border:1px solid #bbb;vertical-align:middle}table.cl th{background:#2b2b2e;color:#fff}table.cl td.l{text-align:left}table.cl{page-break-inside:auto}table.cl tr{page-break-inside:avoid}table.cl tr:first-child{page-break-after:avoid}table.cl tr:first-child{page-break-after:avoid}</style>'
+def _c(t,cs=1,rs=1,cl=''):
+    a=(f' colspan="{cs}"' if cs>1 else '')+(f' rowspan="{rs}"' if rs>1 else '')+(f' class="{cl}"' if cl else '')
+    return f'<td{a}>{t}</td>'
+def _h(t,cs=1,rs=1):
+    return _c(t,cs,rs).replace('<td','<th',1).replace('</td>','</th>')
+def _s(x): return f'<sup>{x}</sup>'
+_R=lambda *c:'<tr>'+''.join(c)+'</tr>'
+import re as _re
+def _ar(t):
+    return _re.sub(r'[A-Za-z0-9][^\u0600-\u06FF\u060C]*?(?=\s*(?:[\u0600-\u06FF\u060C]|$))',lambda m:'<span class="ltr">'+m.group(0)+'</span>',t)
+def _fine_tbl(groups):
+    o=_ST+'<table class="cl"><tr>'+_h('Group symbol and criteria')+_h('% plus No. 200',3)+_h('Group name')+'</tr>'
+    for sym,base,cond in groups:
+        b=base[0].lower()+base[1:]
+        rows=[
+         _c('<b>'+sym+'</b><br><span dir="rtl" style="font-size:8pt">'+_ar(cond)+'</span>',rs=7)+_c('&lt; 30 % plus No. 200',rs=3)+_c('&lt; 15 % plus No. 200',2)+_c(base),
+         _c('15 to 29 % plus No. 200',rs=2)+_c('% sand &ge; % gravel')+_c(base+' with sand'),
+         _c('% sand &lt; % gravel')+_c(base+' with gravel'),
+         _c('&ge; 30 % plus No. 200',rs=4)+_c('% sand &ge; % gravel',rs=2)+_c('&lt; 15 % gravel')+_c('Sandy '+b),
+         _c('&ge; 15 % gravel')+_c('Sandy '+b+' with gravel'),
+         _c('% sand &lt; % gravel',rs=2)+_c('&lt; 15 % sand')+_c('Gravelly '+b),
+         _c('&ge; 15 % sand')+_c('Gravelly '+b+' with sand')]
+        o+=''.join('<tr>'+r+'</tr>' for r in rows)
+    return o+'</table>'
+T1=_fine_tbl((('CL','Lean clay','LL < 50، غير عضوي، PI > 7 وعلى أو فوق خط A'),('CL-ML','Silty clay','LL < 50، غير عضوي، 4 ≤ PI ≤ 7 وعلى أو فوق خط A'),('ML','Silt','LL < 50، غير عضوي، PI < 4 أو تحت خط A'),('CH','Fat clay','LL ≥ 50، غير عضوي، PI على أو فوق خط A'),('MH','Elastic silt','LL ≥ 50، غير عضوي، PI تحت خط A')))
+T2=_fine_tbl((('OL','Organic clay','PI ≥ 4 وعلى أو فوق خط A'),('OL','Organic silt','PI < 4 أو تحت خط A'),('OH','Organic clay','PI على أو فوق خط A'),('OH','Organic silt','PI تحت خط A')))
+def _coarse_tbl(rows):
+    o=_ST+'<table class="cl"><tr>'+_h('Group symbol and criteria')+_h('Other fraction')+_h('Group name')+'</tr>'
+    for i in range(0,len(rows),2):
+        r1,r2=rows[i],rows[i+1]
+        sym,cond=r1[0].split(' — ',1)
+        o+='<tr>'+_c(sym+'<br><span dir="rtl" style="font-size:8pt">'+_ar(cond)+'</span>',rs=2)+_c(r1[1])+_c(r1[2])+'</tr><tr>'+_c(r2[1])+_c(r2[2])+'</tr>'
+    return o+'</table>'
+T3g=_coarse_tbl(cg[:len(cg)//2])
+T3s=_coarse_tbl(cg[len(cg)//2:])
+CP='Cu &lt; 4 and/or<br>1 &gt; Cc &gt; 3'+_s('C')
+T1main=(_ST+'<table class="cl">'
+ +_R(_h('Criteria for assigning group symbols and group names using laboratory tests'+_s('A'),4),_h('Group symbol'),_h('Group name'+_s('B')))
+ +_R(_c('<b>COARSE-GRAINED SOILS</b><br>More than 50 % retained on No. 200 sieve',rs=8,cl='l'),
+     _c('<b>Gravels</b><br>More than 50 % of coarse fraction retained on No. 4 sieve',rs=4),
+     _c('Clean gravels<br>Less than 5 % fines'+_s('E'),rs=2),_c('Cu &ge; 4 and<br>1 &le; Cc &le; 3'+_s('C')),_c('<b>GW</b>'),_c('Well-graded gravel'+_s('D')))
+ +_R(_c(CP),_c('<b>GP</b>'),_c('Poorly graded gravel'+_s('D')))
+ +_R(_c('Gravels with fines<br>More than 12 % fines'+_s('E'),rs=2),_c('Fines classify as ML or MH'),_c('<b>GM</b>'),_c('Silty gravel'+_s('D,F,G')))
+ +_R(_c('Fines classify as CL or CH'),_c('<b>GC</b>'),_c('Clayey gravel'+_s('D,F,G')))
+ +_R(_c('<b>Sands</b><br>50 % or more of coarse fraction passes No. 4 sieve',rs=4),
+     _c('Clean sands<br>Less than 5 % fines'+_s('I'),rs=2),_c('Cu &ge; 6 and<br>1 &le; Cc &le; 3'+_s('C')),_c('<b>SW</b>'),_c('Well-graded sand'+_s('H')))
+ +_R(_c('Cu &lt; 6 and/or<br>1 &gt; Cc &gt; 3'+_s('C')),_c('<b>SP</b>'),_c('Poorly graded sand'+_s('H')))
+ +_R(_c('Sands with fines<br>More than 12 % fines'+_s('I'),rs=2),_c('Fines classify as ML or MH'),_c('<b>SM</b>'),_c('Silty sand'+_s('F,G,H')))
+ +_R(_c('Fines classify as CL or CH'),_c('<b>SC</b>'),_c('Clayey sand'+_s('F,G,H')))
+ +_R(_c('<b>FINE-GRAINED SOILS</b><br>50 % or more passes No. 200 sieve',rs=8,cl='l'),
+     _c('<b>Silts and clays</b><br>Liquid limit less than 50',rs=4),_c('inorganic',rs=2),_c('PI &gt; 7 and plots on or above &ldquo;A&rdquo; line'+_s('J')),_c('<b>CL</b>'),_c('Lean clay'+_s('K,L,M')))
+ +_R(_c('PI &lt; 4 or plots below &ldquo;A&rdquo; line'+_s('J')),_c('<b>ML</b>'),_c('Silt'+_s('K,L,M')))
+ +_R(_c('organic',rs=2),_c('Liquid limit &ndash; oven dried / Liquid limit &ndash; not dried &lt; 0.75'),_c('<b>OL</b>'),_c('Organic clay'+_s('K,L,M,N')))
+ +_R(_c('(same ratio test)'),_c('<b>OL</b>'),_c('Organic silt'+_s('K,L,M,O')))
+ +_R(_c('<b>Silts and clays</b><br>Liquid limit 50 or more',rs=4),_c('inorganic',rs=2),_c('PI plots on or above &ldquo;A&rdquo; line'),_c('<b>CH</b>'),_c('Fat clay'+_s('K,L,M')))
+ +_R(_c('PI plots below &ldquo;A&rdquo; line'),_c('<b>MH</b>'),_c('Elastic silt'+_s('K,L,M')))
+ +_R(_c('organic',rs=2),_c('Liquid limit &ndash; oven dried / Liquid limit &ndash; not dried &lt; 0.75'),_c('<b>OH</b>'),_c('Organic clay'+_s('K,L,M,P')))
+ +_R(_c('(same ratio test)'),_c('<b>OH</b>'),_c('Organic silt'+_s('K,L,M,Q')))
+ +_R(_c('<b>HIGHLY ORGANIC SOILS</b>',cl='l'),_c('Primarily organic matter, dark in color, and organic odor',3),_c('<b>PT</b>'),_c('Peat'))
+ +'</table>'
+ '<p style="font-size:9pt;direction:rtl">الجدول بالترتيب والتقسيم زي الأصل من الشمال لليمين. الحروف الصغيرة فوق الأسماء (D وF وG...) هي أرقام الحواشي اللي تحت الجدول. <b>ملحوظة مراجعة:</b> المصدر كاتب شرط GP وSP بصيغة <span class="ltr">1 &gt; Cc &gt; 3</span> وده معناه عملياً <span class="ltr">Cc &lt; 1</span> أو <span class="ltr">Cc &gt; 3</span> (يعني Cc خارج المدى من 1 لـ 3)؛ سبناها بنص المصدر.</p>')
 body=f'''
 <h1>١. الممارسة دي عن إيه؟</h1>
 <p>{L('ASTM D2487-06')} «ممارسة قياسية لتصنيف التربة للأغراض الهندسية (نظام التصنيف الموحد للتربة USCS)». بتصنف التربة المعدنية والمعدنية-العضوية بناءً على اختبارات معملية: خصائص أحجام الحبيبات، وحد السيولة (LL)، ومعامل اللدونة (PI). تُستخدم لما يكون مطلوب تصنيف دقيق. النسخة اتوافق عليها في مايو 2006، وأصلها من 1966، والإصدار السابق {L('D 2487 – 00')}. تحت اختصاص لجنة {L('ASTM D18')} (اللجنة الفرعية {L('D18.07')}).</p>
@@ -135,16 +181,16 @@ body=f'''
 {note('ملحوظة: في نسخة الـPDF اللي معايا الصف الخاص بـ «Clayey gravel» (GC، أكثر من 12 % ناعم، الناعم CL أو CH) رمزه مشوه في النص المستخرج، لكن معناه واضح من الصف المقابل في الرمل (SC) ومن الشكل 3 اللي فيه GC صريح.')}
 {ul([L('5.1')+' النظام بيصنف التربة من أي مكان جغرافي لفئات تمثل نتائج الاختبارات المعملية لخصائص أحجام الحبيبات وحد السيولة ومعامل اللدونة.',L('5.2')+' إعطاء اسم ورمز المجموعة مع المعلومات الوصفية المطلوبة في '+L('D2488')+' بيستخدم لوصف التربة وتقييم خصائصها المهمة هندسياً.',L('5.3')+' تجميعات النظام اتصممت لتتوافق بشكل عام مع السلوك الهندسي للتربة. المواصفة خطوة أولى مفيدة في أي استقصاء حقلي أو معملي للأغراض الجيوتقنية.',L('5.4')+' ممكن تستخدم كمساعد في تدريب الأفراد على '+L('D2488')+'.',L('5.5')+' ممكن تستخدم مع '+L('D4083')+' للتربة المتجمدة.'])}
 {note('NOTE 5: رغم بيانات الدقة والانحياز، دقة الطريقة تعتمد على كفاءة الأفراد وملاءمة المعدات والمرافق. الجهات اللي تستوفي '+L('D3740')+' تعتبر عموماً قادرة على فحص كفء وموضوعي، لكن الامتثال لـ'+L('D3740')+' لوحده لا يضمن فحص موثوق، وهو بيوفر وسيلة لتقييم بعض العوامل.')}
-<h1>٥. مخططات التدفق (الأشكال 1 و2 و3)</h1>
+<h1>٥. مخططات التدفق (الأشكال ١ و ٢ و ٣)</h1>
 <h2>الشكل 1 — تصنيف التربة الناعمة (50 % أو أكتر يمر من No. 200)</h2>
 <p>أول تفريعة: LL أقل من 50 أو 50 فأكتر. وللـ«عضوي»: نسبة LL بعد التجفيف بالفرن إلى LL من غير تجفيف أقل من {L('0.75')} (يؤدي لـ OL أو OH، «شوف الشكل 2»). الجدول بيمثل كل الفروع للمجموعات غير العضوية:</p>
 {T1}
 <h2>الشكل 2 — تصنيف التربة الناعمة العضوية (50 % أو أكتر يمر من No. 200)</h2>
 {T2}
 <h2>الشكل 3 — تصنيف التربة الخشنة (أكتر من 50 % محجوز على No. 200)</h2>
-<p><b>الزلط</b> (% gravel > % sand):</p>
+<p><b>الزلط</b> ({L('% gravel > % sand')}):</p>
 {T3g}
-<p><b>الرمل</b> (% sand ≥ % gravel، من الجزء الخشن):</p>
+<p><b>الرمل</b> ({L('% sand ≥ % gravel')}، من الجزء الخشن):</p>
 {T3s}
 <h1>٦. الأجهزة والعينات والتجهيز (البنود {L('6')} إلى {L('9')})</h1>
 {ul([L('6.1')+' بالإضافة للأجهزة اللازمة للعينات والاختبارات: مخطط لدونة زي الشكل 4، ومنحنى توزيع تراكمي لأحجام الحبيبات زي الشكل 5. NOTE 6: خط «U» في الشكل 4 اتحدد تجريبياً كحد أعلى تقريبي للتربة الطبيعية، وهو فحص كويس ضد البيانات الخاطئة، وأي نتائج تقع فوقه أو يساره لازم تتحقق.',
