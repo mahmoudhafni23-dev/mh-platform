@@ -4206,6 +4206,39 @@
    "file": "pdfs/iso17021-3-explainer-ar.pdf",
    "pages": 7,
    "file_size": 341071
+  },
+  {
+   "code": "BS ISO 10013:2021",
+   "org": "ISO",
+   "topic": "quality",
+   "edition": "2021 (1st ed.)",
+   "title_ar": "إرشادات المعلومات الموثقة في نظام إدارة الجودة (ISO 10013)",
+   "title_en": "BS ISO 10013:2021 Quality management systems - Guidance for documented information",
+   "desc_ar": "شرح تعليمي بالعامية المصرية لـ BS ISO 10013:2021 بالكامل: التقديم البريطاني والتمهيد والتغييرين عن 2001 والمقدمة، البنود 1 إلى 3 (مع تعريفات work instruction وform وworkflow)، البند 4 (الهيكل والمحتوى والغرض والفوائد، وما يُحافَظ عليه من نطاق وسياسة وأهداف ودليل جودة وهياكل تنظيمية وخرائط عمليات وإجراءات وتعليمات عمل ومسارات آلية ومواصفات واتصالات وخطط ونماذج ومعلومات خارجية، وما يُحتفَظ به)، البند 5 (خطوات التنفيذ a إلى l والتحكم: الإتاحة والحماية والتوزيع والتخزين والتحديث والاحتفاظ)، والجدول A.1 معاد بناؤه، والمراجع. مع جدول مقارنة موسوم (من عندنا، ليس من المواصفة). مبني على نص المواصفة (الأصل غير مستضاف). شرح من إعداد محمود حفني وليس بديلاً عن النص الرسمي.",
+   "desc_en": "Colloquial Egyptian-Arabic explainer of BS ISO 10013:2021, based on the standard text (original not hosted, scanned copy read by OCR with tables checked against page images): national foreword, foreword, introduction, Clauses 1-3 with the three definitions, Clause 4 (structure, content, purpose, benefits, all documented information to be maintained, and to be retained), Clause 5 (implementation steps a-l and control), Annex A Table A.1 rebuilt, bibliography, plus a labelled 'ours' comparison table.",
+   "keywords": "ISO 10013 documented information المعلومات الموثقة quality manual procedures work instructions records control of documents",
+   "official_url": "https://www.iso.org/standard/74279.html",
+   "source_ar": "الشرح مبني على نص BS ISO 10013:2021 (المصدر: نسخة المستخدم المرخصة، صفحات الملف 1 إلى 24، مسحوبة سكانر). الأصل غير مستضاف.",
+   "importance": 4,
+   "explain": [
+    {
+     "h": "محتوى الشرح",
+     "items": [
+      "مفهوم المعلومات الموثقة وهياكلها بلا هرم إلزامي (المقدمة و4.1)",
+      "ما يُحافَظ عليه: نطاق وسياسة وأهداف ودليل جودة وإجراءات وتعليمات (4.2)",
+      "مسارات العمل الآلية والنماذج وقوائم الفحص والمعلومات الخارجية (4.2.4.6 إلى 4.2.4.11)",
+      "ما يُحتفَظ به كسجلات (4.3)",
+      "التنفيذ وتحليل الفجوات والتحكم والتحديث والاحتفاظ والملحق A (5)"
+     ]
+    }
+   ],
+   "id": 76,
+   "published": true,
+   "created": "2026-12-05",
+   "updated": "2026-12-05",
+   "file": "pdfs/iso10013-explainer-ar.pdf",
+   "pages": 14,
+   "file_size": 443658
   }
  ]
 }
