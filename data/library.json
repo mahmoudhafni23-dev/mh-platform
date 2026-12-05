@@ -3110,6 +3110,39 @@
    "file": "pdfs/iso17025-explainer-ar.pdf",
    "pages": 15,
    "file_size": 436508
+  },
+  {
+   "code": "ISO 9001:2015",
+   "org": "ISO",
+   "topic": "quality",
+   "edition": "2015 (5th ed.)",
+   "title_ar": "أنظمة إدارة الجودة: المتطلبات (ISO 9001)",
+   "title_en": "ISO 9001:2015 Quality management systems - Requirements",
+   "desc_ar": "شرح تعليمي بالعامية المصرية لـ ISO 9001:2015 بالكامل: المقدمة ومنهج العمليات وPDCA والتفكير المبني على المخاطر، ثم البنود 4 إلى 10 (السياق، القيادة، التخطيط، الدعم، التشغيل، تقييم الأداء، التحسين)، والملحقين A و B مع الجدولين A.1 و B.1 والشكلين 1 و2 معاد رسمهم. شرح من إعداد محمود حفني وليس بديلاً عن النص الرسمي.",
+   "desc_en": "Colloquial Egyptian-Arabic explainer of ISO 9001:2015: introduction, Clauses 4 to 10, Annexes A and B with Tables A.1 and B.1, and Figures 1 and 2 redrawn.",
+   "keywords": "ISO 9001 جودة quality management system QMS PDCA risk-based thinking internal audit management review",
+   "official_url": "https://www.iso.org/standard/62085.html",
+   "source_ar": "الشرح مبني على نسختي المستخدم الإنجليزية (MOTABAQAH) والعربية المترجمة. لم يتم رفع الأصل لأنه نسخة برخصة مستخدم واحد.",
+   "importance": 4,
+   "explain": [
+    {
+     "h": "محتوى الشرح",
+     "items": [
+      "منهج العمليات وPDCA والتفكير المبني على المخاطر. (0.3)",
+      "السياق والقيادة والسياسة والتخطيط. (4 إلى 6)",
+      "الموارد والكفاءة والمعلومات الموثقة. (7)",
+      "التصميم والمقدمين الخارجيين والإنتاج والإطلاق وعدم المطابقة. (8)",
+      "التقييم والتدقيق الداخلي ومراجعة الإدارة والتحسين. (9، 10)"
+     ]
+    }
+   ],
+   "id": 43,
+   "published": true,
+   "created": "2026-12-05",
+   "updated": "2026-12-05",
+   "file": "pdfs/iso9001-explainer-ar.pdf",
+   "pages": 17,
+   "file_size": 487499
   }
  ]
 }
