@@ -72,6 +72,19 @@ function xlsDoc(tables){
 }
 function coverTable(sections,o){o=o||{};const lg=L(o.lang),rows=contentsRows(sections,lg,o.issue||'');
  return {title:tr('contents',lg)+' ('+(o.ref||'')+')',head:[tr('no',lg),tr('module',lg),tr('test',lg),tr('std',lg),tr('project',lg),tr('sample',lg),tr('date',lg),tr('rno',lg),tr('prepared',lg),tr('reviewed',lg),tr('approved',lg)],rows:rows.map(r=>[String(r.n),r.module,r.test,r.std,r.project,r.sample,r.date,r.rno,r.prepared,r.reviewed,r.approved])}}
-const api={stdShort,MODULES,esc,tr,refOf,has,add,remove,move,moveTo,catalogue,testRno,combRef,contentsRows,coverHTML,docHTML,xlsDoc,coverTable};
+/* ---- report center helpers (pure, read-only) ---- */
+const norm=x=>String(x==null?'':x).toLowerCase();
+function filterCat(cat,f){f=f||{};const q=norm(f.q).trim();return (cat||[]).filter(c=>{
+ if(f.mod&&c.mod!==f.mod)return false;
+ if(f.from&&(!c.date||c.date<f.from))return false;
+ if(f.to&&(!c.date||c.date>f.to))return false;
+ if(q){const hay=norm([c.name&&c.name[0],c.name&&c.name[1],c.modName&&c.modName[0],c.modName&&c.modName[1],c.std,c.project,c.sample,c.date,c.test].join(' '));if(q.split(/\s+/).some(w=>hay.indexOf(w)<0))return false}
+ return true})}
+function sortCat(cat,key,dir){const k=key||'updated',d=dir==='asc'?1:-1;const val=c=>k==='name'?norm(c.name&&c.name[0]):k==='mod'?c.mod:k==='updated'?(c.updated||0):norm(c[k]);
+ return (cat||[]).slice().sort((a,b)=>{const x=val(a),y=val(b);return x<y?-d:x>y?d:(a.ref<b.ref?-1:1)})}
+function modCounts(cat){const o={};(cat||[]).forEach(c=>{o[c.mod]=(o[c.mod]||0)+1});return o}
+function parseSel(h){const m=String(h||'').match(/sel=([^&]*)/);if(!m)return[];const out=[];decodeURIComponent(m[1]).split(',').forEach(r=>{if(r&&out.indexOf(r)<0)out.push(r)});return out}
+function selLink(sel){return '../reports/index.html#sel='+encodeURIComponent((sel||[]).join(','))}
+const api={filterCat,sortCat,modCounts,parseSel,selLink,stdShort,MODULES,esc,tr,refOf,has,add,remove,move,moveTo,catalogue,testRno,combRef,contentsRows,coverHTML,docHTML,xlsDoc,coverTable};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.MHCOMB=api;
 })(typeof window!=='undefined'?window:globalThis);
