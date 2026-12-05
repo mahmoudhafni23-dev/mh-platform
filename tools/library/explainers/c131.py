@@ -1,5 +1,5 @@
 from common import *
-F1='''<svg width="540" height="270" viewBox="0 0 540 270" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans Arabic,sans-serif" font-size="11">
+F1='''<svg width="580" height="270" viewBox="0 0 580 270" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans Arabic,sans-serif" font-size="11">
 <g transform="translate(20,10)"><circle cx="110" cy="115" r="100" fill="#f3f1ea" stroke="#333" stroke-width="3"/><circle cx="110" cy="115" r="4" fill="#333"/>
 <rect x="102" y="15" width="16" height="30" fill="#666" transform="rotate(-40 110 115)"/>
 <rect x="197" y="104" width="30" height="22" fill="#d4af37" stroke="#333"/><text x="150" y="150" text-anchor="start" font-size="10"></text><text x="240" y="125">opening</text><text x="240" y="139">+ cover</text>
@@ -7,7 +7,7 @@ F1='''<svg width="540" height="270" viewBox="0 0 540 270" xmlns="http://www.w3.o
 <text x="110" y="245" text-anchor="middle">Cross-section: 711 mm inside diameter</text>
 <g fill="#888"><circle cx="85" cy="170" r="9"/><circle cx="105" cy="180" r="9"/><circle cx="68" cy="150" r="9"/><circle cx="125" cy="182" r="9"/></g>
 <text x="-10" y="10">Shelf 89 mm</text><text x="-10" y="24">(projects inward)</text></g>
-<g transform="translate(290,30)"><text x="0" y="0" font-weight="700">Machine dimensions</text>
+<g transform="translate(325,30)"><text x="0" y="0" font-weight="700">Machine dimensions</text>
 <text x="0" y="24">Inside diameter 711 +/- 5 mm</text><text x="0" y="42">Inside length 508 +/- 5 mm</text>
 <text x="0" y="60">Shelf projects inward 89 +/- 2 mm</text>
 <text x="0" y="78">Shelf to opening, along outside</text><text x="0" y="94">circumference in rotation direction:</text><text x="0" y="110">not less than 1270 mm</text>
