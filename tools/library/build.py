@@ -1,0 +1,24 @@
+# -*- coding: utf-8 -*-
+import json, sys, os
+sys.path.insert(0, os.path.dirname(__file__))
+from entries1 import ENTRIES as E1
+from entries2 import ENTRIES as E2
+from entries3 import ENTRIES as E3
+from entries4 import EXTRA_301
+P = os.path.join(os.path.dirname(__file__), '..', '..', 'data', 'library.json')
+d = json.load(open(P, encoding='utf-8'))
+std = [s for s in d['standards'] if s.get('id') == 1]   # keep ACI 301M entry, regenerate the rest
+assert std and std[0]['code'].startswith('ACI 301M')
+std[0].update(EXTRA_301); std[0]['importance'] = 5
+std[0]['title_ar'] = std[0]['title_ar']
+today = '2026-12-05'
+nid = 2
+for e in E1 + E2 + E3:
+    s = dict(e); s['id'] = nid; nid += 1
+    s.update(published=True, created=today, updated=today)
+    s.setdefault('official_url', '')
+    std.append(s)
+d['standards'] = std
+d['updated'] = today
+json.dump(d, open(P, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+print(len(std), 'standards')
