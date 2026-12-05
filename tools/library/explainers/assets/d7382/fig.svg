@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="640" viewBox="0 0 1100 640" font-family="DejaVu Sans, Arial" font-size="20">
+<rect width="1100" height="640" fill="#fff"/>
+<!-- band -->
+<rect x="470" y="70" width="300" height="470" fill="#f3e3a5" opacity="0.8"/>
+<g stroke="#222" stroke-width="3" fill="none">
+<path d="M130 70 L130 540 L1000 540"/>
+<path d="M200 85 C 400 105 600 135 770 175 C 860 200 930 250 990 320" stroke="#b22" stroke-dasharray="10 6"/>
+<path d="M560 175 L770 175" stroke-dasharray="3 4" stroke-width="2"/>
+<path d="M150 470 C 300 360 430 190 560 175 C 660 190 760 360 900 500" stroke="#111" stroke-width="5"/>
+<path d="M470 70 L470 540" stroke-dasharray="4 5" stroke-width="2"/>
+<path d="M770 70 L770 540" stroke-dasharray="4 5" stroke-width="2"/>
+</g>
+<circle cx="560" cy="175" r="9" fill="#111"/>
+<g fill="#111">
+<text x="565" y="30" text-anchor="middle" font-size="24" font-weight="bold">Effective compaction range (schematic)</text>
+<text x="565" y="595" text-anchor="middle">water content, w (%)</text>
+<text transform="translate(55,300) rotate(-90)" text-anchor="middle">dry unit weight</text>
+<text x="575" y="160" font-size="18">(gd)max</text>
+<text x="800" y="150" fill="#b22" font-size="18">zero air voids line</text>
+<text x="470" y="565" text-anchor="middle" font-size="18">80% of wZAV</text>
+<text x="770" y="565" text-anchor="middle" font-size="18">wZAV</text>
+<text x="620" y="105" text-anchor="middle" font-size="18">range for effective</text>
+<text x="620" y="125" text-anchor="middle" font-size="18">compaction</text>
+</g>
+</svg>

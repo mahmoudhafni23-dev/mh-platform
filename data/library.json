@@ -4107,6 +4107,39 @@
    "file": "pdfs/d4254-explainer-ar.pdf",
    "pages": 15,
    "file_size": 702250
+  },
+  {
+   "code": "ASTM D7382-08",
+   "org": "ASTM",
+   "topic": "soil",
+   "edition": "D7382-08",
+   "title_ar": "أقصى وزن وحدة جاف ومدى المحتوى المائي للدمك الفعّال للتربة الحبيبية بالمطرقة الهزازة (ASTM D7382)",
+   "title_en": "Maximum Dry Unit Weight and Water Content Range for Effective Compaction of Granular Soils Using a Vibrating Hammer (ASTM D7382-08)",
+   "desc_ar": "شرح تعليمي بالعامية المصرية لطريقتي D7382 بند بند (الطريقة A بقالب 6 بوصة والطريقة B بقالب 11 بوصة): النطاق، الأجهزة (المطرقة الهزازة 3200 إلى 3500 ضربة/دقيقة، القوالب، إطار المطرقة، حمل إضافي 17 إلى 34 كيلوباسكال)، التجهيز، المعايرة، الإجراء بتلات طبقات (جافة أو مبلولة/مشبعة)، الحسابات والمعادلات 1 إلى 4 ومدى المحتوى المائي للدمك الفعّال (80% من wZAV إلى wZAV)، التقرير، الدقة، الملحقان A1 وA2 وملخص التغييرات. مع الأشكال 1 إلى 6 والجداول 1 إلى 4 وA1.1 من المصدر ورسم توضيحي من إعدادنا معلَّم. مبني على نص المواصفة ASTM D7382-08 (المصدر: تجميعة معمل جامعية، الأصل غير مستضاف). شرح من إعداد محمود حفني وليس بديلاً عن النص الرسمي.",
+   "desc_en": "Colloquial Egyptian-Arabic explainer of ASTM D7382-08, based on the ASTM standard text (source: a university lab compilation, original not hosted): Methods A (6 in. mold) and B (11 in. mold), vibrating hammer, three layers, dry or wet/saturated, Equations 1-4, water content range for effective compaction (80% of wZAV to wZAV), report, precision, Annexes A1 and A2 and the summary of changes. Includes Figs 1-6 and Tables 1-4 and A1.1 of the source plus one labeled diagram of ours.",
+   "keywords": "ASTM D7382 vibrating hammer maximum dry unit weight granular soil effective compaction zero air voids المطرقة الهزازة الدمك الفعال",
+   "official_url": "https://www.astm.org/d7382-08.html",
+   "source_ar": "الشرح مبني على نص المواصفة ASTM D7382-08 (المصدر: تجميعة معمل جامعية، صفحات 172 إلى 182). الأصل غير مستضاف.",
+   "importance": 4,
+   "explain": [
+    {
+     "h": "محتوى الشرح",
+     "items": [
+      "طريقتين: A قالب 6 بوصة (60 ثانية لكل طبقة) وB قالب 11 بوصة (8 مواضع، 52 ثانية لكل موضع) (1.7)",
+      "تلات طبقات، جافة أو مبلولة/مشبعة، وأقصى وزن وحدة هو الأكبر (1.7.3، 12.2.2)",
+      "مطرقة 3200 إلى 3500 ضربة/دقيقة وحمل إضافي 17 إلى 34 كيلوباسكال (6.1، 6.3)",
+      "مدى المحتوى المائي الفعّال من 80% من wZAV إلى wZAV (3.2.4، 12.4)",
+      "الملحق A2: طاقة المطرقة كافية لو وزن وحدة رمل 20-30 يساوي 110.0 lbf/ft3 أو أكتر (A2.6.1)"
+     ]
+    }
+   ],
+   "id": 73,
+   "published": true,
+   "created": "2026-12-05",
+   "updated": "2026-12-05",
+   "file": "pdfs/d7382-explainer-ar.pdf",
+   "pages": 20,
+   "file_size": 749470
   }
  ]
 }
