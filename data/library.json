@@ -1875,7 +1875,10 @@
    "id": 10,
    "published": true,
    "created": "2026-12-05",
-   "updated": "2026-12-05"
+   "updated": "2026-12-05",
+   "file": "pdfs/d6307-explainer-ar.pdf",
+   "pages": 6,
+   "file_size": 322957
   },
   {
    "code": "MS-2 (7th Ed.)",
@@ -2908,6 +2911,39 @@
    "file": "pdfs/aci211-1-explainer-ar.pdf",
    "pages": 15,
    "file_size": 422966
+  },
+  {
+   "code": "ASTM D6307-98",
+   "org": "ASTM",
+   "topic": "asphalt",
+   "edition": "D6307-98",
+   "title_ar": "محتوى البيتومين في الخلطة الأسفلتية بطريقة الحرق (ASTM D6307)",
+   "title_en": "Asphalt Content of Hot-Mix Asphalt by Ignition Method (ASTM D6307)",
+   "desc_ar": "شرح تعليمي بالعامية المصرية لاختبار محتوى البيتومين بالحرق عند 540°C: الطريقتان A وB وأجهزة كل منهما وحجم العينة بجدول 1، معايرة معامل CF بثلاث عينات ومعادلاته الأربع، الإجراء الكامل لكل طريقة وشرط ثبات الوزن 0.01%، التقرير، والدقة. مع مثال محسوب بأرقام مفترضة موسومة. شرح من إعداد محمود حفني وليس ترجمة حرفية ولا بديلاً عن النص الرسمي.",
+   "desc_en": "Colloquial Egyptian-Arabic explainer of the ignition-method asphalt content test at 540 C: Methods A and B, apparatus, Table 1 sample sizes, three-sample calibration factor CF with all four equations, full procedure for each method with the 0.01% constant-mass rule, report and precision, plus a labeled worked example with assumed numbers.",
+   "keywords": "ASTM D6307 محتوى البيتومين طريقة الحرق ignition furnace asphalt content HMA",
+   "official_url": "https://www.astm.org/d6307-98.html",
+   "source_ar": "الشرح مبني على نسخة المستخدم من D6307-98 وكل رقم فيه منسوب لبند المواصفة. ملف PDF يتضمن الجداول والمعادلات.",
+   "importance": 4,
+   "explain": [
+    {
+     "h": "محتوى الشرح",
+     "items": [
+      "الطريقة A بفرن بميزان داخلي والطريقة B بدونه ودرجة الحرق 540±5°C. (3.1، 10.3)",
+      "معايرة CF بثلاث عينات لكل نوع خلطة بمعادلتي CF والمتوسط. (9، 12)",
+      "ثبات الوزن 0.01% لثلاث فترات متتالية كل 1 min (أ) أو بالتسخين المتكرر 15 min (ب). (10.7، 13.14)",
+      "المعادلة %AC = (MB-MA)/MB x 100 - CF مع مثال بأرقام مفترضة موسومة. (10.9، 13.16)",
+      "الدقة: انحراف 0.04% داخل المعمل و0.06% بين المعامل. (15.1، 15.2)"
+     ]
+    }
+   ],
+   "id": 37,
+   "published": true,
+   "created": "2026-12-05",
+   "updated": "2026-12-05",
+   "file": "pdfs/d6307-explainer-ar.pdf",
+   "pages": 6,
+   "file_size": 322957
   }
  ]
 }
