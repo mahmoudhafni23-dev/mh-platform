@@ -9,6 +9,26 @@ async function boot() {
   applyIdentity();
   if (!sessionStorage.getItem('mh-v')) { sessionStorage.setItem('mh-v', '1'); api('/api/track/visit', { method: 'POST', json: {} }).catch(() => { }); }
   render();
+  greeting();
+}
+// One-time elegant greeting for first-time visitors ("لا تنسونا من صالح الدعاء")
+function greeting() {
+  try { if (localStorage.getItem('mh-greet-v1')) return; } catch (_) { return; }
+  const ov = document.createElement('div');
+  ov.className = 'greet';
+  ov.innerHTML = `<div class="greet-card" role="dialog" aria-label="${esc(t('greet_dua'))}">
+    <button class="greet-x" aria-label="close">✕</button>
+    <img src="${logoUrl()}" alt="">
+    <p class="greet-txt">${esc(t('greet_dua'))}</p>
+    ${S.lang !== 'ar' && t('greet_dua_en') ? `<p class="greet-sub">${esc(t('greet_dua_en'))}</p>` : ''}
+  </div>`;
+  let done = false;
+  const close = () => { if (done) return; done = true; try { localStorage.setItem('mh-greet-v1', '1'); } catch (_) { } ov.classList.remove('show'); setTimeout(() => ov.remove(), 450); };
+  ov.querySelector('.greet-x').onclick = close;
+  ov.onclick = e => { if (e.target === ov) close(); };
+  document.body.appendChild(ov);
+  setTimeout(() => ov.classList.add('show'), 800);
+  setTimeout(close, 9500);
 }
 function shell() {
   const id = S.cfg.identity, r = (location.hash.slice(1) || '/').split('?')[0].split('/')[1] || '';

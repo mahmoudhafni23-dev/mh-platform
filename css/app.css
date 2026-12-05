@@ -195,3 +195,13 @@ label.l{display:block;font-size:.82rem;font-weight:700;color:var(--tx2);margin-b
 .scard .sval-sm{font-size:1.15rem;line-height:2.1rem;display:flex;align-items:center;gap:8px}
 .scard .ssub{color:var(--tx2);font-size:.75rem}
 .dot.ok{display:inline-block;width:10px;height:10px;border-radius:50%;background:#22c55e}
+/* First-visit greeting */
+.greet{position:fixed;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;z-index:200;opacity:0;transition:opacity .4s;padding:20px}
+.greet.show{opacity:1}
+.greet-card{background:var(--card);border:1px solid var(--gold);border-radius:18px;padding:34px 40px;max-width:420px;text-align:center;box-shadow:var(--sh);position:relative;transform:translateY(14px);transition:transform .4s}
+.greet.show .greet-card{transform:none}
+.greet-card img{width:64px;height:64px;border-radius:14px;margin-bottom:12px}
+.greet-txt{font-size:1.5rem;font-weight:800;color:var(--gold-l);margin:0;line-height:1.9}
+.greet-sub{color:var(--tx2);font-size:.9rem;margin:8px 0 0}
+.greet-x{position:absolute;top:8px;inset-inline-end:8px;background:none;border:none;color:var(--tx2);font-size:1rem;cursor:pointer;padding:8px;border-radius:8px;line-height:1}
+.greet-x:hover{color:var(--tx);background:var(--card2)}
