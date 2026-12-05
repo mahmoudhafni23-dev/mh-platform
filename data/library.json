@@ -253,8 +253,8 @@
   },
   {
    "slug": "asphalt-marshall",
-   "title_ar": "منصة الأسفلت (الموديول 6 - نسخة تجريبية قبل الاعتماد)",
-   "title_en": "Asphalt Platform (Module 6 - trial before approval)",
+   "title_ar": "منصة الأسفلت (الموديول 6)",
+   "title_en": "Asphalt Platform (Module 6)",
    "desc_ar": "اختبارات الخلطات الأسفلتية وتصميم مارشال بخطوات شفافة: ثبات وانسياب مارشال (D6927)، الكثافة الحجمية Gmb (T166/D2726)، القصوى النظرية Gmm (T209/D2041)، الفراغات Va/VMA/VFA، محتوى البيتومين بالحرق (T308) أو الاستخلاص (D2172)، التدرج المنخلي، الحساسية للرطوبة TSR (T283)، تقييم الدمك، وتصميم مارشال كامل مع ست رسوم وOAC حسب المنهج المعتمد، مع حدود قابلة للتعديل بمصدرها وتقارير وحفظ تلقائي ونسخ احتياطي.",
    "desc_en": "Asphalt mixture tests and Marshall design with transparent steps: Marshall stability and flow (D6927), bulk SG Gmb (T166/D2726), Rice Gmm (T209/D2041), air voids/VMA/VFA, binder content by ignition (T308) or solvent extraction (D2172), gradation, TSR moisture susceptibility (T283), compaction evaluation, and a full Marshall design with six graphs and OAC by the adopted method, with editable sourced limits, reports, autosave and backup.",
    "btn_ar": "دخول للمنصة ←",
