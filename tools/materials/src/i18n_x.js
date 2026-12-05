@@ -3,7 +3,7 @@
 Object.assign(M.D,{
 'home.plate':['الموديول 7: اختبار تحميل اللوحة','Module 7: Plate load test'],'home.plateD':['3 أدوات: منحنى التحميل وEv1/Ev2 ومعامل ks (معاينة - غير معتمدة)','3 tools: load curve, Ev1/Ev2 and ks (preview - not approved)'],
 'app.name':['منصة اختبارات المواد','Materials Testing Platform'],
-'app.by':['منصة محمود حفني الهندسية','Mahmoud Hefny Engineering Platform'],
+'app.by':['منصة محمود حفني - للمواصفات الهندسية وشرح الأكواد','Mahmoud Hefny Platform - Engineering Standards & Codes'],
 'home.title':['منصة محمود حفني: اختبارات الخرسانة والمواد','Mahmoud Hefny: Concrete & Materials Testing'],
 'home.sub':['أدوات حسابية حقيقية للخرسانة ومواد البناء وضبط الجودة. كل أداة تعرض المعادلات وخطوات الحساب والافتراضات وتحفظ النتائج وتصدر تقريراً.','Real calculation tools for concrete, construction materials and QC. Every tool shows equations, calculation steps and assumptions, saves results and issues a report.'],
 'home.note':['الحسابات تتم على جهازك وتُحفظ تلقائياً في متصفحك. خذ نسخة احتياطية (JSON أو Excel) من صفحة «البيانات والنسخ الاحتياطي» لنقلها بين الأجهزة.','Calculations run on your device and are autosaved in your browser. Take a backup (JSON or Excel) from the Data & Backup page to move between devices.'],

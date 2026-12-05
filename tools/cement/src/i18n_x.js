@@ -4,7 +4,7 @@ Object.assign(M.D,{
 'home.plate':['الموديول 7: اختبار تحميل اللوحة','Module 7: Plate load test'],'home.plateD':['3 أدوات: منحنى التحميل وEv1/Ev2 ومعامل ks (معاينة - غير معتمدة)','3 tools: load curve, Ev1/Ev2 and ks (preview - not approved)'],
 'app.name':['منصة اختبارات الأسمنت','Cement Testing Platform'],
 'ch.grad':['منحنى التدرج','Gradation curve'],
-'app.by':['منصة محمود حفني الهندسية','Mahmoud Hefny Engineering Platform'],
+'app.by':['منصة محمود حفني - للمواصفات الهندسية وشرح الأكواد','Mahmoud Hefny Platform - Engineering Standards & Codes'],
 'home.title':['منصة محمود حفني: اختبارات الأسمنت','Mahmoud Hefny: Cement Testing'],
 'home.sub':['اختبارات الأسمنت الهيدروليكي بخطوات شفافة: القوام القياسي، زمن الشك، مقاومة المونة، نعومة بلين، تمدد الأوتوكلاف، والتحليل الكيميائي مع المركبات المحتملة. حدود C150 حدود مسبقة قابلة للتعديل.','Hydraulic cement tests with transparent steps: normal consistency, time of setting, mortar strength, Blaine fineness, autoclave expansion, and chemical analysis with potential compounds. C150 limits are editable presets.'],
 'home.agg':['الموديول 3: اختبارات الركام','Module 3: Aggregates testing'],'home.aggD':['10 أدوات ركام معتمدة ومنشورة','10 approved, published aggregate tools'],'home.mix':['الموديول 2: تصميم الخلطات','Module 2: Mix design'],'home.mixD':['7 أدوات تصميم وتصحيح خلطات معتمدة ومنشورة','7 approved, published mix design tools'],

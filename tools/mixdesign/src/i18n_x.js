@@ -3,7 +3,7 @@
 Object.assign(M.D,{
 'home.plate':['الموديول 7: اختبار تحميل اللوحة','Module 7: Plate load test'],'home.plateD':['3 أدوات: منحنى التحميل وEv1/Ev2 ومعامل ks (معاينة - غير معتمدة)','3 tools: load curve, Ev1/Ev2 and ks (preview - not approved)'],
 'app.name':['منصة تصميم الخلطات الخرسانية','Concrete Mix Design Platform'],
-'app.by':['منصة محمود حفني الهندسية','Mahmoud Hefny Engineering Platform'],
+'app.by':['منصة محمود حفني - للمواصفات الهندسية وشرح الأكواد','Mahmoud Hefny Platform - Engineering Standards & Codes'],
 'home.title':['منصة محمود حفني: تصميم الخلطات الخرسانية','Mahmoud Hefny: Concrete Mix Design'],
 'home.sub':['تصميم خلطات ACI 211.1 بخطوات شفافة: المقاومة المطلوبة، الماء والهواء، w/cm، الركام، الإحلال بالرماد والخبث وغبار السيليكا، الإضافات، تصحيح الرطوبة، الخلطة التجريبية وكميات الباتش.','ACI 211.1 mix design with transparent steps: required strength, water and air, w/cm, aggregates, fly ash / GGBFS / silica fume, admixtures, moisture correction, trial mix and batch quantities.'],
 'home.note':['الحسابات تتم على جهازك وتُحفظ تلقائياً في متصفحك. خذ نسخة احتياطية (JSON أو Excel) من صفحة «البيانات والنسخ الاحتياطي» لنقلها بين الأجهزة.','Calculations run on your device and are autosaved in your browser. Take a backup (JSON or Excel) from the Data & Backup page to move between devices.'],

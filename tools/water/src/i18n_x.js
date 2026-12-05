@@ -4,7 +4,7 @@ Object.assign(M.D,{
 'home.plate':['الموديول 7: اختبار تحميل اللوحة','Module 7: Plate load test'],'home.plateD':['3 أدوات: منحنى التحميل وEv1/Ev2 ومعامل ks (معاينة - غير معتمدة)','3 tools: load curve, Ev1/Ev2 and ks (preview - not approved)'],
 'app.name':['منصة المياه والإضافات','Water & Admixtures Platform'],
 'ch.grad':['منحنى التدرج','Gradation curve'],
-'app.by':['منصة محمود حفني الهندسية','Mahmoud Hefny Engineering Platform'],
+'app.by':['منصة محمود حفني - للمواصفات الهندسية وشرح الأكواد','Mahmoud Hefny Platform - Engineering Standards & Codes'],
 'home.title':['منصة محمود حفني: المياه والإضافات','Mahmoud Hefny: Water & Admixtures'],
 'home.sub':['اختبارات مياه الخلط والمعالجة والإضافات الكيميائية بخطوات شفافة: pH، الكلوريدات، الكبريتات، المواد الصلبة الكلية، كثافة الإضافات وتوافقها، وحاسبات الجرعة والاستهلاك ونسبة w/c وتصحيح مياه الخلطة. حدود C1602 حدود مسبقة قابلة للتعديل.','Mixing and curing water and chemical admixture tests with transparent steps: pH, chloride, sulfate, total solids, admixture density and uniformity, plus dosage, consumption, w/c and mix-water correction calculators. C1602 limits are editable presets.'],
 'home.cem':['الموديول 4: اختبارات الأسمنت','Module 4: Cement testing'],'home.cemD':['6 أدوات أسمنت معتمدة ومنشورة','6 approved, published cement tools'],

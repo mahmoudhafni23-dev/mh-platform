@@ -2,7 +2,7 @@
 (function(root){
 const D={
 'app.name':['منصة اختبارات التربة','Soil Testing Platform'],
-'app.by':['منصة محمود حفني الهندسية','Mahmoud Hefny Engineering Platform'],
+'app.by':['منصة محمود حفني - للمواصفات الهندسية وشرح الأكواد','Mahmoud Hefny Platform - Engineering Standards & Codes'],
 'nav.home':['الرئيسية','Home'],'nav.projects':['المشاريع والنتائج','Projects & Results'],'nav.back':['العودة للمنصة','Back to platform'],
 'nav.g1':['تحليل التربة وتصنيفها','Soil analysis & classification'],'nav.g2':['الدمك والتحمل','Compaction & bearing'],'nav.g3':['اختبارات ميدانية وخواص','Field tests & properties'],'nav.g4':['التصنيف','Classification'],'nav.g0':['الإدارة','Management'],
 'lang':['English','العربية'],
