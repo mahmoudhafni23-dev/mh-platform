@@ -693,7 +693,7 @@ textarea{font:inherit}
     defs: { method: 'aci' },
     compute(v) {
       const x = String(v.vals || '').split(/[\s,;،]+/).map(NUM).filter(isFinite); const fc = NUM(v.fc); const r = CC.stats(x, fc, v.method); if (!r) return null;
-      const smallN = r.n < 15 ? '<div class="warn">⚠ عينة صغيرة (n = ' + r.n + ' أقل من 15): الانحراف المعياري والمؤشرات المبنية عليه وصفية وغير ممثلة إحصائياً؛ تتطلب ACI 301 1.7.3.3 وACI 318 26.12 ما لا يقل عن 15 اختباراً (ويُفضل 30) لاعتماد σ في القبول.</div>' : '';
+      const smallN = r.n < 15 ? '<div class="warn">⚠ تنبيه إحصائي احترازي: عينة صغيرة (n = ' + r.n + ' أقل من 15): الانحراف المعياري والمؤشرات المبنية عليه وصفية وغير ممثلة إحصائياً. تنصح ACI 214R-11 بما لا يقل عن 15 اختباراً (ويُفضل 30) لتقدير الانحراف المعياري في نتائج مقاومة الخرسانة؛ وفي سياق متطلبات سجلات اختبارات مقاومة الضغط تشترط ACI 301 (1.7.3.3) وACI 318 (26.12) سجلاً من 15 اختباراً على الأقل لاعتماد σ في القبول. هذا تنبيه احترازي وليس حد قبول أو رفض بحد ذاته.</div>' : '';
       const cvq = r.cv < 10 ? 'ممتاز' : r.cv < 15 ? 'جيد' : r.cv < 20 ? 'متوسط' : 'ضعيف'; const checks = r.checks || [];
       let h = smallN + kpis([['عدد النتائج', r.n, ''], ['المتوسط', F(r.mean, 1), 'MPa', 1], ['الانحراف المعياري', F(r.sd, 2), 'MPa'], ['معامل التغير', F(r.cv, 1) + '%', isFinite(r.cv) ? cvq : ''], ['الأدنى', F(r.min, 1), 'MPa'], ['الأعلى', F(r.max, 1), 'MPa']]);
       if (checks.length) h += tbl(['الفحص', 'القيمة', 'النتيجة'], checks.map((c) => [E(c.name), F(c.val, 1), c.ok == null ? 'يحتاج 3 نتائج' : c.ok ? '<span class="ok">✓</span>' : '<span class="bad">✗</span>']));
