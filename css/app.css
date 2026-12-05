@@ -219,3 +219,12 @@ label.l{display:block;font-size:.82rem;font-weight:700;color:var(--tx2);margin-b
 .xf{background:rgba(127,127,127,.1);border-radius:8px;padding:8px 12px;margin:8px 0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem;overflow-x:auto;text-align:left}
 .xnote{font-size:.85rem;color:var(--tx2);line-height:1.8}
 .detail>*{min-width:0}.xt{min-width:0}.xt td,.xt th{overflow-wrap:anywhere}
+
+.gd-ov{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.78);display:flex;align-items:center;justify-content:center;padding:16px}
+.gd-card{position:relative;width:min(960px,100%);background:var(--card,#161616);border:1px solid var(--bd,#333);border-radius:16px;padding:16px}
+.gd-card h3{margin:0 0 10px;font-size:1.05rem}
+.gd-card video{width:100%;max-height:75vh;border-radius:10px;background:#000;display:block}
+.gd-x{position:absolute;top:8px;inset-inline-end:10px;background:none;border:0;color:inherit;font-size:1.1rem;cursor:pointer}
+.gd-n{margin:8px 0 0;font-size:.85rem;opacity:.7}
+@media(max-width:520px){#gd{padding:0!important;width:32px;min-width:32px;height:32px;justify-content:center;gap:0}}
+@media(max-width:600px){.brand span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.78rem}}

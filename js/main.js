@@ -41,7 +41,8 @@ function shell() {
   <div class="tools-r">
    <div class="menu"><button class="btn sm" id="thb" aria-haspopup="true" aria-label="${t('theme')}">${ic(themes.find(x => x[0] === S.theme)[1])}<span class="hide-m">${t('theme_' + S.theme)}</span></button>
     <div class="pop" id="thp">${themes.map(([k, i]) => `<button data-theme="${k}" class="${S.theme === k ? 'on' : ''}">${ic(i)} ${t('theme_' + k)}</button>`).join('')}</div></div>
-   <button class="btn sm" id="lg" aria-label="language">${ic('globe')} ${S.lang === 'ar' ? 'EN' : 'عربي'}</button>
+   <button class="btn pri sm" id="gd" aria-label="${S.lang === 'ar' ? 'كيف تستخدم المنصة' : 'How to use the platform'}" title="${S.lang === 'ar' ? 'كيف تستخدم المنصة' : 'How to use the platform'}"><span aria-hidden="true" style="font-weight:800">?</span><span class="hide-m">${S.lang === 'ar' ? 'كيف تستخدم المنصة' : 'How to use'}</span></button>
+   <button class="btn sm" id="lg" aria-label="language">${ic('globe')}<span class="hide-m">${S.lang === 'ar' ? 'EN' : 'عربي'}</span></button>
    ${S.user ? `<div class="menu"><button class="btn sm" id="umb" aria-haspopup="true">${ic('user')}<span class="hide-m">${esc(S.user.local ? t('st_local_user') : S.user.name.split(' ')[0])}</span></button><div class="pop" id="ump"><a href="#/account">${ic('heart')} ${t('my_account')}</a>${S.user.role === 'admin' ? `<a href="#/admin">${ic('chart')} ${t('admin')}</a>` : ''}${S.user.local ? '' : `<button id="lo">${ic('logout')} ${t('logout')}</button>`}</div></div>` : `<a class="btn pri sm" href="#/login">${t('login')}</a>`}
    <button class="btn sm burger" id="bg" aria-label="menu">${ic('menu')}</button></div></div></header>
   <main id="view"></main>${footer()}`;
@@ -79,7 +80,18 @@ async function route() {
 function render() {
   $('#app').innerHTML = shell(); wire(); route();
 }
+function guide() {
+  const ov = document.createElement('div'); ov.className = 'gd-ov';
+  const ttl = S.lang === 'ar' ? 'كيف تستخدم المنصة' : 'How to use the platform';
+  ov.innerHTML = `<div class="gd-card" role="dialog" aria-label="${ttl}"><button class="gd-x" aria-label="close">✕</button><h3>${ttl}</h3><video controls autoplay playsinline preload="metadata" src="media/guide.mp4" poster="media/guide-poster.jpg"></video>${S.lang !== 'ar' ? '<p class="gd-n">The narration is in Arabic.</p>' : ''}</div>`;
+  const close = () => { const v = ov.querySelector('video'); try { v.pause(); } catch (_) { } ov.remove(); };
+  ov.onclick = e => { if (e.target === ov) close(); };
+  ov.querySelector('.gd-x').onclick = close;
+  document.addEventListener('keydown', function k(e) { if (e.key === 'Escape') { close(); document.removeEventListener('keydown', k); } });
+  document.body.appendChild(ov);
+}
 function wire() {
+  const gd = $('#gd'); if (gd) gd.onclick = guide;
   const close = () => $$('.pop.open').forEach(p => p.classList.remove('open'));
   $('#thb').onclick = e => { e.stopPropagation(); const o = $('#thp').classList.contains('open'); close(); if (!o) $('#thp').classList.add('open'); };
   $$('#thp [data-theme]').forEach(b => b.onclick = () => { setTheme(b.dataset.theme); render(); });

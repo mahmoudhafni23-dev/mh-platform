@@ -2,7 +2,7 @@
    Shell assets are precached; data JSON is network-first so library
    updates appear as soon as they are published; everything else
    same-origin is cache-first with background fill. */
-const VER = 'mh-shell-v10';
+const VER = 'mh-shell-v11';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest',
   'css/app.css',
@@ -26,6 +26,7 @@ self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   const u = new URL(e.request.url);
   if (u.origin !== location.origin) return;
+  if (u.pathname.indexOf('/media/guide') !== -1) return; // video: let the browser stream with range requests
   // Library data and hosted PDFs: fresh copy wins, cache is the offline fallback.
   // (PDFs were cache-first before v3, which pinned stale copies on clients.)
   if (u.pathname.indexOf('/data/') !== -1 || u.pathname.indexOf('/pdfs/') !== -1) {
