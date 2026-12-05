@@ -1,7 +1,7 @@
 /* extra UI strings for the asphalt testing platform (Module 6: asphalt & Marshall design) */
 (function(root){const M=root.MHI||require('./i18n.js');
 Object.assign(M.D,{
-'home.plate':['الموديول 7: اختبار تحميل اللوحة','Module 7: Plate load test'],'home.plateD':['3 أدوات: منحنى التحميل وEv1/Ev2 ومعامل ks (معاينة - غير معتمدة)','3 tools: load curve, Ev1/Ev2 and ks (preview - not approved)'],
+'home.plate':['الموديول 7: اختبار تحميل اللوحة','Module 7: Plate load test'],'home.plateD':['3 أدوات: منحنى التحميل وEv1/Ev2 ومعامل ks','3 tools: load curve, Ev1/Ev2 and ks'],
 'app.name':['منصة الأسفلت','Asphalt Platform'],
 'ch.grad':['منحنى التدرج','Gradation curve'],
 'app.by':['منصة محمود حفني - للمواصفات الهندسية وشرح الأكواد','Mahmoud Hefny Platform - Engineering Standards & Codes'],
