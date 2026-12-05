@@ -4571,6 +4571,40 @@
    "file": "pdfs/ms2p2-explainer-ar.pdf",
    "pages": 34,
    "file_size": 5868184
+  },
+  {
+   "code": "MS-2 (Part 3)",
+   "org": "Asphalt Institute",
+   "topic": "asphalt",
+   "edition": "2014 (7th ed.)",
+   "title_ar": "طرق تصميم الخلطات الأسفلتية - الجزء 3: الخواص الحجمية للخلطات المدموكة (MS-2)",
+   "title_en": "Asphalt Mix Design Methods (MS-2, 7th ed.) - Part 3: Volumetric Properties of Compacted Paving Mixtures",
+   "desc_ar": "شرح تعليمي بالعامية المصرية للجزء الثالث (من 7) من كتاب MS-2 طرق تصميم الخلطات الأسفلتية، الطبعة السابعة (2014)، الصادر عن معهد الأسفلت: الفصل 5 بالكامل (عموميات الحجميات ومدى الفراغات الهوائية 3-5% ومعادلة الوزن النوعي 5.1 مع الأشكال 5.1-5.3 لمخطط الأطوار، المصطلحات والتعريفات: Gb وGsb وGsa وGse وGmm وGmb وPa وVMA وVFA وPs وPb وPbe وPba وعلاقة Gsa ≥ Gse ≥ Gsb، تحديد Gsb للخشن والناعم بالمعادلات 5.2-5.4 مع شكل 5.4 والحشو المعدني والـ Gsb المركب والخليط بالوسط التوافقي المرجح بالمعادلات 5.5-5.7 مع جدول 5.1 وشكل 5.5، حساب Gsa والامتصاص بالمعادلات 5.8-5.10، حساب Gmm عند محتويات الرابط التجريبية وGse بالمعادلات 5.11-5.15 مع شكل 5.6، الفراغات الهوائية بالمعادلات 5.16-5.18، الـ VMA بالمعادلات 5.19-5.22 مع جدول 5.2 وشكل 5.7 وعوامله الثانوية والرئيسية، الـ VFA بالمعادلات 5.23-5.25، امتصاص الرابط Pba بالمعادلات 5.26-5.28، الرابط الفعال Pbe بالمعادلات 5.29-5.31، نسبة الغبار للرابط بالمعادلة 5.32 ومداياتها، مناقشة الخواص الحجمية: تقييم منحنى VMA مع شكل 5.8 وتأثير مستوى الدمك مع شكل 5.9 وتأثير الفراغات الهوائية والـ VFA، واختيار هيكل الركام التصميمي DAS بخطواته الـ 12 بالمعادلات 5.33-5.43 مع شكل 5.10 وجدول 5.3). شرح مبني على نص MS-2 (الأصل غير مستضاف). شرح من إعداد محمود حفني وليس بديلاً عن النص الرسمي.",
+   "desc_en": "Colloquial Egyptian-Arabic explainer of Part 3 (of 7) of the Asphalt Institute MS-2 Asphalt Mix Design Methods, 7th edition (2014), based on the MS-2 text (original not hosted): Chapter 5 in full (volumetrics general with the 3-5 percent air voids range and specific gravity Equation 5.1 with Figures 5.1-5.3 phase diagram, nomenclature and definitions: Gb, Gsb, Gsa, Gse, Gmm, Gmb, Pa, VMA, VFA, Ps, Pb, Pbe, Pba and the Gsa >= Gse >= Gsb inequality, coarse and fine Gsb determination with Equations 5.2-5.4 and Figure 5.4, mineral filler, composite and blend Gsb by weighted harmonic mean with Equations 5.5-5.7, Table 5.1 and Figure 5.5, Gsa and water absorption with Equations 5.8-5.10, Gmm at trial binder contents and Gse with Equations 5.11-5.15 and Figure 5.6, air voids with Equations 5.16-5.18, VMA with Equations 5.19-5.22, Table 5.2 and Figure 5.7 and its minor and major factors, VFA with Equations 5.23-5.25, binder absorption Pba with Equations 5.26-5.28, effective binder Pbe with Equations 5.29-5.31, dust to binder ratio with Equation 5.32 and its ranges, discussion of volumetric properties: VMA curve evaluation with Figure 5.8, compaction level effect with Figure 5.9, air voids and VFA effects, and the Design Aggregate Structure DAS with its 12 steps, Equations 5.33-5.43, Figure 5.10 and Table 5.3).",
+   "keywords": "MS-2 Asphalt Institute volumetrics phase diagram specific gravity Gsb Gsa Gse Gmm Gmb air voids VMA VFA Pba Pbe dust proportion harmonic mean pycnometer DAS design aggregate structure حجميات فراغات هوائية وزن نوعي فعال ظاهري حجمي امتصاص رابط فعال نسبة غبار هيكل ركام تصميمي",
+   "official_url": "",
+   "source_ar": "الشرح مبني على نص MS-2 (الأصل غير مستضاف).",
+   "importance": 4,
+   "explain": [
+    {
+     "h": "محتوى الشرح",
+     "items": [
+      "مدى الفراغات الهوائية المقبول 3-5% والتصميمي 4%، وكل نقص 1% في الفراغات يزود الرابط التصميمي 0.3-0.4% - بند 5.1",
+      "العلاقة الدائمة Gsa ≥ Gse ≥ Gsb لأن الحجوم مختلفة لنفس الكتلة الجافة - بند 5.2.2",
+      "للركام عالي الامتصاص (3-4%) يُوصى بالغمر الكامل لا إضافة 6% رطوبة - بند 5.3.2",
+      "الوسط التوافقي المرجح وليس الحسابي لدمج الأوزان النوعية (مثال شكل 5.5: 4.44 صح مقابل 5.20 غلط) - بند 5.3.4",
+      "الـ VMA يتحسب بالـ Gsb الحجمي الجاف فقط؛ استخدام Gse أو Gsa يعطي قيما أعلى غلط - جدول 5.2",
+      "تجنب الجانب الأيمن 'المبلول' من منحنى VMA ولو المعايير متحققة، والتصميم أقل قليلا من قاع المنحنى - بند 5.11.1"
+     ]
+    }
+   ],
+   "id": 87,
+   "published": true,
+   "created": "2026-12-05",
+   "updated": "2026-12-05",
+   "file": "pdfs/ms2p3-explainer-ar.pdf",
+   "pages": 23,
+   "file_size": 1609707
   }
  ]
 }
