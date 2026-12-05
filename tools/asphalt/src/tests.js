@@ -19,7 +19,7 @@ let R;
  near('marshall','corr specimen 2',c2,11623,1e-6);
  near('marshall','mean reported to 50 N',kp(R,'Mean corrected stability'),11600,1e-9);
  near('marshall','mean flow',kp(R,'Mean flow'),34/3,1e-9);
- eq('marshall','5340 N limit passes',R.checks.some(c=>c[5]==='PASS'),true);
+ eq('marshall','5338 N limit passes',R.checks.some(c=>c[5]==='PASS'),true);
  const x=clone(MH.tests.marshall.ex);x.t.sp[0].h='70.0';R=run('marshall',x);
  eq('marshall','63.5+/-2.5 thickness warns',R.warns.some(w=>/63\.5/.test(MH.MHI.tr('en',w.k))),true);
  x.t.sp[0].h='80';R=run('marshall',x);eq('marshall','outside Table 1 rejected',R.errors.length>0,true);
@@ -93,6 +93,18 @@ let R;
  x.f.V2='1200';x.f.w4m='ash';R=run('binder',x);
  eq('binder','V1<=V2 rejected',R.errors.length>0,true);}
 
+/* ---- binder ignition CF calibration (D6307-16 9.13/9.14): three samples averaged; >1% warns 482 C ---- */
+{const x=clone(MH.tests.binder.ex);x.f.Cf='0';
+ x.t.cf=[{id:'1',MI:'2000',ML:'1905',P:'4.50'},{id:'2',MI:'2000',ML:'1906',P:'4.50'},{id:'3',MI:'2000',ML:'1904.5',P:'4.50'}];
+ R=run('binder',x);eq('binder','CF table no errors',!R.errors.length,true);
+ const cf1=(2000-1905)/2000*100-4.5,cf2=(2000-1906)/2000*100-4.5,cf3=(2000-1904.5)/2000*100-4.5,cfa=(cf1+cf2+cf3)/3;
+ near('binder','CF per sample (9.13 Eq 1)',cf1,0.25,1e-12);
+ near('binder','Pb uses averaged CF (9.14)',kp(R,'Binder content'),(2361.2-2222.7)/2361.2*100-0.04-cfa,1e-9);
+ eq('binder','CF 0.23% no 482 C warn',!R.warns.some(w=>/482/.test(MH.MHI.tr('en',w.k))),true);
+ x.t.cf=[{id:'1',MI:'2000',ML:'1880',P:'4.80'}];R=run('binder',x);
+ eq('binder','CF > 1% warns 482 C (9.15.1)',R.warns.some(w=>/482/.test(MH.MHI.tr('en',w.k))),true);
+ eq('binder','fewer than 3 calibration samples warns (9.7)',R.warns.some(w=>/three calibration samples/.test(MH.MHI.tr('en',w.k))),true);}
+
 /* ---- grad: total 1180 g; passing 19mm = 96.186 ---- */
 {R=run('grad');eq('grad','no errors',!R.errors.length,true);
  near('grad','total mass',kp(R,'Total mass'),1180,1e-9);
@@ -135,7 +147,9 @@ let R;
  near('design','stability at OAC ~10497',stO,10496.6,1e-1);
  const t=R.tables.find(tb=>tb.rows[0]&&String(tb.rows[0][0]).indexOf('Corrected stability')>-1);
  near('design','stability at OAC in table',+t.rows[0][1],stO,0.6);
- const x=clone(MH.tests.design.ex);x.f.oacm='av4';R=run('design',x);
+ const x=clone(MH.tests.design.ex);x.f.oacm='ai7';R=run('design',x);
+ near('design','MS-2 7th ed OAC = binder at 4% Va',kp(R,'Optimum binder content'),acAt,1e-9);
+ x.f.oacm='av4';R=run('design',x);
  near('design','av4 OAC',kp(R,'Optimum binder content'),acAt,1e-9);
  x.f.oacm='pa';R=run('design',x);
  near('design','PennDOT OAC',kp(R,'Optimum binder content'),(5.5+acAt)/2,1e-9);
