@@ -47,7 +47,8 @@ svg text{font-family:'KufiLocal',sans-serif}
 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
 .menu{display:none}
 @media(max-width:900px){.app{grid-template-columns:1fr}aside{position:static;height:auto}.two{grid-template-columns:1fr}main{padding:14px}}
-#reportBody{background:#fff;color:#111;border-radius:12px;padding:28px;direction:rtl}
+#reportBody{background:#fff;color:#111;border-radius:12px;padding:28px}
+.btn.sm{padding:4px 10px;font-size:12.5px}
 #reportBody h2{color:#111;border-bottom:3px solid var(--y);padding-bottom:4px;margin-top:18px}
 #reportBody table th,#reportBody table td{border-bottom:1px solid #ddd;color:#111}
 #reportBody th{color:#555}
@@ -89,7 +90,8 @@ textarea{font:inherit}
 <body>
 <div class="app">
 <aside class="noprint">
-  <div class="brand"><div class="logo">MH</div><div><b>معمل محمود حفني</b><small>MAHMOUD HEFNY PLATFORM</small></div></div>
+  <div class="brand"><div class="logo">MH</div><div><b data-en="Mahmoud Hefny Lab">معمل محمود حفني</b><small>MAHMOUD HEFNY PLATFORM</small></div></div>
+  <div class="row" style="margin:0 8px 10px"><button class="btn sec sm" id="bLang">English</button></div>
   <nav id="nav">
     <h6>المشروع</h6>
     <button data-p="project" class="on">بيانات المشروع <span class="code">INFO</span></button>
@@ -104,137 +106,138 @@ textarea{font:inherit}
     <h6>المخرجات</h6>
     <button data-p="report">التقرير / PDF <span class="code">PDF</span></button>
   </nav>
-  <p class="note" style="margin:18px 8px">البيانات محفوظة على جهازك فقط (المتصفح). لا يوجد خادم.</p>
+  <p class="note" style="margin:18px 8px" data-en="Data is stored on your device only (this browser). There is no server.">البيانات محفوظة على جهازك فقط (المتصفح). لا يوجد خادم.</p>
 </aside>
 <main>
-<div class="top noprint"><div></div><div class="row" style="margin:0"><button class="btn sec" id="btnTheme" title="فاتح / داكن">☀/☾</button><button class="btn sec" id="btnExample">مثال تجريبي</button><button class="btn sec" id="btnClear">مسح الكل</button><button class="btn" id="btnPdf">تصدير PDF</button></div></div>
+<div class="top noprint"><div></div><div class="row" style="margin:0"><button class="btn sec" id="btnTheme" title="فاتح / داكن">☀/☾</button><button class="btn sec" id="btnExample" data-en="Load example">مثال تجريبي</button><button class="btn sec" id="btnClear" data-en="Clear all">مسح الكل</button><button class="btn" id="btnPdf" data-en="Export PDF">تصدير PDF</button></div></div>
 
 <section class="panel on" id="p-project">
-  <h1>بيانات المشروع <small>Project information</small></h1><p class="sub">تظهر في ترويسة التقرير.</p>
+  <h1><span data-en="Project information">بيانات المشروع</span> <small>Project information</small></h1><p class="sub" data-en="Shown in the report header.">تظهر في ترويسة التقرير.</p>
   <div class="card"><div class="grid">
-    <label>اسم المشروع<input data-s="proj.name"></label>
-    <label>رقم العينة<input data-s="proj.sample"></label>
-    <label>تاريخ الاختبار<input type="date" data-s="proj.date"></label>
-    <label>المقاول<input data-s="proj.contractor"></label>
-    <label>الاستشاري<input data-s="proj.consultant"></label>
-    <label>العميل<input data-s="proj.client"></label>
-    <label>الموقع<input data-s="proj.loc"></label>
-    <label>الجهاز / المعدات<input data-s="proj.equip"></label>
-    <label>أعدّه<input data-s="proj.tech"></label>
-    <label>راجعه<input data-s="proj.reviewer"></label>
-    <label>اعتمدَه<input data-s="proj.approver"></label>
-    <label>اسم المعمل / المهندس<input data-s="proj.lab"></label>
-    <label style="grid-column:1/-1">ملاحظات<textarea data-s="proj.notes" rows="2"></textarea></label>
+    <label><span data-en="Project name">اسم المشروع</span><input data-s="proj.name"></label>
+    <label><span data-en="Sample No.">رقم العينة</span><input data-s="proj.sample"></label>
+    <label><span data-en="Test date">تاريخ الاختبار</span><input type="date" data-s="proj.date"></label>
+    <label><span data-en="Contractor">المقاول</span><input data-s="proj.contractor"></label>
+    <label><span data-en="Consultant">الاستشاري</span><input data-s="proj.consultant"></label>
+    <label><span data-en="Client">العميل</span><input data-s="proj.client"></label>
+    <label><span data-en="Location">الموقع</span><input data-s="proj.loc"></label>
+    <label><span data-en="Equipment">الجهاز / المعدات</span><input data-s="proj.equip"></label>
+    <label><span data-en="Prepared by">أعدّه</span><input data-s="proj.tech"></label>
+    <label><span data-en="Reviewed by">راجعه</span><input data-s="proj.reviewer"></label>
+    <label><span data-en="Approved by">اعتمدَه</span><input data-s="proj.approver"></label>
+    <label><span data-en="Lab / engineer">اسم المعمل / المهندس</span><input data-s="proj.lab"></label>
+    <label style="grid-column:1/-1"><span data-en="Notes">ملاحظات</span><textarea data-s="proj.notes" rows="2"></textarea></label>
   </div></div>
-  <div class="card"><h2>ابدأ من هنا</h2><p class="note">1) حلل الرمل والزلط (المنخلي) واحسب معامل النعومة. 2) اطلع الكثافة النوعية والامتصاص. 3) انقل القيم لتصميم الخلطة بزر "تطبيق". 4) جرّب خلطة وصحّحها. 5) قارن مع إضافات معدنية. 6) اطبع التقرير PDF.</p></div>
+  <div class="card"><h2><span data-en="Start here">ابدأ من هنا</span></h2><p class="note" data-en="1) Run the sieve analysis for sand and gravel and get the fineness modulus. 2) Measure specific gravity and absorption. 3) Send the values to mix design with the Apply button. 4) Try a batch and correct it. 5) Compare with mineral additions. 6) Print the PDF report.">1) حلل الرمل والزلط (المنخلي) واحسب معامل النعومة. 2) اطلع الكثافة النوعية والامتصاص. 3) انقل القيم لتصميم الخلطة بزر "تطبيق". 4) جرّب خلطة وصحّحها. 5) قارن مع إضافات معدنية. 6) اطبع التقرير PDF.</p></div>
 </section>
 
 <section class="panel" id="p-sieve">
-  <h1>التحليل المنخلي <small>ASTM C136 · limits ASTM C33</small></h1><p class="sub">ادخل الوزن المحجوز على كل منخل بالجرام. الحسابات والحدود فورية.</p>
-  <div class="tabs"><button class="on" data-t="fine">ركام ناعم (رمل)</button><button data-t="coarse">ركام خشن (زلط / سن)</button></div>
+  <h1><span data-en="Sieve analysis">التحليل المنخلي</span> <small>ASTM C136 · limits ASTM C33</small></h1><p class="sub" data-en="Enter the mass retained on each sieve in grams. Calculations and limits are instant.">ادخل الوزن المحجوز على كل منخل بالجرام. الحسابات والحدود فورية.</p>
+  <div class="tabs"><button class="on" data-t="fine" data-en="Fine aggregate (sand)">ركام ناعم (رمل)</button><button data-t="coarse" data-en="Coarse aggregate (gravel)">ركام خشن (زلط / سن)</button></div>
   <div id="sv-fine" class="card"><div class="two"><div><div id="sv-fine-tbl"></div></div><div><div id="sv-fine-out"></div></div></div></div>
-  <div id="sv-coarse" class="card" style="display:none"><label style="max-width:320px">رتبة التدرج (ASTM C33)<select id="cgrade"></select></label><div class="two" style="margin-top:10px"><div id="sv-coarse-tbl"></div><div id="sv-coarse-out"></div></div></div>
+  <div id="sv-coarse" class="card" style="display:none"><label style="max-width:320px"><span data-en="Gradation designation (ASTM C33)">رتبة التدرج (ASTM C33)</span><select id="cgrade"></select></label><div class="two" style="margin-top:10px"><div id="sv-coarse-tbl"></div><div id="sv-coarse-out"></div></div></div>
 </section>
 
 <section class="panel" id="p-sg">
-  <h1>الكثافة النوعية والامتصاص <small>ASTM C127 · C128</small></h1><p class="sub">كل الأوزان بالجرام. الكثافة OD تُستخدم في تصميم الخلطة.</p>
+  <h1><span data-en="Specific gravity and absorption">الكثافة النوعية والامتصاص</span> <small>ASTM C127 · C128</small></h1><p class="sub" data-en="All masses in grams. OD gravity is used in mix design.">كل الأوزان بالجرام. الكثافة OD تُستخدم في تصميم الخلطة.</p>
   <div class="two">
-  <div class="card"><h2>ركام خشن C127</h2><div class="grid" style="grid-template-columns:1fr">
-    <label>A: وزن العينة جافة بالفرن <i>oven-dry in air</i><input data-s="sg.c.A"></label>
-    <label>B: وزن العينة SSD في الهواء <i>SSD in air</i><input data-s="sg.c.B"></label>
-    <label>C: وزن العينة مغمورة في الماء <i>submerged</i><input data-s="sg.c.C"></label></div><div id="sg-c-out" style="margin-top:12px"></div></div>
-  <div class="card"><h2>ركام ناعم C128 (بيكنوميتر)</h2><div class="grid" style="grid-template-columns:1fr">
-    <label>A: وزن العينة جافة بالفرن <i>oven-dry</i><input data-s="sg.f.A"></label>
-    <label>B: البيكنوميتر + ماء للعلامة <i>pycnometer + water</i><input data-s="sg.f.B"></label>
-    <label>S: وزن العينة SSD (عادة 500) <i>SSD sample</i><input data-s="sg.f.S"></label>
-    <label>C: بيكنوميتر + عينة + ماء <i>pycnometer + sample + water</i><input data-s="sg.f.C"></label></div><div id="sg-f-out" style="margin-top:12px"></div></div>
+  <div class="card"><h2><span data-en="Coarse aggregate C127">ركام خشن C127</span></h2><div class="grid" style="grid-template-columns:1fr">
+    <label><span data-en="A: oven-dry sample mass">A: وزن العينة جافة بالفرن</span> <i>oven-dry in air</i><input data-s="sg.c.A"></label>
+    <label><span data-en="B: SSD sample mass in air">B: وزن العينة SSD في الهواء</span> <i>SSD in air</i><input data-s="sg.c.B"></label>
+    <label><span data-en="C: submerged sample mass">C: وزن العينة مغمورة في الماء</span> <i>submerged</i><input data-s="sg.c.C"></label></div><div id="sg-c-out" style="margin-top:12px"></div></div>
+  <div class="card"><h2><span data-en="Fine aggregate C128 (pycnometer)">ركام ناعم C128 (بيكنوميتر)</span></h2><div class="grid" style="grid-template-columns:1fr">
+    <label><span data-en="A: oven-dry sample mass">A: وزن العينة جافة بالفرن</span> <i>oven-dry</i><input data-s="sg.f.A"></label>
+    <label><span data-en="B: pycnometer + water to mark">B: البيكنوميتر + ماء للعلامة</span> <i>pycnometer + water</i><input data-s="sg.f.B"></label>
+    <label><span data-en="S: SSD sample mass (usually 500)">S: وزن العينة SSD (عادة 500)</span> <i>SSD sample</i><input data-s="sg.f.S"></label>
+    <label><span data-en="C: pycnometer + sample + water">C: بيكنوميتر + عينة + ماء</span> <i>pycnometer + sample + water</i><input data-s="sg.f.C"></label></div><div id="sg-f-out" style="margin-top:12px"></div></div>
   </div>
-  <div class="row"><button class="btn" id="applySG">تطبيق القيم على تصميم الخلطة</button></div>
+  <div class="row"><button class="btn" id="applySG" data-en="Apply values to mix design">تطبيق القيم على تصميم الخلطة</button></div>
 </section>
 
 <section class="panel" id="p-bulk">
-  <h1>الكثافة الوزنية والفراغات <small>ASTM C29</small></h1><p class="sub">الكثافة الوزنية للزلط بالدمك (rodded) تدخل في تصميم ACI كـ DRUW.</p>
+  <h1><span data-en="Unit weight and voids">الكثافة الوزنية والفراغات</span> <small>ASTM C29</small></h1><p class="sub" data-en="Rodded unit weight of the coarse aggregate feeds ACI design as DRUW.">الكثافة الوزنية للزلط بالدمك (rodded) تدخل في تصميم ACI كـ DRUW.</p>
   <div class="card"><div class="grid">
-    <label>وزن الإناء فارغاً (كجم)<input data-s="bulk.tare"></label>
-    <label>وزن الإناء + ركام مدموك (كجم)<input data-s="bulk.gross"></label>
-    <label>حجم الإناء (لتر)<input data-s="bulk.vol"></label>
-    <label>الكثافة النوعية OD للركام<input data-s="bulk.sg"></label></div>
+    <label><span data-en="Empty container mass (kg)">وزن الإناء فارغاً (كجم)</span><input data-s="bulk.tare"></label>
+    <label><span data-en="Container + rodded aggregate (kg)">وزن الإناء + ركام مدموك (كجم)</span><input data-s="bulk.gross"></label>
+    <label><span data-en="Container volume (L)">حجم الإناء (لتر)</span><input data-s="bulk.vol"></label>
+    <label><span data-en="Aggregate OD specific gravity">الكثافة النوعية OD للركام</span><input data-s="bulk.sg"></label></div>
     <div id="bulk-out" style="margin-top:12px"></div>
-    <div class="row"><button class="btn" id="applyBulk">تطبيق الكثافة الوزنية على تصميم الخلطة</button></div></div>
+    <div class="row"><button class="btn" id="applyBulk" data-en="Apply unit weight to mix design">تطبيق الكثافة الوزنية على تصميم الخلطة</button></div></div>
 </section>
 
 <section class="panel" id="p-mix">
-  <h1>تصميم خلطة بطريقة ACI 211.1 <small>Absolute volume method · SI</small></h1><p class="sub">تقدير أول لازم يتأكد بخلطة تجريبية. الجداول من ACI 211.1 (وحدات SI).</p>
-  <div class="card"><h2>1. متطلبات الخلطة</h2><div class="grid">
-    <label>الهبوط المطلوب (مم) <i>slump</i><input data-s="mix.slump"></label>
-    <label>المقاس الاعتباري الأقصى (مم) <i>NMAS</i><select data-s="mix.nmas"></select></label>
-    <label>المقاومة المميزة f'c (ميجا) <i>28 d cylinder</i><input data-s="mix.fc"></label>
-    <label>هامش المقاومة <i>over-design</i><select data-s="mix.margin"><option value="unknown">لا توجد سجلات (ACI 318)</option><option value="std">انحراف معياري معلوم</option><option value="none">بدون هامش (f'cr = f'c)</option></select></label>
-    <label>الانحراف المعياري s (ميجا)<input data-s="mix.std"></label>
-    <label>أقصى w/c للمتانة (اختياري)<input data-s="mix.wcMax" placeholder="مثال 0.50"></label>
-    <label><span><input type="checkbox" data-s="mix.ae"> خرسانة بهواء محبوس (AE)</span><select data-s="mix.exposure"><option value="mild">تعرض خفيف</option><option value="moderate">تعرض متوسط</option><option value="severe">تعرض شديد</option></select></label>
-    <label>نسبة الهواء يدوياً % (اختياري)<input data-s="mix.airOv"></label>
+  <h1><span data-en="Mix design by ACI 211.1">تصميم خلطة بطريقة ACI 211.1</span> <small>Absolute volume method · SI</small></h1><p class="sub" data-en="A first estimate that must be verified with a trial batch. Tables from ACI 211.1 (SI units).">تقدير أول لازم يتأكد بخلطة تجريبية. الجداول من ACI 211.1 (وحدات SI).</p>
+  <div class="card"><h2><span data-en="1. Mix requirements">1. متطلبات الخلطة</span></h2><div class="grid">
+    <label><span data-en="Target slump (mm)">الهبوط المطلوب (مم)</span> <i>slump</i><input data-s="mix.slump"></label>
+    <label><span data-en="Nominal max size (mm)">المقاس الاعتباري الأقصى (مم)</span> <i>NMAS</i><select data-s="mix.nmas"></select></label>
+    <label><span data-en="Specified strength f'c (MPa)">المقاومة المميزة f'c (ميجا)</span> <i>28 d cylinder</i><input data-s="mix.fc"></label>
+    <label><span data-en="Strength margin">هامش المقاومة</span> <i>over-design</i><select data-s="mix.margin"><option value="unknown" data-en="No records (ACI 318)">لا توجد سجلات (ACI 318)</option><option value="std" data-en="Known standard deviation">انحراف معياري معلوم</option><option value="none" data-en="No margin (f'cr = f'c)">بدون هامش (f'cr = f'c)</option></select></label>
+    <label><span data-en="Standard deviation s (MPa)">الانحراف المعياري s (ميجا)</span><input data-s="mix.std"></label>
+    <label><span data-en="Max w/c for durability (optional)">أقصى w/c للمتانة (اختياري)</span><input data-s="mix.wcMax" placeholder="مثال 0.50"></label>
+    <label><span><input type="checkbox" data-s="mix.ae"> <span data-en="Air-entrained concrete (AE)">خرسانة بهواء محبوس (AE)</span></span><select data-s="mix.exposure"><option value="mild" data-en="Mild exposure">تعرض خفيف</option><option value="moderate" data-en="Moderate exposure">تعرض متوسط</option><option value="severe" data-en="Severe exposure">تعرض شديد</option></select></label>
+    <label><span data-en="Manual air content %% (optional)">نسبة الهواء يدوياً % (اختياري)</span><input data-s="mix.airOv"></label>
   </div></div>
-  <div class="card"><h2>2. خواص المواد</h2><div class="grid">
-    <label>معامل نعومة الرمل FM<input data-s="mix.fm"></label>
-    <label>الكثافة الوزنية للزلط DRUW (كجم/م³)<input data-s="mix.druw"></label>
-    <label>الكثافة النوعية OD للزلط<input data-s="mix.sgCA"></label>
-    <label>الكثافة النوعية OD للرمل<input data-s="mix.sgFA"></label>
-    <label>امتصاص الزلط %<input data-s="mix.absCA"></label>
-    <label>امتصاص الرمل %<input data-s="mix.absFA"></label>
-    <label>رطوبة الزلط بالموقع %<input data-s="mix.mcCA"></label>
-    <label>رطوبة الرمل بالموقع %<input data-s="mix.mcFA"></label>
-    <label>الكثافة النوعية للأسمنت<input data-s="mix.sgCem"></label>
-    <label>خفض الماء بالملدنات % (اختياري)<input data-s="mix.wr"></label>
-    <label>تعديل ماء يدوي (كجم/م³، + أو −)<input data-s="mix.wAdj"></label>
+  <div class="card"><h2><span data-en="2. Material properties">2. خواص المواد</span></h2><div class="grid">
+    <label><span data-en="Sand fineness modulus FM">معامل نعومة الرمل FM</span><input data-s="mix.fm"></label>
+    <label><span data-en="Coarse agg. dry-rodded unit weight DRUW (kg/m³)">الكثافة الوزنية للزلط DRUW (كجم/م³)</span><input data-s="mix.druw"></label>
+    <label><span data-en="Coarse agg. OD specific gravity">الكثافة النوعية OD للزلط</span><input data-s="mix.sgCA"></label>
+    <label><span data-en="Sand OD specific gravity">الكثافة النوعية OD للرمل</span><input data-s="mix.sgFA"></label>
+    <label><span data-en="Coarse agg. absorption %">امتصاص الزلط %</span><input data-s="mix.absCA"></label>
+    <label><span data-en="Sand absorption %">امتصاص الرمل %</span><input data-s="mix.absFA"></label>
+    <label><span data-en="Coarse agg. field moisture %">رطوبة الزلط بالموقع %</span><input data-s="mix.mcCA"></label>
+    <label><span data-en="Sand field moisture %">رطوبة الرمل بالموقع %</span><input data-s="mix.mcFA"></label>
+    <label><span data-en="Cement specific gravity">الكثافة النوعية للأسمنت</span><input data-s="mix.sgCem"></label>
+    <label><span data-en="Admixture water reduction % (optional)">خفض الماء بالملدنات % (اختياري)</span><input data-s="mix.wr"></label>
+    <label><span data-en="Manual water adjustment (kg/m³, + or −)">تعديل ماء يدوي (كجم/م³، + أو −)</span><input data-s="mix.wAdj"></label>
   </div>
-  <div class="row"><button class="btn sec" id="fromSieve">خذ FM من التحليل المنخلي</button><button class="btn sec" id="fromSG">خذ SG والامتصاص من الاختبارات</button></div></div>
-  <div class="card"><h2>3. إضافات معدنية (SCM)</h2>
-    <label style="margin-bottom:8px"><input type="checkbox" data-s="mix.scmOn"> استخدام إضافة معدنية</label>
+  <div class="row"><button class="btn sec" id="fromSieve" data-en="Take FM from sieve analysis">خذ FM من التحليل المنخلي</button><button class="btn sec" id="fromSG" data-en="Take SG and absorption from tests">خذ SG والامتصاص من الاختبارات</button></div></div>
+  <div class="card"><h2><span data-en="3. Mineral additions (SCM)">3. إضافات معدنية (SCM)</span></h2>
+    <label style="margin-bottom:8px"><input type="checkbox" data-s="mix.scmOn"> <span data-en="Use a mineral addition">استخدام إضافة معدنية</span></label>
     <div class="grid">
-    <label>النوع<select id="scmType" data-s="mix.scmType"><option value="fa">رماد متطاير Fly ash (15–25%)</option><option value="slag">خبث أفران GGBS (25–50%)</option><option value="sf">ميكروسيليكا Silica fume (5–10%)</option><option value="pz">بوزولان طبيعي (10–20%)</option></select></label>
-    <label>نسبة الإحلال من الأسمنت %<input data-s="mix.scmPct"></label>
-    <label>الكثافة النوعية للإضافة<input data-s="mix.scmSG"></label>
-    <label>تغير الماء بسبب الإضافة % (سالب = خفض)<input data-s="mix.scmWC"></label></div>
-    <p class="note">نطاقات الإحلال إرشادية. تأثير الإضافة على الماء والمقاومة المبكرة يتحدد من بيانات المورد وتجارب الخلط.</p></div>
+    <label><span data-en="Type">النوع</span><select id="scmType" data-s="mix.scmType"><option value="fa" data-en="Fly ash (15–25%)">رماد متطاير Fly ash (15–25%)</option><option value="slag" data-en="GGBS slag (25–50%)">خبث أفران GGBS (25–50%)</option><option value="sf" data-en="Silica fume (5–10%)">ميكروسيليكا Silica fume (5–10%)</option><option value="pz" data-en="Natural pozzolan (10–20%)">بوزولان طبيعي (10–20%)</option></select></label>
+    <label><span data-en="Cement replacement %%">نسبة الإحلال من الأسمنت %</span><input data-s="mix.scmPct"></label>
+    <label><span data-en="Addition specific gravity">الكثافة النوعية للإضافة</span><input data-s="mix.scmSG"></label>
+    <label><span data-en="Water change from addition %% (negative = reduction)">تغير الماء بسبب الإضافة % (سالب = خفض)</span><input data-s="mix.scmWC"></label></div>
+    <p class="note" data-en="Replacement ranges are indicative. The effect of the addition on water and early strength is set from supplier data and batch trials.">نطاقات الإحلال إرشادية. تأثير الإضافة على الماء والمقاومة المبكرة يتحدد من بيانات المورد وتجارب الخلط.</p></div>
   <div id="mix-out"></div>
 </section>
 
 <section class="panel" id="p-trial">
-  <h1>تصحيح الخلطة التجريبية <small>Trial batch adjustment (ACI 211.1)</small></h1><p class="sub">ادخل ما خلطته فعلاً وما قستَه، ويطلع لك التصحيح لكل م³ مع الحفاظ على w/cm.</p>
-  <div class="card"><h2>الكميات المخلوطة (كجم). الماء = ماء الخلط الصافي، والركام على أساس الجاف</h2><div class="grid">
-    <label>حجم الخلطة التجريبية (م³)<input data-s="trial.vol"></label>
-    <label>ماء<input data-s="trial.w"></label><label>أسمنت<input data-s="trial.c"></label><label>إضافة معدنية<input data-s="trial.s"></label>
-    <label>زلط (جاف)<input data-s="trial.ca"></label><label>رمل (جاف)<input data-s="trial.fa"></label></div>
-    <div class="row"><button class="btn sec" id="fillTrial">املأ من تصميم الخلطة × الحجم</button></div></div>
-  <div class="card"><h2>القياسات</h2><div class="grid">
-    <label>الهبوط المقاس (مم)<input data-s="trial.slump"></label>
-    <label>الوزن الحجمي الطازج المقاس (كجم/م³)<input data-s="trial.density"></label>
-    <label>الهواء المقاس %<input data-s="trial.air"></label>
-    <label>الهبوط المستهدف (مم)<input data-s="trial.tslump"></label>
-    <label>تغيير الماء لكل 25 مم هبوط (كجم/م³)<input data-s="trial.k"></label></div>
-    <p class="note">القيمة الافتراضية 6 كجم/م³ لكل 25 مم قاعدة تقريبية متداولة، وليست رقماً مأخوذاً حرفياً من الكود. عدّلها حسب خبرة خلطاتك.</p></div>
+  <h1><span data-en="Trial batch adjustment">تصحيح الخلطة التجريبية</span> <small>Trial batch adjustment (ACI 211.1)</small></h1><p class="sub" data-en="Enter what you actually batched and measured; you get the per-m³ correction while keeping w/cm.">ادخل ما خلطته فعلاً وما قستَه، ويطلع لك التصحيح لكل م³ مع الحفاظ على w/cm.</p>
+  <div class="card"><h2><span data-en="Batched quantities (kg). Water = net mixing water, aggregates on a dry basis">الكميات المخلوطة (كجم). الماء = ماء الخلط الصافي، والركام على أساس الجاف</span></h2><div class="grid">
+    <label><span data-en="Trial batch volume (m³)">حجم الخلطة التجريبية (م³)</span><input data-s="trial.vol"></label>
+    <label><span data-en="Water">ماء</span><input data-s="trial.w"></label><label><span data-en="Cement">أسمنت</span><input data-s="trial.c"></label><label><span data-en="Mineral addition">إضافة معدنية</span><input data-s="trial.s"></label>
+    <label><span data-en="Coarse agg. (dry)">زلط (جاف)</span><input data-s="trial.ca"></label><label><span data-en="Sand (dry)">رمل (جاف)</span><input data-s="trial.fa"></label></div>
+    <div class="row"><button class="btn sec" id="fillTrial" data-en="Fill from mix design × volume">املأ من تصميم الخلطة × الحجم</button></div></div>
+  <div class="card"><h2><span data-en="Measurements">القياسات</span></h2><div class="grid">
+    <label><span data-en="Measured slump (mm)">الهبوط المقاس (مم)</span><input data-s="trial.slump"></label>
+    <label><span data-en="Measured fresh density (kg/m³)">الوزن الحجمي الطازج المقاس (كجم/م³)</span><input data-s="trial.density"></label>
+    <label><span data-en="Measured air %%">الهواء المقاس %</span><input data-s="trial.air"></label>
+    <label><span data-en="Target slump (mm)">الهبوط المستهدف (مم)</span><input data-s="trial.tslump"></label>
+    <label><span data-en="Water change per 25 mm slump (kg/m³)">تغيير الماء لكل 25 مم هبوط (كجم/م³)</span><input data-s="trial.k"></label></div>
+    <p class="note" data-en="The default 6 kg/m³ per 25 mm is a common rule of thumb, not a figure quoted from the code. Adjust it from your batch experience.">القيمة الافتراضية 6 كجم/م³ لكل 25 مم قاعدة تقريبية متداولة، وليست رقماً مأخوذاً حرفياً من الكود. عدّلها حسب خبرة خلطاتك.</p></div>
   <div id="trial-out"></div>
 </section>
 
 <section class="panel" id="p-compare">
-  <h1>مقارنة الخلطة بإضافات وبدون <small>With vs without additions</small></h1><p class="sub">نفس المتطلبات من صفحة التصميم، مرة بأسمنت فقط ومرة مع إحلال جزء منه بإضافة معدنية.</p>
+  <h1><span data-en="Mix comparison with and without additions">مقارنة الخلطة بإضافات وبدون</span> <small>With vs without additions</small></h1><p class="sub" data-en="Same requirements from the design page, once with cement only and once with part of it replaced by a mineral addition.">نفس المتطلبات من صفحة التصميم، مرة بأسمنت فقط ومرة مع إحلال جزء منه بإضافة معدنية.</p>
   <div class="card"><div class="grid">
-    <label>النوع<select data-s="cmp.type"><option value="fa">رماد متطاير</option><option value="slag">خبث أفران GGBS</option><option value="sf">ميكروسيليكا</option><option value="pz">بوزولان طبيعي</option></select></label>
-    <label>نسبة الإحلال %<input data-s="cmp.pct"></label>
-    <label>الكثافة النوعية للإضافة<input data-s="cmp.sg"></label>
-    <label>تغير الماء % (سالب = خفض)<input data-s="cmp.wc"></label>
-    <label>سعر طن الأسمنت (اختياري)<input data-s="cmp.pc"></label>
-    <label>سعر طن الإضافة (اختياري)<input data-s="cmp.ps"></label></div></div>
+    <label><span data-en="Type">النوع</span><select data-s="cmp.type"><option value="fa" data-en="Fly ash">رماد متطاير</option><option value="slag" data-en="GGBS slag">خبث أفران GGBS</option><option value="sf" data-en="Silica fume">ميكروسيليكا</option><option value="pz" data-en="Natural pozzolan">بوزولان طبيعي</option></select></label>
+    <label><span data-en="Replacement %%">نسبة الإحلال %</span><input data-s="cmp.pct"></label>
+    <label><span data-en="Addition specific gravity">الكثافة النوعية للإضافة</span><input data-s="cmp.sg"></label>
+    <label><span data-en="Water change %% (negative = reduction)">تغير الماء % (سالب = خفض)</span><input data-s="cmp.wc"></label>
+    <label><span data-en="Cement price per ton (optional)">سعر طن الأسمنت (اختياري)</span><input data-s="cmp.pc"></label>
+    <label><span data-en="Addition price per ton (optional)">سعر طن الإضافة (اختياري)</span><input data-s="cmp.ps"></label></div></div>
   <div id="cmp-out"></div>
 </section>
 
 <section class="panel" id="p-report">
-  <div class="row noprint" style="margin:0 0 12px"><button class="btn" id="btnPdf2">طباعة / حفظ كـ PDF</button><span class="note">من نافذة الطباعة اختر "حفظ كـ PDF".</span></div>
+  <div class="row noprint" style="margin:0 0 12px"><button class="btn" id="btnPdf2" data-en="Print / save as PDF">طباعة / حفظ كـ PDF</button><button class="btn sec" id="btnXls2">Excel</button><span class="note" data-en="In the print dialog choose Save as PDF.">من نافذة الطباعة اختر "حفظ كـ PDF".</span></div>
   <div id="reportBody"></div>
 </section>
 </main>
 </div>
+<script>window.MHLANG=function(){try{return localStorage.getItem('cc-lang')||'ar'}catch(e){return'ar'}};window.B=function(ar,en){return window.MHLANG()==='en'?en:ar};</script>
 <script>/* MH lab - calculation engine (pure functions, no DOM). Original code. */
 (function (root) {
   'use strict';
@@ -252,12 +255,12 @@ textarea{font:inherit}
   const FINE_SIEVES = [9.5, 4.75, 2.36, 1.18, 0.6, 0.3, 0.15];
   const FINE_LIMITS = { 9.5: [100, 100], 4.75: [95, 100], 2.36: [80, 100], 1.18: [50, 85], 0.6: [25, 60], 0.3: [5, 30], 0.15: [0, 10] };
   const COARSE_GRADES = {
-    '57':  { label: 'No. 57 (25 – 4.75 مم)', nmas: 25, lim: { 37.5: [100, 100], 25: [95, 100], 12.5: [25, 60], 4.75: [0, 10], 2.36: [0, 5] } },
-    '67':  { label: 'No. 67 (19 – 4.75 مم)', nmas: 19, lim: { 25: [100, 100], 19: [90, 100], 9.5: [20, 55], 4.75: [0, 10], 2.36: [0, 5] } },
-    '7':   { label: 'No. 7 (12.5 – 4.75 مم)', nmas: 12.5, lim: { 19: [100, 100], 12.5: [90, 100], 9.5: [40, 70], 4.75: [0, 15], 2.36: [0, 5] } },
-    '8':   { label: 'No. 8 (9.5 – 2.36 مم)', nmas: 9.5, lim: { 12.5: [100, 100], 9.5: [85, 100], 4.75: [10, 30], 2.36: [0, 10], 1.18: [0, 5] } },
-    '467': { label: 'No. 467 (37.5 – 4.75 مم)', nmas: 37.5, lim: { 50: [100, 100], 37.5: [95, 100], 19: [35, 70], 9.5: [10, 30], 4.75: [0, 5] } },
-    '357': { label: 'No. 357 (50 – 4.75 مم)', nmas: 50, lim: { 63: [100, 100], 50: [95, 100], 25: [35, 70], 12.5: [10, 30], 4.75: [0, 5] } }
+    '57':  { label: B('No. 57 (25 – 4.75 مم)', 'No. 57 (25 – 4.75 mm)'), nmas: 25, lim: { 37.5: [100, 100], 25: [95, 100], 12.5: [25, 60], 4.75: [0, 10], 2.36: [0, 5] } },
+    '67':  { label: B('No. 67 (19 – 4.75 مم)', 'No. 67 (19 – 4.75 mm)'), nmas: 19, lim: { 25: [100, 100], 19: [90, 100], 9.5: [20, 55], 4.75: [0, 10], 2.36: [0, 5] } },
+    '7':   { label: B('No. 7 (12.5 – 4.75 مم)', 'No. 7 (12.5 – 4.75 mm)'), nmas: 12.5, lim: { 19: [100, 100], 12.5: [90, 100], 9.5: [40, 70], 4.75: [0, 15], 2.36: [0, 5] } },
+    '8':   { label: B('No. 8 (9.5 – 2.36 مم)', 'No. 8 (9.5 – 2.36 mm)'), nmas: 9.5, lim: { 12.5: [100, 100], 9.5: [85, 100], 4.75: [10, 30], 2.36: [0, 10], 1.18: [0, 5] } },
+    '467': { label: B('No. 467 (37.5 – 4.75 مم)', 'No. 467 (37.5 – 4.75 mm)'), nmas: 37.5, lim: { 50: [100, 100], 37.5: [95, 100], 19: [35, 70], 9.5: [10, 30], 4.75: [0, 5] } },
+    '357': { label: B('No. 357 (50 – 4.75 مم)', 'No. 357 (50 – 4.75 mm)'), nmas: 50, lim: { 63: [100, 100], 50: [95, 100], 25: [35, 70], 12.5: [10, 30], 4.75: [0, 5] } }
   };
   const COARSE_SIEVES = [63, 50, 37.5, 25, 19, 12.5, 9.5, 4.75, 2.36, 1.18];
 
@@ -344,13 +347,13 @@ textarea{font:inherit}
     o.scm = Object.assign({ pct: 0, sg: 2.3, waterChange: 0 }, i.scm || {});
     o.air = Object.assign({ ae: false, exposure: 'moderate' }, i.air || {});
     const idx = NMAS.indexOf(o.nmas);
-    if (idx < 0) return { error: 'المقاس الاعتباري الأقصى غير موجود في جدول ACI' };
+    if (idx < 0) return { error: B('المقاس الاعتباري الأقصى غير موجود في جدول ACI', 'Nominal maximum size is not in the ACI table') };
     const fam = o.air.ae ? WATER.air : WATER.plain;
     const pts = (k) => fam[k][idx];
     const wp = [[37.5, pts(37.5)], [87.5, pts(87.5)], [162.5, pts(162.5)]].filter((p) => p[1] != null);
     const w0i = interp(o.slump, wp);
-    if (w0i.clamped) warn.push('الهبوط خارج مدى الجدول (25–175 مم) للمقاس المختار، تم أخذ أقرب قيمة.');
-    if (o.slump < 25) warn.push('ACI 211.1 لا يغطي هبوط أقل من 25 مم.');
+    if (w0i.clamped) warn.push(B('الهبوط خارج مدى الجدول (25–175 مم) للمقاس المختار، تم أخذ أقرب قيمة.', 'Slump is outside the table range (25-175 mm) for the selected size; the nearest value was used.'));
+    if (o.slump < 25) warn.push(B('ACI 211.1 لا يغطي هبوط أقل من 25 مم.', 'ACI 211.1 does not cover slump below 25 mm.'));
     let water = w0i.v;
     water *= 1 + (o.wrPct || 0) / 100;
     water *= 1 + (o.scm.pct > 0 ? (o.scm.waterChange || 0) : 0) / 100;
@@ -359,20 +362,20 @@ textarea{font:inherit}
     const fcr = requiredStrength(o.fc, o.marginMode, o.stdDev);
     const wcTable = o.air.ae ? WC_AE : WC_PLAIN;
     const wi = interp(fcr, wcTable);
-    if (wi.clamped) warn.push('المقاومة المطلوبة خارج مدى جدول w/c (الأعلى ' + wcTable[wcTable.length - 1][0] + ' ميجا). الجدول لا يغطي هذا المدى؛ المطلوب تجارب معملية.');
+    if (wi.clamped) warn.push(B('المقاومة المطلوبة خارج مدى جدول w/c (الأعلى ' + wcTable[wcTable.length - 1][0] + ' ميجا). الجدول لا يغطي هذا المدى؛ المطلوب تجارب معملية.', 'Required strength is outside the w/c table range (max ' + wcTable[wcTable.length - 1][0] + ' MPa). The table does not cover this range; laboratory trials are required.'));
     const wcStrength = wi.v;
     const wcm = isFinite(o.wcMax) && o.wcMax > 0 ? Math.min(wcStrength, o.wcMax) : wcStrength;
     const cm = water / wcm;
     const scm = cm * (o.scm.pct / 100), cement = cm - scm;
     const fmI = interp(o.fm, FM_PTS.map((f, k) => [f, CA_VOL[o.nmas][k]]));
-    if (fmI.clamped) warn.push('معامل النعومة خارج 2.4–3.0 (مدى جدول ACI).');
+    if (fmI.clamped) warn.push(B('معامل النعومة خارج 2.4–3.0 (مدى جدول ACI).', 'Fineness modulus is outside 2.4-3.0 (ACI table range).'));
     const caDry = fmI.v * o.druw;
     const vol = {
       water: water / 1000, cement: cement / (o.sgCem * 1000), scm: scm / (o.scm.sg * 1000),
       ca: caDry / (o.sgCA * 1000), air: airTarget / 100
     };
     const vFA = 1 - (vol.water + vol.cement + vol.scm + vol.ca + vol.air);
-    if (vFA <= 0) warn.push('حجم الرمل صفر أو سالب: راجع المدخلات.');
+    if (vFA <= 0) warn.push(B('حجم الرمل صفر أو سالب: راجع المدخلات.', 'Sand volume is zero or negative: review the inputs.'));
     const faDry = vFA * o.sgFA * 1000;
     vol.fa = vFA;
     const ssdCA = caDry * (1 + o.absCA / 100), ssdFA = faDry * (1 + o.absFA / 100);
@@ -381,7 +384,7 @@ textarea{font:inherit}
     const wetCA = caDry * (1 + o.mcCA / 100), wetFA = faDry * (1 + o.mcFA / 100);
     const freeCA = caDry * (o.mcCA - o.absCA) / 100, freeFA = faDry * (o.mcFA - o.absFA) / 100;
     const fieldWater = water - freeCA - freeFA;
-    if (fieldWater < 0) warn.push('تصحيح الرطوبة جعل ماء الخلط سالباً: راجع نسب الرطوبة.');
+    if (fieldWater < 0) warn.push(B('تصحيح الرطوبة جعل ماء الخلط سالباً: راجع نسب الرطوبة.', 'Moisture correction made mixing water negative: review the moisture contents.'));
     return {
       warn, inputs: o,
       waterBase: w0i.v, water, air: airTarget, fcr, wcStrength, wcm, cm, cement, scm,
@@ -412,7 +415,7 @@ textarea{font:inherit}
     return {
       yieldM3, yieldRatio: yieldM3 / (m.volume || yieldM3), per, wcmTrial: wcm, dW,
       corrected: { water, cement, scm, ca: caDry, fa: faDry, wcm: water / cm, density: water + cement + scm + caDry * (1 + i.absCA / 100) + faDry * (1 + i.absFA / 100) },
-      airNote: Math.abs(meas.air - target.air) > 0.5 ? 'الهواء المقاس يختلف عن المستهدف أكثر من 0.5٪: عدّل جرعة مادة الهواء (AEA) وليس الماء، ثم أعد الاختبار.' : null
+      airNote: Math.abs(meas.air - target.air) > 0.5 ? B('الهواء المقاس يختلف عن المستهدف أكثر من 0.5٪: عدّل جرعة مادة الهواء (AEA) وليس الماء، ثم أعد الاختبار.', 'Measured air differs from target by more than 0.5%%: adjust the air-entraining admixture (AEA) dose, not the water, then retest.') : null
     };
   }
 
@@ -504,18 +507,18 @@ textarea{font:inherit}
       const lim = fc <= 35 ? fc - 3.5 : 0.9 * fc;
       const mov = []; for (let i = 0; i + 2 < n; i++) mov.push((x[i] + x[i + 1] + x[i + 2]) / 3);
       out.moving = mov;
-      out.checks.push({ name: `متوسط أي 3 نتائج متتالية ≥ f'c (${fc})`, ok: n >= 3 ? mov.every((m) => m >= fc) : null, val: n >= 3 ? Math.min(...mov) : NaN });
-      out.checks.push({ name: `أي نتيجة منفردة ≥ ${lim.toFixed(1)} (${fc <= 35 ? "f'c − 3.5" : "0.90 f'c"})`, ok: out.min >= lim, val: out.min });
+      out.checks.push({ name: B(`متوسط أي 3 نتائج متتالية ≥ f'c (${fc})`, `Average of any 3 consecutive results ≥ f'c (${fc})`), ok: n >= 3 ? mov.every((m) => m >= fc) : null, val: n >= 3 ? Math.min(...mov) : NaN });
+      out.checks.push({ name: B(`أي نتيجة منفردة ≥ ${lim.toFixed(1)} (${fc <= 35 ? "f'c − 3.5" : "0.90 f'c"})`, `Any single result ≥ ${lim.toFixed(1)} (${fc <= 35 ? "f'c − 3.5" : "0.90 f'c"})`), ok: out.min >= lim, val: out.min });
     } else { // EN 206 (cube strengths)
       const ind = fc - 4;
-      out.checks.push({ name: `كل نتيجة ≥ fck − 4 = ${ind}`, ok: out.min >= ind, val: out.min });
+      out.checks.push({ name: B(`كل نتيجة ≥ fck − 4 = ${ind}`, `Each result ≥ fck − 4 = ${ind}`), ok: out.min >= ind, val: out.min });
       if (n >= 15 && isFinite(sd)) {
         const sig = Math.max(sd, 0); // [PUB] EN 206 8.2.1.3.2 allows sigma from >=35 results; sample sd shown here
-        out.checks.push({ name: `طريقة B (إنتاج مستمر): المتوسط ≥ fck + 1.48σ = ${(fc + 1.48 * sig).toFixed(1)}`, ok: mean >= fc + 1.48 * sig, val: mean });
+        out.checks.push({ name: B(`طريقة B (إنتاج مستمر): المتوسط ≥ fck + 1.48σ = ${(fc + 1.48 * sig).toFixed(1)}`, `Method B (continuous production): mean ≥ fck + 1.48σ = ${(fc + 1.48 * sig).toFixed(1)}`), ok: mean >= fc + 1.48 * sig, val: mean });
       } else {
         const mov = []; for (let i = 0; i + 2 < n; i += 1) mov.push((x[i] + x[i + 1] + x[i + 2]) / 3);
         out.moving = mov;
-        out.checks.push({ name: `طريقة A (إنتاج مبدئي): متوسط كل 3 نتائج متتالية ≥ fck + 4 = ${fc + 4}`, ok: n >= 3 ? mov.every((m) => m >= fc + 4) : null, val: n >= 3 ? Math.min(...mov) : NaN });
+        out.checks.push({ name: B(`طريقة A (إنتاج مبدئي): متوسط كل 3 نتائج متتالية ≥ fck + 4 = ${fc + 4}`, `Method A (initial production): mean of every 3 consecutive results ≥ fck + 4 = ${fc + 4}`), ok: n >= 3 ? mov.every((m) => m >= fc + 4) : null, val: n >= 3 ? Math.min(...mov) : NaN });
       }
     }
     out.ok = out.checks.every((c) => c.ok !== false) && out.checks.some((c) => c.ok === true);
@@ -539,7 +542,7 @@ textarea{font:inherit}
     uncrushed: { 10: [150, 180, 205, 225], 20: [135, 160, 180, 195], 40: [115, 140, 160, 175] },
     crushed: { 10: [180, 205, 230, 250], 20: [170, 190, 210, 225], 40: [155, 175, 190, 205] }
   };
-  const BS_SLUMP = ['0 إلى 10', '10 إلى 30', '30 إلى 60', '60 إلى 180'];
+  const BS_SLUMP = [B('0 إلى 10','0 to 10'), B('10 إلى 30','10 to 30'), B('30 إلى 60','30 to 60'), B('60 إلى 180','60 to 180')];
   const K_DEFECT = { '10': 1.28, '5': 1.64, '2.5': 1.96, '1': 2.33 };
   const EXPOSURE = { // [PUB EN 206 Table F.1] max w/c, min strength class, min cement kg/m3, min air %
     'X0': [null, 'C12/15', null, null], 'XC1': [0.65, 'C20/25', 260, null], 'XC2': [0.60, 'C25/30', 280, null], 'XC3': [0.55, 'C30/37', 280, null], 'XC4': [0.50, 'C30/37', 300, null],
@@ -567,7 +570,7 @@ textarea{font:inherit}
     let cement = water / wc;
     const minC = isFinite(i.minCement) ? i.minCement : exp[2];
     let note = null;
-    if (isFinite(minC) && cement < minC) { cement = minC; wc = water / cement; note = `الأسمنت المحسوب أقل من الحد الأدنى ${minC}. تم رفعه للحد الأدنى وأصبح w/c = ${wc.toFixed(2)}.`; }
+    if (isFinite(minC) && cement < minC) { cement = minC; wc = water / cement; note = B(`الأسمنت المحسوب أقل من الحد الأدنى ${minC}. تم رفعه للحد الأدنى وأصبح w/c = ${wc.toFixed(2)}.`, `Calculated cement is below the minimum ${minC}. It was raised to the minimum and w/c is now ${wc.toFixed(2)}.`); }
     const air = i.air >= 0 ? i.air : 1.5;
     const aggVol = 1 - (water / 1000 + cement / (i.sgCem * 1000) + air / 100);
     const total = aggVol * i.rd * 1000;
@@ -595,7 +598,7 @@ textarea{font:inherit}
   const NUM = (v) => { const x = parseFloat(String(v == null ? '' : v).replace(',', '.')); return isFinite(x) ? x : NaN; };
   const F = (v, d) => (isFinite(v) ? Number(v).toFixed(d == null ? 0 : d) : '—');
   const E = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const badge = (ok) => ok == null ? '' : ok ? '<i class="ok" style="font-style:normal"><b>مطابق ✓</b></i>' : '<i class="bad" style="font-style:normal"><b>غير مطابق ✗</b></i>';
+  const badge = (ok) => ok == null ? '' : ok ? '<i class="ok" style="font-style:normal"><b>' + B('مطابق ✓','Pass ✓') + '</b></i>' : '<i class="bad" style="font-style:normal"><b>' + B('غير مطابق ✗','Fail ✗') + '</b></i>';
   const kp = (l, v, u, y) => `<div class="kpi ${y ? 'y' : ''}"><span>${l}</span><b>${v}</b><small>${u || ''}</small></div>`;
   const kpis = (a) => `<div class="kpis">${a.map((x) => kp(x[0], x[1], x[2], x[3])).join('')}</div>`;
   const tbl = (h, rows) => `<table><thead><tr>${h.map((x) => `<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td class="num">${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
@@ -606,120 +609,120 @@ textarea{font:inherit}
   /* ------------ module definitions ------------ */
   const M = [];
   const def = (m) => M.push(m);
-  const SEL_TYPE = [['fine', 'ركام ناعم'], ['coarse', 'ركام خشن']];
+  const SEL_TYPE = [['fine', B('ركام ناعم','Fine aggregate')], ['coarse', B('ركام خشن','Coarse aggregate')]];
 
   def({ id: 'c117', code: 'C117', group: 'agg', title: 'المواد الأنعم من منخل 75 ميكرون (#200)', en: 'Material finer than 75 µm by washing', std: 'ASTM C117',
-    desc: 'الفقد بالغسيل: (A − B) ÷ A × 100. A الوزن الجاف الأصلي، B الوزن الجاف بعد الغسيل.',
-    fields: [{ t: 'select', k: 'type', l: 'نوع الركام', opts: SEL_TYPE }, { t: 'num', k: 'A', l: 'A: الوزن الجاف الأصلي (جم)' }, { t: 'num', k: 'B', l: 'B: الوزن الجاف بعد الغسيل (جم)' }, { t: 'num', k: 'lim', l: 'الحد الأقصى % (اتركه فارغاً = C33)' }],
+    desc: B('الفقد بالغسيل: (A − B) ÷ A × 100. A الوزن الجاف الأصلي، B الوزن الجاف بعد الغسيل.', 'Loss by washing: (A − B) ÷ A × 100. A = original dry mass, B = dry mass after washing.'),
+    fields: [{ t: 'select', k: 'type', l: B('نوع الركام','Aggregate type'), opts: SEL_TYPE }, { t: 'num', k: 'A', l: B('A: الوزن الجاف الأصلي (جم)','A: original dry mass (g)') }, { t: 'num', k: 'B', l: B('B: الوزن الجاف بعد الغسيل (جم)','B: dry mass after washing (g)') }, { t: 'num', k: 'lim', l: B('الحد الأقصى % (اتركه فارغاً = C33)','Max limit % (leave blank = C33)') }],
     defs: { type: 'fine' },
     compute(v) {
       const r = CC.c117(NUM(v.A), NUM(v.B)); if (!r) return null;
       const lim = isFinite(NUM(v.lim)) ? NUM(v.lim) : (v.type === 'fine' ? 3 : 1); const ok = r.pct <= lim;
-      return { status: ok, html: kpis([['نسبة المار من 75µm', F(r.pct, 2) + '%', 'تقريب 0.1', 1], ['الحد', '≤ ' + lim + '%', ''], ['النتيجة', badge(ok)]]) + src('حدود C33 الافتراضية: الرمل 3% (5% لو غير معرض للتآكل)، الزلط 1% (1.5% للمجروش). عدّلها حسب مواصفة المشروع.') };
+      return { status: ok, html: kpis([[B('نسبة المار من 75µm','Passing 75 µm'), F(r.pct, 2) + '%', B('تقريب 0.1','nearest 0.1'), 1], [B('الحد','Limit'), '≤ ' + lim + '%', ''], [B('النتيجة','Result'), badge(ok)]]) + src(B('حدود C33 الافتراضية: الرمل 3% (5% لو غير معرض للتآكل)، الزلط 1% (1.5% للمجروش). عدّلها حسب مواصفة المشروع.', 'C33 default limits: sand 3% (5% if not exposed to abrasion), coarse 1% (1.5% for crushed). Adjust to your project specification.')) };
     } });
 
   def({ id: 'c142', code: 'C142', group: 'agg', title: 'كتل الطين والحبيبات الهشة', en: 'Clay lumps and friable particles', std: 'ASTM C142',
-    desc: '% = (M − R) ÷ M × 100 لكل جزء. المتوسط المرجّح بنسبة تدرج كل جزء.',
-    fields: [{ t: 'select', k: 'type', l: 'نوع الركام', opts: SEL_TYPE }, { t: 'num', k: 'lim', l: 'الحد الأقصى %' },
-      { t: 'table', k: 'rows', n: 4, cols: [['name', 'الجزء/المنخل', 'text'], ['w', 'نسبة التدرج %'], ['M', 'M قبل (جم)'], ['R', 'R بعد (جم)']] }],
+    desc: B('% = (M − R) ÷ M × 100 لكل جزء. المتوسط المرجّح بنسبة تدرج كل جزء.', '% = (M − R) ÷ M × 100 per fraction. Weighted average by the grading share of each fraction.'),
+    fields: [{ t: 'select', k: 'type', l: B('نوع الركام','Aggregate type'), opts: SEL_TYPE }, { t: 'num', k: 'lim', l: B('الحد الأقصى %','Max limit %') },
+      { t: 'table', k: 'rows', n: 4, cols: [['name', B('الجزء/المنخل','Fraction/sieve'), 'text'], ['w', B('نسبة التدرج %','Grading share %')], ['M', B('M قبل (جم)','M before (g)')], ['R', B('R بعد (جم)','R after (g)')]] }],
     defs: { type: 'fine', lim: '3' },
     compute(v) {
       const r = CC.c142(rowsOf(v, 'rows').map((x) => ({ w: NUM(x.w), M: NUM(x.M), R: NUM(x.R) }))); if (!isFinite(r.pct)) return null;
       const lim = NUM(v.lim); const ok = isFinite(lim) ? r.pct <= lim : null;
-      return { status: ok, html: kpis([['كتل الطين والهشة', F(r.pct, 1) + '%', '', 1], ['الحد', isFinite(lim) ? '≤ ' + lim + '%' : '—'], ['النتيجة', badge(ok)]]) + tbl(['الجزء', 'نسبة التدرج', 'M', 'R', '%'], rowsOf(v, 'rows').map((x, i) => [E(x.name), x.w, x.M, x.R, F(r.rows[i].p, 1)])) + src('الافتراضي 3% للرمل (C33). للزلط يختلف حسب الفئة (من 2% إلى 10%)، ضع قيمة مواصفتك.') };
+      return { status: ok, html: kpis([[B('كتل الطين والهشة','Clay lumps & friable'), F(r.pct, 1) + '%', '', 1], [B('الحد','Limit'), isFinite(lim) ? '≤ ' + lim + '%' : '—'], [B('النتيجة','Result'), badge(ok)]]) + tbl([B('الجزء','Fraction'), B('نسبة التدرج','Grading share'), 'M', 'R', '%'], rowsOf(v, 'rows').map((x, i) => [E(x.name), x.w, x.M, x.R, F(r.rows[i].p, 1)])) + src(B('الافتراضي 3% للرمل (C33). للزلط يختلف حسب الفئة (من 2% إلى 10%)، ضع قيمة مواصفتك.', 'Default 3% for sand (C33). For coarse aggregate it varies by class (2% to 10%); enter your specification value.')) };
     } });
 
   def({ id: 'c88', code: 'C88', group: 'agg', title: 'اختبار الأصالة (الثبات بالكبريتات)', en: 'Soundness by sodium / magnesium sulfate', std: 'ASTM C88',
-    desc: 'الفقد % لكل جزء = (الوزن الابتدائي − المتبقي بعد 5 دورات) ÷ الابتدائي. الفقد الكلي = متوسط مرجّح بنسبة تدرج الأجزاء.',
-    fields: [{ t: 'select', k: 'salt', l: 'الملح', opts: [['na', 'كبريتات الصوديوم'], ['mg', 'كبريتات المغنيسيوم']] }, { t: 'select', k: 'type', l: 'نوع الركام', opts: SEL_TYPE }, { t: 'num', k: 'lim', l: 'الحد % (فارغ = C33)' }, { t: 'num', k: 'cyc', l: 'عدد الدورات' },
-      { t: 'table', k: 'rows', n: 5, cols: [['name', 'الجزء/المنخل', 'text'], ['w', 'نسبة التدرج %'], ['I', 'الوزن الابتدائي (جم)'], ['F', 'المتبقي بعد الاختبار (جم)']] }],
+    desc: B('الفقد % لكل جزء = (الوزن الابتدائي − المتبقي بعد 5 دورات) ÷ الابتدائي. الفقد الكلي = متوسط مرجّح بنسبة تدرج الأجزاء.', 'Loss % per fraction = (initial mass − retained after 5 cycles) ÷ initial. Total loss = weighted average by fraction grading shares.'),
+    fields: [{ t: 'select', k: 'salt', l: B('الملح','Salt'), opts: [['na', B('كبريتات الصوديوم','Sodium sulfate')], ['mg', B('كبريتات المغنيسيوم','Magnesium sulfate')]] }, { t: 'select', k: 'type', l: B('نوع الركام','Aggregate type'), opts: SEL_TYPE }, { t: 'num', k: 'lim', l: B('الحد % (فارغ = C33)','Limit % (blank = C33)') }, { t: 'num', k: 'cyc', l: B('عدد الدورات','Number of cycles') },
+      { t: 'table', k: 'rows', n: 5, cols: [['name', B('الجزء/المنخل','Fraction/sieve'), 'text'], ['w', B('نسبة التدرج %','Grading share %')], ['I', B('الوزن الابتدائي (جم)','Initial mass (g)')], ['F', B('المتبقي بعد الاختبار (جم)','Retained after test (g)')]] }],
     defs: { salt: 'na', type: 'coarse', cyc: '5' },
     compute(v) {
       const r = CC.c88(rowsOf(v, 'rows').map((x) => ({ w: NUM(x.w), I: NUM(x.I), F: NUM(x.F) }))); if (!isFinite(r.pct)) return null;
       const lim = isFinite(NUM(v.lim)) ? NUM(v.lim) : CC.C88_LIMITS[v.salt][v.type]; const ok = r.pct <= lim;
-      return { status: ok, html: kpis([['الفقد المرجّح', F(r.pct, 1) + '%', 'بعد ' + (v.cyc || 5) + ' دورات', 1], ['الحد', '≤ ' + lim + '%'], ['النتيجة', badge(ok)]]) + tbl(['الجزء', 'نسبة التدرج', 'ابتدائي', 'متبقي', 'فقد %'], rowsOf(v, 'rows').map((x, i) => [E(x.name), x.w, x.I, x.F, F(r.rows[i].loss, 1)])) + src('حدود C33 الافتراضية بعد 5 دورات: صوديوم 10% رمل / 12% زلط، مغنيسيوم 15% / 18%.') };
+      return { status: ok, html: kpis([[B('الفقد المرجّح','Weighted loss'), F(r.pct, 1) + '%', B('بعد ' + (v.cyc || 5) + ' دورات','after ' + (v.cyc || 5) + ' cycles'), 1], [B('الحد','Limit'), '≤ ' + lim + '%'], [B('النتيجة','Result'), badge(ok)]]) + tbl([B('الجزء','Fraction'), B('نسبة التدرج','Grading share'), B('ابتدائي','Initial'), B('متبقي','Retained'), B('فقد %','Loss %')], rowsOf(v, 'rows').map((x, i) => [E(x.name), x.w, x.I, x.F, F(r.rows[i].loss, 1)])) + src(B('حدود C33 الافتراضية بعد 5 دورات: صوديوم 10% رمل / 12% زلط، مغنيسيوم 15% / 18%.', 'C33 default limits after 5 cycles: sodium 10% fine / 12% coarse, magnesium 15% / 18%.')) };
     } });
 
   def({ id: 'c131', code: 'C131', group: 'agg', title: 'مقاومة التآكل (لوس أنجلوس)', en: 'Los Angeles abrasion', std: 'ASTM C131 / C535',
-    desc: 'الفقد % = (A − B) ÷ A × 100. B الوزن المتبقي على منخل 1.70 مم (#12) بعد الغسيل والتجفيف.',
-    fields: [{ t: 'select', k: 'g', l: 'التدرج', opts: [['A', 'A'], ['B', 'B'], ['C', 'C'], ['D', 'D'], ['1', '1 (C535)'], ['2', '2 (C535)'], ['3', '3 (C535)']] }, { t: 'num', k: 'A', l: 'A: الوزن الابتدائي (جم)' }, { t: 'num', k: 'B', l: 'B: المتبقي على #12 (جم)' }, { t: 'num', k: 'L100', l: 'فقد بعد 100 لفة % (اختياري)' }, { t: 'num', k: 'lim', l: 'الحد الأقصى %' }],
+    desc: B('الفقد % = (A − B) ÷ A × 100. B الوزن المتبقي على منخل 1.70 مم (#12) بعد الغسيل والتجفيف.', 'Loss % = (A − B) ÷ A × 100. B = mass retained on the 1.70 mm (#12) sieve after washing and drying.'),
+    fields: [{ t: 'select', k: 'g', l: B('التدرج','Grading'), opts: [['A', 'A'], ['B', 'B'], ['C', 'C'], ['D', 'D'], ['1', '1 (C535)'], ['2', '2 (C535)'], ['3', '3 (C535)']] }, { t: 'num', k: 'A', l: B('A: الوزن الابتدائي (جم)','A: initial mass (g)') }, { t: 'num', k: 'B', l: B('B: المتبقي على #12 (جم)','B: retained on #12 (g)') }, { t: 'num', k: 'L100', l: B('فقد بعد 100 لفة % (اختياري)','Loss after 100 revolutions % (optional)') }, { t: 'num', k: 'lim', l: B('الحد الأقصى %','Max limit %') }],
     defs: { g: 'A', lim: '40' },
     compute(v) {
-      const g = CC.LA_GRADINGS[v.g]; const r = CC.c131(NUM(v.A), NUM(v.B)); const info = `<div class="note">التدرج ${v.g}: ${g.spheres} كرة، شحنة ${g.charge} جم، ${g.rev} لفة (30–33 لفة/د). العينة ${g.total} جم: ${g.fr.join(' ، ')}</div>`;
+      const g = CC.LA_GRADINGS[v.g]; const r = CC.c131(NUM(v.A), NUM(v.B)); const info = `<div class="note">${B('التدرج','Grading')} ${v.g}: ${B(`${g.spheres} كرة، شحنة ${g.charge} جم، ${g.rev} لفة (30–33 لفة/د). العينة ${g.total} جم`,`${g.spheres} spheres, ${g.charge} g charge, ${g.rev} revolutions (30-33 rpm). Sample ${g.total} g`)}: ${g.fr.join(' ، ')}</div>`;
       if (!r) return null;
       const lim = NUM(v.lim); const ok = isFinite(lim) ? r.loss <= lim : null; const l100 = NUM(v.L100);
       const cu = isFinite(l100) && r.loss > 0 ? l100 / r.loss : NaN;
-      return { status: ok, html: kpis([['معامل التآكل LA', F(r.loss, 1) + '%', '', 1], ['الحد', isFinite(lim) ? '≤ ' + lim + '%' : '—'], ['النتيجة', badge(ok)]].concat(isFinite(cu) ? [['فقد 100 ÷ 500 لفة', F(cu, 2), cu < 0.2 ? 'أقل من 0.2 (مؤشر مقبول)' : 'يتجاوز 0.2: تحقق']] : [])) + info + src('الحد الافتراضي 40% (طبقات أساس/خرسانة كثيرة المواصفات) وقد تكون 50% في C33 للخرسانة العادية. استخدم رقم مواصفتك. التدرجات 1–3 من C535 (1000 لفة).') };
+      return { status: ok, html: kpis([[B('معامل التآكل LA','LA abrasion loss'), F(r.loss, 1) + '%', '', 1], [B('الحد','Limit'), isFinite(lim) ? '≤ ' + lim + '%' : '—'], [B('النتيجة','Result'), badge(ok)]].concat(isFinite(cu) ? [[B('فقد 100 ÷ 500 لفة','100 ÷ 500 rev loss'), F(cu, 2), cu < 0.2 ? B('أقل من 0.2 (مؤشر مقبول)','below 0.2 (acceptable indicator)') : B('يتجاوز 0.2: تحقق','exceeds 0.2: verify')]] : [])) + info + src(B('الحد الافتراضي 40% (طبقات أساس/خرسانة كثيرة المواصفات) وقد تكون 50% في C33 للخرسانة العادية. استخدم رقم مواصفتك. التدرجات 1–3 من C535 (1000 لفة).', 'Default limit 40% (common for base layers/concrete) and it may be 50% in C33 for ordinary concrete. Use your specification value. Gradings 1-3 are from C535 (1000 revolutions).')) };
     } });
 
   def({ id: 'd2419', code: 'D2419', group: 'agg', title: 'المكافئ الرملي', en: 'Sand equivalent value', std: 'ASTM D2419',
-    desc: 'SE = قراءة الرمل ÷ قراءة الطين × 100، ويُقرّب لأعلى رقم صحيح. (قراءة الرمل = المؤشر − 254 مم).',
-    fields: [{ t: 'num', k: 'lim', l: 'الحد الأدنى SE' }, { t: 'table', k: 'rows', n: 3, cols: [['clay', 'قراءة الطين'], ['sand', 'قراءة الرمل']] }], defs: { lim: '70' },
+    desc: B('SE = قراءة الرمل ÷ قراءة الطين × 100، ويُقرّب لأعلى رقم صحيح. (قراءة الرمل = المؤشر − 254 مم).', 'SE = sand reading ÷ clay reading × 100, rounded up to the next whole number. (Sand reading = gauge − 254 mm.)'),
+    fields: [{ t: 'num', k: 'lim', l: B('الحد الأدنى SE','Minimum SE') }, { t: 'table', k: 'rows', n: 3, cols: [['clay', B('قراءة الطين','Clay reading')], ['sand', B('قراءة الرمل','Sand reading')]] }], defs: { lim: '70' },
     compute(v) {
       const r = CC.d2419(rowsOf(v, 'rows').map((x) => ({ clay: NUM(x.clay), sand: NUM(x.sand) }))); if (!isFinite(r.avg)) return null;
       const lim = NUM(v.lim); const ok = isFinite(lim) ? r.avg >= lim : null;
-      return { status: ok, html: kpis([['المكافئ الرملي (متوسط)', r.avg, '', 1], ['الحد', isFinite(lim) ? '≥ ' + lim : '—'], ['النتيجة', badge(ok)]]) + tbl(['#', 'طين', 'رمل', 'SE', 'SE مقرّب'], r.rows.map((x, i) => [i + 1, F(x.clay, 1), F(x.sand, 1), F(x.se, 1), F(x.rep, 0)])) + src('الحد الأدنى يحدده كود/مواصفة المشروع (لا يحدده D2419 نفسه). 70 قيمة افتراضية قابلة للتعديل.') };
+      return { status: ok, html: kpis([[B('المكافئ الرملي (متوسط)','Sand equivalent (average)'), r.avg, '', 1], [B('الحد','Limit'), isFinite(lim) ? '≥ ' + lim : '—'], [B('النتيجة','Result'), badge(ok)]]) + tbl(['#', B('طين','Clay'), B('رمل','Sand'), 'SE', B('SE مقرّب','SE rounded')], r.rows.map((x, i) => [i + 1, F(x.clay, 1), F(x.sand, 1), F(x.se, 1), F(x.rep, 0)])) + src(B('الحد الأدنى يحدده كود/مواصفة المشروع (لا يحدده D2419 نفسه). 70 قيمة افتراضية قابلة للتعديل.', 'The minimum is set by the project code/specification (not by D2419 itself). 70 is an editable default.')) };
     } });
 
   def({ id: 'd4791', code: 'D4791', group: 'agg', title: 'الحبيبات المفلطحة والمستطيلة', en: 'Flat particles, elongated particles', std: 'ASTM D4791',
-    desc: 'نسبة الحبيبات التي تتجاوز النسبة المحددة (بالوزن) لكل جزء، ثم المتوسط المرجّح بنسبة التدرج.',
-    fields: [{ t: 'select', k: 'ratio', l: 'النسبة', opts: [['3:1', '3:1'], ['5:1', '5:1'], ['2:1', '2:1']] }, { t: 'select', k: 'meth', l: 'الطريقة', opts: [['flat', 'مفلطحة'], ['elong', 'مستطيلة'], ['both', 'مفلطحة ومستطيلة']] }, { t: 'num', k: 'lim', l: 'الحد الأقصى %' },
-      { t: 'table', k: 'rows', n: 5, cols: [['name', 'الجزء/المنخل', 'text'], ['w', 'نسبة التدرج %'], ['T', 'وزن العينة المفحوصة (جم)'], ['P', 'وزن المفلطح/المستطيل (جم)']] }],
+    desc: B('نسبة الحبيبات التي تتجاوز النسبة المحددة (بالوزن) لكل جزء، ثم المتوسط المرجّح بنسبة التدرج.', 'Percentage of particles exceeding the specified ratio (by mass) per fraction, then the grading-weighted average.'),
+    fields: [{ t: 'select', k: 'ratio', l: B('النسبة','Ratio'), opts: [['3:1', '3:1'], ['5:1', '5:1'], ['2:1', '2:1']] }, { t: 'select', k: 'meth', l: B('الطريقة','Method'), opts: [['flat', B('مفلطحة','Flat')], ['elong', B('مستطيلة','Elongated')], ['both', B('مفلطحة ومستطيلة','Flat and elongated')]] }, { t: 'num', k: 'lim', l: B('الحد الأقصى %','Max limit %') },
+      { t: 'table', k: 'rows', n: 5, cols: [['name', B('الجزء/المنخل','Fraction/sieve'), 'text'], ['w', B('نسبة التدرج %','Grading share %')], ['T', B('وزن العينة المفحوصة (جم)','Tested mass (g)')], ['P', B('وزن المفلطح/المستطيل (جم)','Flat/elongated mass (g)')]] }],
     defs: { ratio: '5:1', meth: 'both', lim: '10' },
     compute(v) {
       const r = CC.d4791(rowsOf(v, 'rows').map((x) => ({ w: NUM(x.w), T: NUM(x.T), P: NUM(x.P) }))); if (!isFinite(r.pct)) return null;
       const lim = NUM(v.lim); const ok = isFinite(lim) ? r.pct <= lim : null;
-      return { status: ok, html: kpis([['نسبة الحبيبات (' + v.ratio + ')', F(r.pct, 1) + '%', '', 1], ['الحد', isFinite(lim) ? '≤ ' + lim + '%' : '—'], ['النتيجة', badge(ok)]]) + tbl(['الجزء', 'تدرج', 'مفحوص', 'مفلطح/مستطيل', '%'], rowsOf(v, 'rows').map((x, i) => [E(x.name), x.w, x.T, x.P, F(r.rows[i].p, 1)])) + src('الحد 10% قيمة شائعة عند 5:1 وتختلف حسب المواصفة. الحساب هنا بالوزن (D4791 يسمح بالعدد أيضاً).') };
+      return { status: ok, html: kpis([[B('نسبة الحبيبات','Particle percentage') + ' (' + v.ratio + ')', F(r.pct, 1) + '%', '', 1], [B('الحد','Limit'), isFinite(lim) ? '≤ ' + lim + '%' : '—'], [B('النتيجة','Result'), badge(ok)]]) + tbl([B('الجزء','Fraction'), B('تدرج','Grading'), B('مفحوص','Tested'), B('مفلطح/مستطيل','Flat/elong.'), '%'], rowsOf(v, 'rows').map((x, i) => [E(x.name), x.w, x.T, x.P, F(r.rows[i].p, 1)])) + src(B('الحد 10% قيمة شائعة عند 5:1 وتختلف حسب المواصفة. الحساب هنا بالوزن (D4791 يسمح بالعدد أيضاً).', '10% is a common limit at 5:1 and it varies by specification. The calculation here is by mass (D4791 also allows particle count).')) };
     } });
 
   def({ id: 'c40', code: 'C40', group: 'agg', title: 'الشوائب العضوية في الرمل', en: 'Organic impurities in fine aggregate', std: 'ASTM C40',
-    desc: 'قارن لون المحلول فوق الرمل بعد 24 ساعة (هيدروكسيد صوديوم 3%) باللون القياسي (جاردنر رقم 11 أو اللوح العضوي رقم 3).',
-    fields: [{ t: 'select', k: 'cmp', l: 'لون المحلول مقارنة بالقياسي', opts: [['', 'اختر'], ['lighter', 'أفتح من القياسي'], ['equal', 'مساوٍ للقياسي'], ['darker', 'أغمق من القياسي']] }, { t: 'select', k: 'gardner', l: 'رقم جاردنر المقروء (اختياري)', opts: [['', '—'], ['5', '5'], ['8', '8'], ['11', '11'], ['14', '14'], ['16', '16']] }, { t: 'select', k: 'plate', l: 'اللوح العضوي (اختياري)', opts: [['', '—'], ['1', '1'], ['2', '2'], ['3', '3'], ['4', '4'], ['5', '5']] }, { t: 'text', k: 'note', l: 'ملاحظات' }],
+    desc: B('قارن لون المحلول فوق الرمل بعد 24 ساعة (هيدروكسيد صوديوم 3%) باللون القياسي (جاردنر رقم 11 أو اللوح العضوي رقم 3).', 'Compare the solution colour above the sand after 24 hours (3% sodium hydroxide) with the standard colour (Gardner No. 11 or organic plate No. 3).'),
+    fields: [{ t: 'select', k: 'cmp', l: B('لون المحلول مقارنة بالقياسي','Solution colour vs standard'), opts: [['', B('اختر','Select')], ['lighter', B('أفتح من القياسي','Lighter than standard')], ['equal', B('مساوٍ للقياسي','Equal to standard')], ['darker', B('أغمق من القياسي','Darker than standard')]] }, { t: 'select', k: 'gardner', l: B('رقم جاردنر المقروء (اختياري)','Gardner number read (optional)'), opts: [['', '—'], ['5', '5'], ['8', '8'], ['11', '11'], ['14', '14'], ['16', '16']] }, { t: 'select', k: 'plate', l: B('اللوح العضوي (اختياري)','Organic plate (optional)'), opts: [['', '—'], ['1', '1'], ['2', '2'], ['3', '3'], ['4', '4'], ['5', '5']] }, { t: 'text', k: 'note', l: B('ملاحظات','Notes') }],
     defs: { cmp: '', gardner: '', plate: '' },
     compute(v) {
       const r = CC.c40({ cmp: v.cmp, gardner: NUM(v.gardner), plate: NUM(v.plate) }); if (!r) return null;
-      return { status: !r.dark, html: kpis([['اللون', r.dark ? 'أغمق من القياسي' : 'مقبول', '', 1], ['النتيجة', r.dark ? '<i class="bad" style="font-style:normal"><b>مشتبه ✗</b></i>' : badge(true)]]) + src(r.dark ? 'الرمل مشتبه فيه: يُجرى اختبار C87 (تأثير الشوائب على مقاومة الملاط) قبل رفضه.' : 'اللون لا يزيد عن القياسي: لا يوجد اشتباه بشوائب عضوية ضارة.') };
+      return { status: !r.dark, html: kpis([[B('اللون','Colour'), r.dark ? B('أغمق من القياسي','Darker than standard') : B('مقبول','Acceptable'), '', 1], [B('النتيجة','Result'), r.dark ? '<i class="bad" style="font-style:normal"><b>' + B('مشتبه ✗','Suspect ✗') + '</b></i>' : badge(true)]]) + src(r.dark ? B('الرمل مشتبه فيه: يُجرى اختبار C87 (تأثير الشوائب على مقاومة الملاط) قبل رفضه.', 'Sand is suspect: run C87 (effect of impurities on mortar strength) before rejecting it.') : B('اللون لا يزيد عن القياسي: لا يوجد اشتباه بشوائب عضوية ضارة.', 'Colour does not exceed the standard: no suspicion of harmful organic impurities.')) };
     } });
 
   def({ id: 'tech', code: 'TECH', group: 'conc', title: 'ورقة متابعة الفني (الخرسانة الطازجة)', en: 'Technician follow-up sheet', std: 'ASTM C31 / C143 / C231',
-    desc: 'تسجيل بيانات أخذ العينات من الموقع. تُطبع مع التقرير.',
-    fields: [{ t: 'text', k: 'client', l: 'العميل' }, { t: 'text', k: 'consultant', l: 'الاستشاري' }, { t: 'text', k: 'location', l: 'الموقع' }, { t: 'text', k: 'ref', l: 'رقم المرجع' }, { t: 'text', k: 'element', l: 'المبنى / العنصر الإنشائي' }, { t: 'text', k: 'permit', l: 'رقم التصريح' }, { t: 'text', k: 'plant', l: 'المصدر / المحطة' }, { t: 'text', k: 'mixtype', l: 'نوع الخرسانة / رقم الخلطة' }, { t: 'text', k: 'sampling', l: 'طريقة أخذ العينة', def: 'ASTM C172' }, { t: 'date', k: 'date', l: 'تاريخ الصب / العينة' }, { t: 'text', k: 'cementType', l: 'نوع الأسمنت' }, { t: 'num', k: 'cementContent', l: 'محتوى الأسمنت (كجم/م³)' }, { t: 'num', k: 'fcReq', l: 'المقاومة المطلوبة 28 يوم (MPa)' }, { t: 'num', k: 'ambient', l: 'حرارة الجو (°م)' }, { t: 'num', k: 'ctemp', l: 'حرارة الخرسانة (°م)' }, { t: 'num', k: 'slumpReq', l: 'الهبوط المطلوب (مم)' }, { t: 'num', k: 'slump', l: 'الهبوط المقاس (مم)' }, { t: 'num', k: 'air', l: 'الهواء المقاس %' }, { t: 'num', k: 'density', l: 'الوزن الحجمي الطازج (كجم/م³)' }, { t: 'text', k: 'ticket', l: 'رقم إيصال التسليم / السيارة' }, { t: 'text', k: 'notes', l: 'ملاحظات' },
-      { t: 'table', k: 'rows', n: 6, cols: [['id', 'رقم العينة', 'text'], ['type', 'مكعب / أسطوانة', 'text'], ['age', 'العمر (يوم)'], ['testDate', 'تاريخ الكسر', 'date']] }],
+    desc: B('تسجيل بيانات أخذ العينات من الموقع. تُطبع مع التقرير.', 'Records field sampling data. Printed with the report.'),
+    fields: [{ t: 'text', k: 'client', l: B('العميل','Client') }, { t: 'text', k: 'consultant', l: B('الاستشاري','Consultant') }, { t: 'text', k: 'location', l: B('الموقع','Location') }, { t: 'text', k: 'ref', l: B('رقم المرجع','Reference No.') }, { t: 'text', k: 'element', l: B('المبنى / العنصر الإنشائي','Building / structural element') }, { t: 'text', k: 'permit', l: B('رقم التصريح','Permit No.') }, { t: 'text', k: 'plant', l: B('المصدر / المحطة','Source / plant') }, { t: 'text', k: 'mixtype', l: B('نوع الخرسانة / رقم الخلطة','Concrete type / mix code') }, { t: 'text', k: 'sampling', l: B('طريقة أخذ العينة','Sampling method'), def: 'ASTM C172' }, { t: 'date', k: 'date', l: B('تاريخ الصب / العينة','Casting / sampling date') }, { t: 'text', k: 'cementType', l: B('نوع الأسمنت','Cement type') }, { t: 'num', k: 'cementContent', l: B('محتوى الأسمنت (كجم/م³)','Cement content (kg/m³)') }, { t: 'num', k: 'fcReq', l: B('المقاومة المطلوبة 28 يوم (MPa)','Required 28-day strength (MPa)') }, { t: 'num', k: 'ambient', l: B('حرارة الجو (°م)','Ambient temperature (°C)') }, { t: 'num', k: 'ctemp', l: B('حرارة الخرسانة (°م)','Concrete temperature (°C)') }, { t: 'num', k: 'slumpReq', l: B('الهبوط المطلوب (مم)','Required slump (mm)') }, { t: 'num', k: 'slump', l: B('الهبوط المقاس (مم)','Measured slump (mm)') }, { t: 'num', k: 'air', l: B('الهواء المقاس %','Measured air %') }, { t: 'num', k: 'density', l: B('الوزن الحجمي الطازج (كجم/م³)','Fresh density (kg/m³)') }, { t: 'text', k: 'ticket', l: B('رقم إيصال التسليم / السيارة','Delivery ticket / truck No.') }, { t: 'text', k: 'notes', l: B('ملاحظات','Notes') },
+      { t: 'table', k: 'rows', n: 6, cols: [['id', B('رقم العينة','Specimen No.'), 'text'], ['type', B('مكعب / أسطوانة','Cube / cylinder'), 'text'], ['age', B('العمر (يوم)','Age (days)')], ['testDate', B('تاريخ الكسر','Test date'), 'date']] }],
     defs: { sampling: 'ASTM C172' },
     compute(v) {
       const lab = {}; M.find((m) => m.id === 'tech').fields.forEach((f) => { if (f.t !== 'table') lab[f.k] = f.l; });
       const rows = Object.keys(lab).filter((k) => v[k] !== '' && v[k] != null).map((k) => [lab[k], E(v[k])]); if (!rows.length) return null;
       let h = '<table><tbody>' + rows.map((r) => `<tr><th class="l" style="width:40%">${r[0]}</th><td class="l">${r[1]}</td></tr>`).join('') + '</tbody></table>';
-      const sp = rowsOf(v, 'rows').filter((x) => x.id || x.age); if (sp.length) h += '<h2 style="margin-top:12px">العينات</h2>' + tbl(['رقم', 'نوع', 'عمر', 'تاريخ الكسر'], sp.map((x) => [E(x.id), E(x.type), E(x.age), E(x.testDate)]));
+      const sp = rowsOf(v, 'rows').filter((x) => x.id || x.age); if (sp.length) h += '<h2 style="margin-top:12px">' + B('العينات','Specimens') + '</h2>' + tbl([B('رقم','No.'), B('نوع','Type'), B('عمر','Age'), B('تاريخ الكسر','Test date')], sp.map((x) => [E(x.id), E(x.type), E(x.age), E(x.testDate)]));
       const sl = NUM(v.slump), sr = NUM(v.slumpReq); let st = null;
-      if (isFinite(sl) && isFinite(sr)) { st = Math.abs(sl - sr) <= 25; h += `<p>الهبوط ${F(sl)} مقابل المطلوب ${F(sr)} مم: ${st ? '<span class="ok">ضمن ±25 مم</span>' : '<span class="bad">خارج ±25 مم</span>'}</p>`; }
+      if (isFinite(sl) && isFinite(sr)) { st = Math.abs(sl - sr) <= 25; h += `<p>${B('الهبوط','Slump')} ${F(sl)} ${B('مقابل المطلوب','vs required')} ${F(sr)} ${B('مم','mm')}: ${st ? '<span class="ok">' + B('ضمن ±25 مم','within ±25 mm') + '</span>' : '<span class="bad">' + B('خارج ±25 مم','outside ±25 mm') + '</span>'}</p>`; }
       return { status: st, html: h };
     } });
 
   def({ id: 'c39', code: 'C39', group: 'conc', title: 'مقاومة الانضغاط للأسطوانات', en: 'Compressive strength of cylindrical specimens', std: 'ASTM C39',
-    desc: 'f = الحمل ÷ المساحة، مع معامل تصحيح لو L/D أقل من 1.75 (مع الاستيفاء).',
-    fields: [{ t: 'num', k: 'fc', l: "f'c المطلوبة (MPa)" }, { t: 'table', k: 'rows', n: 6, cols: [['id', 'العينة', 'text'], ['d', 'القطر (مم)'], ['L', 'الطول (مم)'], ['P', 'الحمل الأقصى (kN)'], ['age', 'العمر (يوم)'], ['m', 'الكتلة (كجم)']] }],
+    desc: B('f = الحمل ÷ المساحة، مع معامل تصحيح لو L/D أقل من 1.75 (مع الاستيفاء).', 'f = load ÷ area, with a correction factor when L/D is below 1.75 (interpolated).'),
+    fields: [{ t: 'num', k: 'fc', l: B("f'c المطلوبة (MPa)", "Required f'c (MPa)") }, { t: 'table', k: 'rows', n: 6, cols: [['id', B('العينة','Specimen'), 'text'], ['d', B('القطر (مم)','Diameter (mm)')], ['L', B('الطول (مم)','Length (mm)')], ['P', B('الحمل الأقصى (kN)','Max load (kN)')], ['age', B('العمر (يوم)','Age (days)')], ['m', B('الكتلة (كجم)','Mass (kg)')]] }],
     defs: {},
     compute(v) {
       const rs = rowsOf(v, 'rows').map((x) => CC.c39row({ d: NUM(x.d), L: NUM(x.L), P: NUM(x.P), m: NUM(x.m) })); const ok = rs.filter(Boolean); if (!ok.length) return null;
       const fs = ok.map((x) => x.f), mean = fs.reduce((a, b) => a + b, 0) / fs.length, fc = NUM(v.fc); const range = fs.length > 1 ? ((Math.max(...fs) - Math.min(...fs)) / mean) * 100 : NaN;
       const pass = isFinite(fc) ? mean >= fc : null;
-      return { status: pass, html: kpis([['متوسط المقاومة', F(mean, 1), 'MPa (' + fs.length + ' عينة)', 1], ['المدى %', F(range, 1), ''], ['f\'c', isFinite(fc) ? F(fc, 1) : '—', 'MPa'], ['المتوسط مقابل f\'c', badge(pass)]]) +
-        tbl(['العينة', 'القطر', 'الطول', 'L/D', 'معامل', 'الحمل kN', 'المقاومة MPa', 'الكثافة'], rowsOf(v, 'rows').map((x, i) => { const r = rs[i]; return r ? [E(x.id), x.d, x.L || '—', F(r.ld, 2), F(r.factor, 3), x.P, F(r.f, 1), F(r.density, 0)] : null; }).filter(Boolean)) +
-        (ok.some((x) => x.ldWarn) ? '<div class="warn">⚠ L/D خارج 1.0–2.1: النتيجة غير صالحة حسب C39.</div>' : '') + src('معاملات L/D (1.75: 0.98، 1.50: 0.96، 1.25: 0.93، 1.00: 0.87) من C39. المقارنة هنا لمتوسط العينات فقط؛ للقبول الكامل استخدم صفحة الإحصاء.') };
+      return { status: pass, html: kpis([[B('متوسط المقاومة','Mean strength'), F(mean, 1), 'MPa (' + fs.length + B(' عينة)',' specimens)'), 1], [B('المدى %','Range %'), F(range, 1), ''], ['f\'c', isFinite(fc) ? F(fc, 1) : '—', 'MPa'], [B('المتوسط مقابل f\'c','Mean vs f\'c'), badge(pass)]]) +
+        tbl([B('العينة','Specimen'), B('القطر','Dia.'), B('الطول','Length'), 'L/D', B('معامل','Factor'), B('الحمل kN','Load kN'), B('المقاومة MPa','Strength MPa'), B('الكثافة','Density')], rowsOf(v, 'rows').map((x, i) => { const r = rs[i]; return r ? [E(x.id), x.d, x.L || '—', F(r.ld, 2), F(r.factor, 3), x.P, F(r.f, 1), F(r.density, 0)] : null; }).filter(Boolean)) +
+        (ok.some((x) => x.ldWarn) ? '<div class="warn">⚠ ' + B('L/D خارج 1.0–2.1: النتيجة غير صالحة حسب C39.','L/D outside 1.0-2.1: result not valid per C39.') + '</div>' : '') + src(B('معاملات L/D (1.75: 0.98، 1.50: 0.96، 1.25: 0.93، 1.00: 0.87) من C39. المقارنة هنا لمتوسط العينات فقط؛ للقبول الكامل استخدم صفحة الإحصاء.', 'L/D factors (1.75: 0.98, 1.50: 0.96, 1.25: 0.93, 1.00: 0.87) from C39. The comparison here is for the specimen average only; for full acceptance use the statistics page.')) };
     } });
 
   def({ id: 'stats', code: 'STAT', group: 'conc', title: 'الإحصاء وقبول المقاومة', en: 'Strength statistics and acceptance', std: 'ACI 318 / EN 206',
-    desc: 'ألصق نتائج الكسر (أرقام مفصولة بمسافة أو فاصلة أو سطر) لحساب المتوسط والانحراف المعياري ومعامل التغير وفحص القبول.',
-    fields: [{ t: 'select', k: 'method', l: 'معيار القبول', opts: [['aci', 'ACI 318 (أسطوانات)'], ['en', 'EN 206 (مكعبات)']] }, { t: 'num', k: 'fc', l: "المقاومة المميزة (f'c أو fck) MPa" }, { t: 'area', k: 'vals', l: 'النتائج بالترتيب الزمني (MPa)' }],
+    desc: B('ألصق نتائج الكسر (أرقام مفصولة بمسافة أو فاصلة أو سطر) لحساب المتوسط والانحراف المعياري ومعامل التغير وفحص القبول.', 'Paste the break results (numbers separated by space, comma or new line) to compute the mean, standard deviation, coefficient of variation and the acceptance check.'),
+    fields: [{ t: 'select', k: 'method', l: B('معيار القبول','Acceptance criterion'), opts: [['aci', B('ACI 318 (أسطوانات)','ACI 318 (cylinders)')], ['en', B('EN 206 (مكعبات)','EN 206 (cubes)')]] }, { t: 'num', k: 'fc', l: B("المقاومة المميزة (f'c أو fck) MPa", "Characteristic strength (f'c or fck) MPa") }, { t: 'area', k: 'vals', l: B('النتائج بالترتيب الزمني (MPa)','Results in chronological order (MPa)') }],
     defs: { method: 'aci' },
     compute(v) {
       const x = String(v.vals || '').split(/[\s,;،]+/).map(NUM).filter(isFinite); const fc = NUM(v.fc); const r = CC.stats(x, fc, v.method); if (!r) return null;
-      const smallN = r.n < 15 ? '<div class="warn">⚠ تنبيه إحصائي احترازي: عينة صغيرة (n = ' + r.n + ' أقل من 15): الانحراف المعياري والمؤشرات المبنية عليه وصفية وغير ممثلة إحصائياً. تنصح ACI 214R-11 بما لا يقل عن 15 اختباراً (ويُفضل 30) لتقدير الانحراف المعياري في نتائج مقاومة الخرسانة؛ وفي سياق متطلبات سجلات اختبارات مقاومة الضغط تشترط ACI 301 (1.7.3.3) وACI 318 (26.12) سجلاً من 15 اختباراً على الأقل لاعتماد σ في القبول. هذا تنبيه احترازي وليس حد قبول أو رفض بحد ذاته.</div>' : '';
-      const cvq = r.cv < 10 ? 'ممتاز' : r.cv < 15 ? 'جيد' : r.cv < 20 ? 'متوسط' : 'ضعيف'; const checks = r.checks || [];
-      let h = smallN + kpis([['عدد النتائج', r.n, ''], ['المتوسط', F(r.mean, 1), 'MPa', 1], ['الانحراف المعياري', F(r.sd, 2), 'MPa'], ['معامل التغير', F(r.cv, 1) + '%', isFinite(r.cv) ? cvq : ''], ['الأدنى', F(r.min, 1), 'MPa'], ['الأعلى', F(r.max, 1), 'MPa']]);
-      if (checks.length) h += tbl(['الفحص', 'القيمة', 'النتيجة'], checks.map((c) => [E(c.name), F(c.val, 1), c.ok == null ? 'يحتاج 3 نتائج' : c.ok ? '<span class="ok">✓</span>' : '<span class="bad">✗</span>']));
-      h += chartSVG(x, fc, r) + src('ACI 318: متوسط أي 3 نتائج متتالية ≥ f\'c، ولا نتيجة أقل من f\'c − 3.5 (أو 0.9 f\'c فوق 35). EN 206: كل نتيجة ≥ fck − 4، والمتوسط ≥ fck + 4 (3 نتائج) أو ≥ fck + 1.48σ (15 فأكثر). الانحراف هنا من نفس النتائج؛ المواصفة تتطلب σ من 35 نتيجة للإنتاج المستمر. معامل التغير الجيد تصنيف تقريبي.');
+      const smallN = r.n < 15 ? '<div class="warn">⚠ ' + B('تنبيه إحصائي احترازي: عينة صغيرة (n = \' + r.n + \' أقل من 15): الانحراف المعياري والمؤشرات المبنية عليه وصفية وغير ممثلة إحصائياً. تنصح ACI 214R-11 بما لا يقل عن 15 اختباراً (ويُفضل 30) لتقدير الانحراف المعياري في نتائج مقاومة الخرسانة؛ وفي سياق متطلبات سجلات اختبارات مقاومة الضغط تشترط ACI 301 (1.7.3.3) وACI 318 (26.12) سجلاً من 15 اختباراً على الأقل لاعتماد σ في القبول. هذا تنبيه احترازي وليس حد قبول أو رفض بحد ذاته.', 'Precautionary statistical notice: small sample (n = ' + r.n + ' is below 15): the standard deviation and indicators built on it are descriptive and not statistically representative. ACI 214R-11 recommends no fewer than 15 tests (preferably 30) to estimate the standard deviation of concrete strength results; in the context of compressive-strength test record requirements, ACI 301 (1.7.3.3) and ACI 318 (26.12) require a record of at least 15 tests to adopt σ in acceptance. This is a precautionary notice and not an acceptance or rejection limit in itself.') + '</div>' : '';
+      const cvq = r.cv < 10 ? B('ممتاز','Excellent') : r.cv < 15 ? B('جيد','Good') : r.cv < 20 ? B('متوسط','Average') : B('ضعيف','Poor'); const checks = r.checks || [];
+      let h = smallN + kpis([[B('عدد النتائج','Number of results'), r.n, ''], [B('المتوسط','Mean'), F(r.mean, 1), 'MPa', 1], [B('الانحراف المعياري','Standard deviation'), F(r.sd, 2), 'MPa'], [B('معامل التغير','Coeff. of variation'), F(r.cv, 1) + '%', isFinite(r.cv) ? cvq : ''], [B('الأدنى','Min'), F(r.min, 1), 'MPa'], [B('الأعلى','Max'), F(r.max, 1), 'MPa']]);
+      if (checks.length) h += tbl([B('الفحص','Check'), B('القيمة','Value'), B('النتيجة','Result')], checks.map((c) => [E(c.name), F(c.val, 1), c.ok == null ? B('يحتاج 3 نتائج','needs 3 results') : c.ok ? '<span class="ok">✓</span>' : '<span class="bad">✗</span>']));
+      h += chartSVG(x, fc, r) + src(B('ACI 318: متوسط أي 3 نتائج متتالية ≥ f\'c، ولا نتيجة أقل من f\'c − 3.5 (أو 0.9 f\'c فوق 35). EN 206: كل نتيجة ≥ fck − 4، والمتوسط ≥ fck + 4 (3 نتائج) أو ≥ fck + 1.48σ (15 فأكثر). الانحراف هنا من نفس النتائج؛ المواصفة تتطلب σ من 35 نتيجة للإنتاج المستمر. معامل التغير الجيد تصنيف تقريبي.', 'ACI 318: average of any 3 consecutive results ≥ f\'c, and no result below f\'c − 3.5 (or 0.9 f\'c above 35). EN 206: each result ≥ fck − 4, and mean ≥ fck + 4 (3 results) or ≥ fck + 1.48σ (15 or more). The deviation here comes from the same results; the standard requires σ from 35 results for continuous production. The coefficient-of-variation grade is an approximate classification.'));
       return { status: checks.length ? r.ok : null, html: h };
     } });
   function chartSVG(x, fc, r) {
@@ -729,20 +732,20 @@ textarea{font:inherit}
     if (fc > 0) g += `<line x1="${L}" x2="${W - R}" y1="${Y(fc)}" y2="${Y(fc)}" stroke="#ffc400" stroke-dasharray="6 4"/>`;
     g += `<line x1="${L}" x2="${W - R}" y1="${Y(r.mean)}" y2="${Y(r.mean)}" stroke="#35d07f" stroke-dasharray="2 3"/>`;
     g += `<polyline points="${x.map((v, i) => X(i) + ',' + Y(v)).join(' ')}" fill="none" stroke="#35d0ff" stroke-width="2"/>` + x.map((v, i) => `<circle cx="${X(i)}" cy="${Y(v)}" r="3.5" fill="${fc > 0 && v < fc ? '#ff5d5d' : '#35d0ff'}"/>`).join('');
-    g += `<text x="${W / 2}" y="${H - 6}" font-size="10.5" fill="#9aa3b5" text-anchor="middle">رقم النتيجة · أصفر = المطلوب · أخضر = المتوسط</text>`;
+    g += `<text x="${W / 2}" y="${H - 6}" font-size="10.5" fill="#9aa3b5" text-anchor="middle">${B('رقم النتيجة · أصفر = المطلوب · أخضر = المتوسط','Result No. · yellow = required · green = mean')}</text>`;
     return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="background:var(--inp);border-radius:10px;margin-top:10px;direction:ltr">${g}</svg>`;
   }
 
   def({ id: 'cubes', code: 'EN', group: 'conc', title: 'مقاومة المكعبات', en: 'Cube compressive strength', std: 'EN 12390-3 / EN 206',
-    desc: 'f = الحمل ÷ المساحة المقاسة (a × b). مقارنة بفئة المقاومة المطلوبة.',
-    fields: [{ t: 'select', k: 'cls', l: 'فئة المقاومة المطلوبة', opts: [['', '—']].concat(CC.EN_CLASSES.map((c) => [c[0], c[0] + ' (مكعب ' + c[1] + ')'])) }, { t: 'table', k: 'rows', n: 6, cols: [['id', 'العينة', 'text'], ['a', 'الضلع a (مم)'], ['b', 'الضلع b (مم)'], ['h', 'الارتفاع h (مم)'], ['P', 'الحمل (kN)'], ['m', 'الكتلة (كجم)']] }],
+    desc: B('f = الحمل ÷ المساحة المقاسة (a × b). مقارنة بفئة المقاومة المطلوبة.', 'f = load ÷ measured area (a × b). Compared with the required strength class.'),
+    fields: [{ t: 'select', k: 'cls', l: B('فئة المقاومة المطلوبة','Required strength class'), opts: [['', '—']].concat(CC.EN_CLASSES.map((c) => [c[0], c[0] + B(' (مكعب ',' (cube ') + c[1] + ')'])) }, { t: 'table', k: 'rows', n: 6, cols: [['id', B('العينة','Specimen'), 'text'], ['a', B('الضلع a (مم)','Side a (mm)')], ['b', B('الضلع b (مم)','Side b (mm)')], ['h', B('الارتفاع h (مم)','Height h (mm)')], ['P', B('الحمل (kN)','Load (kN)')], ['m', B('الكتلة (كجم)','Mass (kg)')]] }],
     defs: { cls: '' },
     compute(v) {
       const rs = rowsOf(v, 'rows').map((x) => CC.cubeRow({ a: NUM(x.a), b: NUM(x.b), h: NUM(x.h), P: NUM(x.P), m: NUM(x.m) })); const ok = rs.filter(Boolean); if (!ok.length) return null;
       const fs = ok.map((x) => x.f), mean = fs.reduce((a, b) => a + b, 0) / fs.length, min = Math.min(...fs); const cl = CC.EN_CLASSES.find((c) => c[0] === v.cls); let st = null, extra = '';
-      if (cl) { const a = ok.length >= 3 ? mean >= cl[1] + 4 : null, b = min >= cl[1] - 4; st = a == null ? b : a && b; extra = tbl(['الفحص', 'القيمة', 'النتيجة'], [[`المتوسط ≥ fck,cube + 4 = ${cl[1] + 4}` + (ok.length < 3 ? ' (يحتاج 3 عينات)' : ''), F(mean, 1), a == null ? '—' : a ? '✓' : '✗'], [`أقل نتيجة ≥ fck,cube − 4 = ${cl[1] - 4}`, F(min, 1), b ? '✓' : '✗']]); }
-      return { status: st, html: kpis([['متوسط المكعبات', F(mean, 1), 'MPa (' + fs.length + ')', 1], ['أقل نتيجة', F(min, 1), 'MPa'], ['أقرب فئة للمتوسط', CC.classFromCube(mean) || '—', 'مكعب ≥'], ['النتيجة', badge(st)]]) +
-        tbl(['العينة', 'a', 'b', 'الحمل kN', 'المقاومة MPa', 'الكثافة'], rowsOf(v, 'rows').map((x, i) => rs[i] ? [E(x.id), x.a, x.b, x.P, F(rs[i].f, 1), F(rs[i].density, 0)] : null).filter(Boolean)) + extra + src('قيم المكعب لكل فئة من EN 206. معيار 3 نتائج (الإنتاج المبدئي). لا يوجد تحويل لمقاس مكعب غير 150 مم هنا؛ طبّق معامل مواصفتك قبل الإدخال.') };
+      if (cl) { const a = ok.length >= 3 ? mean >= cl[1] + 4 : null, b = min >= cl[1] - 4; st = a == null ? b : a && b; extra = tbl([B('الفحص','Check'), B('القيمة','Value'), B('النتيجة','Result')], [[B(`المتوسط ≥ fck,cube + 4 = ${cl[1] + 4}`,`Mean ≥ fck,cube + 4 = ${cl[1] + 4}`) + (ok.length < 3 ? B(' (يحتاج 3 عينات)',' (needs 3 specimens)') : ''), F(mean, 1), a == null ? '—' : a ? '✓' : '✗'], [B(`أقل نتيجة ≥ fck,cube − 4 = ${cl[1] - 4}`,`Lowest result ≥ fck,cube − 4 = ${cl[1] - 4}`), F(min, 1), b ? '✓' : '✗']]); }
+      return { status: st, html: kpis([[B('متوسط المكعبات','Mean cube strength'), F(mean, 1), 'MPa (' + fs.length + ')', 1], [B('أقل نتيجة','Lowest result'), F(min, 1), 'MPa'], [B('أقرب فئة للمتوسط','Nearest class to mean'), CC.classFromCube(mean) || '—', B('مكعب ≥','cube ≥')], [B('النتيجة','Result'), badge(st)]]) +
+        tbl([B('العينة','Specimen'), 'a', 'b', B('الحمل kN','Load kN'), B('المقاومة MPa','Strength MPa'), B('الكثافة','Density')], rowsOf(v, 'rows').map((x, i) => rs[i] ? [E(x.id), x.a, x.b, x.P, F(rs[i].f, 1), F(rs[i].density, 0)] : null).filter(Boolean)) + extra + src(B('قيم المكعب لكل فئة من EN 206. معيار 3 نتائج (الإنتاج المبدئي). لا يوجد تحويل لمقاس مكعب غير 150 مم هنا؛ طبّق معامل مواصفتك قبل الإدخال.', 'Cube values per class are from EN 206. 3-result criterion (initial production). There is no conversion for a cube size other than 150 mm here; apply your specification factor before entering.')) };
     } });
 
   def({ id: 'bs', code: 'BS', group: 'mix', title: 'تصميم خلطة بطريقة BS / DOE (BRE)', en: 'Proportioning, BRE/DOE method + EN 206 exposure', std: 'BRE · EN 206',
