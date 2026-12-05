@@ -2,6 +2,42 @@
 """ASTM D3282-93(2004) explainer (Arabic, colloquial Egyptian) - AASHTO classification of soils for highway construction."""
 from common import page, ltr, tbl, steps, ul, note, warn, fig
 
+
+_ST='<style>table.cl{direction:ltr;font-size:9pt;border-collapse:collapse;width:100%}table.cl th,table.cl td{text-align:center;padding:3px 2px;border:1px solid #bbb;vertical-align:middle}table.cl td.l,table.cl th.l{text-align:left;font-weight:600}table.cl th{background:#2b2b2e;color:#fff}table.cl tr.s td{background:#f7f3e6}</style>'
+def _c(t,cs=1,rs=1,cl=''):
+    a=(f' colspan="{cs}"' if cs>1 else '')+(f' rowspan="{rs}"' if rs>1 else '')+(f' class="{cl}"' if cl else '')
+    return f'<td{a}>{t}</td>'
+def _h(t,cs=1,rs=1,cl=''):
+    return _c(t,cs,rs,cl).replace('<td','<th',1).replace('</td>','</th>')
+def _row(lbl,cells,sh=False):
+    return '<tr'+(' class="s"' if sh else '')+'>'+_c(lbl,cl='l')+''.join(cells)+'</tr>'
+_D='...'
+T1=(_ST+'<table class="cl">'
+ '<tr>'+_h('General classification',rs=2,cl='l')+_h('Granular materials (35% or less passing No. 200)',3)+_h('Silt-clay materials (more than 35% passing No. 200)',4)+'</tr>'
+ '<tr>'+''.join(_h(x) for x in ['A-1','A-3 <sup>(A)</sup>','A-2','A-4','A-5','A-6','A-7'])+'</tr>'
+ +_row('Sieve analysis, % passing:',[_c('',7)])
+ +_row('No. 10 (2.00 mm)',[_c(_D)]*7,True)
+ +_row('No. 40 (425 µm)',[_c(x) for x in ['50 max','51 min',_D,_D,_D,_D,_D]])
+ +_row('No. 200 (75 µm)',[_c(x) for x in ['25 max','10 max','35 max','36 min','36 min','36 min','36 min']],True)
+ +_row('Fraction passing No. 40 (425 µm):',[_c('',7)])
+ +_row('Liquid limit',[_c(_D),_c(_D),_c('(B)',rs=2),_c('40 max'),_c('41 min'),_c('40 max'),_c('41 min')],True)
+ +_row('Plasticity index',[_c('6 max'),_c('N.P.'),_c('10 max'),_c('10 max'),_c('11 min'),_c('11 min')])
+ +'<tr class="s">'+_c('General rating as subgrade',cl='l')+_c('Excellent to Good',3)+_c('Fair to Poor',4)+'</tr></table>'
+ '<p style="font-size:9pt;direction:rtl">التقييم العام كأساس للطريق: المواد الحبيبية (٣٥٪ أو أقل نافذ من No. 200) = ممتاز لجيد؛ مواد الطمي-الطين (أكتر من ٣٥٪) = مقبول لضعيف.</p>')
+T2=(_ST+'<table class="cl">'
+ '<tr>'+_h('General classification',rs=3,cl='l')+_h('Granular materials (35% or less passing No. 200)',7)+_h('Silt-clay materials (more than 35% passing No. 200)',4)+'</tr>'
+ '<tr>'+_h('A-1',2)+_h('A-3',rs=2)+_h('A-2',4)+_h('A-4',rs=2)+_h('A-5',rs=2)+_h('A-6',rs=2)+_h('A-7',1)+'</tr>'
+ '<tr>'+''.join(_h(x) for x in ['A‑1‑a','A‑1‑b','A‑2‑4','A‑2‑5','A‑2‑6','A‑2‑7','A‑7‑5,<br>A‑7‑6'])+'</tr>'
+ +_row('Sieve analysis, % passing:',[_c('',11)])
+ +_row('No. 10 (2.00 mm)',[_c('50 max')]+[_c(_D)]*10,True)
+ +_row('No. 40 (425 µm)',[_c('30 max'),_c('50 max'),_c('51 min')]+[_c(_D)]*8)
+ +_row('No. 200 (75 µm)',[_c('15 max'),_c('25 max'),_c('10 max')]+[_c('35 max')]*4+[_c('36 min')]*4,True)
+ +_row('Fraction passing No. 40 (425 µm):',[_c('',11)])
+ +_row('Liquid limit',[_c(_D,2),_c(_D)]+[_c(x) for x in ['40 max','41 min','40 max','41 min','40 max','41 min','40 max','41 min']],True)
+ +_row('Plasticity index',[_c('6 max',2),_c('N.P.')]+[_c(x) for x in ['10 max','10 max','11 min','11 min','10 max','10 max','11 min']]+[_c('11 min <sup>(A)</sup>')])
+ +_row('Usual types of significant constituent materials',[_c('Stone fragments, gravel and sand',2),_c('Fine sand'),_c('Silty or clayey gravel and sand',4),_c('Silty soils',2),_c('Clayey soils',2)],True)
+ +'<tr>'+_c('General rating as subgrade',cl='l')+_c('Excellent to Good',7)+_c('Fair to Poor',4)+'</tr></table>'
+ '<p style="font-size:9pt;direction:rtl">المواد المعتادة بالعربي: A-1 قطع صخر وزلط ورمل؛ A-3 رمل ناعم؛ A-2 زلط ورمل طيني الملمس أو طيني؛ A-4 و A-5 ترب طينية الملمس؛ A-6 و A-7 ترب طينية.</p>')
 OUT = "/tmp/d3282.pdf"
 
 # FIG. 1 redrawn: LL (x, 0-100) vs PI (y, 0-70) regions
@@ -89,25 +125,10 @@ body = f'''
 والتصنيف الصح بيطلع بالاستبعاد: أول مجموعة من الشمال تنطبق عليها البيانات هي التصنيف الصحيح (بند {ltr('9.1.1')}).</p>
 {note('<b>ملحوظة 5:</b> كل القيم الحدية مكتوبة أرقام صحيحة؛ لو ظهرت كسور في نتايج الاختبارات، قرّبها لأقرب رقم صحيح لغرض التصنيف. <b>ملحوظة 6:</b> التصنيف ينطبق بس على الجزء النافذ من منخل 3 in. (75 mm)؛ فأي اشتراط لاستخدام مواد A-1 أو A-2 أو A-3 في الإنشاء لازم يوضح هل الصخور الكبيرة (المحبوسة على منخل 3 in.) مسموحة ولا لأ.')}
 <h3>الجدول 1: تصنيف الترب وخلطات التربة والركام (الصيغة المختصرة)</h3>
-{tbl(['البند', ltr('A-1'), ltr('A-3 (A)'), ltr('A-2'), ltr('A-4'), ltr('A-5'), ltr('A-6'), ltr('A-7')],[
-    ['التحليل بالمناخل — نافذ ' + ltr('No. 10 (2 mm)'), '...', '...', '...', '...', '...', '...', '...'],
-    ['نافذ ' + ltr('No. 40 (425 µm)'), ltr('50 max'), ltr('51 min'), '...', '...', '...', '...', '...'],
-    ['نافذ ' + ltr('No. 200 (75 µm)'), ltr('25 max'), ltr('10 max'), ltr('35 max'), ltr('36 min'), ltr('36 min'), ltr('36 min'), ltr('36 min')],
-    ['حد السيولة (لجزء نافذ ' + ltr('No. 40') + ')', '...', '...', '(B)', ltr('40 max'), ltr('41 min'), ltr('40 max'), '(B)'],
-    ['معامل اللدونة', ltr('6 max'), ltr('N.P.'), '(B)', ltr('10 max'), ltr('10 max'), ltr('11 min'), ltr('11 min')],
-    ['التقييم العام كأساس للطريق', 'ممتاز لجيد (حبيبية: ' + ltr('35 %') + ' أو أقل نافذ ' + ltr('No. 200') + ')', '', '', 'مقبول لضعيف (طمي-طين: أكتر من ' + ltr('35 %') + ')', '', '', ''],
-])}
+{T1}
 {note('<b>(A)</b> وضع ' + ltr('A-3') + ' قبل ' + ltr('A-2') + ' ضروري لعملية الاستبعاد من الشمال لليمين ومش معناه إن ' + ltr('A-3') + ' أحسن من ' + ltr('A-2') + '. <b>(B)</b> القيم في جدول ٢. (الجدول منقول بإذن AASHTO)')}
 <h3>الجدول 2: تصنيف الترب وخلطات التربة والركام (الصيغة الكاملة بالمجموعات الفرعية)</h3>
-{tbl(['البند', ltr('A-1-a'), ltr('A-1-b'), ltr('A-3'), ltr('A-2-4'), ltr('A-2-5'), ltr('A-2-6'), ltr('A-2-7'), ltr('A-4'), ltr('A-5'), ltr('A-6'), ltr('A-7-5 / A-7-6')],[
-    ['نافذ ' + ltr('No. 10 (2 mm)'), ltr('50 max'), '...', '...', '...', '...', '...', '...', '...', '...', '...', '...'],
-    ['نافذ ' + ltr('No. 40 (425 µm)'), ltr('30 max'), ltr('50 max'), ltr('51 min'), '...', '...', '...', '...', '...', '...', '...', '...'],
-    ['نافذ ' + ltr('No. 200 (75 µm)'), ltr('15 max'), ltr('25 max'), ltr('10 max'), ltr('35 max'), ltr('35 max'), ltr('35 max'), ltr('35 max'), ltr('36 min'), ltr('36 min'), ltr('36 min'), ltr('36 min')],
-    ['حد السيولة', '...', '...', '...', ltr('40 max'), ltr('41 min'), ltr('40 max'), ltr('41 min'), ltr('40 max'), ltr('41 min'), ltr('40 max'), ltr('41 min')],
-    ['معامل اللدونة', ltr('6 max'), ltr('6 max'), ltr('N.P.'), ltr('10 max'), ltr('10 max'), ltr('11 min'), ltr('11 min'), ltr('10 max'), ltr('10 max'), ltr('11 min'), ltr('11 min (A)')],
-    ['المواد المعتادة', 'قطع صخر وزلط ورمل', 'رمل ناعم', 'رمل ناعم', 'زلط ورمل طيني الملمس أو طيني', '', '', '', 'ترب طينية الملمس', '', 'ترب طينية', ''],
-    ['التقييم العام كأساس', 'ممتاز لجيد', '', '', '', '', '', '', 'مقبول لضعيف', '', '', ''],
-])}
+{T2}
 {note('<b>(A)</b> معامل لدونة المجموعة الفرعية ' + ltr('A-7-5') + ' أقل من أو يساوي ' + ltr('LL - 30') + '؛ ومعامل لدونة ' + ltr('A-7-6') + ' أكبر من ' + ltr('LL - 30') + ' (شوف شكل ١). (الجدول منقول بإذن AASHTO)')}
 {fig(SVG1, 'شكل 1 (مرسوم من جديد): مديات حد السيولة ومعامل اللدونة لمواد الطمي-الطين — ملحوظة الشكل: ترب A-2 فيها أقل من 35% نافذة من منخل 200')}
 <h1>٨. وصف مجموعات التصنيف (بند ١٠)</h1>
