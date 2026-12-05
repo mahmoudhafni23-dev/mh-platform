@@ -348,7 +348,7 @@ function go(n,id,keepScroll){
 }
 function bindProjects(){_old_bindProjects();$('#pExp').onclick=exportJson;$('#pImp').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>importText(String(rd.result));rd.readAsText(f);e.target.value=''}}
 load();
-MH.ui={go,store:()=>store,run:(id,d,m)=>MH.run(id,d,m)};
+MH.ui={go,store:()=>store,run:(id,d,m)=>MH.run(id,d,m),rpt:{key:KEY,list:()=>store.records.map(r=>{const p=store.projects.find(x=>x.id===r.projectId)||{},s=(p.samples||[]).find(x=>x.id===r.sampleId)||{},T=MH.tests[r.test]||{};return {id:r.id,test:r.test,std:T.std||'',name:T.name||['',''],project:p.name||'',sample:s.no||'',date:(r.meta||{}).date||'',updated:r.updated||0}}),html:(rid,lg)=>{const r=store.records.find(x=>x.id===rid);if(!r)return null;const old=store.lang;store.lang=lg==='en'?'en':'ar';try{const res=MH.run(r.test,r.data,r.meta);const m=r.meta||{},p=store.projects.find(x=>x.id===r.projectId)||{},s=(p.samples||[]).find(x=>x.id===r.sampleId)||{},T=MH.tests[r.test]||{};const pick={};['project','client','contractor','consultant','sample','date','loc','equip','tech','reviewer','approver','edition'].forEach(k=>{pick[k]=m[k]==null?'':String(m[k])});return {html:reportHTML(r.test,r.meta,r.data,res),title:'MH-'+r.test+'-'+(m.sample||''),meta:pick,test:r.test,std:T.std||'',name:T.name||['','']}}finally{store.lang=old}}}};
 const h=location.hash.match(/t=(\w+)/);
 if(h&&MH.tests[h[1]])go('test',h[1]);else if(['#projects','#inventory','#data','#library','#refs'].includes(location.hash))go(location.hash.slice(1));else go('home');
 })();

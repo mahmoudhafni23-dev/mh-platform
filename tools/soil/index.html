@@ -1021,7 +1021,7 @@ function go(n,id,keepScroll){
 }
 window.addEventListener('afterprint',()=>{});
 load();
-MH.ui={go,store:()=>store};
+MH.ui={go,store:()=>store,rpt:{key:KEY,list:()=>store.records.map(r=>{const p=store.projects.find(x=>x.id===r.projectId)||{},s=(p.samples||[]).find(x=>x.id===r.sampleId)||{},T=MH.tests[r.test]||{};return {id:r.id,test:r.test,std:T.std||'',name:T.name||['',''],project:p.name||'',sample:s.no||'',date:(r.meta||{}).date||'',updated:r.updated||0}}),html:(rid,lg)=>{const r=store.records.find(x=>x.id===rid);if(!r)return null;const old=store.lang;store.lang=lg==='en'?'en':'ar';try{const res=MH.run(r.test,r.data);const m=r.meta||{},p=store.projects.find(x=>x.id===r.projectId)||{},s=(p.samples||[]).find(x=>x.id===r.sampleId)||{},T=MH.tests[r.test]||{};const pick={};['project','client','contractor','consultant','sample','date','loc','equip','tech','reviewer','approver','edition'].forEach(k=>{pick[k]=m[k]==null?'':String(m[k])});return {html:reportHTML(r.test,r.meta,r.data,res),title:'MH-'+r.test+'-'+(m.sample||''),meta:pick,test:r.test,std:T.std||'',name:T.name||['','']}}finally{store.lang=old}}}};
 const h=location.hash.match(/t=(\w+)/),h2=location.hash.match(/p=(\w+)/);
 const legacy={proctor:'proctor',sieve:'sieve',atter:'atterberg',uscs:'uscs',aashto:'aashto',field:'sandcone'};
 if(h&&MH.tests[h[1]])go('test',h[1]);else if(h2&&legacy[h2[1]])go('test',legacy[h2[1]]);else if(location.hash==='#projects')go('projects');else go('home');

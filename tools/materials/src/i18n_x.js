@@ -1,7 +1,7 @@
 /* extra UI strings for the materials platform */
 (function(root){const M=root.MHI||require('./i18n.js');
 Object.assign(M.D,{
-'home.plate':['الموديول 7: اختبار تحميل اللوحة','Module 7: Plate load test'],'home.plateD':['3 أدوات: منحنى التحميل وEv1/Ev2 ومعامل ks (معاينة - غير معتمدة)','3 tools: load curve, Ev1/Ev2 and ks (preview - not approved)'],
+'home.plate':['الموديول 7: اختبار تحميل اللوحة','Module 7: Plate load test'],'home.plateD':['3 أدوات: منحنى التحميل وEv1/Ev2 ومعامل ks','3 tools: load curve, Ev1/Ev2 and ks'],
 'app.name':['منصة اختبارات المواد','Materials Testing Platform'],
 'app.by':['منصة محمود حفني - للمواصفات الهندسية وشرح الأكواد','Mahmoud Hefny Platform - Engineering Standards & Codes'],
 'home.title':['منصة محمود حفني: اختبارات الخرسانة والمواد','Mahmoud Hefny: Concrete & Materials Testing'],
