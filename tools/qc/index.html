@@ -879,6 +879,7 @@ MH.def({id:'sstat',grp:'q_stat',std:'ACI 214R-11 (تعريفات) / ACI 214R-11 
   const vs=valsOf(d,'sp','f');
   if(vs.length<2)return R.err('أدخل نتيجتين على الأقل','Enter at least two results');
   const m=mean(vs),s=sd(vs);
+  if(vs.length<15)R.warn('عينة صغيرة (n = {n} أقل من 15): الانحراف المعياري s والمؤشرات المبنية عليه وصفية وغير ممثلة إحصائياً؛ تتطلب ACI 301 1.7.3.3 وACI 318 26.12 ما لا يقل عن 15 اختباراً (ويُفضل 30) لاعتماد s في حساب المقاومة المطلوبة أو أحكام القبول','Small sample (n = {n}, below 15): s and derived indicators are descriptive and not statistically representative; ACI 301 1.7.3.3 and ACI 318 26.12 require at least 15 tests (preferably 30) to rely on s for required-strength or acceptance decisions',{n:vs.length});
   R.kpi('عدد النتائج n','Count n',vs.length,'-',0);
   R.kpi('المتوسط x̄','Mean x-bar',m,'MPa',2,1);
   R.kpi('الانحراف المعياري s','Standard deviation s',s,'MPa',2,1);
@@ -904,6 +905,7 @@ MH.def({id:'schart',grp:'q_stat',std:'ACI 214R-11 (متوسط متحرك وخر�
   if(rows.length<3)return R.err('أدخل 3 نتائج على الأقل','Enter at least three results');
   const vs=rows.map(r=>N(r.raw.f));const k=Math.round(N(d.f.k)||3);
   const m=mean(vs),s=sd(vs),ucl=m+3*s,lcl=m-3*s;
+  if(vs.length<15)R.warn('عينة صغيرة (n = {n} أقل من 15): الانحراف المعياري s والمؤشرات المبنية عليه وصفية وغير ممثلة إحصائياً؛ تتطلب ACI 301 1.7.3.3 وACI 318 26.12 ما لا يقل عن 15 اختباراً (ويُفضل 30) لاعتماد s في حساب المقاومة المطلوبة أو أحكام القبول','Small sample (n = {n}, below 15): s and derived indicators are descriptive and not statistically representative; ACI 301 1.7.3.3 and ACI 318 26.12 require at least 15 tests (preferably 30) to rely on s for required-strength or acceptance decisions',{n:vs.length});
   const ma=vs.map((_,i)=>i<k-1?NaN:mean(vs.slice(i-k+1,i+1)));
   R.kpi('المتوسط x̄','Mean x-bar',m,'MPa',2,1);
   R.kpi('الانحراف المعياري s','Standard deviation s',s,'MPa',2);
@@ -937,6 +939,7 @@ MH.def({id:'strend',grp:'q_stat',std:'مربعات صغرى (طريقة عددي
   const rows=rowsOK(d,'sp',['x','f']).filter(r=>ok(N(r.raw.x))&&ok(N(r.raw.f)));
   if(rows.length<3)return R.err('أدخل 3 نقاط على الأقل','Enter at least three points');
   const pts=rows.map(r=>[N(r.raw.x),N(r.raw.f)]);const lf=linfit(pts);
+  if(pts.length<10)R.warn('نقاط قليلة (n = {n} أقل من 10): خط الاتجاه وR² حساسان جداً لكل نقطة وقد يضللان؛ اجمع بيانات أكثر قبل الحكم على سلوك العملية','Few points (n = {n}, below 10): the trend line and R² are highly sensitive to each point and can mislead; collect more data before judging process behavior',{n:pts.length});
   R.kpi('ميل الاتجاه','Trend slope',lf.b,'MPa/unit',3,1);
   R.kpi('المقطع عند الصفر','Intercept at zero',lf.a,'MPa',2);
   R.kpi('معامل التحديد R²','R²',lf.r2,'-',3);
@@ -968,6 +971,7 @@ MH.def({id:'smix',grp:'q_stat',std:'إحصاء وصفي مقارن / Comparative
   if(A.length<2||B.length<2)return R.err('أدخل نتيجتين على الأقل لكل خلطة','Enter at least two results per mix');
   const na=String(d.f.na||'A'),nb=String(d.f.nb||'B');
   const sA={n:A.length,m:mean(A),s:sd(A)},sB={n:B.length,m:mean(B),s:sd(B)};
+  if(sA.n<15||sB.n<15)R.warn('إحدى المجموعتين أو كلتاهما صغيرة (n أقل من 15): الانحرافات المعيارية والمقارنة المبنية عليها وصفية وغير ممثلة إحصائياً (راجع ACI 301 1.7.3.3 / ACI 318 26.12)؛ لا تُبنى أحكام معنوية على فرق المتوسطات وحده','One or both sets are small (n below 15): the standard deviations and any comparison built on them are descriptive and not statistically representative (see ACI 301 1.7.3.3 / ACI 318 26.12); do not base significance judgments on the difference of means alone');
   R.tab('الإحصاءات','Statistics',[['المجموعة','Set'],['n','n'],['المتوسط','Mean'],['الانحراف s','SD s'],['V %','CV %']],
    [[na+' / A',sA.n,sA.m,sA.s,sA.s/sA.m*100],[nb+' / B',sB.n,sB.m,sB.s,sB.s/sB.m*100]],[0,0,2,2,1]);
   const df=sB.m-sA.m;
@@ -992,6 +996,7 @@ MH.def({id:'sout',grp:'q_stat',std:'قاعدة فحص ±3s (ممارسة شائ�
   const rows=rowsOK(d,'sp',['f']).filter(r=>ok(N(r.raw.f)));
   if(rows.length<4)return R.err('أدخل 4 نتائج على الأقل','Enter at least four results');
   const vs=rows.map(r=>N(r.raw.f));const m=mean(vs),s=sd(vs);
+  if(vs.length<15)R.warn('عينة صغيرة (n = {n} أقل من 15): الانحراف المعياري s والمؤشرات المبنية عليه وصفية وغير ممثلة إحصائياً؛ تتطلب ACI 301 1.7.3.3 وACI 318 26.12 ما لا يقل عن 15 اختباراً (ويُفضل 30) لاعتماد s في حساب المقاومة المطلوبة أو أحكام القبول','Small sample (n = {n}, below 15): s and derived indicators are descriptive and not statistically representative; ACI 301 1.7.3.3 and ACI 318 26.12 require at least 15 tests (preferably 30) to rely on s for required-strength or acceptance decisions',{n:vs.length});
   let nflag=0;
   const body=rows.map((r,i)=>{const z=(vs[i]-m)/s;const fl=Math.abs(z)>3;if(fl)nflag++;
    return [r.raw.lbl||String(i+1),vs[i],z,fl?'⚠ شاذة':'']});
