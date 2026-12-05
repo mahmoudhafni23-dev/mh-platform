@@ -61,3 +61,28 @@ _e("ISO 10005:2018","ISO","quality","2018 (3rd ed.)","إرشادات خطط ال
  "ISO 10005 quality plan خطة الجودة QPL specific case documented information audit","https://www.iso.org/standard/70397.html",
  ["التغييرات عن 2005 والمقدمة ونهج العملية. (0.1 إلى 0.4)","استخدام خطة الجودة وطلبها من المزودين. (4)","تطوير الخطة: السياق والمدخلات والنطاق والإعداد. (5)","محتوى الخطة: 16 موضوعاً من النطاق إلى التدقيق. (6.2 إلى 6.17)","تشغيل الخطة ومراجعتها وتنقيحها، والملاحق A إلى D. (7)"],
  src="الشرح مبني على نسختي المستخدم الإنجليزية. لم يتم رفع الأصل لأنه نسخة برخصة (IHS/ANSI).")
+
+_e("ASTM C566-97 (2004)","ASTM","aggregates","C566-97 (2004)","المحتوى الرطوبي الكلي للركام بالتجفيف (ASTM C566)","Total Evaporable Moisture Content of Aggregate by Drying (ASTM C566)",
+ "شرح تعليمي بالعامية المصرية لـ ASTM C566: مصادر الحرارة (فرن 110±5°C وسخان ولمبات وميكروويف) والاحتياطات، حجم العينة بالجدول 1، الإجراء ومعيار الجفاف 0.1%، معادلة p=100(W-D)/D والرطوبة السطحية، والدقة والانحياز، مع مثال محسوب موسوم. شرح من إعداد محمود حفني وليس بديلاً عن النص الرسمي.",
+ "Colloquial Egyptian-Arabic explainer of ASTM C566: heat sources, Table 1 sample sizes, procedure with the 0.1% dryness rule, p = 100(W-D)/D, surface moisture, precision and bias, with a labeled worked example.",
+ "ASTM C566 moisture content aggregate drying رطوبة ركام تجفيف evaporable moisture","https://www.astm.org/c0566-97r04.html",
+ ["الفرن 110±5°C وبدائل التسخين والاحتياطات. (5)","حجم العينة حسب المقاس الاسمي الأقصى. (6، جدول 1)","التجفيف لحد فقد أقل من 0.1%. (7.4)","معادلة المحتوى الرطوبي والرطوبة السطحية. (8)","الدقة والانحياز. (9)"],
+ src="الشرح مبني على نسختي المستخدم (نسخة بترخيص جامعة). لم يتم رفع الأصل.")
+_e("ASTM C40-04 (AASHTO T 21)","ASTM","aggregates","C40-04","الشوائب العضوية في الركام الناعم (ASTM C40 / AASHTO T 21)","Organic Impurities in Fine Aggregates for Concrete (ASTM C40 / AASHTO T 21)",
+ "شرح تعليمي بالعامية المصرية لاختبار الشوائب العضوية في الرمل: محلول NaOH 3% ومحلول اللون القياسي، الإجراء بـ 24 ساعة، المقارنة بالمحلول القياسي أو بألواح Gardner الخمسة (جدول الألواح)، والتفسير، مع تنبيهات السلامة. شرح من إعداد محمود حفني وليس بديلاً عن النص الرسمي.",
+ "Colloquial Egyptian-Arabic explainer of the organic impurities colorimetric test: 3% NaOH, standard color solution, 24-hour procedure, comparison by solution or the five Gardner glass standards, interpretation.",
+ "ASTM C40 AASHTO T21 organic impurities fine aggregate الشوائب العضوية رمل colorimetric Gardner","https://www.astm.org/c0040-04.html",
+ ["الزجاجات والعلامات 75 و130 و200 مل. (4.1)","محلول NaOH 3% وثنائي كرومات البوتاسيوم 0.250 جم/100 مل. (5)","24 ساعة والمقارنة باللون القياسي. (8، 9.1)","ألواح Gardner 5 و8 و11 و14 و16. (9.2)","التفسير: أغمق من اللوح 3 يعني احتمال شوائب ضارة. (10)"],
+ src="الشرح مبني على نسختي المستخدم (نسخة بترخيص جامعة). لم يتم رفع الأصل.")
+_e("ASTM C88-05","ASTM","aggregates","C88-05","ثبات الركام بكبريتات الصوديوم أو الماغنسيوم (ASTM C88)","Soundness of Aggregates by Use of Sodium Sulfate or Magnesium Sulfate (ASTM C88)",
+ "شرح تعليمي بالعامية المصرية لاختبار الثبات (Soundness): تحضير المحلولين وحدود الكثافة النوعية، أحجام عينات الناعم والخشن، الغمر 16 إلى 18 ساعة والتجفيف لوزن ثابت، الغسيل بكلوريد الباريوم، الفحص الكمي والنوعي، حساب المتوسط الموزون، والجداول 1 و2 وجدول الدقة كاملة. شرح من إعداد محمود حفني وليس بديلاً عن النص الرسمي.",
+ "Colloquial Egyptian-Arabic explainer of ASTM C88 sulfate soundness: both solutions with specific gravity limits, fine and coarse sample tables, immersion and drying cycles, BaCl2 washing, quantitative and qualitative examination, weighted loss, Tables 1 and 2 and the precision table.",
+ "ASTM C88 soundness sodium sulfate magnesium sulfate ثبات ركام كبريتات weathering","https://www.astm.org/c0088-05.html",
+ ["محلول Na2SO4 بكثافة نوعية 1.151 إلى 1.174 وMgSO4 من 1.295 إلى 1.308. (5.1)","عينات الناعم 100 جم لكل مقاس والخشن حسب جدول المقاسات. (6، 7)","غمر 16 إلى 18 ساعة ثم تجفيف لوزن ثابت لكل دورة. (8)","الفحص الكمي والنوعي. (9، 10)","التقرير والمتوسط الموزون والدقة. (11، 12)"],
+ src="الشرح مبني على نسختي المستخدم (نسخة بترخيص جامعة). لم يتم رفع الأصل.")
+_e("ASTM C29/C29M-07 (AASHTO T19)","ASTM","aggregates","C29/C29M-07","الكثافة الظاهرية والفراغات في الركام (ASTM C29 / AASHTO T19)","Bulk Density (Unit Weight) and Voids in Aggregate (ASTM C29/C29M / AASHTO T19)",
+ "شرح تعليمي بالعامية المصرية: الأوعية وجداول سعتها وسماكتها (1 و2)، معايرة الوعاء وجدول كثافة الماء (3)، إجراءات الدمك بالقضيب والهز والتجريف، المعادلات من 1 إلى 6 (الكثافة الظاهرية وSSD والفراغات وحجم الوعاء)، والتقرير والدقة، مع مثال محسوب موسوم. شرح من إعداد محمود حفني وليس بديلاً عن النص الرسمي.",
+ "Colloquial Egyptian-Arabic explainer of ASTM C29/C29M: measures (Tables 1 and 2), calibration and water density Table 3, rodding, jigging and shoveling procedures, Equations 1 to 6, report and precision, with a labeled worked example.",
+ "ASTM C29 AASHTO T19 bulk density unit weight voids الكثافة الظاهرية الفراغات rodding jigging","https://www.astm.org/c0029_c0029m-07.html",
+ ["الوعاء وسعته حسب المقاس الاسمي وسماكة المعدن. (5.3، جداول 1 و2)","معايرة الوعاء سنوياً وجدول كثافة الماء. (8، جدول 3)","اختيار الإجراء: قضيب للمقاس حتى 37.5 مم وهز للأكبر والتجريف عند النص فقط. (9)","M=(G-T)/V ونسبة الفراغات وSSD. (13)","الدقة وحدود الفرق بين نتيجتين. (15)"],
+ src="الشرح مبني على نسختي المستخدم (نسخة بترخيص جامعة). لم يتم رفع الأصل.")
