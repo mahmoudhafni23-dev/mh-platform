@@ -4041,6 +4041,39 @@
    "file": "pdfs/d1196-explainer-ar.pdf",
    "pages": 6,
    "file_size": 390990
+  },
+  {
+   "code": "ASTM D4253-14",
+   "org": "ASTM",
+   "topic": "soil",
+   "edition": "D4253-14",
+   "title_ar": "أقصى كثافة ووزن وحدة دليلي للتربة بالطاولة الهزازة (ASTM D4253)",
+   "title_en": "Maximum Index Density and Unit Weight of Soils Using a Vibratory Table (ASTM D4253-14)",
+   "desc_ar": "شرح تعليمي بالعامية المصرية لطرق D4253 بند بند (الطرق 1A و1B و2A و2B): القوالب القياسية والخاصة، الطاولة الهزازة وسعتها 0.33 مم على 60 هرتز، الحمل الإضافي 14 كيلوباسكال، المعايرة، الإجراء الجاف والمبلول، الحسابات والمعادلات 1 إلى 15، الدقة وملخص التغييرات. مع الأشكال 1 إلى 6 والجداول 1 إلى 5 من المصدر. مبني على نص المواصفة ASTM D4253-14 (المصدر: تجميعة معمل جامعية، الأصل غير مستضاف). شرح من إعداد محمود حفني وليس بديلاً عن النص الرسمي.",
+   "desc_en": "Colloquial Egyptian-Arabic explainer of ASTM D4253-14, based on the ASTM standard text (source: a university lab compilation, original not hosted): Methods 1A/1B/2A/2B, standard and special molds, vibrating table at 0.33 mm double amplitude and 60 Hz, 14 kPa surcharge, calibration, dry and wet procedures, Equations 1 to 15, precision and the full summary of changes. Includes Figs 1-6 and Tables 1-5 of the source.",
+   "keywords": "ASTM D4253 maximum index density unit weight vibratory table relative density cohesionless soil الكثافة القصوى الطاولة الهزازة",
+   "official_url": "https://www.astm.org/d4253-14.html",
+   "source_ar": "الشرح مبني على نص المواصفة ASTM D4253-14 (المصدر: تجميعة معمل جامعية، صفحات 147 إلى 160). الأصل غير مستضاف.",
+   "importance": 4,
+   "explain": [
+    {
+     "h": "محتوى الشرح",
+     "items": [
+      "أربع طرق: 1A و1B كهرومغناطيسية و2A و2B لامركزية، جافة (A) ومبلولة (B) (1.3)",
+      "اهتزاز 8 دقايق على 60 هرتز بسعة 0.33 مم وحمل إضافي 14 كيلوباسكال (4.1، 11.1.7)",
+      "التجارب تتكرر لحد ما القيم تتفق ضمن 2% (11.1.11)",
+      "الجافة تُستخدم غالباً والمبلولة لو أعطت كثافة أعلى مؤثرة (12.1.1.1)",
+      "الدقة من الجدولين 4 و5 ولا يوجد انحياز مرجعي (14)"
+     ]
+    }
+   ],
+   "id": 71,
+   "published": true,
+   "created": "2026-12-05",
+   "updated": "2026-12-05",
+   "file": "pdfs/d4253-explainer-ar.pdf",
+   "pages": 22,
+   "file_size": 1124553
   }
  ]
 }
