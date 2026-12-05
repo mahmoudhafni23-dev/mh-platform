@@ -3671,6 +3671,40 @@
    "file": "pdfs/d2573-explainer-ar.pdf",
    "pages": 14,
    "file_size": 546385
+  },
+  {
+   "code": "ASTM D2850-03",
+   "org": "ASTM",
+   "topic": "soil",
+   "edition": "D2850-03",
+   "title_ar": "الاختبار الثلاثي غير المدمج غير المصرّف للتربة المتماسكة (ASTM D2850)",
+   "title_en": "Unconsolidated-Undrained Triaxial Compression Test on Cohesive Soils (ASTM D2850-03)",
+   "desc_ar": "شرح تعليمي بالعامية المصرية للاختبار الثلاثي غير المدمج غير المصرّف (UU): النطاق وحدود الاستخدام (تربة متماسكة، إجهادات كلية)، المصطلحات (تعريف الانهيار)، الأهمية (غلاف مور الأفقي للمشبعة والمنحني للمشبعة جزئياً)، العدة كلها (الحجرة، البستم، الغشاء 90-95% وسمك ≤1%)، تحضير العينات غير المقلقلة والمحدولة (6 طبقات)، الإجراء خطوة بخطوة (استقرار 10 دقايق، معدل 1%/min للدنة و0.3%/min للهشة، حدود الإيقاف)، المعادلات 1 إلى 5 (الانفعال، المساحة، الإجهاد الانحرافي، تصحيح الغشاء، معامل يونج)، بنود التقرير الـ 12، والدقة والتحيز. فيه ملاحظات مراجعة على أخطاء مطبعية في المصدر. شرح من إعداد محمود حفني وليس بديلاً عن النص الرسمي.",
+   "desc_en": "Colloquial Egyptian-Arabic explainer of ASTM D2850-03 UU triaxial test: scope and limits (total stresses), terms (failure definition), significance, full apparatus, undisturbed and compacted specimen preparation, step-by-step procedure (10-min stabilization, 1%/min strain rate, stop criteria), Eq 1 to 5 (strain, area, deviator stress, membrane correction, Young modulus), all 12 report items, and precision/bias. Flags source misprints.",
+   "keywords": "ASTM D2850 triaxial UU unconsolidated undrained ثلاثي غير مدمج غير مصرف مقاومة ضغط",
+   "official_url": "https://www.astm.org/d2850-03.html",
+   "source_ar": "الشرح مبني على نسخة المستخدم (ملف التجميعة، صفحات 66 إلى 71). لم يتم رفع الأصل. لا يحتوي المصدر على أشكال.",
+   "importance": 4,
+   "explain": [
+    {
+     "h": "محتوى الشرح",
+     "items": [
+      "الانهيار = أقصى إجهاد انحرافي أو عند 15% انفعال، أيهم أولاً. (3.2.1)",
+      "المشبعة كلياً: غلاف مور أفقي؛ المشبعة جزئياً: منحني. (4.2، 4.3)",
+      "العينة: قطر ≥ 3.3 cm، H/D بين 2 و2.5، أكبر حبيبة < سدس القطر. (6.1)",
+      "الغشاء: قطر غير مشدود 90-95% من قطر العينة وسمك ≤ 1%. (5.8)",
+      "معدل الانفعال ~1%/min للدنة و~0.3%/min للهشة، والإيقاف عند 15% أو هبوط 20% من الذروة. (7.5)",
+      "المعادلات: ε = ΔH/H₀، A = A₀/(1−ε)، σ₁−σ₃ = P/A، وتصحيح الغشاء لو الخطأ > 5%. (8.2 إلى 8.6)"
+     ]
+    }
+   ],
+   "id": 60,
+   "published": true,
+   "created": "2026-12-05",
+   "updated": "2026-12-05",
+   "file": "pdfs/d2850-explainer-ar.pdf",
+   "pages": 11,
+   "file_size": 402387
   }
  ]
 }
