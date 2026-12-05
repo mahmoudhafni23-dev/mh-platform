@@ -12,9 +12,9 @@ async function boot() {
   render();
   greeting();
 }
-// One-time elegant greeting for first-time visitors ("لا تنسونا من صالح الدعاء")
+// Elegant greeting once per session (new tab/visit) ("لا تنسونا من صالح الدعاء")
 function greeting() {
-  try { if (localStorage.getItem('mh-greet-v2')) return; } catch (_) { return; }
+  try { if (sessionStorage.getItem('mh-greet-v2')) return; } catch (_) { return; }
   const ov = document.createElement('div');
   ov.className = 'greet';
   ov.innerHTML = `<div class="greet-card" role="dialog" aria-label="${esc(t('greet_dua'))}">
@@ -24,7 +24,7 @@ function greeting() {
     ${S.lang !== 'ar' && t('greet_dua_en') ? `<p class="greet-sub">${esc(t('greet_dua_en'))}</p>` : ''}
   </div>`;
   let done = false;
-  const close = () => { if (done) return; done = true; try { localStorage.setItem('mh-greet-v2', '1'); } catch (_) { } ov.classList.remove('show'); setTimeout(() => ov.remove(), 450); };
+  const close = () => { if (done) return; done = true; try { sessionStorage.setItem('mh-greet-v2', '1'); } catch (_) { } ov.classList.remove('show'); setTimeout(() => ov.remove(), 450); };
   ov.querySelector('.greet-x').onclick = close;
   ov.onclick = e => { if (e.target === ov) close(); };
   document.body.appendChild(ov);
