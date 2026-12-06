@@ -347,16 +347,21 @@ MH.def({id:'gmb',grp:'a_test',std:'ASTM D2726 / AASHTO T166',ed:'D2726-19 (full 
  desc:['حساب Gmb من الوزن الجاف والمشبع سطحي الجفاف والمغمور، مع فحص الامتصاص واتساق العينات المكررة.','Gmb from dry, SSD and immersed masses, with the absorption check and replicate agreement.'],
  about:['الطريقة A: توزن العينة جافة A ثم مغمورة 3–5 دقائق في ماء 25±1°م C (10–15 دقيقة إن اختلفت حرارة العينة عن الحمام أكثر من 2°م) ثم سطحية الجفاف B خلال 15 ثانية من إخراجها؛ Gmb = A/(B−C) لثلاث خانات. امتصاص الماء الحجمي (B−A)/(B−C)×100 يجب ألا يتجاوز 2% وإلا استخدمت طريقة أخرى (D1188/D6752). ثباتات D6927 تشترط اتفاق Gmb للعينات المكررة عند نفس النسبة ضمن 0.020 من المتوسط.','Method A: weigh the specimen dry A, after 3-5 min in 25 +/- 1 C water C (10-15 min if its temperature differs from the bath by more than 2 C), and surface-dry B within 15 s of removal; Gmb = A/(B-C) to three decimals. Water absorption by volume (B-A)/(B-C) x 100 must not exceed 2 %, otherwise another method applies (D1188/D6752). D6927 requires replicate Gmb at the same binder content to agree within 0.020 of the mean.'],
  steps:[['جفف العينة لوزن ثابت وبرّدها ثم زنها (A)','Dry the specimen to constant mass, cool and weigh (A)'],['اغمرها 3–5 دقائق في ماء 25±1°م وزنها مغمورة (C)','Immerse 3-5 min in 25 +/- 1 C water and weigh immersed (C)'],['جفف السطح بمنشفة مبللة سريعاً وزنها (B)','Blot the surface quickly with a damp towel and weigh (B)']],
- fields:limF(''),
+ fields:[f('Tw',['حرارة حمام الماء عند الوزن المغمور (°م، درجة صحيحة 10–30، اختياري؛ فارغ = 25)','Water-bath temperature at the immersed weighing (whole C, 10-30, optional; blank = 25)'],'°C',{min:10,max:30})].concat(limF('')),
  tables:[{id:'sp',title:['العينات','Specimens'],cols:[tcol('id',['العينة','Specimen']),ncol('A',['جافة A','Dry A'],'g',{min:0}),ncol('B',['مشبعة سطحية B','SSD B'],'g',{min:0}),ncol('C',['مغمورة C','In water C'],'g',{min:0})],rows:3}],
  calc(d,R){
   const rows=rowsOK(d,'sp',['A','B','C']);if(!rows.length)return R.err('أدخل عينة واحدة على الأقل','Enter at least one specimen');
   const out=[];
+  const KT={10:1.002661,11:1.002567,12:1.002458,13:1.002338,14:1.002204,15:1.002060,16:1.001903,17:1.001734,18:1.001555,19:1.001364,20:1.001162,21:1.000950,22:1.000728,23:1.000495,24:1.000253,25:1.000000,26:0.999738,27:0.999467,28:0.999187,29:0.998898,30:0.998599},twRaw=d.f.Tw,hasTw=twRaw!==''&&twRaw!=null,Tw=N(twRaw);let Kf=1;
+  if(hasTw){if(!ok(Tw)||Tw!==Math.round(Tw)||!(Tw in KT))return R.err('حرارة الحمام تُدخل درجة صحيحة من 10 إلى 30 °م (جدول 1)','Water-bath temperature must be a whole degree from 10 to 30 C (Table 1)');
+   Kf=KT[Tw];R.step('Temperature factor K from D2726-00 Table 1 at '+Tw+' C = '+Kf+' (Eq 2: Gmb at 25 C = K x Gmb measured at the bath temperature)');
+   R.assumeT('طُبق معامل K من جدول 1 في D2726-00 (نص المستخدم) على Gmb','K from D2726-00 Table 1 (the user-supplied text) was applied to Gmb');
+   if(Math.abs(25-Tw)>3)R.warn('فرق حرارة الحمام عن 25°م أكبر من 3°م: بند 10.2.1 يطلب تصحيح كتلة الماء المزاح بالمعادلة 3 (ΔT×Ks×(B−C)، Ks = 6×10⁻⁵) ولم يُطبق لأن النص لا يحدد كيف يُضاف؛ تحتاج تحقق','Bath differs from 25 C by more than 3 C: 10.2.1 requires a correction to the displaced-water mass (Eq 3: dT x Ks x (B-C), Ks = 6e-5); not applied because the supplied text does not say how it is combined; verify')}
   rows.forEach(r=>{const A=N(r.raw.A),B=N(r.raw.B),C=N(r.raw.C);
    if(!ok(A)||!ok(B)||!ok(C)){R.err('الصف {row}: أكمل الأوزان الثلاثة','Row {row}: complete the three masses',{row:r.i+1});return}
    if(B<=C)return R.err('الصف {row}: يجب B أكبر من C','Row {row}: B must exceed C',{row:r.i+1});
    if(B<A)R.warn('الصف {row}: B أقل من A؛ راجع التوزين','Row {row}: B below A; check the weighing',{row:r.i+1});
-   const g=A/(B-C),ab=(B-A)/(B-C)*100,den=g*GW;
+   const g=A/(B-C)*Kf,ab=(B-A)/(B-C)*100,den=g*GW;
    out.push({id:r.raw.id||r.i+1,g,ab,den});
    R.step('Specimen '+(r.raw.id||r.i+1)+': Gmb = A/(B-C) = '+fmt(A,1)+'/('+fmt(B,1)+' - '+fmt(C,1)+') = '+fmt(g,4)+' -> '+fmt(g,3)+'; absorbed water = ('+fmt(B,1)+' - '+fmt(A,1)+')/('+fmt(B,1)+' - '+fmt(C,1)+') x 100 = '+fmt(ab,2)+' % -> reported '+fmt(ab,1)+' % (12.1.5)');
    if(ab>2)R.warn('العينة {id}: الامتصاص {a}% يتجاوز 2%؛ استخدم D1188 أو D6752 (T166)','Specimen {id}: absorption {a} % exceeds 2 %; use D1188 or D6752 (T166)',{id:r.raw.id||r.i+1,a:fmt(ab,2)})});

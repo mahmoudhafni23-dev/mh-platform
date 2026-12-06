@@ -36,7 +36,12 @@ let R;
  eq('gmb','absorption >2% warns',R.warns.some(w=>/exceeds 2/.test(MH.MHI.tr('en',w.k))),true);
  const y=clone(MH.tests.gmb.ex);y.t.sp[1].C='1241.0';R=run('gmb',y);eq('gmb','B<=C rejected',R.errors.length>0,true);
  const z=clone(MH.tests.gmb.ex);z.t.sp[2].C='725.0';R=run('gmb',z);
- eq('gmb','deviation from mean >0.020 warns (D6927 6.2)',R.warns.some(w=>/beyond 0.020/.test(MH.MHI.tr('en',w.k))),true);}
+ eq('gmb','deviation from mean >0.020 warns (D6927 6.2)',R.warns.some(w=>/beyond 0.020/.test(MH.MHI.tr('en',w.k))),true);
+ const k=clone(MH.tests.gmb.ex);k.f.Tw='20';R=run('gmb',k);
+ near('gmb','K at 20 C = 1.001162 (D2726-00 Table 1)',kp(R,'Mean Gmb'),(1235.2/526.2+1233.9/526.3+1236.0/526.3)/3*1.001162,1e-9);
+ k.f.Tw='25';R=run('gmb',k);near('gmb','K at 25 C = 1',kp(R,'Mean Gmb'),(1235.2/526.2+1233.9/526.3+1236.0/526.3)/3,1e-9);
+ k.f.Tw='15';R=run('gmb',k);eq('gmb','>3 C difference warns, not corrected by Eq 3',R.warns.some(w=>/Eq 3/.test(MH.MHI.tr('en',w.k))),true);
+ k.f.Tw='22.5';R=run('gmb',k);eq('gmb','non-integer bath temperature rejected',R.errors.length>0,true);}
 
 /* ---- gmm: WSDOT example 1432.7/(1432.7+286.3-1134.9) = 2.453 ---- */
 {R=run('gmm');eq('gmm','no errors',!R.errors.length,true);

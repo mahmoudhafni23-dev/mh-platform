@@ -144,6 +144,11 @@ MH.def({id:'so4',grp:'w_qual',std:'ASTM D516',ed:'D516-22 (checked against your 
   sel('spk',['إضافة 0.5 mg قياسية للعينات الضعيفة (11.2.1)','0.5 mg standard addition for weak samples (11.2.1)'],[['no','بدون إضافة','No addition'],['yes','أُضيفت 5 mL قياسي (0.5 mg SO4)','5 mL standard added (0.5 mg SO4)']]),
   f('blk',['قراءة شاهد العينة بدون BaCl2 (اختياري، 11.7)','Sample-blank reading without BaCl2 (optional, 11.7)'],'-',{min:0}),
   f('T',['حرارة العينة عند القياس','Sample temperature at measurement'],'°C',{min:0,max:60}),
+  f('rA',['اختياري، استرداد الإضافة (14.6.3): A تركيز الكبريتات المعروف في العينة المضاف إليها','Optional matrix-spike recovery (14.6.3): A, known sulfate concentration in the spiked sample'],'mg/L',{min:0}),
+  f('rB',['B تركيز الكبريتات المعروف في العينة غير المضاف إليها','B, known sulfate concentration in the unspiked sample'],'mg/L',{min:0}),
+  f('rC',['C تركيز الكبريتات في محلول الإضافة','C, sulfate concentration in the spiking solution'],'mg/L',{min:0}),
+  f('rVs',['Vs حجم العينة المستخدم','Vs, volume of sample used'],'mL',{min:0}),
+  f('rV',['V حجم محلول الإضافة المضاف','V, volume of spiking solution added'],'mL',{min:0}),
   presetSel('so4',[['c1602','C1602 جدول 2: 3000 جزء/مليون','C1602 Table 2: 3000 ppm']])].concat(limF('mg/L')),
  tables:[{id:'cal',title:['نقاط المعايرة (وضع بناء المنحنى): محاليل قياسية 0–40 mg/L ثم قراءة العينة','Calibration points (curve mode): 0-40 mg/L standards then the sample reading'],cols:[tcol('id',['النقطة','Point']),ncol('mg',['التركيز القياسي','Standard concentration'],'mg/L',{min:0}),ncol('ab',['قراءة العكارة','Turbidity reading'],'-',{min:0}),scol('ty',['النوع','Type'],[['std','قياسي','Standard'],['smp','عينة','Sample']])],rows:8}],
  calc(d,R){
@@ -184,6 +189,11 @@ MH.def({id:'so4',grp:'w_qual',std:'ASTM D516',ed:'D516-22 (checked against your 
   const so4=C*100/V*DF;
   R.step('SO4 mg/L = C x 100 / V x DF = '+fmt(C,2)+' x 100 / '+fmt(V,1)+' x '+fmt(DF,3)+' = '+fmt(so4,1)+' mg/L (12.1 with the 11.2 dilution to 100 mL)');
   R.kpi('تركيز الكبريتات SO4','Sulfate concentration SO4',so4,'mg/L (ppm)',1,1);
+  {const rA=N(d.f.rA),rB=N(d.f.rB),rC=N(d.f.rC),rVs=N(d.f.rVs),rV=N(d.f.rV),any=[d.f.rA,d.f.rB,d.f.rC,d.f.rVs,d.f.rV].some(x=>x!==''&&x!=null);
+   if(any){if(![rA,rB,rC,rVs,rV].every(ok)||rC<=0||rV<=0||rVs<=0)R.warn('استرداد الإضافة يحتاج الخمس قيم A وB وC وVs وV (C وVs وV أكبر من صفر)','Spike recovery needs all five values A, B, C, Vs, V (C, Vs and V above zero)');
+   else{const P=(rA*(rVs+rV)-rB*rVs)/(rC*rV)*100;R.step('Spike recovery (14.6.3): P = [A(Vs + V) - B Vs] / (C V) = ['+fmt(rA,2)+' x ('+fmt(rVs,2)+' + '+fmt(rV,2)+') - '+fmt(rB,2)+' x '+fmt(rVs,2)+'] / ('+fmt(rC,2)+' x '+fmt(rV,2)+') = '+fmt(P,1)+' %');
+    R.kpi('استرداد الإضافة P','Matrix-spike recovery P',P,'%',1,1);
+    R.note('حدود الاسترداد المقبولة في Guide D5810 Table 1 (غير موجودة في النص المرسل)، فالقيمة تُعرض دون حكم نجاح/رفض؛ تحتاج تحقق من D5810','Acceptable recovery limits are in Guide D5810 Table 1 (not in the supplied text), so the value is shown without a pass/fail verdict; verify against D5810')}}}
   presetNote('so4',d,R);
   R.check('SO4','SO4',so4,d.f.lmin,d.f.lmax,'mg/L',1);
   R.eq('SO4 mg/L = C(curve) x 100 / V(sample mL) x DF, after subtracting any 0.5 mg standard addition (D516-22 11.2, 11.2.1, 12.1)','calibration: reading = a + b x C over 0-40 mg/L standards; r >= 0.990 (D516-22 10.1, 10.2, 14.2.1)');
