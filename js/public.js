@@ -47,14 +47,25 @@ export async function home(el) {
     const fresh = stats.updated ? (Date.now() - new Date(stats.updated).getTime()) < 7 * 864e5 : false;
     return { visits: v.n || 0, downloads: get('mh_dls').n || 0, fresh };
   })();
-  const gcStatic = fetch('data/gc-stats.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null);
-  const gcGlobal = (sel, url, subKey, field) => Promise.all([fetch(url).then(r => r.ok ? r.json() : null).catch(() => null), gcStatic]).then(([j, st]) => {
+  // Global counters: the same-origin snapshot (data/gc-stats.json) applies as soon as it arrives,
+  // then the live GoatCounter counter overrides it if reachable (4s timeout) and higher.
+  // The two chains are independent so a blocked/hung analytics domain never holds the static fallback.
+  const gcSeen = { '.s-visits': -1, '.s-dls': -1 };
+  const gcApply = (sel, subKey, n) => {
     const card = el.querySelector(sel);
-    const n = Math.max(j && j.count != null ? +j.count : -1, st && st[field] != null ? +st[field] : -1);
-    if (n >= 0 && card) { card.querySelector('.sval').textContent = wnum(n); card.querySelector('.ssub').textContent = t(subKey); }
+    if (card && n > gcSeen[sel]) { gcSeen[sel] = n; card.querySelector('.sval').textContent = wnum(n); card.querySelector('.ssub').textContent = t(subKey); }
+  };
+  fetch('data/gc-stats.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(st => {
+    if (st) { if (st.visits != null) gcApply('.s-visits', 'stat_visits_g', +st.visits); if (st.downloads != null) gcApply('.s-dls', 'stat_downloads_g', +st.downloads); }
   }).catch(() => {});
-  gcGlobal('.s-visits', 'https://mahmoudhefni.goatcounter.com/counter/%2Fmh-platform%2F.json', 'stat_visits_g', 'visits');
-  gcGlobal('.s-dls', 'https://mahmoudhefni.goatcounter.com/counter/download.json', 'stat_downloads_g', 'downloads');
+  const gcLive = (sel, url, subKey) => {
+    const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 4000);
+    fetch(url, { signal: ctl.signal }).then(r => r.ok ? r.json() : null).then(j => {
+      if (j && j.count != null) gcApply(sel, subKey, +j.count);
+    }).catch(() => {}).finally(() => clearTimeout(to));
+  };
+  gcLive('.s-visits', 'https://mahmoudhefni.goatcounter.com/counter/%2Fmh-platform%2F.json', 'stat_visits_g');
+  gcLive('.s-dls', 'https://mahmoudhefni.goatcounter.com/counter/download.json', 'stat_downloads_g');
   el.innerHTML = `
   <section class="hero">${id.cover ? `<div class="cover" style="background-image:url(${asset('media/' + esc(id.cover))})"></div>` : ''}
    <div class="wrap"><div>
