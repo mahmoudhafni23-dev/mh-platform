@@ -246,7 +246,7 @@ MH.run=function(id,d0,meta){
       if(!ok(n))errs.push(E(L('الصف {row}: قيمة غير رقمية في {c}','Row {row}: not a number in {c}'),{row:i+1,c:MHI.tr('ar',c.label)}));
       else{if(c.min!==undefined&&n<c.min)errs.push(E(L('الصف {row}: {c} أقل من {v}','Row {row}: {c} is below {v}'),{row:i+1,c:MHI.tr('ar',c.label),v:c.min}));if(c.max!==undefined&&n>c.max)errs.push(E(L('الصف {row}: {c} أكبر من {v}','Row {row}: {c} is above {v}'),{row:i+1,c:MHI.tr('ar',c.label),v:c.max}))}})})});
   if(errs.length)return {errors:errs,warns:[],kpis:[],tables:[],interp:[],eqs:[],steps:[],assume:[],checks:[],invalid:1};
-  const R=Res();t.calc(d,R,meta||{});R.data=d;
+  const R=Res();try{t.calc(d,R,meta||{})}catch(e){R.err('تعذّر إتمام الحساب لهذه المدخلات (قيمة غير متوقعة). راجع القيم المُدخلة.','The calculation could not be completed for these inputs (unexpected value). Check the entered values.')}R.data=d;
   if(R.checks.length&&!R.tables.some(x=>x.checks)){R.tables.push({k:L('مقارنة بحدود المشروع (قبول)','Comparison with project limits (acceptance)'),checks:1,head:[L('البند','Item'),L('القيمة','Value'),L('الحد الأدنى','Min'),L('الحد الأقصى','Max'),L('الوحدة','Unit'),L('الحالة','Status')],rows:R.checks,dec:[0,0,2,2,0,0]})}
   return R;
 };
