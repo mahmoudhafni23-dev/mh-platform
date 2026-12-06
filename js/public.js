@@ -273,6 +273,33 @@ export async function account(el) {
   const sect = (h, rows, empty) => `<section class="sec" style="padding:14px 0"><h2>${h}</h2>${rows.length ? `<div class="grid g3">${rows.map(s => stdCard(s, S.favs)).join('')}</div>` : `<div class="empty">${empty}</div>`}</section>`;
   el.innerHTML = `<div class="wrap sec"><h1 style="margin:0">${t('my_account')}</h1>${ST() ? `<div class="msg">${t('st_local_note')}</div>` : `<p style="color:var(--tx2)">${esc(S.user.name)} · ${esc(S.user.email)}</p>`}
   ${sect(t('favorites'), d.favs, t('no_favs'))}${sect(t('recent'), d.recent, t('no_recent'))}${sect(t('most_used'), d.most, t('no_recent'))}
-  <section class="sec" style="padding:14px 0"><h2>${t('search_history')}</h2>${d.searches.length ? `<div class="chips">${d.searches.map(s => `<a class="chip" href="#/library?q=${encodeURIComponent(s.q)}">${esc(s.q)}</a>`).join('')}</div><p><button class="btn sm danger" id="cs">${t('clear_history')}</button></p>` : `<div class="empty">${t('no_searches')}</div>`}</section></div>`;
+  <section class="sec" style="padding:14px 0"><h2>${t('search_history')}</h2>${d.searches.length ? `<div class="chips">${d.searches.map(s => `<a class="chip" href="#/library?q=${encodeURIComponent(s.q)}">${esc(s.q)}</a>`).join('')}</div><p><button class="btn sm danger" id="cs">${t('clear_history')}</button></p>` : `<div class="empty">${t('no_searches')}</div>`}</section>
+  <section class="sec" style="padding:14px 0"><h2>${t('backup_h')}</h2><div class="msg">${t('backup_note')}</div>
+  <p><button class="btn sm" id="bkx">${t('backup_export')}</button> <button class="btn sm sec" id="bkr">${t('backup_restore')}</button><input type="file" id="bkf" accept="application/json,.json" hidden></p></section></div>`;
   const cs = $('#cs', el); if (cs) cs.onclick = async () => { await api('/api/me/searches', { method: 'DELETE' }); account(el); };
+  const BK_PRE = ['mh-', 'mh.', 'mh_', 'cc-'];
+  const bkCollect = () => { const d = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (BK_PRE.some(p => k.startsWith(p))) d[k] = localStorage.getItem(k); } return d; };
+  const bkx = $('#bkx', el); if (bkx) bkx.onclick = () => {
+    const data = bkCollect();
+    const payload = { app: 'mh-platform', kind: 'local-backup', version: 1, exported_at: new Date().toISOString(), data };
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 1)], { type: 'application/json' }));
+    a.download = 'mh-platform-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    toast(t('backup_done', { n: Object.keys(data).length }));
+  };
+  const bkr = $('#bkr', el), bkf = $('#bkf', el);
+  if (bkr && bkf) {
+    bkr.onclick = () => bkf.click();
+    bkf.onchange = async () => {
+      const f = bkf.files[0]; bkf.value = ''; if (!f) return;
+      let o; try { o = JSON.parse(await f.text()); } catch { return toast(t('backup_invalid')); }
+      if (!o || o.app !== 'mh-platform' || o.kind !== 'local-backup' || o.version !== 1 || !o.data || typeof o.data !== 'object') return toast(t('backup_invalid'));
+      const keys = Object.keys(o.data).filter(k => typeof o.data[k] === 'string' && BK_PRE.some(p => k.startsWith(p)));
+      if (!keys.length) return toast(t('backup_invalid'));
+      if (!confirm(t('backup_confirm', { n: keys.length }))) return;
+      for (const k of keys) { try { localStorage.setItem(k, o.data[k]); } catch { } }
+      toast(t('backup_restored', { n: keys.length })); account(el);
+    };
+  }
 }
