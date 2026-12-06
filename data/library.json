@@ -4714,6 +4714,38 @@
    "file": "pdfs/aci211-91-explainer-ar.pdf",
    "pages": 67,
    "file_size": 1228656
+  },
+  {
+   "code": "ACI 237R-07",
+   "org": "ACI",
+   "topic": "concrete",
+   "edition": "237R-07",
+   "title_ar": "الخرسانة ذاتية الدمك SCC (ACI 237R-07)",
+   "title_en": "Self-Consolidating Concrete (ACI 237R-07, Emerging Technology Series)",
+   "desc_ar": "شرح تعليمي بالعامية المصرية لـ ACI 237R-07 كامل (الأبواب 1 إلى 9): التعريف والتاريخ وحالات دراسة، الخصائص الطازجة والمتصلدة، اختيار نسب الخلطة، الإنتاج، النقل والصب والتشطيب، مواصفات SCC، طرق الاختبار، والمراجع. الصور الأصلية (حالات الدراسة، الشكل 2.1، صور جدول 2.1، جدول 2.5) متقصوصة من المصدر. المواضع غير الواضحة معلّمة تحتاج تحقق.",
+   "desc_en": "Colloquial Egyptian-Arabic full-coverage explainer of ACI 237R-07 Self-Consolidating Concrete (Chapters 1-9) with original photos, Fig. 2.1 and Table 2.5 as cropped source images. Unclear spots are flagged.",
+   "keywords": "ACI 237R-07 self-consolidating concrete SCC خرسانة ذاتية الدمك slump flow VSI J-ring L-box",
+   "official_url": "https://www.concrete.org",
+   "explain": [
+    {
+     "h": "محتوى الشرح",
+     "items": [
+      "كل الأبواب 1 إلى 9 بجداولها",
+      "الصور الأصلية كصور من المصدر",
+      "اختبارات slump flow وVSI وT50 وJ-ring وL-box",
+      "مواضع غير واضحة معلّمة تحتاج تحقق"
+     ]
+    }
+   ],
+   "importance": 4,
+   "source_ar": "الشرح مبني على نسخة المستخدم من ACI 237R-07. النص الأصلي غير منشور.",
+   "id": 106,
+   "created": "2026-12-06",
+   "updated": "2026-12-06",
+   "published": true,
+   "file": "pdfs/aci237-explainer-ar.pdf",
+   "pages": 56,
+   "file_size": 3332600
   }
  ]
 }
