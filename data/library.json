@@ -4553,6 +4553,135 @@
    "file": "pdfs/c188-explainer-ar.pdf",
    "pages": 4,
    "file_size": 288170
+  },
+  {
+   "code": "ACI 214R-11",
+   "org": "ACI",
+   "topic": "concrete",
+   "edition": "214R-11",
+   "title_ar": "تقييم نتايج اختبارات مقاومة الخرسانة (ACI 214R-11)",
+   "title_en": "Guide to Evaluation of Strength Test Results of Concrete (ACI 214R-11)",
+   "desc_ar": "شرح تعليمي بالعامية المصرية لدليل ACI 214R-11 بكل فصوله: مصادر التغير، المتوسط والانحراف المعياري ومعامل الاختلاف، جداول 4.1 إلى 6.1، معادلات المقاومة المتوسطة المطلوبة بالأمثلة، عدد الاختبارات، رفض العينات، خرائط الضبط وCUSUM. فيه أشكال مرسومة من جديد.",
+   "desc_en": "Colloquial Egyptian-Arabic explainer of ACI 214R-11, all chapters: sources of variation, mean/standard deviation/CV, Tables 4.1-6.1, required average strength equations with worked examples, number of tests, rejecting specimens, control charts and CUSUM. Figures redrawn from scratch.",
+   "keywords": "ACI 214R-11 تقييم مقاومة الخرسانة الانحراف المعياري معامل الاختلاف fcr control charts CUSUM statistics strength",
+   "official_url": "https://www.concrete.org",
+   "explain": [
+    {
+     "h": "محتوى الشرح",
+     "items": [
+      "مصدرين للتغير: من دفعة لدفعة وداخل الدفعة (جدول 3.1)",
+      "المتوسط والانحراف المعياري ومعامل الاختلاف والمدى (4-1 إلى 4-6)، وجدول 4.1 d2 = 1.128/1.693/2.059",
+      "جداول 4.3 و4.4 معايير الضبط، وجدول 4.2 النسب المتوقعة تحت fc",
+      "جداول 5.1 إلى 5.4 ومعادلات 5-1 إلى 5-4 وأمثلتها (4620 و4660 و4700 و4630 و4710 و10,010 psi)",
+      "عدد الاختبارات: واحد يومياً وكل 150 ياردة مكعبة أو 5000 قدم²، وخمس اختبارات لكل فئة",
+      "رفض العينة: أكتر من 3 أضعاف الانحراف داخل الدفعة، والتحقيق عند ضعفين",
+      "خرائط الضبط (6.5) وCUSUM (6.6.2)",
+      "خلية n=7 في جدول 6.1 تحتاج تحقق"
+     ]
+    }
+   ],
+   "importance": 4,
+   "source_ar": "الشرح مبني على نسخة المستخدم من ACI 214R-11 والأشكال مرسومة من جديد. النص الأصلي غير منشور.",
+   "id": 101,
+   "created": "2026-12-06",
+   "updated": "2026-12-06",
+   "published": true,
+   "file": "pdfs/aci214-explainer-ar.pdf",
+   "pages": 25,
+   "file_size": 581413
+  },
+  {
+   "code": "ACI 311.4R-00",
+   "org": "ACI",
+   "topic": "concrete",
+   "edition": "311.4R-00",
+   "title_ar": "دليل التفتيش على الخرسانة (ACI 311.4R-00)",
+   "title_en": "Guide for Concrete Inspection (ACI 311.4R-00)",
+   "desc_ar": "شرح تعليمي بالعامية المصرية لدليل ACI 311.4R-00 بكل فصوله وجداوله 3.1 إلى 3.3 وقائمة فحص الملحق I وملخص الملحق II، مع رسم من جديد يوضح مين بيفتش لمين.",
+   "desc_en": "Colloquial Egyptian-Arabic explainer of ACI 311.4R-00 covering all chapters, Tables 3.1-3.3, the Appendix I checklist and the Appendix II synopsis, with a redrawn diagram of who inspects for whom.",
+   "keywords": "ACI 311.4R-00 concrete inspection تفتيش الخرسانة inspector checklist",
+   "official_url": "https://www.concrete.org",
+   "explain": [
+    {
+     "h": "محتوى الشرح",
+     "items": [
+      "كل الفصول والجداول 3.1 إلى 3.3",
+      "قائمة فحص الملحق I وملخص الملحق II",
+      "رسم جديد: مين بيفتش لمين (الأصل بلا أشكال)"
+     ]
+    }
+   ],
+   "importance": 4,
+   "source_ar": "الشرح مبني على نسخة المستخدم من ACI 311.4R-00. النص الأصلي غير منشور.",
+   "id": 102,
+   "created": "2026-12-06",
+   "updated": "2026-12-06",
+   "published": true,
+   "file": "pdfs/aci311-4-explainer-ar.pdf",
+   "pages": 20,
+   "file_size": 467492
+  },
+  {
+   "code": "ACI 311.5-04",
+   "org": "ACI",
+   "topic": "concrete",
+   "edition": "311.5-04",
+   "title_ar": "فحص الخرسانة الجاهزة في المعمل والمصنع (ACI 311.5-04)",
+   "title_en": "Guide for Concrete Plant Inspection and Testing of Ready-Mixed Concrete (ACI 311.5-04)",
+   "desc_ar": "شرح تعليمي بالعامية المصرية لـ ACI 311.5-04 الفصول 1 إلى 3 مع رسم من جديد لمسار مناولة العينات. أخطاء الـ OCR والمواضع المشوهة معلّمة تحتاج تحقق.",
+   "desc_en": "Colloquial Egyptian-Arabic explainer of ACI 311.5-04, chapters 1-3, with a redrawn specimen-handling flow. OCR typos and garbled spots are flagged.",
+   "keywords": "ACI 311.5-04 ready mixed concrete plant inspection testing خرسانة جاهزة تفتيش المصنع",
+   "official_url": "https://www.concrete.org",
+   "explain": [
+    {
+     "h": "محتوى الشرح",
+     "items": [
+      "الفصول 1 إلى 3 كاملة",
+      "رسم جديد لمسار مناولة العينات",
+      "مواضع مشوهة في النسخة الممسوحة (1.3.9 و2.5.1) تحتاج تحقق"
+     ]
+    }
+   ],
+   "importance": 4,
+   "source_ar": "الشرح مبني على نسخة ممسوحة ضوئياً من المستخدم، وبعض المواضع محتاجة تحقق.",
+   "id": 103,
+   "created": "2026-12-06",
+   "updated": "2026-12-06",
+   "published": true,
+   "file": "pdfs/aci311-5-explainer-ar.pdf",
+   "pages": 10,
+   "file_size": 374223
+  },
+  {
+   "code": "ACI 506R-16 (preview)",
+   "org": "ACI",
+   "topic": "concrete",
+   "edition": "506R-16 (preview)",
+   "title_ar": "دليل الشوتكريت: معاينة 8 صفحات (ACI 506R-16)",
+   "title_en": "Guide to Shotcrete (ACI 506R-16), 8-page preview",
+   "desc_ar": "شرح تعليمي بالعامية المصرية لمعاينة الـ 8 صفحات فقط من ACI 506R-16 (جدول 1.1.1 ورسمين جداد: مسار الخلط الجاف والمبلل ورسم لوح اختبار). الدليل الكامل غير متاح: ده مش شرح للدليل كله.",
+   "desc_en": "Colloquial Egyptian-Arabic explainer of the 8-page PREVIEW only of ACI 506R-16 (Table 1.1.1 plus two redrawn figures). The full guide was not supplied.",
+   "keywords": "ACI 506R-16 shotcrete شوتكريت preview dry wet process",
+   "official_url": "https://www.concrete.org",
+   "explain": [
+    {
+     "h": "محتوى الشرح",
+     "items": [
+      "المعاينة فقط (8 صفحات): الإصدار الكامل مطلوب لشرح كامل",
+      "جدول 1.1.1",
+      "رسمان جديدان: العملية الجافة والمبللة، ولوح الاختبار"
+     ]
+    }
+   ],
+   "importance": 4,
+   "source_ar": "معاينة 8 صفحات فقط من 506R-16. لا يغطي الشرح الدليل كله.",
+   "id": 104,
+   "created": "2026-12-06",
+   "updated": "2026-12-06",
+   "published": true,
+   "file": "pdfs/aci506-explainer-ar.pdf",
+   "pages": 13,
+   "file_size": 420201
   }
  ]
 }
