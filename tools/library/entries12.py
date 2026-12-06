@@ -30,3 +30,33 @@ _e("ASTM C188-95 (2003)","ASTM","cement","C188-95 (2003)","كثافة الأسم
   "حد الدقة: 0.03 لمشغل واحد و0.10 بين معملين (6.1، 6.2)",
   "معامل تصحيح الحرارة غير موجود في النص: تحتاج تحقق"],
  src="الشرح مبني على نسخة المستخدم من C188-95 (2003) وكل رقم منسوب لبند المواصفة. أحدث إصدار على متجر ASTM هو C188-26 (وهو أحدث من النسخة المرفوعة): راجع النسخة المطلوبة في مشروعك.")
+
+_U="https://www.concrete.org"
+_e("ACI 214R-11","ACI","concrete","214R-11","تقييم نتايج اختبارات مقاومة الخرسانة (ACI 214R-11)","Guide to Evaluation of Strength Test Results of Concrete (ACI 214R-11)",
+ "شرح تعليمي بالعامية المصرية لدليل ACI 214R-11 بكل فصوله: مصادر التغير، المتوسط والانحراف المعياري ومعامل الاختلاف، جداول 4.1 إلى 6.1، معادلات المقاومة المتوسطة المطلوبة بالأمثلة، عدد الاختبارات، رفض العينات، خرائط الضبط وCUSUM. فيه أشكال مرسومة من جديد.",
+ "Colloquial Egyptian-Arabic explainer of ACI 214R-11, all chapters: sources of variation, mean/standard deviation/CV, Tables 4.1-6.1, required average strength equations with worked examples, number of tests, rejecting specimens, control charts and CUSUM. Figures redrawn from scratch.",
+ "ACI 214R-11 تقييم مقاومة الخرسانة الانحراف المعياري معامل الاختلاف fcr control charts CUSUM statistics strength",
+ _U,
+ ["مصدرين للتغير: من دفعة لدفعة وداخل الدفعة (جدول 3.1)","المتوسط والانحراف المعياري ومعامل الاختلاف والمدى (4-1 إلى 4-6)، وجدول 4.1 d2 = 1.128/1.693/2.059","جداول 4.3 و4.4 معايير الضبط، وجدول 4.2 النسب المتوقعة تحت fc","جداول 5.1 إلى 5.4 ومعادلات 5-1 إلى 5-4 وأمثلتها (4620 و4660 و4700 و4630 و4710 و10,010 psi)","عدد الاختبارات: واحد يومياً وكل 150 ياردة مكعبة أو 5000 قدم²، وخمس اختبارات لكل فئة","رفض العينة: أكتر من 3 أضعاف الانحراف داخل الدفعة، والتحقيق عند ضعفين","خرائط الضبط (6.5) وCUSUM (6.6.2)","خلية n=7 في جدول 6.1 تحتاج تحقق"],
+ src="الشرح مبني على نسخة المستخدم من ACI 214R-11 والأشكال مرسومة من جديد. النص الأصلي غير منشور.")
+_e("ACI 311.4R-00","ACI","concrete","311.4R-00","دليل التفتيش على الخرسانة (ACI 311.4R-00)","Guide for Concrete Inspection (ACI 311.4R-00)",
+ "شرح تعليمي بالعامية المصرية لدليل ACI 311.4R-00 بكل فصوله وجداوله 3.1 إلى 3.3 وقائمة فحص الملحق I وملخص الملحق II، مع رسم من جديد يوضح مين بيفتش لمين.",
+ "Colloquial Egyptian-Arabic explainer of ACI 311.4R-00 covering all chapters, Tables 3.1-3.3, the Appendix I checklist and the Appendix II synopsis, with a redrawn diagram of who inspects for whom.",
+ "ACI 311.4R-00 concrete inspection تفتيش الخرسانة inspector checklist",
+ _U,
+ ["كل الفصول والجداول 3.1 إلى 3.3","قائمة فحص الملحق I وملخص الملحق II","رسم جديد: مين بيفتش لمين (الأصل بلا أشكال)"],
+ src="الشرح مبني على نسخة المستخدم من ACI 311.4R-00. النص الأصلي غير منشور.")
+_e("ACI 311.5-04","ACI","concrete","311.5-04","فحص الخرسانة الجاهزة في المعمل والمصنع (ACI 311.5-04)","Guide for Concrete Plant Inspection and Testing of Ready-Mixed Concrete (ACI 311.5-04)",
+ "شرح تعليمي بالعامية المصرية لـ ACI 311.5-04 الفصول 1 إلى 3 مع رسم من جديد لمسار مناولة العينات. أخطاء الـ OCR والمواضع المشوهة معلّمة تحتاج تحقق.",
+ "Colloquial Egyptian-Arabic explainer of ACI 311.5-04, chapters 1-3, with a redrawn specimen-handling flow. OCR typos and garbled spots are flagged.",
+ "ACI 311.5-04 ready mixed concrete plant inspection testing خرسانة جاهزة تفتيش المصنع",
+ _U,
+ ["الفصول 1 إلى 3 كاملة","رسم جديد لمسار مناولة العينات","مواضع مشوهة في النسخة الممسوحة (1.3.9 و2.5.1) تحتاج تحقق"],
+ src="الشرح مبني على نسخة ممسوحة ضوئياً من المستخدم، وبعض المواضع محتاجة تحقق.")
+_e("ACI 506R-16 (preview)","ACI","concrete","506R-16 (preview)","دليل الشوتكريت: معاينة 8 صفحات (ACI 506R-16)","Guide to Shotcrete (ACI 506R-16), 8-page preview",
+ "شرح تعليمي بالعامية المصرية لمعاينة الـ 8 صفحات فقط من ACI 506R-16 (جدول 1.1.1 ورسمين جداد: مسار الخلط الجاف والمبلل ورسم لوح اختبار). الدليل الكامل غير متاح: ده مش شرح للدليل كله.",
+ "Colloquial Egyptian-Arabic explainer of the 8-page PREVIEW only of ACI 506R-16 (Table 1.1.1 plus two redrawn figures). The full guide was not supplied.",
+ "ACI 506R-16 shotcrete شوتكريت preview dry wet process",
+ _U,
+ ["المعاينة فقط (8 صفحات): الإصدار الكامل مطلوب لشرح كامل","جدول 1.1.1","رسمان جديدان: العملية الجافة والمبللة، ولوح الاختبار"],
+ src="معاينة 8 صفحات فقط من 506R-16. لا يغطي الشرح الدليل كله.")
