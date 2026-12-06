@@ -235,7 +235,7 @@ const scol=(id,lab,opts,o)=>Object.assign({id,type:'select',label:L(lab[0],lab[1
 MH.f=f;MH.sel=sel;MH.txt=txt;MH.tcol=tcol;MH.ncol=ncol;MH.scol=scol;
 MH.def=function(o){
   const T={id:o.id,grp:o.grp,std:o.std,edition:o.ed,fields:o.fields||[],tables:(o.tables||[]).map(t=>({id:t.id,label:L(t.title[0],t.title[1]),cols:t.cols,rows:t.rows==null?3:t.rows,add:t.add===0?0:1,when:t.when})),calc:o.calc,ex:o.ex,
-    name:o.name,desc:o.desc,about:o.about,steps:o.steps,verify:o.verify||'',kind:o.kind||'calc',link:o.link};
+    name:o.name,status:o.status,desc:o.desc,about:o.about,steps:o.steps,verify:o.verify||'',kind:o.kind||'calc',link:o.link};
   MH.tests[o.id]=T;MH.order.push(o.id);
   let g=MH.groups.find(x=>x.id===o.grp);if(!g){return T}
   g.tools.push(o.id);return T;
@@ -266,7 +266,7 @@ MH.run=function(id,d0,meta){
 MH.E=E;
 if(typeof module!=='undefined')module.exports=MH;else root.MH=MH;
 })(typeof window!=='undefined'?window:globalThis);
-</script><script>/* MODULE 4 - Cement testing (ASTM C187, C191, C109, C204, C151, C114; acceptance presets from ASTM C150).
+</script><script>/* MODULE 4 - Cement testing (ASTM C187, C191, C109, C204, C151, C188, C114; acceptance presets from ASTM C150).
    Rules: no invented formulas/limits. Every equation cites its source; acceptance limits are presets that the user selects and edits. */
 (function(root){
 const MH=root.MH||require('./eng.js');
@@ -551,6 +551,57 @@ MH.def({id:'c151',grp:'c_phys',std:'ASTM C151/C151M',ed:'C151/C151M text (verify
   R.sum={rep}},
  ex:{f:{G:'250',cem:'650',wp:'26',pr:'2.0',hr:'3.2',preset:'all',lim:'0.8'},t:{b:[{id:'1',l0:'10.000',l1:'10.175'},{id:'2',l0:'9.980',l1:'10.105'}]}}});
 
+/* ================= C188 density of hydraulic cement (Le Chatelier flask) - READY FOR REVIEW, not approved =================
+   Source: ASTM C188-95 (Reapproved 2003) text supplied by the owner (Dec 6, 2026). Nothing here is taken from memory:
+   clauses are cited. Items the text does not give are flagged "needs verification" and are not computed. */
+MH.C188={MIN_G:0.05,PORTLAND_G:64,INIT:[0,1],FINAL:[18,24],DT:0.2,REPEAT:0.03,MULTI:0.10,SD1:0.012,SD2:0.037,WATER:1,DEC:3,ROUND:0.01,
+ TEMPCORR:'needs verification'};
+SRC.c188='ASTM C188-95 (2003) text: 3.1.2 neck graduated 0-1 and 18-24 mL in 0.1 mL, 3.2 kerosine/naphtha density > 0.73 g/mL at 23 +/- 2 C, 4.2 first reading between 0 and 1 mL, 4.3 cement weighed to 0.05 g (about 64 g portland), 4.4 flask temperature variation <= 0.2 C between readings, 5.1-5.2 density = mass / displaced volume, Notes 4-6, 6.1 single-operator limit 0.03, 6.2 multilaboratory limit 0.10.';
+/* ================= C188 density of hydraulic cement ================= */
+MH.def({id:'c188',grp:'c_phys',std:'ASTM C188',ed:'C188-95 (2003) text (ready for review: not approved)',status:'rev',
+ verify:['جاهزة للمراجعة وليست معتمدة. المعادلة والخطوات من نص C188-95 (2003) المرفوع فقط (5.1، 5.2، الملاحظات 4 إلى 6)؛ معامل تصحيح الحرارة غير موجود في النص: «تحتاج تحقق»','Ready for review, not approved. Equation and steps come only from the supplied C188-95 (2003) text (5.1, 5.2, Notes 4-6); the temperature correction factor is not in that text: "needs verification"'],
+ name:['كثافة الأسمنت (قارورة لو شاتيليه)','Density of hydraulic cement (Le Chatelier flask)'],
+ desc:['كتلة الأسمنت مقسومة على حجم السائل المزاح في قارورة لو شاتيليه، والوزن النوعي للأسمنت.','Mass of cement divided by the volume of liquid it displaces in a Le Chatelier flask, and the specific gravity.'],
+ about:['تُملأ القارورة بكيروسين خالٍ من الماء أو نافثا حتى نقطة بين 0 و1 مل، وتُسجل القراءة الأولى بعد غمر القارورة في حمام مائي ثابت الحرارة. يُضاف نحو 64 غ من الأسمنت البورتلاندي (بدقة 0.05 غ) على دفعات صغيرة، وتُدار القارورة حتى تزول الفقاعات، ثم تُؤخذ القراءة النهائية في الحمام نفسه بحيث لا يتغير الفرق في حرارة القارورة أكثر من 0.2°م بين القراءتين. الكثافة = الكتلة ÷ الحجم المزاح، والوزن النوعي = الكثافة ÷ كثافة الماء (1 عند 4°م). معامل تصحيح الحرارة غير مذكور في نص C188: تحتاج تحقق.','The flask is filled with water-free kerosine or naphtha to a point between 0 and 1 mL and the first reading is taken after immersion in a constant-temperature bath. About 64 g of portland cement (weighed to 0.05 g) is added in small increments and the flask is rolled until no more air rises; the final reading is taken in the same bath so the flask temperature differs by no more than 0.2 C between readings. Density = mass / displaced volume; specific gravity = density / density of water (1 at 4 C). A temperature correction factor is not given in the C188 text: needs verification.'],
+ steps:[['املأ القارورة بالسائل حتى نقطة بين 0 و1 مل (C188 4.2)','Fill the flask with the liquid to a point between 0 and 1 mL (C188 4.2)'],['اغمر في الحمام المائي وسجل القراءة الأولى (4.2، 4.4)','Immerse in the water bath and record the first reading (4.2, 4.4)'],['أضف نحو 64 غ أسمنت بدقة 0.05 غ على دفعات صغيرة (4.3)','Add about 64 g cement weighed to 0.05 g in small increments (4.3)'],['أزل الفقاعات بالتدوير ثم اغمر وسجل القراءة النهائية (4.3، 4.4)','Remove air by rolling, immerse and record the final reading (4.3, 4.4)'],['الكثافة = الكتلة ÷ (القراءة النهائية − الأولى) (5.2)','Density = mass / (final - first reading) (5.2)']],
+ fields:[txt('liq',['السائل المستخدم (3.2: كيروسين خالٍ من الماء أو نافثا، كثافته أكبر من 0.73 غ/مل عند 23 ± 2°م)','Liquid used (3.2: water-free kerosine or naphtha, density above 0.73 g/mL at 23 +/- 2 C)'],{}),f('ldens',['كثافة السائل (اختياري، يجب أن تتجاوز 0.73)','Liquid density (optional, must exceed 0.73)'],'g/mL',{})],
+ tables:[{id:'r',title:['الاختبارات','Tests'],cols:[tcol('id',['الاختبار','Test']),ncol('m',['كتلة الأسمنت','Cement mass'],'g',{}),ncol('v0',['القراءة الأولى','First reading'],'mL',{}),ncol('v1',['القراءة النهائية','Final reading'],'mL',{}),ncol('t0',['حرارة القارورة عند القراءة الأولى','Flask temp at first reading'],'°C',{}),ncol('t1',['حرارة القارورة عند القراءة النهائية','Flask temp at final reading'],'°C',{})],rows:2}],
+ calc(d,R){
+  const C=MH.C188;
+  const rows=rowsOK(d,'r',['m','v0','v1','t0','t1']);if(!rows.length)return R.err('أدخل اختباراً واحداً على الأقل (الكتلة والقراءتان)','Enter at least one test (mass and both readings)');
+  const out=[];let bad=0;
+  rows.forEach(r=>{const n=r.i+1,raw=r.raw;
+   if(blank(raw.m)||blank(raw.v0)||blank(raw.v1)){R.err('الصف {row}: الكتلة والقراءة الأولى والنهائية مطلوبة (خانة فارغة)','Row {row}: mass, first reading and final reading are required (empty field)',{row:n});bad=1;return}
+   const m=N(raw.m),v0=N(raw.v0),v1=N(raw.v1);
+   if(![m,v0,v1].every(ok)){R.err('الصف {row}: قيمة غير رقمية','Row {row}: a value is not a number',{row:n});bad=1;return}
+   if(m===0){R.err('الصف {row}: كتلة الأسمنت صفر','Row {row}: cement mass is zero',{row:n});bad=1;return}
+   if(m<0){R.err('الصف {row}: كتلة الأسمنت سالبة','Row {row}: cement mass is negative',{row:n});bad=1;return}
+   if(v0<0||v1<0){R.err('الصف {row}: القراءة لا يمكن أن تكون سالبة','Row {row}: a reading cannot be negative',{row:n});bad=1;return}
+   if(v1<v0){R.err('الصف {row}: القراءة النهائية أقل من الأولى؛ يجب أن تكون النهائية أكبر','Row {row}: the final reading is lower than the first reading; the final reading must be larger',{row:n});bad=1;return}
+   if(v1===v0){R.err('الصف {row}: القراءتان متساويتان (حجم مزاح صفر)','Row {row}: the readings are equal (zero displaced volume)',{row:n});bad=1;return}
+   const V=v1-v0,rho=m/V,rho3=r2(rho,C.DEC),rep=r2(Math.round(rho3/C.ROUND+1e-9)*C.ROUND,2);
+   R.step('Test '+(raw.id||n)+': V = final - first = '+fmt(v1,2)+' - '+fmt(v0,2)+' = '+fmt(V,2)+' mL (C188 5.1); density = '+fmt(m,2)+' / '+fmt(V,2)+' = '+fmt(rho3,3)+' g/cm3 -> '+fmt(rep,2)+' Mg/m3 (5.2, Note 5)');
+   if(Math.abs(m/C.MIN_G-Math.round(m/C.MIN_G))>1e-6)R.warn('الصف {row}: الكتلة ليست من مضاعفات 0.05 غ (4.3: تُوزن لأقرب 0.05 غ).','Row {row}: mass is not a multiple of 0.05 g (4.3: weigh to the nearest 0.05 g).',{row:n});
+   if(v0>C.INIT[1])R.warn('الصف {row}: القراءة الأولى فوق 1 مل (4.2: بين 0 و1 مل).','Row {row}: first reading is above 1 mL (4.2: between 0 and 1 mL).',{row:n});
+   if(v1<C.FINAL[0]||v1>C.FINAL[1])R.warn('الصف {row}: القراءة النهائية خارج التدريج 18 إلى 24 مل (4.3، 3.1.2): راجع كمية الأسمنت.','Row {row}: final reading is outside the 18-24 mL graduations (4.3, 3.1.2): check the cement quantity.',{row:n});
+   const t0=N(raw.t0),t1=N(raw.t1);
+   if(ok(t0)&&ok(t1)&&Math.abs(t1-t0)>C.DT+1e-9)R.warn('الصف {row}: تغير حرارة القارورة بين القراءتين أكبر من 0.2°م (4.4).','Row {row}: flask temperature changed by more than 0.2 C between readings (4.4).',{row:n});
+   out.push({id:raw.id||n,m,v0,v1,V,rho3,rep})});
+  if(bad)return;
+  R.tab('النتائج','Results',[['الاختبار','Test'],['الكتلة','Mass','g'],['الأولى','First','mL'],['النهائية','Final','mL'],['الحجم المزاح','Displaced volume','mL'],['الكثافة (3 منازل)','Density (3 dp)','Mg/m3'],['الكثافة المقرّبة (0.01)','Density (0.01)','Mg/m3']],out.map(o=>[o.id,o.m,o.v0,o.v1,r2(o.V,2),o.rho3,o.rep]),[0,2,2,2,2,3,2]);
+  const mn=mean(out.map(o=>o.rho3)),rep=r2(Math.round(r2(mn,3)/C.ROUND+1e-9)*C.ROUND,2);
+  R.kpi('الكثافة','Density',rep,'Mg/m³ (g/cm³)',2,1).kpi('الوزن النوعي (الكثافة ÷ 1)','Specific gravity (density / 1)',rep,'',2);
+  if(out.length>1){const rg=Math.max(...out.map(o=>o.rho3))-Math.min(...out.map(o=>o.rho3));R.step('Difference between tests = '+fmt(rg,3)+' (C188 6.1: single operator, portland cement, should not exceed 0.03)');
+   if(rg>C.REPEAT+1e-9)R.warn('الفرق بين الاختبارين يتجاوز 0.03 (C188 6.1).','The two tests differ by more than 0.03 (C188 6.1).')}
+  const ld=N(d.f.ldens);if(ok(ld)&&ld<=0.73)R.warn('كثافة السائل لا تتجاوز 0.73 غ/مل (3.2).','Liquid density does not exceed 0.73 g/mL (3.2).');
+  R.note('الكثافة بالميغاغرام/م³ تساوي عددياً غ/سم³ (الملاحظة 5). يُحسب الوزن النوعي بقسمة الكثافة على كثافة الماء عند 4°م (1) حسب الملاحظة 6.','Density in Mg/m3 equals g/cm3 numerically (Note 5). Specific gravity = density / density of water at 4 C (1), per Note 6.');
+  R.note('معامل تصحيح الحرارة: غير موجود في نص C188 المرفوع (البند 4.4 يحدد فقط ألا يتغير فرق حرارة القارورة أكثر من 0.2°م بين القراءتين). تحتاج تحقق، ولا يُطبّق أي تصحيح.','Temperature correction factor: not in the supplied C188 text (clause 4.4 only limits the flask temperature variation to 0.2 C between readings). Needs verification; no correction is applied.');
+  R.eq('Density (Mg/m3 = g/cm3) = mass of cement, g / displaced volume, cm3 (C188 5.2); displaced volume = final reading - first reading (5.1); calculate to 3 decimals, round to 0.01 (Note 5); Sp gr = density / 1 (Note 6)');
+  R.src(SRC.c188);
+  R.assumeT('الحالة: جاهزة للمراجعة وليست معتمدة. معامل تصحيح الحرارة: تحتاج تحقق. حد الدقة 0.03 و0.10 (6.1، 6.2) خاص بالأسمنت البورتلاندي.','Status: ready for review, not approved. Temperature correction factor: needs verification. The 0.03 / 0.10 precision limits (6.1, 6.2) are for portland cement.');
+  R.sum={rep}},
+ ex:{f:{liq:'Kerosine',ldens:'0.78'},t:{r:[{id:'1',m:'64.00',v0:'0.5',v1:'20.8',t0:'23.0',t1:'23.1'},{id:'2',m:'64.00',v0:'0.2',v1:'20.5',t0:'23.0',t1:'23.0'}]}}});
+
 /* ================= C114 chemical analysis ================= */
 const DEC={SiO2:1,Al2O3:1,Fe2O3:2,CaO:1,MgO:1,SO3:2,LOI:1,Na2O:2,K2O:2,SrO:2,TiO2:2,P2O5:2,ZnO:2,Mn2O3:3,S:2,Cl:3,IR:2,FL:1,CO2:1,WSA:2,ORG:3};
 MH.C114DEC=DEC;
@@ -644,7 +695,7 @@ own('2',['moist','aggsg','tgt','aci','trial','batch','stat'],'تصميم الخ�
  x(['فتح النسخة الاحتياطية في Microsoft Excel الحقيقي','Opening the Excel backup in real Microsoft Excel'],'-','pend',{ver:['ينتظر الفحص على جهاز المستخدم','Pending check on the user device']}),
  x(['تخزين سحابي (Supabase/Firebase)','Cloud storage (Supabase/Firebase)'],'-','na',{ver:['ينتظر قرار المستخدم؛ بلا حسابات أو مصاريف دون موافقة','Awaiting the user decision; no accounts or spending without approval']})]},
 own('3',['sieve','c117','c127','c128','c29','la','sound','clay','se','c40'],'اختبارات الركام','Aggregates testing')||{m:'3',name:['اختبارات الركام','Aggregates testing'],items:[x(['10 أدوات ركام: منخلي، غسل، كثافة نوعية، وزن حجمي، لوس أنجلوس، سلامة، كتل طين، معادل رمل، شوائب','10 aggregate tools: sieve, washing, SG, bulk density, LA, soundness, clay lumps, sand equivalent, organic'],'ASTM C136/C117/C127/C128/C29/C131/C88/C142/D2419/C40','exist',{link:'../aggregate/index.html',tested:['237 حالة اختبار مرجعية ناجحة','237 reference checks passing']})]},
-own('4',['c187','c191','c109','c204','c151','c114'],'اختبارات الأسمنت','Cement testing')||{m:'4',name:['اختبارات الأسمنت','Cement testing'],items:[x(['6 أدوات أسمنت: قوام قياسي، شك، مقاومة مونة، بلين، أوتوكلاف، تحليل كيميائي','6 cement tools: normal consistency, setting, mortar strength, Blaine, autoclave, chemical analysis'],'ASTM C187/C191/C109/C204/C151/C114','exist',{link:'../cement/index.html',tested:['116 حالة اختبار مرجعية ناجحة','116 reference checks passing']})]},
+own('4',['c187','c191','c109','c204','c151','c188','c114'],'اختبارات الأسمنت','Cement testing')||{m:'4',name:['اختبارات الأسمنت','Cement testing'],items:[x(['7 أدوات أسمنت: قوام قياسي، شك، مقاومة مونة، بلين، أوتوكلاف، كثافة (C188، جاهزة للمراجعة)، تحليل كيميائي','7 cement tools: normal consistency, setting, mortar strength, Blaine, autoclave, density (C188, ready for review), chemical analysis'],'ASTM C187/C191/C109/C204/C151/C188/C114','exist',{link:'../cement/index.html',tested:['116 حالة اختبار مرجعية ناجحة','116 reference checks passing']})]},
 own('5',['ph','cl','so4','tds','adens','dose','acons','wc','wcorr'],'المياه والإضافات','Water & admixtures')||{m:'5',name:['المياه والإضافات','Water & admixtures'],items:[x(['9 أدوات: pH، كلوريدات، كبريتات، TDS، كثافة إضافات، جرعة، استهلاك، w/c، تصحيح مياه','9 tools: pH, chloride, sulfate, TDS, admixture density, dosage, consumption, w/c, water correction'],'ASTM D512/D516/D4327/C1602','exist',{link:'../water/index.html',tested:['84 حالة اختبار مرجعية ناجحة','84 reference checks passing']})]},
 own('6',['marshall','gmb','gmm','vol','binder','grad','tsr','comp','design'],'الأسفلت','Asphalt')||{m:'6',name:['الأسفلت','Asphalt'],items:[x(['9 أدوات: مارشال ثبات وانسياب، Gmb، Gmm، فراغات/VMA/VFA، محتوى أسفلت (حرق واستخلاص)، تدرج، TSR، دمك، تصميم مارشال','9 tools: Marshall stability & flow, Gmb, Gmm, air voids/VMA/VFA, binder content (ignition and extraction), gradation, TSR, compaction, Marshall design'],'ASTM D6927/D2726/D2041/D3203/D2172/D6307 + AASHTO T308/T283/T166/T209/T11 + AI MS-2','exist',{link:'../asphalt/index.html',tested:['84 حالة اختبار مرجعية ناجحة','84 reference checks passing'],ver:['تحقق من نصوص مجانية كاملة ومن نسخك المصورة (D2172-11، D6926-16، D6307-16، MS-2 السابعة)','Verified against full free texts and your photographed copies (D2172-11, D6926-16, D6307-16, MS-2 7th)']})]},
 own('7',['plt','ev','ks'],'اختبار تحميل اللوحة','Plate load test')||{m:'7',name:['اختبار تحميل اللوحة','Plate load test (published preview - not approved)'],items:[x(['3 أدوات: منحنى الإجهاد والهبوط ومعامل رد فعل التربة k (D1196/T222/CRD-C 655 + FDOT)، معامل الانفعال Ev1/Ev2 (DIN 18134 / D1195)، معامل ويسترجارد ks عند 1.25 مم','3 tools: stress-settlement curve and modulus of soil reaction k (D1196/T222/CRD-C 655 + FDOT), strain modulus Ev1/Ev2 (DIN 18134 / D1195), Westergaard ks at 1.25 mm'],'ASTM D1196/D1195 + AASHTO T222 + CRD-C 655 + DIN 18134 + FDOT T222','exist',{link:'../plate/index.html',tested:['57 حالة اختبار مرجعية ناجحة','57 reference checks passing'],ver:['طوبقت مع النصوص المجانية الكاملة D1196-24 وD1195-21 وDIN 18134:2012 وFDOT FM 1-T222؛ أداة ks: معامل التحويل بانتظار التحقق من نص D1196/AASHTO T222 الأصلي','Checked against the full free texts D1196-24, D1195-21, DIN 18134:2012, FDOT FM 1-T222; ks tool: conversion factor pending verification against the original D1196/AASHTO T222 text']})]},
@@ -658,7 +709,7 @@ own('7',['plt','ev','ks'],'اختبار تحميل اللوحة','Plate load tes
 {m:'11',name:['الدقة الفنية','Technical accuracy'],items:[x(['فصل الحساب عن القبول، الإصدار في التقرير، خطوات وافتراضات ظاهرة، مصادر لكل معادلة، حالات اختبار مستقلة','Calculation separated from acceptance, edition in report, steps and assumptions shown, sources per equation, independent test cases'],'-','impl',{tested:['مطبق على أدوات تصميم الخلطات','Applied to mix design tools'],ver:['—','—']})]}
 ];
 })(typeof window!=='undefined'?window:globalThis);
-</script><script>MH.testResults={"c187":{"pass":7,"fail":0},"c191":{"pass":11,"fail":0},"c109":{"pass":30,"fail":0},"c204":{"pass":19,"fail":0},"c151":{"pass":5,"fail":0},"c114":{"pass":40,"fail":0},"inventory":{"pass":4,"fail":0}};</script><script>/* MH Materials Platform - UI, storage, charts, reports, backup */
+</script><script>MH.testResults={"c187":{"pass":7,"fail":0},"c191":{"pass":11,"fail":0},"c109":{"pass":30,"fail":0},"c204":{"pass":19,"fail":0},"c151":{"pass":5,"fail":0},"c114":{"pass":40,"fail":0},"c188":{"pass":22,"fail":0},"inventory":{"pass":4,"fail":0}};</script><script>/* MH Materials Platform - UI, storage, charts, reports, backup */
 (function(){
 'use strict';
 const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
@@ -1266,16 +1317,16 @@ function inventoryRows(){
   const out=[];
   MH.inventory.forEach(m=>{m.items.forEach(it=>{
     let status=it.s,tested=it.tested||'—',ver=it.ver||'—',name=it.n,std=it.std||'',link=it.link||'';
-    if(it.id&&MH.tests[it.id]){const T=MH.tests[it.id];name=T.name;std=T.std;status='impl';const r=testedOf(it.id);tested=r?{k:r}:'—';ver=T.verify?T.verify:null}
+    if(it.id&&MH.tests[it.id]){const T=MH.tests[it.id];name=T.name;std=T.std;status=T.status||'impl';const r=testedOf(it.id);tested=r?{k:r}:'—';ver=T.verify?T.verify:null}
     out.push({m:m.m,mn:m.name,name,std,status,tested,ver,link,id:it.id})})});
   return out;
 }
-const STAT={impl:['منفّذة','Implemented'],exist:['موجودة سابقاً','Existing'],part:['موجودة جزئياً (تُكمل)','Existing, to extend'],pend:['قيد التنفيذ / لم تبدأ','Pending'],na:['غير ممكنة على الاستضافة المجانية','Not possible on free hosting']};
+const STAT={impl:['منفّذة','Implemented'],exist:['موجودة سابقاً','Existing'],part:['موجودة جزئياً (تُكمل)','Existing, to extend'],pend:['قيد التنفيذ / لم تبدأ','Pending'],rev:['جاهزة للمراجعة (غير معتمدة)','Ready for review (not approved)'],na:['غير ممكنة على الاستضافة المجانية','Not possible on free hosting']};
 function inventoryPage(){
   const rows=inventoryRows();
   const cnt=k=>rows.filter(r=>r.status===k).length;
   let s='<div class="top"><div><h1>'+t('nav.inventory')+'</h1><p class="sub">'+t('inv.sub')+'</p></div><div class="row noprint"><button class="btn sec" id="invPrint">'+t('b.print')+'</button></div></div>';
-  s+='<div class="card"><div class="kpis">'+['impl','exist','part','pend','na'].map(k=>'<div class="kpi'+(k==='impl'?' y':'')+'"><span>'+STAT[k][LG()]+'</span><b>'+cnt(k)+'</b></div>').join('')+'</div><p class="note">'+t('inv.legend')+'</p></div>';
+  s+='<div class="card"><div class="kpis">'+['impl','rev','exist','part','pend','na'].map(k=>'<div class="kpi'+(k==='impl'?' y':'')+'"><span>'+STAT[k][LG()]+'</span><b>'+cnt(k)+'</b></div>').join('')+'</div><p class="note">'+t('inv.legend')+'</p></div>';
   let lastM=null;s+='<div class="card"><div class="tw"><table class="calc inv"><tr><th>'+t('inv.tool')+'</th><th>'+t('m.std')+'</th><th>'+t('inv.status')+'</th><th>'+t('inv.tested')+'</th><th>'+t('inv.verified')+'</th></tr>';
   rows.forEach(r=>{if(r.m!==lastM){lastM=r.m;s+='<tr class="modrow"><td colspan="5">'+esc(r.mn[LG()])+'</td></tr>'}
    const nm=Array.isArray(r.name)?r.name[LG()]:r.name;

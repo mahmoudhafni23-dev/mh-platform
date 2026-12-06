@@ -4519,6 +4519,40 @@
    "file": "pdfs/d1293-explainer-ar.pdf",
    "pages": 10,
    "file_size": 383670
+  },
+  {
+   "code": "ASTM C188-95 (2003)",
+   "org": "ASTM",
+   "topic": "cement",
+   "edition": "C188-95 (2003)",
+   "title_ar": "كثافة الأسمنت الهيدروليكي - قارورة لو شاتيليه (ASTM C188)",
+   "title_en": "Standard Test Method for Density of Hydraulic Cement (ASTM C188)",
+   "desc_ar": "شرح تعليمي بالعامية المصرية لمواصفة قياس كثافة الأسمنت بقارورة لو شاتيليه: الجهاز والسائل، الإجراء، حساب الكثافة والوزن النوعي، حدود الدقة، وما لا تذكره المواصفة (معامل تصحيح الحرارة: تحتاج تحقق). مرتبط بأداة C188 في منصة الأسمنت (جاهزة للمراجعة وليست معتمدة).",
+   "desc_en": "Colloquial Egyptian-Arabic explainer of ASTM C188 density of hydraulic cement by Le Chatelier flask: apparatus and liquid, procedure, density and specific gravity calculation, precision limits, and what the standard does not state (temperature correction factor: needs verification). Linked to the C188 tool in the cement platform (ready for review, not approved).",
+   "keywords": "ASTM C188 AASHTO T133 كثافة الأسمنت الوزن النوعي قارورة لو شاتيليه Le Chatelier kerosene كيروسين density cement",
+   "official_url": "https://store.astm.org/standards/c188",
+   "explain": [
+    {
+     "h": "محتوى الشرح",
+     "items": [
+      "الكثافة = كتلة الأسمنت (حوالي 64 جم للبورتلاندي، بدقة 0.05 جم) ÷ الحجم المزاح (5.2، 4.3)",
+      "القراءة الأولى بين 0 و1 مل والنهائية في التدريج 18 إلى 24 مل (4.2، 3.1.2)",
+      "فرق حرارة القارورة بين القراءتين لا يزيد عن 0.2°م (4.4)",
+      "ثلاث منازل عشرية ثم التقريب لأقرب 0.01، والوزن النوعي = الكثافة ÷ 1 (ملحوظتا 5 و6)",
+      "حد الدقة: 0.03 لمشغل واحد و0.10 بين معملين (6.1، 6.2)",
+      "معامل تصحيح الحرارة غير موجود في النص: تحتاج تحقق"
+     ]
+    }
+   ],
+   "importance": 4,
+   "source_ar": "الشرح مبني على نسخة المستخدم من C188-95 (2003) وكل رقم منسوب لبند المواصفة. أحدث إصدار على متجر ASTM هو C188-26 (وهو أحدث من النسخة المرفوعة): راجع النسخة المطلوبة في مشروعك.",
+   "id": 100,
+   "created": "2026-12-06",
+   "updated": "2026-12-06",
+   "published": true,
+   "file": "pdfs/c188-explainer-ar.pdf",
+   "pages": 4,
+   "file_size": 288170
   }
  ]
 }

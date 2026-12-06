@@ -289,16 +289,16 @@ function inventoryRows(){
   const out=[];
   MH.inventory.forEach(m=>{m.items.forEach(it=>{
     let status=it.s,tested=it.tested||'—',ver=it.ver||'—',name=it.n,std=it.std||'',link=it.link||'';
-    if(it.id&&MH.tests[it.id]){const T=MH.tests[it.id];name=T.name;std=T.std;status='impl';const r=testedOf(it.id);tested=r?{k:r}:'—';ver=T.verify?T.verify:null}
+    if(it.id&&MH.tests[it.id]){const T=MH.tests[it.id];name=T.name;std=T.std;status=T.status||'impl';const r=testedOf(it.id);tested=r?{k:r}:'—';ver=T.verify?T.verify:null}
     out.push({m:m.m,mn:m.name,name,std,status,tested,ver,link,id:it.id})})});
   return out;
 }
-const STAT={impl:['منفّذة','Implemented'],exist:['موجودة سابقاً','Existing'],part:['موجودة جزئياً (تُكمل)','Existing, to extend'],pend:['قيد التنفيذ / لم تبدأ','Pending'],na:['غير ممكنة على الاستضافة المجانية','Not possible on free hosting']};
+const STAT={impl:['منفّذة','Implemented'],exist:['موجودة سابقاً','Existing'],part:['موجودة جزئياً (تُكمل)','Existing, to extend'],pend:['قيد التنفيذ / لم تبدأ','Pending'],rev:['جاهزة للمراجعة (غير معتمدة)','Ready for review (not approved)'],na:['غير ممكنة على الاستضافة المجانية','Not possible on free hosting']};
 function inventoryPage(){
   const rows=inventoryRows();
   const cnt=k=>rows.filter(r=>r.status===k).length;
   let s='<div class="top"><div><h1>'+t('nav.inventory')+'</h1><p class="sub">'+t('inv.sub')+'</p></div><div class="row noprint"><button class="btn sec" id="invPrint">'+t('b.print')+'</button></div></div>';
-  s+='<div class="card"><div class="kpis">'+['impl','exist','part','pend','na'].map(k=>'<div class="kpi'+(k==='impl'?' y':'')+'"><span>'+STAT[k][LG()]+'</span><b>'+cnt(k)+'</b></div>').join('')+'</div><p class="note">'+t('inv.legend')+'</p></div>';
+  s+='<div class="card"><div class="kpis">'+['impl','rev','exist','part','pend','na'].map(k=>'<div class="kpi'+(k==='impl'?' y':'')+'"><span>'+STAT[k][LG()]+'</span><b>'+cnt(k)+'</b></div>').join('')+'</div><p class="note">'+t('inv.legend')+'</p></div>';
   let lastM=null;s+='<div class="card"><div class="tw"><table class="calc inv"><tr><th>'+t('inv.tool')+'</th><th>'+t('m.std')+'</th><th>'+t('inv.status')+'</th><th>'+t('inv.tested')+'</th><th>'+t('inv.verified')+'</th></tr>';
   rows.forEach(r=>{if(r.m!==lastM){lastM=r.m;s+='<tr class="modrow"><td colspan="5">'+esc(r.mn[LG()])+'</td></tr>'}
    const nm=Array.isArray(r.name)?r.name[LG()]:r.name;

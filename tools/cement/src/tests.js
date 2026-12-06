@@ -5,6 +5,7 @@ const results={};let P=0,F=0;
 const near=(id,name,got,exp,tol)=>{const okk=typeof got==='number'&&Math.abs(got-exp)<=(tol==null?1e-6:tol);(results[id]=results[id]||{pass:0,fail:0});results[id].pass+=okk?1:0;results[id].fail+=okk?0:1;okk?P++:F++;if(!okk)console.log('FAIL '+id+' '+name+': got '+got+' expected '+exp)};
 const eq=(id,name,got,exp)=>near(id,name,got?1:0,exp?1:0,0);
 const same=(id,name,got,exp)=>{const okk=got===exp;(results[id]=results[id]||{pass:0,fail:0});results[id].pass+=okk?1:0;results[id].fail+=okk?0:1;okk?P++:F++;if(!okk)console.log('FAIL '+id+' '+name+': got '+got+' expected '+exp)};
+const r3=x=>Math.round(x*1000)/1000;
 const clone=o=>JSON.parse(JSON.stringify(o));
 const run=(id,x)=>MH.run(id,x||MH.tests[id].ex,{});
 const kp=(R,en)=>{const k=R.kpis.find(k=>MH.MHI.tr('en',k.k).startsWith(en));return k?(k.txt!=null?k.txt:k.v):undefined};
@@ -134,12 +135,40 @@ let R;
  x=clone(MH.tests.c114.ex);x.f.preset='V';x.f.l_c4af2='25';x.f.l_mg='6';x.f.l_so3a='2.3';x.f.l_so3b='';x.f.l_c3a='5';R2=run('c114',x);
  eq('c114','Type V: C4AF + 2 C3A = 26.5 > 25 flagged',R2.checks.some(c=>/C4AF \+ 2 C3A/.test(MH.MHI.tr('en',c[0]))&&c[c.length-1]==='FAIL'),true);}
 
+/* ---- C188 density of hydraulic cement (hand-worked first: 64 g / 20.3 cm3 = 3.1527 -> 3.15; V = 20.8 - 0.5 = 20.3 mL) ---- */
+{R=run('c188');eq('c188','example: no errors',!R.errors.length,true);
+ near('c188','hand calc 64 / 20.3 = 3.15 (reported)',kp(R,'Density'),3.15,1e-9);
+ near('c188','sp gr = density / 1',kp(R,'Specific gravity'),3.15,1e-9);
+ near('c188','3-decimal value 64/20.3 = 3.153',r3(64/20.3),3.153,1e-9);
+ eq('c188','no warnings on the example',R.warns.length===0,true);
+ const bx=(row)=>{const x=clone(MH.tests.c188.ex);x.t.r=[Object.assign({id:'1',m:'64.00',v0:'0.5',v1:'20.8'},row)];return MH.run('c188',x,{})};
+ let Z=bx({m:'0'});eq('c188','zero mass rejected',Z.errors.length===1&&/zero/.test(MH.MHI.tr('en',Z.errors[0].k)),true);
+ Z=bx({m:'-64'});eq('c188','negative mass rejected',Z.errors.length===1&&/negative/.test(MH.MHI.tr('en',Z.errors[0].k)),true);
+ Z=bx({v0:'-0.5'});eq('c188','negative reading rejected',Z.errors.length===1&&/negative/.test(MH.MHI.tr('en',Z.errors[0].k)),true);
+ Z=bx({m:''});eq('c188','empty mass rejected',Z.errors.length===1&&/empty/.test(MH.MHI.tr('en',Z.errors[0].k)),true);
+ Z=bx({v1:''});eq('c188','empty final reading rejected',Z.errors.length===1&&/empty/.test(MH.MHI.tr('en',Z.errors[0].k)),true);
+ Z=bx({v0:'',v1:''});eq('c188','empty readings rejected',Z.errors.length===1,true);
+ Z=bx({v1:'0.3'});eq('c188','final lower than first rejected',Z.errors.length===1&&/lower/.test(MH.MHI.tr('en',Z.errors[0].k)),true);
+ Z=bx({v1:'0.5'});eq('c188','equal readings (zero volume) rejected',Z.errors.length===1&&/equal/.test(MH.MHI.tr('en',Z.errors[0].k)),true);
+ Z=bx({m:'abc'});eq('c188','non-numeric rejected',Z.errors.length===1,true);
+ Z=bx({m:'0'});eq('c188','rejected row produces no density',Z.kpis.length===0,true);
+ const x=clone(MH.tests.c188.ex);x.t.r=[{id:'1',m:'',v0:'',v1:''},{id:'2',m:'',v0:'',v1:''}];Z=MH.run('c188',x,{});eq('c188','all rows empty rejected',Z.errors.length>=1&&Z.kpis.length===0,true);
+ // C188 4.4: > 0.2 C flask temperature change warns; 6.1: tests differing by more than 0.03 warn
+ Z=bx({t0:'23.0',t1:'23.5'});eq('c188','4.4 temperature change 0.5 C warns',Z.warns.length>=1,true);
+ Z=bx({v1:'25.0'});eq('c188','final reading outside 18-24 mL warns',Z.warns.length>=1,true);
+ const y=clone(MH.tests.c188.ex);y.t.r[1]={id:'2',m:'64.00',v0:'0.2',v1:'20.7'};Z=MH.run('c188',y,{});eq('c188','6.1 difference 3.2000-3.1527... > 0.03 warns',Z.warns.length>=1,true);
+ // temperature correction factor is not in the text: constant is flagged, not invented
+ same('c188','temperature correction factor flagged needs verification',MH.C188.TEMPCORR,'needs verification');
+ eq('c188','constants: 0.05 g, 64 g, 0.2 C, 0.03, 0.10',MH.C188.MIN_G===0.05&&MH.C188.PORTLAND_G===64&&MH.C188.DT===0.2&&MH.C188.REPEAT===0.03&&MH.C188.MULTI===0.10,true);
+ eq('c188','supplementary NIST paper cited as not the standard',R.srcs.some(x=>/Supplementary \(not the standard\)/.test(x.txt)),true);
+ eq('c188','status ready for review (not approved)',MH.tests.c188.status==='rev',true);}
+
 /* ---- inventory ---- */
 {const inv=MH.inventory;const m4=inv.find(x=>x.m==='4'),m3=inv.find(x=>x.m==='3');
- eq('inventory','module 4 items all built tools',m4&&m4.items.length===6&&m4.items.every(i=>i.id&&MH.tests[i.id]),true);
+ eq('inventory','module 4 items all built tools',m4&&m4.items.length===7&&m4.items.every(i=>i.id&&MH.tests[i.id]),true);
  eq('inventory','module 3 linked as existing',m3&&m3.items[0].s==='exist'&&/aggregate/.test(m3.items[0].link),true);
  eq('inventory','module 2 exist',inv.find(x=>x.m==='2').items[0].s==='exist',true);
- eq('inventory','six cement tools registered',['c187','c191','c109','c204','c151','c114'].every(i=>MH.tests[i]&&MH.tests[i].ex),true);}
+ eq('inventory','seven cement tools registered',['c187','c191','c109','c204','c151','c188','c114'].every(i=>MH.tests[i]&&MH.tests[i].ex),true);}
 
 console.log('PASS '+P+' FAIL '+F);
 require('fs').writeFileSync(process.argv[2]||'/tmp/cem_results.json',JSON.stringify(results));
