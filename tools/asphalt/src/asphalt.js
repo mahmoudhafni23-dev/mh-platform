@@ -23,9 +23,10 @@ const SRC={
 const T1=[[25.4,5.56],[27.0,5.00],[28.6,4.55],[30.2,4.17],[31.8,3.85],[33.3,3.57],[34.9,3.33],[36.5,3.03],[38.1,2.78],[39.7,2.50],[41.3,2.27],[42.9,2.08],[44.4,1.92],[46.0,1.79],[47.6,1.67],[49.2,1.56],[50.8,1.47],[52.4,1.39],[54.0,1.32],[55.6,1.25],[57.2,1.19],[58.7,1.14],[60.3,1.09],[61.9,1.04],[63.5,1.00],[65.1,0.96],[66.7,0.93],[68.3,0.89],[69.8,0.86],[71.4,0.83],[73.0,0.81],[74.6,0.78],[76.2,0.76]];
 const ratioOf=h=>MH.lin(T1,h);
 const GW=997.0; // density of water at 25 C = 997.0 kg/m3 (ASTM D2726-19 11.2, D2041; WAQTC T209 prints 997.1 - identical at report precision)
-const fmt=(x,n)=>ok(x)?(+x).toFixed(n==null?2:n):'—';
+const fmt=(x,n)=>ok(x)?MH.fx(+x,n==null?2:n):'—';
 const rowsOK=(d,id,cols)=>rowsOf(d,id,cols).filter(r=>!r.empty);
-const limF=(u)=>[f('lmin',['حد أدنى (اختياري، من مواصفة المشروع)','Min limit (optional, from the project spec)'],u,{}),f('lmax',['حد أقصى (اختياري، من مواصفة المشروع)','Max limit (optional, from the project spec)'],u,{})];
+const LIMO=u=>(u==='°C'||u==='pH')?{}:{min:0};
+const limF=(u)=>[f('lmin',['حد أدنى (اختياري، من مواصفة المشروع)','Min limit (optional, from the project spec)'],u,LIMO(u)),f('lmax',['حد أقصى (اختياري، من مواصفة المشروع)','Max limit (optional, from the project spec)'],u,LIMO(u))];
 /* corrected stability helper shared by marshall and design */
 function corrStab(meas,h,R,tag){
   const r=ratioOf(h);
@@ -92,7 +93,7 @@ MH.def({id:'gmb',grp:'a_test',std:'ASTM D2726 / AASHTO T166',ed:'D2726-19 (full 
   if(R.errors.length)return;
   if(out.length<3)R.warn('عدد العينات {n} أقل من ثلاثة؛ D6927 6.1 يشترط ثلاث عينات على الأقل لكل خلطة','Specimen count {n} is below three; D6927 6.1 requires a minimum of three specimens per mixture',{n:out.length});
   R.tab('نتائج العينات','Specimen results',[['العينة','Specimen'],['Gmb','Gmb'],['الكثافة','Density'],['الامتصاص %','Absorption %']],
-   out.map(o=>[o.id,o.g,o.den,ok(o.ab)?+o.ab.toFixed(1):o.ab]),[0,3,0,1]);
+   out.map(o=>[o.id,o.g,o.den,ok(o.ab)?+MH.fx(o.ab,1):o.ab]),[0,3,0,1]);
   const m=mean(out.map(o=>o.g));
   R.kpi('متوسط Gmb','Mean Gmb',m,'',3,1);
   R.kpi('متوسط الكثافة','Mean density',m*GW,'kg/m³',0);
@@ -191,21 +192,21 @@ MH.def({id:'binder',grp:'a_test',std:'AASHTO T308 / ASTM D6307 (ignition) / ASTM
  steps:[['الطريقة B (D6307-98 13.7-13.15): سخّن العينة عند 540±5°م ≥ 45 دقيقة، برّدها ≥ 10 دقائق، زن (MA)، أعدها للفرن ≥ 15 دقيقة، برّد ≥ 10 دقائق وزن، وكرر حتى لا يتجاوز التغير 0.01% من الكتلة الابتدائية MB','Method B (D6307-98 13.7-13.15): heat the sample at 540 +/- 5 C for at least 45 min, cool at least 10 min, weigh (MA), return to the furnace for at least 15 min, cool at least 10 min and weigh, and repeat until the change is not over 0.01 % of the initial mass MB'],['جفف العينة أو حدد رطوبتها (T329 / D1461)؛ وكتلة عينة الحرق لا تقل عن جدول 1 في D6307 (0.5 كجم لركام 4.75 مم حتى 4 كجم لركام 37.5 مم؛ 2 كجم لركام 19 مم)','Dry the sample or determine its moisture (T329 / D1461); the ignition sample mass must meet the D6307 Table 1 minimum (0.5 kg for 4.75 mm NMAS up to 4 kg for 37.5 mm; 2 kg for 19 mm)'],['للحرق: حدد Cf بحرق ثلاث عينات معايرة (D6307 9.7) أو أدخل قيمة الجهة، ثم احرق عند 540±5°م حتى ثبات الكتلة (تغير ≤ 0.01%)','Ignition: determine Cf by burning three calibration samples (D6307 9.7) or enter the agency value, then burn at 540 +/- 5 C to constant mass (change <= 0.01 %)'],['للاستخلاص: استخلص بالمذيب وجفف الركام حتى ثبات الكتلة وزنه (W3)','Extraction: extract with solvent, dry the aggregate to constant mass and weigh it (W3)'],['للاستخلاص: حدد الغرامات المعدنية W4 بالتفحيم أو الطرد المركزي أو الحجمية (أو أهملها لمراقبة المصنع فقط)','Extraction: determine the mineral matter W4 by ashing, centrifuge, or the volumetric method (or omit it for plant control only)']],
  fields:[sel('meth',['الطريقة','Method'],[['ign','فرن الحرق (T308)','Ignition oven (T308)'],['ext','الاستخلاص بالمذيب (D2172)','Solvent extraction (D2172)']]),
   f('Mi',['كتلة العينة الابتدائية Mi / جزء الاختبار W1','Initial sample mass Mi / test portion W1'],'g',{req:1,min:0}),
-  f('Mf',['كتلة العينة بعد الحرق Mf (وضع الحرق)','Sample mass after burn Mf (ignition mode)'],'g',{min:0}),
+  f('Mf',['كتلة العينة بعد الحرق Mf (وضع الحرق)','Sample mass after burn Mf (ignition mode)'],'g',{min:0,pos:1}),
   f('MC',['رطوبة العينة المرافقة MC (0 إن جُففت)','Companion moisture MC (0 if oven-dried)'],'%',{min:0,def:'0'}),
   f('Cf',['معامل تصحيح الركام Cf (يُحسب من جدول المعايرة إن مُلئ)','Aggregate correction factor Cf (computed from the calibration table when filled)'],'%',{def:'0'}),
   f('wm',['رطوبة الخلطة % بطريقة D1461 (وضع الاستخلاص، 0 إن كانت جافة)','Mix moisture % by D1461 (extraction mode, 0 if dry)'],'%',{min:0,def:'0'}),
-  f('W3',['كتلة الركام المستخلص الجاف W3 (وضع الاستخلاص)','Dry extracted aggregate mass W3 (extraction mode)'],'g',{min:0}),
+  f('W3',['كتلة الركام المستخلص الجاف W3 (وضع الاستخلاص)','Dry extracted aggregate mass W3 (extraction mode)'],'g',{min:0,pos:1}),
   sel('w4m',['طريقة تحديد الغرامات المعدنية في المستخلص W4 (وضع الاستخلاص)','Mineral-matter-in-extract W4 method (extraction mode)'],[['ash','التفحيم 11.6.1','Ashing 11.6.1'],['cen','الطرد المركزي 11.6.2 (W4 مباشرة)','Centrifuge 11.6.2 (direct W4)'],['vol','الحجمية 11.6.3','Volumetric 11.6.3'],['none','بدون (مراقبة مصنع فقط، ملاحظة 13)','None (plant control only, Note 13)']]),
   f('G',['التفحيم: كتلة الرماد في الجزء المأخوذ G','Ashing: ash in aliquot G'],'g',{min:0}),
-  f('V1',['التفحيم: الحجم الكلي للمستخلص V1','Ashing: total extract volume V1'],'mL',{min:0}),
-  f('V2',['التفحيم: الحجم بعد سحب الجزء V2','Ashing: volume after aliquot removed V2'],'mL',{min:0}),
+  f('V1',['التفحيم: الحجم الكلي للمستخلص V1','Ashing: total extract volume V1'],'mL',{min:0,pos:1}),
+  f('V2',['التفحيم: الحجم بعد سحب الجزء V2','Ashing: volume after aliquot removed V2'],'mL',{min:0,pos:1}),
   f('W4',['الطرد المركزي: الغرامات المعدنية المقاسة W4','Centrifuge: measured mineral matter W4'],'g',{min:0}),
-  f('G1',['الحجمية: الثقل النوعي للمذيب G1 (D2111)','Volumetric: solvent sp gr G1 (D2111)'],'',{min:0}),
-  f('G2',['الحجمية: الثقل النوعي للغرامات G2 (C128)','Volumetric: fines sp gr G2 (C128)'],'',{min:0}),
-  f('G3',['الحجمية: الثقل النوعي للبيتومين G3 (D70)','Volumetric: asphalt sp gr G3 (D70)'],'',{min:0}),
-  f('Vf',['الحجمية: حجم القارورة المعايرة','Volumetric: calibrated flask volume'],'mL',{min:0}),
-  f('Mc',['الحجمية: كتلة محتويات القارورة (مستخلص + مذيب تكملة)','Volumetric: mass of flask contents (extract + solvent fill)'],'g',{min:0}),
+  f('G1',['الحجمية: الثقل النوعي للمذيب G1 (D2111)','Volumetric: solvent sp gr G1 (D2111)'],'',{min:0,pos:1}),
+  f('G2',['الحجمية: الثقل النوعي للغرامات G2 (C128)','Volumetric: fines sp gr G2 (C128)'],'',{min:0,pos:1}),
+  f('G3',['الحجمية: الثقل النوعي للبيتومين G3 (D70)','Volumetric: asphalt sp gr G3 (D70)'],'',{min:0,pos:1}),
+  f('Vf',['الحجمية: حجم القارورة المعايرة','Volumetric: calibrated flask volume'],'mL',{min:0,pos:1}),
+  f('Mc',['الحجمية: كتلة محتويات القارورة (مستخلص + مذيب تكملة)','Volumetric: mass of flask contents (extract + solvent fill)'],'g',{min:0,pos:1}),
   f('W4x',['غرامات إضافية تُضاف لـ W4 (زيادة كتلة حلقة اللباد، ملاحظة 6 في -01؛ اختياري)','Extra fines added to W4 (felt filter-ring gain, -01 Note 6; optional)'],'g',{min:0,def:'0'})].concat(limF('%')),
  tables:[{id:'cm',title:['فحص ثبات الكتلة (وضع الحرق): أوزان متتابعة','Constant-mass check (ignition mode): successive masses'],cols:[tcol('id',['القراءة','Reading']),ncol('m',['الكتلة بعد الحرق','Mass after burn'],'g',{min:0})],rows:2},
   {id:'cf',title:['معايرة معامل التصحيح (D6307 9.13): ثلاث عينات لكل نوع خلطة','Correction-factor calibration (D6307 9.13): three samples per mix type'],cols:[tcol('id',['العينة','Sample']),ncol('MI',['الكتلة قبل الحرق MI','Mass before ignition MI'],'g',{min:0}),ncol('ML',['الكتلة بعد الحرق ML','Mass after ignition ML'],'g',{min:0}),ncol('P',['نسبة البيتومين الفعلية P','Actual binder P'],'%',{min:0})],rows:3}],
@@ -423,10 +424,10 @@ MH.def({id:'design',grp:'a_design',std:'Marshall (D6926/D6927/D2726/D2041) + age
   f('vt',['هدف الفراغات الهوائية','Air-voids target'],'%',{min:2,max:6,def:'4.0'}),
   f('Gsb',['Gsb للركام (أو احسبه من جدول المكونات)','Aggregate Gsb (or compute from the blend table)'],'-',{min:1,max:3.5}),
   sel('preset',['معايير قبول مسبقة بمصدرها (تملأ الحدود وتبقى قابلة للتعديل)','Sourced criteria preset (fills limits; stays editable)'],[['','بدون (إدخال يدوي)','None (manual)'],['light','AI MS-2 خفيفة','AI MS-2 light'],['medium','AI MS-2 متوسطة','AI MS-2 medium'],['heavy','AI MS-2 ثقيلة','AI MS-2 heavy']]),
-  f('smin',['أدنى ثبات مصحح','Min corrected stability'],'N',{}),
-  f('fmin',['أدنى انسياب','Min flow'],'0.01 in',{}),f('fmax',['أقصى انسياب','Max flow'],'0.01 in',{}),
-  f('vmin',['أدنى Va','Min Va'],'%',{}),f('vmax',['أقصى Va','Max Va'],'%',{}),
-  f('vfmin',['أدنى VFA','Min VFA'],'%',{}),f('vfmax',['أقصى VFA','Max VFA'],'%',{}),
+  f('smin',['أدنى ثبات مصحح','Min corrected stability'],'N',{min:0}),
+  f('fmin',['أدنى انسياب','Min flow'],'0.01 in',{min:0}),f('fmax',['أقصى انسياب','Max flow'],'0.01 in',{min:0}),
+  f('vmin',['أدنى Va','Min Va'],'%',{min:0}),f('vmax',['أقصى Va','Max Va'],'%',{min:0}),
+  f('vfmin',['أدنى VFA','Min VFA'],'%',{min:0}),f('vfmax',['أقصى VFA','Max VFA'],'%',{min:0}),
   f('vmmin',['أدنى VMA','Min VMA'],'%',{})],
  tables:[{id:'bl',title:['مكونات الركام (Gsb)','Aggregate fractions (Gsb)'],cols:[tcol('id',['المكون','Fraction']),ncol('p',['% من الركام','% of aggregate'],'%',{min:0,max:100}),ncol('g',['Gsb','Bulk SG'],'-',{min:1,max:3.5})],rows:3},
   {id:'gr',title:['تدرج الركام (JMF)','Aggregate gradation (JMF)'],cols:[scol('sz',['المنخل مم','Sieve mm'],SIEVES.map(s=>[String(s[0]),s[1],s[1]])),ncol('pp',['المار %','Passing %'],'%',{min:0,max:100})],rows:6},
@@ -488,7 +489,7 @@ MH.def({id:'design',grp:'a_design',std:'Marshall (D6926/D6927/D2726/D2041) + age
     VMA:withV.length>=2?interpAt(withV.map(o=>[o.ac,o.VMA]),OAC):NaN,
     VFA:withV.filter(o=>ok(o.VFA)).length>=2?interpAt(withV.filter(o=>ok(o.VFA)).map(o=>[o.ac,o.VFA]),OAC):NaN};
    R.tab('الخواص عند OAC (استكمال خطي)','Properties at OAC (linear interpolation)',[['الخاصية','Property'],['القيمة','Value']],
-    [['الثبات المصحح N / Corrected stability N',ok(atO.st)?atO.st.toFixed(0):'—'],['الكثافة kg/m³ / Density',ok(atO.den)?atO.den.toFixed(0):'—'],['الانسياب 0.01in / Flow',ok(atO.fl)?atO.fl.toFixed(1):'—'],['Va %',ok(atO.Va)?atO.Va.toFixed(2):'—'],['VMA %',ok(atO.VMA)?atO.VMA.toFixed(2):'—'],['VFA %',ok(atO.VFA)?atO.VFA.toFixed(1):'—']]);
+    [['الثبات المصحح N / Corrected stability N',ok(atO.st)?MH.fx(atO.st,0):'—'],['الكثافة kg/m³ / Density',ok(atO.den)?MH.fx(atO.den,0):'—'],['الانسياب 0.01in / Flow',ok(atO.fl)?MH.fx(atO.fl,1):'—'],['Va %',ok(atO.Va)?MH.fx(atO.Va,2):'—'],['VMA %',ok(atO.VMA)?MH.fx(atO.VMA,2):'—'],['VFA %',ok(atO.VFA)?MH.fx(atO.VFA,1):'—']]);
    const p=d.f.preset&&AIC[d.f.preset];
    if(p)R.step('Criteria preset: '+MH.MHI.tr('en',p.name)+' (values below are the typed, editable ones)');
    R.check('الثبات عند OAC','Stability at OAC',atO.st,d.f.smin,'','N',0);

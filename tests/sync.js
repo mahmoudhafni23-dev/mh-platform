@@ -18,4 +18,6 @@ for(const m of fs.readdirSync(root)){
   }
   ok(!/<<<<<<<|>>>>>>>/.test(html),m+' no merge markers');
 }
+const a11y=fs.readFileSync(path.join(root,'shared','a11y.js'),'utf8').replace(/\n$/,'');
+for(const m of fs.readdirSync(root)){const idx=path.join(root,m,'index.html');if(fs.existsSync(idx))ok(fs.readFileSync(idx,'utf8').includes(a11y),m+' includes shared/a11y.js');}
 console.log('\n'+pass+' passed, '+fail+' failed');process.exit(fail?1:0);

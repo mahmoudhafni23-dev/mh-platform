@@ -4,7 +4,7 @@ const MH=root.MH||require('./eng.js');
 const {f,sel,txt,tcol,ncol,scol,N,ok,blank,mean,sd,rowsOf,dtime,fmin,pdate,fdate,DAY}=MH;
 MH.group('c_fresh',['اختبارات الخرسانة الطازجة','Fresh concrete tests'],1);
 MH.group('c_hard',['اختبارات الخرسانة المتصلدة','Hardened concrete tests'],1);
-const limF=(unit,ar,en)=>[f('lmin',['الحد الأدنى للمشروع (اختياري)',en||'Project minimum (optional)'],unit),f('lmax',['الحد الأقصى للمشروع (اختياري)','Project maximum (optional)'],unit)];
+const limF=(unit,ar,en)=>[f('lmin',['الحد الأدنى للمشروع (اختياري)',en||'Project minimum (optional)'],unit,unit==='°C'?{}:{min:0}),f('lmax',['الحد الأقصى للمشروع (اختياري)','Project maximum (optional)'],unit,unit==='°C'?{}:{min:0})];
 const LIM='لا توجد حدود مشروع مُدخلة، لذلك لا يُصدر الجدول حكماً بالقبول. أدخل الحدود من مواصفة المشروع.';
 const LIMe='No project limits entered, so no acceptance statement is made. Enter the limits from the project specification.';
 const noLim=(R,d)=>{if(blank(d.f.lmin)&&blank(d.f.lmax))R.note(LIM,LIMe)};
@@ -76,12 +76,12 @@ MH.def({id:'unitwt',grp:'c_fresh',std:'ASTM C138/C138M',ed:'C138/C138M-24a (veri
  calc(d,R){
   let Vm=N(d.f.Vm);const Mm=N(d.f.Mm);
   if(!ok(Mm)){return R.err('أدخل كتلة الوعاء الفارغ','Enter the empty measure mass')}
-  if(!(Vm>0)){const Mw=N(d.f.Mw),Tw=N(d.f.Tw);if(Mw>0&&ok(Tw)){Vm=Mw/MH.rhoW(Tw);R.step('Vm = Mw / ρw(T) = '+Mw+' / '+MH.rhoW(Tw).toFixed(5)+' = '+Vm.toFixed(3)+' L');R.assumeT('حجم الوعاء محسوب من كتلة الماء وكثافته عند الحرارة المُدخلة (جدول كثافة الماء).','Measure volume computed from water mass and water density at the entered temperature.')}else return R.err('أدخل حجم الوعاء أو كتلة ماء المعايرة مع حرارته','Enter the measure volume, or the calibration water mass with its temperature')}
+  if(!(Vm>0)){const Mw=N(d.f.Mw),Tw=N(d.f.Tw);if(Mw>0&&ok(Tw)){Vm=Mw/MH.rhoW(Tw);R.step('Vm = Mw / ρw(T) = '+Mw+' / '+MH.rhoW(Tw).toFixed(5)+' = '+MH.fx(Vm,3)+' L');R.assumeT('حجم الوعاء محسوب من كتلة الماء وكثافته عند الحرارة المُدخلة (جدول كثافة الماء).','Measure volume computed from water mass and water density at the entered temperature.')}else return R.err('أدخل حجم الوعاء أو كتلة ماء المعايرة مع حرارته','Enter the measure volume, or the calibration water mass with its temperature')}
   const rows=rowsOK(d,'m',['id','Mc']),Ds=[];
   if(!rows.length)return R.err('أدخل كتلة الوعاء مع الخرسانة','Enter the mass of the measure with concrete');
   const tab=[];
   rows.forEach(r=>{const Mc=N(r.raw.Mc);if(!ok(Mc)||Mc<=Mm){R.err('الصف {row}: كتلة الوعاء مع الخرسانة يجب أن تتجاوز الفارغ','Row {row}: loaded mass must exceed empty mass',{row:r.i+1});return}
-   const D=(Mc-Mm)/Vm*1000;Ds.push(D);tab.push([r.raw.id||r.i+1,Mc,Mc-Mm,D]);R.step('D'+(r.i+1)+' = ('+Mc+' − '+Mm+') / '+Vm.toFixed(3)+' × 1000 = '+D.toFixed(1)+' kg/m³')});
+   const D=(Mc-Mm)/Vm*1000;Ds.push(D);tab.push([r.raw.id||r.i+1,Mc,Mc-Mm,D]);R.step('D'+(r.i+1)+' = ('+Mc+' − '+Mm+') / '+MH.fx(Vm,3)+' × 1000 = '+MH.fx(D,1)+' kg/m³')});
   if(R.errors.length)return;
   const D=mean(Ds);
   R.tab('الكثافة','Density',['#',['الكتلة الكلية','Gross','kg'],['كتلة الخرسانة','Concrete','kg'],['الكثافة D','Density D','kg/m³']],tab,[0,3,3,1]);
@@ -101,16 +101,16 @@ MH.def({id:'unitwt',grp:'c_fresh',std:'ASTM C138/C138M',ed:'C138/C138M-24a (veri
      if(ok(vol))Vabs+=vol;if(k==='agg')water+=carried;
      mt.push({n:r.raw.n||'',k,m})});
    if(R.errors.length)return;
-   const Y=W/D;R.step('W = '+W.toFixed(2)+' kg ; Y = W / D = '+W.toFixed(2)+' / '+D.toFixed(1)+' = '+Y.toFixed(4)+' m³');
+   const Y=W/D;R.step('W = '+MH.fx(W,2)+' kg ; Y = W / D = '+MH.fx(W,2)+' / '+MH.fx(D,1)+' = '+MH.fx(Y,4)+' m³');
    R.kpi('كتلة الدفعة W','Batch mass W',W,'kg',1).kpi('المحصول Y','Yield Y',Y,'m³',3,1);
-   if(N(d.f.Yd)>0){const Ry=Y/N(d.f.Yd);R.kpi('المحصول النسبي Ry','Relative yield Ry',Ry,'',3,1);R.step('Ry = '+Y.toFixed(4)+' / '+N(d.f.Yd)+' = '+Ry.toFixed(4));R.sum.Ry=Ry}
-   if(Cb>0){R.kpi('محتوى الأسمنت الفعلي','Actual cementitious content',Cb/Y,'kg/m³',0,1);R.sum.N=Cb/Y;R.step('N = '+Cb+' / '+Y.toFixed(4)+' = '+(Cb/Y).toFixed(1)+' kg/m³')}
+   if(N(d.f.Yd)>0){const Ry=Y/N(d.f.Yd);R.kpi('المحصول النسبي Ry','Relative yield Ry',Ry,'',3,1);R.step('Ry = '+MH.fx(Y,4)+' / '+N(d.f.Yd)+' = '+MH.fx(Ry,4));R.sum.Ry=Ry}
+   if(Cb>0){R.kpi('محتوى الأسمنت الفعلي','Actual cementitious content',Cb/Y,'kg/m³',0,1);R.sum.N=Cb/Y;R.step('N = '+Cb+' / '+MH.fx(Y,4)+' = '+(Cb/Y).toFixed(1)+' kg/m³')}
    R.tab('تركيب الخلطة الفعلي لكل م³','Actual composition per m³',[['المادة','Material'],['النوع','Kind'],['كجم/الدفعة','kg/batch'],['كجم/م³','kg/m³']],mt.map(x=>[x.n,x.k,x.m,x.m/Y]),[0,0,2,1]);
    if(sgOK&&Vabs>0){const rw=N(d.f.rw),water2=water;
      // free water (water batched + moisture carried by aggregates beyond SSD) already summed in 'water'
      Vabs+=water2/rw;const T=W/Vabs,A=100*(T-D)/T;
      R.kpi('الكثافة النظرية T','Theoretical density T',T,'kg/m³',0).kpi('هواء وزني A','Gravimetric air A',A,'%',1,1);R.sum.T=T;R.sum.A=A;
-     R.step('ΣVabs = '+Vabs.toFixed(5)+' m³ (ρw = '+rw+') ; T = '+W.toFixed(2)+' / '+Vabs.toFixed(5)+' = '+T.toFixed(1)+' ; A = 100 (T − D)/T = '+A.toFixed(2)+' %');
+     R.step('ΣVabs = '+MH.fx(Vabs,5)+' m³ (ρw = '+rw+') ; T = '+MH.fx(W,2)+' / '+MH.fx(Vabs,5)+' = '+MH.fx(T,1)+' ; A = 100 (T − D)/T = '+MH.fx(A,2)+' %');
      R.assumeT('الركام: كتلة SSD = الكتلة الجافة × (1 + الامتصاص). ماء الخلط الفعلي = الماء المضاف + الرطوبة الزائدة عن SSD في الركام. الوزن النوعي للركام على أساس SSD.','Aggregates: SSD mass = dry mass x (1 + absorption). Effective water = batched water + moisture above SSD carried by aggregates. Aggregate SG on SSD basis.');
      if(A<-1||A>15)R.warn('الهواء الوزني خارج المعقول. راجع الأوزان النوعية وكتل الدفعة والرطوبة.','Gravimetric air is implausible. Check specific gravities, batch masses and moisture.')}
    else R.warn('لم يُحسب الهواء الوزني: ينقص الوزن النوعي أو الرطوبة/الامتصاص لبعض المواد.','Gravimetric air not computed: some materials lack specific gravity or aggregate moisture/absorption.');
@@ -127,11 +127,11 @@ MH.def({id:'airp',grp:'c_fresh',std:'ASTM C231/C231M',ed:'C231/C231M-22 (verify 
  tables:[{id:'r',title:['قراءات المقياس','Meter readings'],cols:[tcol('id',['رقم الاختبار / الشاحنة','Test / truck no.']),ncol('A1',['القراءة الظاهرية A1','Apparent air A1'],'%',{min:0,max:50})],rows:3}],
  calc(d,R){
   let G=N(d.f.G);
-  if(!ok(G)){const a=N(d.f.G1),b=N(d.f.G2);if(ok(a)&&ok(b)){G=(a+b)/2;R.step('G = ('+a+' + '+b+') / 2 = '+G.toFixed(2)+' %');R.note('فرق تحديدي G: {x}%. تحقق من متطلب التكرار في المواصفة.','Difference between the two G determinations: {x}%. Check the repeat requirement in the standard.',{x:Math.abs(a-b).toFixed(2)})}else if(ok(a))G=a;else return R.err('أدخل معامل تصحيح الركام G','Enter the aggregate correction factor G')}
+  if(!ok(G)){const a=N(d.f.G1),b=N(d.f.G2);if(ok(a)&&ok(b)){G=(a+b)/2;R.step('G = ('+a+' + '+b+') / 2 = '+MH.fx(G,2)+' %');R.note('فرق تحديدي G: {x}%. تحقق من متطلب التكرار في المواصفة.','Difference between the two G determinations: {x}%. Check the repeat requirement in the standard.',{x:Math.abs(a-b).toFixed(2)})}else if(ok(a))G=a;else return R.err('أدخل معامل تصحيح الركام G','Enter the aggregate correction factor G')}
   const rows=rowsOK(d,'r',['id','A1']),tab=[],vals=[];
   if(!rows.length)return R.err('أدخل قراءة واحدة على الأقل','Enter at least one reading');
   rows.forEach(r=>{const A1=N(r.raw.A1);if(!ok(A1)){bad(R,r);return}const A=A1-G;if(A<0)R.warn('الصف {row}: الهواء سالب بعد التصحيح. راجع G.','Row {row}: air is negative after correction. Check G.',{row:r.i+1});
-   vals.push(A);R.step('A = '+A1+' − '+G.toFixed(2)+' = '+A.toFixed(2)+' %');const st=R.check('هواء '+(r.raw.id||r.i+1),'Air '+(r.raw.id||r.i+1),MH.roundTo(A,0.1),d.f.lmin,d.f.lmax,'%',1);tab.push([r.raw.id||r.i+1,A1,G,A,MH.roundTo(A,0.1),st])});
+   vals.push(A);R.step('A = '+A1+' − '+MH.fx(G,2)+' = '+MH.fx(A,2)+' %');const st=R.check('هواء '+(r.raw.id||r.i+1),'Air '+(r.raw.id||r.i+1),MH.roundTo(A,0.1),d.f.lmin,d.f.lmax,'%',1);tab.push([r.raw.id||r.i+1,A1,G,A,MH.roundTo(A,0.1),st])});
   if(R.errors.length)return;
   R.tab('نتائج الهواء','Air results',['#',['A1','A1','%'],['G','G','%'],['A','A','%'],['المُبلَّغ (0.1)','Reported (0.1)','%'],['الحالة','Status']],tab,[0,2,2,2,1,0]);
   R.eq('A = A1 − G');R.kpi('متوسط الهواء','Mean air content',mean(vals),'%',1,1).kpi('عدد القراءات','Readings',vals.length,'',0);
@@ -150,7 +150,7 @@ MH.def({id:'airv',grp:'c_fresh',std:'ASTM C173/C173M',ed:'C173/C173M-16 (verify 
   const rows=rowsOK(d,'r',['id','R']),tab=[],vals=[];
   if(!rows.length)return R.err('أدخل قراءة واحدة على الأقل','Enter at least one reading');
   rows.forEach(r=>{const Rd=N(r.raw.R);if(!ok(Rd)){bad(R,r);return}const W=ok(N(r.raw.W))?N(r.raw.W):0,C=ok(N(r.raw.C))?N(r.raw.C):0,A=Rd+W-C,rep=MH.roundTo(A,0.25);
-   vals.push(A);R.step('A = '+Rd+' + '+W+' − '+C+' = '+A.toFixed(2)+' % → '+rep.toFixed(2));const st=R.check('هواء '+(r.raw.id||r.i+1),'Air '+(r.raw.id||r.i+1),rep,d.f.lmin,d.f.lmax,'%',2);tab.push([r.raw.id||r.i+1,Rd,W,C,A,rep,st])});
+   vals.push(A);R.step('A = '+Rd+' + '+W+' − '+C+' = '+MH.fx(A,2)+' % → '+MH.fx(rep,2));const st=R.check('هواء '+(r.raw.id||r.i+1),'Air '+(r.raw.id||r.i+1),rep,d.f.lmin,d.f.lmax,'%',2);tab.push([r.raw.id||r.i+1,Rd,W,C,A,rep,st])});
   if(R.errors.length)return;
   R.tab('نتائج الهواء','Air results',['#',['القراءة','Reading','%'],['الماء','Water','%'],['الكحول','Alcohol','%'],['A','A','%'],['المُبلَّغ (0.25)','Reported (0.25)','%'],['الحالة','Status']],tab,[0,2,2,2,2,2,0]);
   R.eq('A = R + W − C  (no aggregate correction factor)');R.kpi('متوسط الهواء','Mean air content',mean(vals),'%',2,1).kpi('عدد القراءات','Readings',vals.length,'',0);
@@ -211,7 +211,7 @@ MH.def({id:'comp',grp:'c_hard',std:'ASTM C39/C39M (أسطوانات) · BS EN 12
    let A,fac=1,dm=NaN,ld=NaN,excl='',lenRep=false;
    if(cyl){
     const dd=100*(Math.max(d1,d2)/Math.min(d1,d2)-1);
-    if(dd>2+1e-9){excl=dd.toFixed(1);}
+    if(dd>2+1e-9){excl=MH.fx(dd,1);}
     dm=MH.roundTo((d1+d2)/2,0.25);A=Math.PI/4*dm*dm;
     if(ok(L)&&L>0){ld=L/dm;fac=MH.LDfactor(ld);if(!ok(fac)){R.err('الصف {row}: L/D أقل من 1.0 (لا يوجد معامل في C39 8.2)','Row {row}: L/D below 1.0 (no factor in C39 8.2)',{row:r.i+1});return}lenRep=ld<1.8||ld>2.2}
     else{ld=2;assumedLD++}
@@ -223,7 +223,7 @@ MH.def({id:'comp',grp:'c_hard',std:'ASTM C39/C39M (أسطوانات) · BS EN 12
    else if(ok(N(w.age)))hrs=N(w.age)*24;
    const age=ok(hrs)?Math.round(hrs/24):NaN;
    // dates only: use the rounded day count as before
-   R.step(n+': f = '+P+' kN × 1000 / '+A.toFixed(1)+' mm² = '+raw.toFixed(2)+' MPa'+(fac!==1?' × '+fac.toFixed(3)+' = '+fv.toFixed(2):'')+(cyl?' (d = '+dm.toFixed(2)+' mm, L/D = '+ld.toFixed(2)+(ok(L)?'':' assumed')+')':''));
+   R.step(n+': f = '+P+' kN × 1000 / '+MH.fx(A,1)+' mm² = '+MH.fx(raw,2)+' MPa'+(fac!==1?' × '+MH.fx(fac,3)+' = '+MH.fx(fv,2):'')+(cyl?' (d = '+MH.fx(dm,2)+' mm, L/D = '+MH.fx(ld,2)+(ok(L)?'':' assumed')+')':''));
    const ftv=w.ft||'';
    let dens=NaN;if(cyl&&ok(N(w.mass))&&ok(L)&&L>0)dens=MH.roundTo(N(w.mass)/(A*L*1e-9),10);
    const row=[n,ok(age)?age:'—',A,P,raw,fac,fv,MH.roundTo(fv,0.1),ftv?(ftv==='x'?'other':ftv):'—',excl?('EXCLUDED, diameters differ '+excl+' %'):'ok',ok(dens)?dens:'—',w.dfx||''];
@@ -248,7 +248,7 @@ MH.def({id:'comp',grp:'c_hard',std:'ASTM C39/C39M (أسطوانات) · BS EN 12
   // per-specimen checks
   pend.forEach(p=>{const n=p.n,w=p.w;
    if(p.excl){R.warn('{n}: القطران يختلفان أكثر من 2 % ولا تُختبر العينة (C39 6.1). استُبعدت من المتوسطات','{n}: the two diameters differ by more than 2 %; the specimen shall not be tested (C39 6.1). Excluded from the averages',{n});return}
-   if(p.cyl&&p.lenRep)R.note('{n}: L/D = {ld}، خارج 1.8 إلى 2.2 فيجب تسجيل الطول في التقرير (9.1.2)','{n}: L/D = {ld} is outside 1.8 to 2.2, so the length must be reported (9.1.2)',{n,ld:p.ld.toFixed(2)});
+   if(p.cyl&&p.lenRep)R.note('{n}: L/D = {ld}، خارج 1.8 إلى 2.2 فيجب تسجيل الطول في التقرير (9.1.2)','{n}: L/D = {ld} is outside 1.8 to 2.2, so the length must be reported (9.1.2)',{n,ld:MH.fx(p.ld,2)});
    // age
    if(ok(p.hrs)){let best=null;AGES.forEach(a=>{if(!best||Math.abs(p.hrs-a.h)<Math.abs(p.hrs-best.h))best=a});
     if(best&&Math.abs(p.hrs-best.h)<=best.h*0.25){R.check(n+': انحراف العمر عن '+best.ar+(p.hasT?'':' (تواريخ فقط)'),n+': age deviation from '+best.en+(p.hasT?'':' (dates only, hours not verified)'),p.hrs-best.h,-best.t,best.t,'h',1)}
@@ -267,7 +267,7 @@ MH.def({id:'comp',grp:'c_hard',std:'ASTM C39/C39M (أسطوانات) · BS EN 12
     const hs=p.fv>50,mx=hs?5:8,ma=hs?3:6;
     if(ok(N(w.capt)))R.check(n+': سماك الغطاء الأقصى (C617 جدول 1)',n+': max cap thickness (C617 Table 1)',N(w.capt),'',mx,'mm',1);else R.warn('{n}: سماك الغطاء غير مسجل (الحد الأقصى لأي جزء {mx} مم والمتوسط {ma} مم، C617 جدول 1)','{n}: cap thickness not recorded (limit any part {mx} mm, average {ma} mm, C617 Table 1)',{n,mx,ma});
     const need=hs?p.fv:Math.max(35,p.fv);
-    if(ok(N(w.caps)))R.check(n+': مقاومة مادة الغطاء (C617 جدول 1)',n+': cap material strength (C617 Table 1)',N(w.caps),need,'','MPa',1);else R.warn('{n}: مقاومة مادة الغطاء غير مسجلة (المطلوب ≥ {need} MPa، C617 جدول 1)','{n}: cap material strength not recorded (required >= {need} MPa, C617 Table 1)',{n,need:need.toFixed(1)})}
+    if(ok(N(w.caps)))R.check(n+': مقاومة مادة الغطاء (C617 جدول 1)',n+': cap material strength (C617 Table 1)',N(w.caps),need,'','MPa',1);else R.warn('{n}: مقاومة مادة الغطاء غير مسجلة (المطلوب ≥ {need} MPa، C617 جدول 1)','{n}: cap material strength not recorded (required >= {need} MPa, C617 Table 1)',{n,need:MH.fx(need,1)})}
    if(cap==='ub'){
     const s=p.fv,du=N(w.duro),us=N(w.uses);
     if(s<10||s>80)R.check(n+': الغطاء غير الملتصق غير مسموح عند هذه المقاومة (C1231 جدول 1: 10 إلى 80 MPa)',n+': unbonded caps not permitted at this strength (C1231 Table 1: 10 to 80 MPa)',s,10,80,'MPa',1);
@@ -379,7 +379,7 @@ MH.def({id:'flex',grp:'c_hard',std:'ASTM C78/C78M · C293/C293M',ed:'C78/C78M-22
    else if(a>=L/3-0.05*L){Rm=3*P*a/(b*dd*dd);loc='out5'}
    else{valid=false;loc='bad'}
    if(!valid){R.warn('الصف {row}: الكسر خارج الثلث الأوسط بأكثر من 5% من البحر. تُهمل النتيجة.','Row {row}: fracture outside the middle third by more than 5 % of span. Result discarded.',{row:r.i+1});tab.push([r.raw.id||r.i+1,b,dd,P,'—','—','DISCARD']);return}
-   vals.push(Rm);R.step((r.raw.id||'#'+(r.i+1))+': R = '+Rm.toFixed(3)+' MPa ('+(loc==='out5'?'3Pa/bd²':loc==='C293'?'3PL/2bd²':'PL/bd²')+')');
+   vals.push(Rm);R.step((r.raw.id||'#'+(r.i+1))+': R = '+MH.fx(Rm,3)+' MPa ('+(loc==='out5'?'3Pa/bd²':loc==='C293'?'3PL/2bd²':'PL/bd²')+')');
    R.check('معامل الكسر '+(r.raw.id||r.i+1),'MOR '+(r.raw.id||r.i+1),MH.roundTo(Rm,0.05),d.f.spec,'','MPa',2);
    tab.push([r.raw.id||r.i+1,b,dd,P,Rm,MH.roundTo(Rm,0.05),loc==='out5'?'3Pa/bd²':loc==='C293'?'3PL/2bd²':'PL/bd²'])});
   if(R.errors.length)return;
@@ -400,7 +400,7 @@ MH.def({id:'split',grp:'c_hard',std:'ASTM C496/C496M',ed:'C496/C496M-17 (verify 
  calc(d,R){
   const rows=rowsOK(d,'r',['id','P']),tab=[],vals=[];if(!rows.length)return R.err('أدخل أسطوانة واحدة','Enter at least one cylinder');
   rows.forEach(r=>{const l=N(r.raw.l),dd=N(r.raw.d),P=N(r.raw.P);if(!(l>0&&dd>0)||!ok(P)){bad(R,r);return}
-   const T=2*P*1000/(Math.PI*l*dd);vals.push(T);R.step((r.raw.id||'#'+(r.i+1))+': T = 2 × '+P+' × 1000 / (π × '+l+' × '+dd+') = '+T.toFixed(3)+' MPa');
+   const T=2*P*1000/(Math.PI*l*dd);vals.push(T);R.step((r.raw.id||'#'+(r.i+1))+': T = 2 × '+P+' × 1000 / (π × '+l+' × '+dd+') = '+MH.fx(T,3)+' MPa');
    R.check('شد بالانشطار '+(r.raw.id||r.i+1),'Splitting '+(r.raw.id||r.i+1),MH.roundTo(T,0.05),d.f.spec,'','MPa',2);tab.push([r.raw.id||r.i+1,l,dd,P,T,MH.roundTo(T,0.05)])});
   if(R.errors.length)return;
   R.tab('نتائج الانشطار','Splitting results',['#',['l','l','mm'],['d','d','mm'],['P','P','kN'],['T','T','MPa'],['المُبلَّغ (0.05)','Reported (0.05)','MPa']],tab,[0,1,1,1,3,2]);
@@ -425,7 +425,7 @@ MH.def({id:'core',grp:'c_hard',std:'ASTM C42/C42M',ed:'C42/C42M-20 (verify again
    if(ok(dmax)&&dmax>0&&dd<2*dmax)R.warn('الصف {row}: القطر أقل من ضعف المقاس الأقصى للركام','Row {row}: diameter is less than twice the maximum aggregate size',{row:r.i+1});
    if(r.raw.st==='yes')R.warn('الصف {row}: وجود حديد. قيّم النتيجة هندسياً قبل استخدامها.','Row {row}: steel present. Evaluate the result by an engineer before use.',{row:r.i+1});
    const A=Math.PI/4*dd*dd,raw=P*1000/A,fac=MH.LDfactor(ld),fv=raw*fac;vals.push(fv);
-   R.step((r.raw.id||'#'+(r.i+1))+': L/D = '+ld.toFixed(2)+' ; f = '+raw.toFixed(2)+' × '+fac.toFixed(3)+' = '+fv.toFixed(2)+' MPa');
+   R.step((r.raw.id||'#'+(r.i+1))+': L/D = '+MH.fx(ld,2)+' ; f = '+MH.fx(raw,2)+' × '+MH.fx(fac,3)+' = '+MH.fx(fv,2)+' MPa');
    tab.push([r.raw.id||r.i+1,dd,L,ld,A,raw,fac,fv,MH.roundTo(fv,0.1)])});
   if(R.errors.length)return;
   R.tab('نتائج الكور','Core results',['#',['القطر','D','mm'],['الطول','L','mm'],['L/D','L/D'],['المساحة','Area','mm²'],['الخام','Raw','MPa'],['معامل L/D','L/D factor'],['المصحح','Corrected','MPa'],['المُبلَّغ','Reported','MPa']],tab,[0,1,1,2,0,2,3,2,1]);

@@ -1241,5 +1241,6 @@
    "status": "missing",
    "need": "يحتاج نص المواصفة كاملًا"
   }
- ]
+ ],
+ "note": "Snapshot taken when the library had 88 standards (now 95). Counts were not recomputed."
 }

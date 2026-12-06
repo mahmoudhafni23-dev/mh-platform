@@ -12,7 +12,7 @@ function persist(){try{localStorage.setItem(KEY,JSON.stringify(store));return tr
 const uid=()=>'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const lang=()=>store.lang==='en'?'en':'ar';
 const t=(k,p)=>MHI.tr(lang(),k,p);
-const fmt=(x,d)=>ok(x)?x.toFixed(d==null?1:d):'—';
+const fmt=(x,d)=>ok(x)?MH.fx(x,d==null?1:d):'—';
 const today=()=>new Date().toISOString().slice(0,10);
 let view={n:'home'},CUR={},lastRes=null;
 function toast(m){let e=$('#toast');if(!e){e=document.createElement('div');e.id='toast';e.className='toast noprint';document.body.appendChild(e)}e.textContent=m;e.classList.add('show');clearTimeout(e._h);e._h=setTimeout(()=>e.classList.remove('show'),2800)}
@@ -75,7 +75,7 @@ function charts(testId,c){
 function th(h){if(Array.isArray(h))return t(h[0])+(h[1]?' <small>('+esc(h[1])+')</small>':'');return t(h)}
 function tableHTML(tb){
   let s='<div class="tw"><table class="calc"><tr>'+tb.head.map(h=>'<th>'+th(h)+'</th>').join('')+'</tr>';
-  tb.rows.forEach(r=>{s+='<tr>'+r.map((c,i)=>{let v=c;if(typeof c==='number'&&isFinite(c))v=c.toFixed(tb.dec&&tb.dec[i]!=null?tb.dec[i]:2);else if(c==='PASS')return '<td class="ok">'+t('lg.pass')+'</td>';else if(c==='FAIL')return '<td class="bad">'+t('lg.fail')+'</td>';return '<td class="num">'+esc(v)+'</td>'}).join('')+'</tr>'});
+  tb.rows.forEach(r=>{s+='<tr>'+r.map((c,i)=>{let v=c;if(typeof c==='number'&&isFinite(c))v=MH.fx(c,tb.dec&&tb.dec[i]!=null?tb.dec[i]:2);else if(c==='PASS')return '<td class="ok">'+t('lg.pass')+'</td>';else if(c==='FAIL')return '<td class="bad">'+t('lg.fail')+'</td>';return '<td class="num">'+esc(v)+'</td>'}).join('')+'</tr>'});
   return s+'</table></div>';
 }
 function kpiHTML(k){const val=k.txt!=null?esc(k.txt):fmt(k.v,k.dec);return '<div class="kpi'+(k.hi?' y':'')+'"><span>'+esc(t(k.k,k.p))+'</span><b>'+val+'</b>'+(k.u&&k.txt==null?'<small>'+esc(k.u)+'</small>':'')+'</div>'}

@@ -30,7 +30,7 @@ MH.ACI={SIZES,WATER,AIR,WCM,CAV,FMS};
 function interp(tab,x){ if(!ok(x)||x<tab[0][0]||x>tab[tab.length-1][0])return NaN;for(let i=0;i<tab.length-1;i++){const a=tab[i],b=tab[i+1];if(x>=a[0]&&x<=b[0])return lin1(a[0],a[1],b[0],b[1],x)}return NaN}
 function cav(size,fm){const r=CAV[String(size)];if(!r||fm<2.4||fm>3.0)return NaN;for(let i=0;i<3;i++)if(fm>=FMS[i]&&fm<=FMS[i+1])return lin1(FMS[i],r[i],FMS[i+1],r[i+1],fm);return NaN}
 MH.fn={interp,cav};
-const fmt=(x,n)=>ok(x)?(+x).toFixed(n==null?2:n):'—';
+const fmt=(x,n)=>ok(x)?MH.fx(+x,n==null?2:n):'—';
 const rowsOK=(d,id,cols)=>rowsOf(d,id,cols).filter(r=>!r.empty);
 
 /* ---------- shared moisture-correction engine ----------

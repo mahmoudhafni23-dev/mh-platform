@@ -34,7 +34,7 @@ ASTM C618 بتعترف بالبوزولانات الطبيعية تحت تصني
 <h2>نموذج تقرير اختبار المطحنة للرماد المتطاير (Sample Mill Test Report) (ص 13، pdf 58)</h2>
 الصفحة دي في الدليل نموذج تقرير مورد رماد متطاير حسب ASTM C618 (FIG. X1.1 Example of a Supplier's Report)، وهو صورة. اتنقلت هنا زي ما هي.
 
-{fig}<img class="src" src="assets/ctme/ct1_mill2.png" style="width:96%">|نموذج تقرير مورد الرماد المتطاير (ص 13): FIG. X1.1 Example of a Supplier's Report من ASTM C618.{/fig}
+{fig}<img class="src" src="assets/ctme/ct1_mill2.png" style="width:96%">|شكل (من المصدر): نموذج تقرير مورد الرماد المتطاير (ص 13): FIG. X1.1 Example of a Supplier's Report من ASTM C618.{/fig}
 
 بيانات التقرير: المحطة: XYZ Power Station، المورد: ABC Materials Company، فئة المنتج: CLASS F، فترة أخذ العينات: من 10 يناير 20XX لـ 10 فبراير 20XX، التاريخ: 10 مارس 20XX، النوع: مركّب (Composite). المتطلبات القياسية (ASTM C618 الجداول 1 و2). القيم:
 {tbl}

@@ -21,9 +21,10 @@ const SRC={
  stats:'Least-squares straight line (numerical method): slope b = (n.Sxy - Sx.Sy)/(n.Sxx - Sx^2), intercept a = (Sy - b.Sx)/n, R^2 from the correlation coefficient',
  outl:'Screening rule (common statistical practice, NOT a standard criterion): flag values with |z| = |x - mean|/s above 3. For formal outlier testing use ASTM E178 on your copy'
 };
-const fmt=(x,n)=>ok(x)?(+x).toFixed(n==null?2:n):'—';
+const fmt=(x,n)=>ok(x)?MH.fx(+x,n==null?2:n):'—';
 const rowsOK=(d,id,cols)=>rowsOf(d,id,cols).filter(r=>!r.empty);
-const limF=(u)=>[f('lmin',['حد أدنى (اختياري، من مواصفة المشروع)','Min limit (optional, from the project spec)'],u,{}),f('lmax',['حد أقصى (اختياري، من مواصفة المشروع)','Max limit (optional, from the project spec)'],u,{})];
+const LIMO=u=>(u==='°C'||u==='pH')?{}:{min:0};
+const limF=(u)=>[f('lmin',['حد أدنى (اختياري، من مواصفة المشروع)','Min limit (optional, from the project spec)'],u,LIMO(u)),f('lmax',['حد أقصى (اختياري، من مواصفة المشروع)','Max limit (optional, from the project spec)'],u,LIMO(u))];
 /* acceptance-limit resolution: entered fields first, else the project's saved plimits record (with its source+edition) */
 const PLKEYS={slump:['slmin','slmax'],temp:['tpmin','tpmax'],str:['fcmin',null],wc:[null,'wcmax'],dt:[null,'dtmax'],air:['aimin','aimax']};
 function lim2(d,meta,key){

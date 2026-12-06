@@ -11,7 +11,7 @@ const TOK={'true':['حقيقي','True'],shear:['انزلاقي','Shear'],collaps
 function cellHTML(c,tb,i){
   if(typeof c==='string'&&TOK.hasOwnProperty(c))return '<td>'+esc(TOK[c][lang()==='en'?1:0])+'</td>';
   if(c&&typeof c==='object'&&c.k)return '<td>'+esc(t(c.k))+'</td>';
-  if(typeof c==='number'&&isFinite(c))return '<td class="num">'+c.toFixed(tb.dec&&tb.dec[i]!=null?tb.dec[i]:2)+'</td>';
+  if(typeof c==='number'&&isFinite(c))return '<td class="num">'+MH.fx(c,tb.dec&&tb.dec[i]!=null?tb.dec[i]:2)+'</td>';
   if(c==='PASS')return '<td class="ok">'+t('lg.pass')+'</td>';
   if(c==='FAIL')return '<td class="bad">'+t('lg.fail')+'</td>';
   if(c==='DISCARD')return '<td class="bad">'+t('lg.discard')+'</td>';

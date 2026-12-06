@@ -534,9 +534,9 @@ textarea{font:inherit}
   function classFromCube(f) { let c = null; EN_CLASSES.forEach(([n, v]) => { if (f >= v) c = n; }); return c; }
 
   /* BS / DOE mix design (BRE "Design of normal concrete mixes") */
-  const BS_T2 = { // strength at w/c 0.5: [uncrushed, crushed] by cement type and age [MEM]
-    opc: { 3: [22, 29], 7: [30, 37], 28: [42, 49], 91: [49, 56] },
-    rhpc: { 3: [29, 34], 7: [37, 43], 28: [49, 55], 91: [54, 61] }
+  const BS_T2 = { // strength at w/c 0.5: [uncrushed, crushed] by cement type and age [PUB BRE 2nd ed. Table 2: 3 cells corrected 2026-12-06 (opc 3d crushed 27, opc 7d crushed 36, rhpc 28d uncrushed 48); all other Table 2 cells match the BRE text]
+    opc: { 3: [22, 27], 7: [30, 36], 28: [42, 49], 91: [49, 56] },
+    rhpc: { 3: [29, 34], 7: [37, 43], 28: [48, 55], 91: [54, 61] }
   };
   const BS_T3 = { // free water kg/m3 [MEM; 20mm 60-180 uncrushed 195 / crushed 225 matches a public BRE worked example]
     uncrushed: { 10: [150, 180, 205, 225], 20: [135, 160, 180, 195], 40: [115, 140, 160, 175] },
@@ -596,7 +596,8 @@ textarea{font:inherit}
 (function () {
   'use strict';
   const NUM = (v) => { const x = parseFloat(String(v == null ? '' : v).replace(',', '.')); return isFinite(x) ? x : NaN; };
-  const F = (v, d) => (isFinite(v) ? Number(v).toFixed(d == null ? 0 : d) : '—');
+  const hu = (v, d) => { const k = Math.pow(10, d); return (Math.round((v + Number.EPSILON * Math.sign(v)) * k) / k).toFixed(d); };
+  const F = (v, d) => (isFinite(v) ? hu(Number(v), d == null ? 0 : d) : '—');
   const E = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const badge = (ok) => ok == null ? '' : ok ? '<i class="ok" style="font-style:normal"><b>' + B('مطابق ✓','Pass ✓') + '</b></i>' : '<i class="bad" style="font-style:normal"><b>' + B('غير مطابق ✗','Fail ✗') + '</b></i>';
   const kp = (l, v, u, y) => `<div class="kpi ${y ? 'y' : ''}"><span>${l}</span><b>${v}</b><small>${u || ''}</small></div>`;
@@ -899,7 +900,8 @@ textarea{font:inherit}
   const get = (p) => p.split('.').reduce((o, k) => (o == null ? o : o[k]), S);
   const set = (p, v) => { const a = p.split('.'); const l = a.pop(); get(a.join('.'))[l] = v; };
   const n = (v) => { const x = parseFloat(String(v).replace(',', '.')); return isFinite(x) ? x : NaN; };
-  const f = (v, d) => (isFinite(v) ? Number(v).toFixed(d == null ? 0 : d) : '—');
+  const hu = (v, d) => { const k = Math.pow(10, d); return (Math.round((v + Number.EPSILON * Math.sign(v)) * k) / k).toFixed(d); };
+  const f = (v, d) => (isFinite(v) ? hu(Number(v), d == null ? 0 : d) : '—');
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   /* ----- bind simple inputs ----- */
@@ -1169,6 +1171,41 @@ textarea{font:inherit}
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + html], { type: 'application/vnd.ms-excel' })); a.download = 'lab-report-' + new Date().toISOString().slice(0, 10) + '.xls'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   };
   window.__S = () => S;
+})();
+</script>
+<script>
+/* MH a11y: gives every unlabeled form control and icon-only button an accessible name (aria-label), re-run on every render. */
+(function(){
+  var busy=false;
+  function txt(n){return (n&&n.textContent||'').replace(/\s+/g,' ').trim()}
+  function nameFor(e){
+    var t=e.getAttribute('title'); if(t) return t;
+    var p=e.getAttribute('placeholder'); if(p) return p;
+    var td=e.closest('td');
+    if(td){var tr=td.parentElement,idx=Array.prototype.indexOf.call(tr.children,td),tb=e.closest('table'),th=tb&&tb.querySelectorAll('thead th')[idx];
+      var h=txt(th);if(h){var rows=tb.querySelectorAll('tbody tr'),ri=Array.prototype.indexOf.call(rows,tr)+1;return h+(ri>0?' #'+ri:'')}}
+    var w=e.closest('.fld,.field,.f,.row,.g,div,label');
+    for(var i=0;i<3&&w;i++,w=w.parentElement){
+      var l=w.querySelector('label,.lbl,.lab,b,strong,span');
+      if(l&&!l.contains(e)){var s=txt(l);if(s&&s.length<120)return s}
+    }
+    var pv=e.previousElementSibling; if(pv&&txt(pv)&&txt(pv).length<120) return txt(pv);
+    return '';
+  }
+  function run(){
+    if(busy)return;busy=true;
+    try{document.querySelectorAll('input:not([type=hidden]),select,textarea,button,[role=button]').forEach(function(e){
+      if(e.getAttribute('aria-label')||e.getAttribute('aria-labelledby'))return;
+      if(e.labels&&e.labels.length)return;
+      if(/^(BUTTON|A)$/.test(e.tagName)&&txt(e))return;
+      var n=nameFor(e)||(e.tagName==='BUTTON'?(e.getAttribute('data-act')||e.className||''):'');
+      if(n)e.setAttribute('aria-label',n);
+    })}catch(x){}
+    busy=false;
+  }
+  var tm;function later(){clearTimeout(tm);tm=setTimeout(run,80)}
+  function start(){run();try{new MutationObserver(later).observe(document.body,{childList:true,subtree:true})}catch(x){}}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
 </script>
 </body></html>

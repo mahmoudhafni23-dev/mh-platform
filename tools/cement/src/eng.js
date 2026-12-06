@@ -16,6 +16,7 @@ const E=(k,p)=>({k,p:p||{}});
 const mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
 const sd=a=>{if(a.length<2)return NaN;const m=mean(a);return Math.sqrt(a.reduce((s,x)=>s+(x-m)**2,0)/(a.length-1))};
 const round=(x,n)=>{const f=Math.pow(10,n||0);return Math.round((x+Number.EPSILON*Math.sign(x))*f)/f};
+MH.fx=(x,d)=>round(x,d).toFixed(d);
 const roundTo=(x,step)=>Math.round(x/step+1e-9)*step;
 const RHO=[[10,.99970],[11,.99961],[12,.99950],[13,.99938],[14,.99924],[15,.99910],[16,.99894],[17,.99878],[18,.99860],[19,.99841],[20,.99821],[21,.99799],[22,.99777],[23,.99754],[24,.99730],[25,.99705],[26,.99679],[27,.99652],[28,.99624],[29,.99595],[30,.99565],[31,.99534],[32,.99503],[33,.99470],[34,.99437],[35,.99403]];
 function lin(tab,x){if(x<tab[0][0]||x>tab[tab.length-1][0])return NaN;for(let i=0;i<tab.length-1;i++){const a=tab[i],b=tab[i+1];if(x>=a[0]&&x<=b[0])return a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0])}return NaN}
@@ -53,7 +54,7 @@ function Res(){
     const lo=N(min),hi=N(max);
     let st='—';
     if(ok(val)&&(ok(lo)||ok(hi)))st=((!ok(lo)||val>=lo-1e-9)&&(!ok(hi)||val<=hi+1e-9))?'PASS':'FAIL';
-    R.checks.push([L(ar,en),ok(val)?val.toFixed(dec==null?1:dec):'—',ok(lo)?lo:'—',ok(hi)?hi:'—',unit||'',st]);
+    R.checks.push([L(ar,en),ok(val)?round(val,dec==null?1:dec).toFixed(dec==null?1:dec):'—',ok(lo)?lo:'—',ok(hi)?hi:'—',unit||'',st]);
     return st};
   R.chartXY=(c)=>{R.chart=Object.assign({type:'xy'},c);return R};
   return R;
@@ -87,7 +88,7 @@ MH.run=function(id,d0,meta){
     if(skip(x.type))return;
     if(blank(v)){if(x.req===1)errs.push(E(L('الحقل مطلوب: {f}','Required: {f}'),{f:MHI.tr('ar',x.label)+' / '+MHI.tr('en',x.label)}));return}
     const n=N(v);if(!ok(n)){errs.push(E(L('قيمة غير رقمية في {f}','Not a number: {f}'),{f:MHI.tr('ar',x.label)}));return}
-    if(x.min!==undefined&&n<x.min)errs.push(E(L('{f} أقل من {v}','{f} is below {v}'),{f:MHI.tr('ar',x.label),v:x.min}));
+    if(x.pos&&n<=0)errs.push(E(L('{f} يجب أن يكون أكبر من صفر','{f} must be greater than zero'),{f:MHI.tr('ar',x.label)}));else if(x.min!==undefined&&n<x.min)errs.push(E(L('{f} أقل من {v}','{f} is below {v}'),{f:MHI.tr('ar',x.label),v:x.min}));
     if(x.max!==undefined&&n>x.max)errs.push(E(L('{f} أكبر من {v}','{f} is above {v}'),{f:MHI.tr('ar',x.label),v:x.max}))});
   t.tables.forEach(tb=>{if(tb.when&&Object.keys(tb.when).some(k=>d.f[k]!==tb.when[k]))return;
     (d.t[tb.id]||[]).forEach((r,i)=>{tb.cols.forEach(c=>{if(skip(c.type))return;const v=r[c.id];if(blank(v))return;const n=N(v);

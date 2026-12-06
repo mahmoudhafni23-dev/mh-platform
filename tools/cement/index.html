@@ -181,6 +181,7 @@ const E=(k,p)=>({k,p:p||{}});
 const mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
 const sd=a=>{if(a.length<2)return NaN;const m=mean(a);return Math.sqrt(a.reduce((s,x)=>s+(x-m)**2,0)/(a.length-1))};
 const round=(x,n)=>{const f=Math.pow(10,n||0);return Math.round((x+Number.EPSILON*Math.sign(x))*f)/f};
+MH.fx=(x,d)=>round(x,d).toFixed(d);
 const roundTo=(x,step)=>Math.round(x/step+1e-9)*step;
 const RHO=[[10,.99970],[11,.99961],[12,.99950],[13,.99938],[14,.99924],[15,.99910],[16,.99894],[17,.99878],[18,.99860],[19,.99841],[20,.99821],[21,.99799],[22,.99777],[23,.99754],[24,.99730],[25,.99705],[26,.99679],[27,.99652],[28,.99624],[29,.99595],[30,.99565],[31,.99534],[32,.99503],[33,.99470],[34,.99437],[35,.99403]];
 function lin(tab,x){if(x<tab[0][0]||x>tab[tab.length-1][0])return NaN;for(let i=0;i<tab.length-1;i++){const a=tab[i],b=tab[i+1];if(x>=a[0]&&x<=b[0])return a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0])}return NaN}
@@ -218,7 +219,7 @@ function Res(){
     const lo=N(min),hi=N(max);
     let st='—';
     if(ok(val)&&(ok(lo)||ok(hi)))st=((!ok(lo)||val>=lo-1e-9)&&(!ok(hi)||val<=hi+1e-9))?'PASS':'FAIL';
-    R.checks.push([L(ar,en),ok(val)?val.toFixed(dec==null?1:dec):'—',ok(lo)?lo:'—',ok(hi)?hi:'—',unit||'',st]);
+    R.checks.push([L(ar,en),ok(val)?round(val,dec==null?1:dec).toFixed(dec==null?1:dec):'—',ok(lo)?lo:'—',ok(hi)?hi:'—',unit||'',st]);
     return st};
   R.chartXY=(c)=>{R.chart=Object.assign({type:'xy'},c);return R};
   return R;
@@ -252,7 +253,7 @@ MH.run=function(id,d0,meta){
     if(skip(x.type))return;
     if(blank(v)){if(x.req===1)errs.push(E(L('الحقل مطلوب: {f}','Required: {f}'),{f:MHI.tr('ar',x.label)+' / '+MHI.tr('en',x.label)}));return}
     const n=N(v);if(!ok(n)){errs.push(E(L('قيمة غير رقمية في {f}','Not a number: {f}'),{f:MHI.tr('ar',x.label)}));return}
-    if(x.min!==undefined&&n<x.min)errs.push(E(L('{f} أقل من {v}','{f} is below {v}'),{f:MHI.tr('ar',x.label),v:x.min}));
+    if(x.pos&&n<=0)errs.push(E(L('{f} يجب أن يكون أكبر من صفر','{f} must be greater than zero'),{f:MHI.tr('ar',x.label)}));else if(x.min!==undefined&&n<x.min)errs.push(E(L('{f} أقل من {v}','{f} is below {v}'),{f:MHI.tr('ar',x.label),v:x.min}));
     if(x.max!==undefined&&n>x.max)errs.push(E(L('{f} أكبر من {v}','{f} is above {v}'),{f:MHI.tr('ar',x.label),v:x.max}))});
   t.tables.forEach(tb=>{if(tb.when&&Object.keys(tb.when).some(k=>d.f[k]!==tb.when[k]))return;
     (d.t[tb.id]||[]).forEach((r,i)=>{tb.cols.forEach(c=>{if(skip(c.type))return;const v=r[c.id];if(blank(v))return;const n=N(v);
@@ -310,7 +311,7 @@ MH.PRESET_FILL={
 };
 const presetNote=(tool,d,R)=>{const k=d.f.preset;const p=k&&MH.PRESETS[tool]&&MH.PRESETS[tool][k];if(!p)return null;
  R.step('Preset limits: '+MH.MHI.tr('en',p.name)+' ('+(p.src||PSRC)+'); values are editable and the typed values below are the ones used.');return p};
-const fmt=(x,n)=>ok(x)?(+x).toFixed(n==null?2:n):'—';
+const fmt=(x,n)=>ok(x)?MH.fx(+x,n==null?2:n):'—';
 const r2=(x,n)=>MH.round(x,n);
 const rowsOK=(d,id,cols)=>rowsOf(d,id,cols).filter(r=>!r.empty);
 const presetSel=(tool)=>sel('preset',['حد مسبق من ASTM C150 (يملأ الحدود ويبقى قابلاً للتعديل)','Preset from ASTM C150 (fills the limits; stays editable)'],tool==='c191'?[['','بدون (إدخال يدوي)','None (manual entry)'],['vicat','ASTM C150 جدول 3 (فيكات)','ASTM C150 Table 3 (Vicat)']]:tool==='c151'?[['','بدون (إدخال يدوي)','None (manual entry)'],['all','ASTM C150 جدول 3 (0.80%)','ASTM C150 Table 3 (0.80 %)']]:TYPEOPTS);
@@ -723,7 +724,7 @@ function persist(){try{autoSnap();localStorage.setItem(KEY,JSON.stringify(store)
 const uid=()=>'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const lang=()=>store.lang==='en'?'en':'ar';
 const t=(k,p)=>MHI.tr(lang(),k,p);
-const fmt=(x,d)=>ok(x)?x.toFixed(d==null?1:d):'—';
+const fmt=(x,d)=>ok(x)?MH.fx(x,d==null?1:d):'—';
 const today=()=>new Date().toISOString().slice(0,10);
 let view={n:'home'},CUR={},lastRes=null;
 function toast(m){let e=$('#toast');if(!e){e=document.createElement('div');e.id='toast';e.className='toast noprint';document.body.appendChild(e)}e.textContent=m;e.classList.add('show');clearTimeout(e._h);e._h=setTimeout(()=>e.classList.remove('show'),2800)}
@@ -786,7 +787,7 @@ function _old_charts(testId,c){
 function th(h){if(Array.isArray(h))return t(h[0])+(h[1]?' <small>('+esc(h[1])+')</small>':'');return t(h)}
 function _old_tableHTML(tb){
   let s='<div class="tw"><table class="calc"><tr>'+tb.head.map(h=>'<th>'+th(h)+'</th>').join('')+'</tr>';
-  tb.rows.forEach(r=>{s+='<tr>'+r.map((c,i)=>{let v=c;if(typeof c==='number'&&isFinite(c))v=c.toFixed(tb.dec&&tb.dec[i]!=null?tb.dec[i]:2);else if(c==='PASS')return '<td class="ok">'+t('lg.pass')+'</td>';else if(c==='FAIL')return '<td class="bad">'+t('lg.fail')+'</td>';return '<td class="num">'+esc(v)+'</td>'}).join('')+'</tr>'});
+  tb.rows.forEach(r=>{s+='<tr>'+r.map((c,i)=>{let v=c;if(typeof c==='number'&&isFinite(c))v=MH.fx(c,tb.dec&&tb.dec[i]!=null?tb.dec[i]:2);else if(c==='PASS')return '<td class="ok">'+t('lg.pass')+'</td>';else if(c==='FAIL')return '<td class="bad">'+t('lg.fail')+'</td>';return '<td class="num">'+esc(v)+'</td>'}).join('')+'</tr>'});
   return s+'</table></div>';
 }
 function kpiHTML(k){const val=k.txt!=null?esc(k.txt):fmt(k.v,k.dec);return '<div class="kpi'+(k.hi?' y':'')+'"><span>'+esc(t(k.k,k.p))+'</span><b>'+val+'</b>'+(k.u&&k.txt==null?'<small>'+esc(k.u)+'</small>':'')+'</div>'}
@@ -1037,7 +1038,7 @@ MH.link=(pn,sn)=>{const p=store.projects.find(p=>p.name.toLowerCase()===String(p
 /* ---- tables / results ---- */
 function cellHTML(c,tb,i){
   if(c&&typeof c==='object'&&c.k)return '<td>'+esc(t(c.k))+'</td>';
-  if(typeof c==='number'&&isFinite(c))return '<td class="num">'+c.toFixed(tb.dec&&tb.dec[i]!=null?tb.dec[i]:2)+'</td>';
+  if(typeof c==='number'&&isFinite(c))return '<td class="num">'+MH.fx(c,tb.dec&&tb.dec[i]!=null?tb.dec[i]:2)+'</td>';
   if(c==='PASS')return '<td class="ok">'+t('lg.pass')+'</td>';
   if(c==='FAIL')return '<td class="bad">'+t('lg.fail')+'</td>';
   if(c==='DISCARD')return '<td class="bad">'+t('lg.discard')+'</td>';
@@ -1376,4 +1377,39 @@ MH.ui={go,store:()=>store,run:(id,d,m)=>MH.run(id,d,m),rpt:{key:KEY,list:()=>sto
 const h=location.hash.match(/t=(\w+)/);
 if(h&&MH.tests[h[1]])go('test',h[1]);else if(['#projects','#inventory','#data','#library','#refs'].includes(location.hash))go(location.hash.slice(1));else go('home');
 })();
-</script><script></script></body></html>
+</script><script></script><script>
+/* MH a11y: gives every unlabeled form control and icon-only button an accessible name (aria-label), re-run on every render. */
+(function(){
+  var busy=false;
+  function txt(n){return (n&&n.textContent||'').replace(/\s+/g,' ').trim()}
+  function nameFor(e){
+    var t=e.getAttribute('title'); if(t) return t;
+    var p=e.getAttribute('placeholder'); if(p) return p;
+    var td=e.closest('td');
+    if(td){var tr=td.parentElement,idx=Array.prototype.indexOf.call(tr.children,td),tb=e.closest('table'),th=tb&&tb.querySelectorAll('thead th')[idx];
+      var h=txt(th);if(h){var rows=tb.querySelectorAll('tbody tr'),ri=Array.prototype.indexOf.call(rows,tr)+1;return h+(ri>0?' #'+ri:'')}}
+    var w=e.closest('.fld,.field,.f,.row,.g,div,label');
+    for(var i=0;i<3&&w;i++,w=w.parentElement){
+      var l=w.querySelector('label,.lbl,.lab,b,strong,span');
+      if(l&&!l.contains(e)){var s=txt(l);if(s&&s.length<120)return s}
+    }
+    var pv=e.previousElementSibling; if(pv&&txt(pv)&&txt(pv).length<120) return txt(pv);
+    return '';
+  }
+  function run(){
+    if(busy)return;busy=true;
+    try{document.querySelectorAll('input:not([type=hidden]),select,textarea,button,[role=button]').forEach(function(e){
+      if(e.getAttribute('aria-label')||e.getAttribute('aria-labelledby'))return;
+      if(e.labels&&e.labels.length)return;
+      if(/^(BUTTON|A)$/.test(e.tagName)&&txt(e))return;
+      var n=nameFor(e)||(e.tagName==='BUTTON'?(e.getAttribute('data-act')||e.className||''):'');
+      if(n)e.setAttribute('aria-label',n);
+    })}catch(x){}
+    busy=false;
+  }
+  var tm;function later(){clearTimeout(tm);tm=setTimeout(run,80)}
+  function start(){run();try{new MutationObserver(later).observe(document.body,{childList:true,subtree:true})}catch(x){}}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+</script>
+</body></html>

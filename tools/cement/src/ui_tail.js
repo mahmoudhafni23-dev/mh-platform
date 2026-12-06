@@ -9,7 +9,7 @@ MH.link=(pn,sn)=>{const p=store.projects.find(p=>p.name.toLowerCase()===String(p
 /* ---- tables / results ---- */
 function cellHTML(c,tb,i){
   if(c&&typeof c==='object'&&c.k)return '<td>'+esc(t(c.k))+'</td>';
-  if(typeof c==='number'&&isFinite(c))return '<td class="num">'+c.toFixed(tb.dec&&tb.dec[i]!=null?tb.dec[i]:2)+'</td>';
+  if(typeof c==='number'&&isFinite(c))return '<td class="num">'+MH.fx(c,tb.dec&&tb.dec[i]!=null?tb.dec[i]:2)+'</td>';
   if(c==='PASS')return '<td class="ok">'+t('lg.pass')+'</td>';
   if(c==='FAIL')return '<td class="bad">'+t('lg.fail')+'</td>';
   if(c==='DISCARD')return '<td class="bad">'+t('lg.discard')+'</td>';
