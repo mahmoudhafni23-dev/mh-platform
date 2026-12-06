@@ -1,5 +1,5 @@
 import { S, t, esc, L, num, fdate, fsize, $, $$, ic, api, toast, errMsg, stars, logoUrl, share, asset, fileUrl } from './core.js';
-import { CHANNEL_URL, VIDEOS_FULL, VIDEOS_SHORT, VIDEOS_HOME } from './videos-data.js';
+import { CHANNEL_URL, VIDEOS_FULL, VIDEOS_HOME } from './videos-data.js';
 const ST = () => !!window.MH_STATIC;
 const wnum = n => new Intl.NumberFormat('en-US').format(n ?? 0);
 const PAL = ['#C9A64B', '#E0C477', '#80672F', '#8d8a7e', '#b5543c', '#4f8a8b', '#6b7fb8', '#9b6bb0'];
@@ -112,10 +112,18 @@ export async function videos(el) {
   el.innerHTML = `<div class="wrap sec">
   <div class="vhead"><h1 style="margin:0">${t('videos')}</h1><a class="btn sm" href="${CHANNEL_URL}" target="_blank" rel="noopener">YouTube @Geo_MH23</a></div>
   <p style="color:var(--tx2);margin-top:8px">${t('videos_d')}</p>
-  <h2 style="margin-top:20px">${t('videos_full')} <small style="color:var(--tx2);font-weight:400">(${VIDEOS_FULL.length})</small></h2>
-  <div class="vgrid">${VIDEOS_FULL.map(vcard).join('')}</div>
-  <h2 style="margin-top:28px">${t('videos_short')} <small style="color:var(--tx2);font-weight:400">(${VIDEOS_SHORT.length})</small></h2>
-  <div class="vgrid">${VIDEOS_SHORT.map(vcard).join('')}</div>
+  <a class="card srcard" href="#/videos/nrmca">
+   <div class="vthumb"><img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/${VIDEOS_FULL[0].id}/hqdefault.jpg" alt=""></div>
+   <div class="srbody"><span class="badge gold">${VIDEOS_FULL.length} ${t('videos_unit')}</span><h2>NRMCA</h2><p>${t('series_nrmca_d')}</p>
+   <span class="sropen">${t('open_series')} ←</span></div></a>
+  <p class="vnote">${t('videos_note')}</p></div>`;
+}
+export async function videosSeries(el) {
+  el.innerHTML = `<div class="wrap sec">
+  <div class="vhead"><div><a class="sropen" href="#/videos">← ${t('back_series')}</a><h1 style="margin:6px 0 0">NRMCA <small style="color:var(--tx2);font-weight:400;font-size:1rem">${t('videos_full')} (${VIDEOS_FULL.length})</small></h1></div>
+  <a class="btn sm" href="${CHANNEL_URL}" target="_blank" rel="noopener">YouTube @Geo_MH23</a></div>
+  <p style="color:var(--tx2);margin-top:8px">${t('series_nrmca_d')}</p>
+  <div class="vgrid" style="margin-top:16px">${VIDEOS_FULL.map(vcard).join('')}</div>
   <p class="vnote">${t('videos_note')}</p></div>`;
 }
 export const toolCard = tl => {
