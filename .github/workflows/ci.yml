@@ -20,8 +20,15 @@ jobs:
           python-version: '3.12'
       - name: Run module test suites
         run: |
-          set -e
+          set -eo pipefail
           for f in tools/*/src/tests.js; do
+            echo "== $f"
+            node "$f" | tail -2
+          done
+      - name: Cross-module suites
+        run: |
+          set -eo pipefail
+          for f in tests/*.js; do
             echo "== $f"
             node "$f" | tail -2
           done

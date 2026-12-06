@@ -45,4 +45,27 @@ near('L at R=0',r.tables[0].rows[0][5],16.295,0.001);near('L at R=10',r.tables[0
 // ---- Gs: Ms 50, T 20 (K=1), Mpw 650, Mpws 681.4 -> den 18.6, Gs 2.688
 r=T('gs',{},{g:[{id:'1',T:'20',Ms:'50',Mpw:'650',Mpws:'681.4'},{id:'2',T:'25',Ms:'50',Mpw:'650',Mpws:'681.4'}]});
 near('Gs 20C',r.tables[0].rows[0][9],50/18.6,1e-9);near('Gs 25C K',r.tables[0].rows[1][8],0.99705/0.99821,1e-9);near('K25 ~ D854 table 0.9988-0.9989',r.tables[0].rows[1][8],0.9988,0.0002);
+
+// ===== audit additions (tests only) =====
+const eqs=(name,a,b)=>{const okk=a===b;okk?pass++:fail++;console.log((okk?'PASS ':'FAIL ')+name+': got '+a+' expected '+b)};
+// Atterberg multipoint: w = 60 - 20 log10(N) exactly -> LL(25) = 60 - 20 log10(25); PL both 20 -> PI = LL - 20
+{const row=n=>({n:String(n),can:'10',cw:String(110+60-20*Math.log10(n)),cd:'110'}),pl=[{can:'10',cw:'130',cd:'110'},{can:'10',cw:'130',cd:'110'}];
+ r=T('atterberg',{meth:'multi'},{ll:[row(10),row(25),row(100)],pl});
+ const LL=60-20*Math.log10(25);near('atterberg LL multipoint',r.sum.LL,LL,1e-9);near('atterberg PL',r.sum.PL,20,1e-9);near('atterberg PI',r.sum.PI,LL-20,1e-9);
+ // one-point: LL = wN (N/25)^0.121
+ r=T('atterberg',{meth:'one'},{ll:[{n:'25',can:'10',cw:'150',cd:'110'}],pl});near('atterberg one-point N=25',r.sum.LL,40,1e-9);
+ r=T('atterberg',{meth:'one'},{ll:[{n:'20',can:'10',cw:'150',cd:'110'}],pl});near('atterberg one-point N=20',r.sum.LL,40*Math.pow(20/25,0.121),1e-9);
+ r=T('atterberg',{meth:'one'},{ll:[{n:'15',can:'10',cw:'150',cd:'110'}],pl});eqs('atterberg one-point N outside 20-30 is an error',r.errors.length>0,true);
+ r=T('atterberg',{meth:'multi',np:true},{ll:[],pl:[]});near('atterberg NP gives PI 0',r.sum.PI,0,0);
+ r=T('atterberg',{meth:'multi'},{ll:[row(10)],pl});eqs('atterberg multipoint with 1 point is an error',r.errors.length>0,true);}
+// AASHTO: GI = (F-35)[0.2+0.005(LL-40)] + 0.01(F-15)(PI-10), rounded to integer
+r=T('aashto',{p10:'95',p40:'80',p200:'60',LL:'39.7',PI:'18'});eqs('aashto group A-6',r.sum.g,'A-6');near('aashto GI',r.sum.GI,Math.round((60-35)*(0.2+0.005*(39.7-40))+0.01*(60-15)*(18-10)),0);
+r=T('aashto',{p10:'40',p40:'25',p200:'10',LL:'0',PI:'0'});eqs('aashto A-1-a',r.sum.g,'A-1-a');
+// USCS
+r=T('uscs',{G:'5',S:'35',F:'60',LL:'39.7',PI:'18'});eqs('uscs CL (above A-line)',r.sum.sym,'CL');
+r=T('uscs',{G:'0',S:'20',F:'80',LL:'60',PI:'35'});eqs('uscs CH',r.sum.sym,'CH');
+r=T('uscs',{G:'2',S:'95',F:'3',Cu:'7',Cc:'2'});eqs('uscs SW clean well graded sand',r.sum.sym,'SW');
+// Robustness: never throws, returns a result object even for impossible or empty input
+for(const id of Object.keys(MH.tests)){let thr=0,rr;try{rr=MH.run(id,{f:{},t:{}})}catch(e){thr=1}eqs('soil '+id+' empty input does not throw',thr,0)}
+{let thr=0;try{MH.run('proctor',{f:{V:'944',Mm:'4000',Gs:'2.70'},t:{p:[{mw:'5900',can:'20',cw:'1e9',cd:'120'},{mw:'6000',can:'20',cw:'150',cd:'120'},{mw:'6100',can:'20',cw:'160',cd:'120'}]}})}catch(e){thr=1}eqs('soil proctor huge moisture does not throw',thr,0)}
 console.log('\n'+pass+' passed, '+fail+' failed');process.exit(fail?1:0);
