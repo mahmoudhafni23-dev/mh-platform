@@ -34,8 +34,9 @@ MH.PRESET_FILL={
 const presetNote=(tool,d,R)=>{const k=d.f.preset;const p=k&&MH.PRESETS[tool]&&MH.PRESETS[tool][k];if(!p)return null;
  R.step('Preset limits: '+MH.MHI.tr('en',p.name)+' ('+(p.src||PSRC)+'); values are editable and the typed values below are the ones used.');return p};
 const presetSel=(tool,opts)=>sel('preset',['حد مسبق بمصدره (يملأ الحدود ويبقى قابلاً للتعديل)','Sourced preset (fills the limits; stays editable)'],[['','بدون (إدخال يدوي)','None (manual entry)']].concat(opts));
-const limF=(u)=>[f('lmin',['حد أدنى (اختياري، من مواصفة المشروع)','Min limit (optional, from the project spec)'],u,{}),f('lmax',['حد أقصى (اختياري، من مواصفة المشروع)','Max limit (optional, from the project spec)'],u,{})];
-const fmt=(x,n)=>ok(x)?(+x).toFixed(n==null?2:n):'—';
+const LIMO=u=>(u==='°C'||u==='pH')?{}:{min:0};
+const limF=(u)=>[f('lmin',['حد أدنى (اختياري، من مواصفة المشروع)','Min limit (optional, from the project spec)'],u,LIMO(u)),f('lmax',['حد أقصى (اختياري، من مواصفة المشروع)','Max limit (optional, from the project spec)'],u,LIMO(u))];
+const fmt=(x,n)=>ok(x)?MH.fx(+x,n==null?2:n):'—';
 const r2=(x,n)=>MH.round(x,n);
 const rowsOK=(d,id,cols)=>rowsOf(d,id,cols).filter(r=>!r.empty);
 
@@ -308,7 +309,7 @@ MH.def({id:'acons',grp:'w_adm',std:'حاسبة (بلا حدود مواصفة) / 
   f('cc',['محتوى المواد الأسمنتية','Cementitious content'],'kg/m³',{req:1,min:1}),
   f('dv',['الجرعة % من وزن الأسمنت','Dosage % of cement weight'],'%',{req:1,min:0}),
   f('den',['كثافة الإضافة','Admixture density'],'kg/L',{req:1,min:0.5,max:3,def:'1.0'}),
-  f('truck',['حجم الشاحنة (اختياري)','Truck volume (optional)'],'m³',{min:0})],
+  f('truck',['حجم الشاحنة (اختياري)','Truck volume (optional)'],'m³',{min:0,pos:1})],
  calc(d,R){
   const vol=N(d.f.vol),cc=N(d.f.cc),dv=N(d.f.dv),den=N(d.f.den),tv=N(d.f.truck);
   if(![vol,cc,dv,den].every(ok)||vol<=0||cc<=0||den<=0)return R.err('أدخل الحجم ومحتوى الأسمنت والجرعة والكثافة','Enter the volume, cement content, dosage and density');

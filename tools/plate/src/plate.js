@@ -12,9 +12,10 @@ const SRC={
  din:'DIN 18134:2012-04 (English translation, free mirror): 8 test procedure, 9 evaluation. Worked example reproduced exactly by this tool: first cycle a0 = 0.285, a1 = 12.270, a2 = -9.034, Ev1 = 29.0 MN/m2; second cycle a0 = 2.595, a1 = 7.120, a2 = -8.451, Ev2 = 77.7 MN/m2; Ev2/Ev1 = 2.68 (Table 4). ks example with the 762 mm plate: origin corrected by the tangent at the point of inflection, sigma*0 = 0.186 MN/m2 at s* = 1.25 mm, ks = 0.186/0.00125 = 148.8 MN/m3 (9.2, Table 5, Fig 5). https://www.insitutek.com/wp-content/uploads/2022/06/Determining-the-deformation-and-strength-characteristics-of-soil-by-the-plate-loading-test-DIN18134-2012.pdf',
  fdot:'FDOT FM 1-T222 (2025, official free PDF): three seating load applications, each to 0.030 in. (0.762 mm) deflection; E = 1.18.sigma.R/delta with sigma at delta = 0.050 in. (1.27 mm); k (pci) = sigma/delta at delta = 0.050 in.; residual-deflection correction: delta_corrected = 0.050 in. + delta_residual, where delta_residual is the x-intercept of the straight portion of the load-deflection curve; A = pi.R^2, sigma = P/A. https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/materials/administration/resources/library/publications/fstm/methods/fm1-t222.pdf?sfvrsn=f8e2d5ea_3',
 };
-const fmt=(x,n)=>ok(x)?(+x).toFixed(n==null?2:n):'—';
+const fmt=(x,n)=>ok(x)?MH.fx(+x,n==null?2:n):'—';
 const rowsOK=(d,id,cols)=>rowsOf(d,id,cols).filter(r=>!r.empty);
-const limF=(u)=>[f('lmin',['حد أدنى (اختياري، من مواصفة المشروع)','Min limit (optional, from the project spec)'],u,{}),f('lmax',['حد أقصى (اختياري، من مواصفة المشروع)','Max limit (optional, from the project spec)'],u,{})];
+const LIMO=u=>(u==='°C'||u==='pH')?{}:{min:0};
+const limF=(u)=>[f('lmin',['حد أدنى (اختياري، من مواصفة المشروع)','Min limit (optional, from the project spec)'],u,LIMO(u)),f('lmax',['حد أقصى (اختياري، من مواصفة المشروع)','Max limit (optional, from the project spec)'],u,LIMO(u))];
 const PCI=3.6839; /* 1 MN/m3 = 3.6839 lb/in3 (1 pci = 271.447 kPa/m3) */
 const areaOf=dia=>Math.PI*dia*dia/4; /* mm2 */
 /* read stage rows: stress from load (kN) or direct stress (MPa); settlement = mean of entered dials x lever ratio */

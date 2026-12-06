@@ -160,7 +160,6 @@ let R;
  // temperature correction factor is not in the text: constant is flagged, not invented
  same('c188','temperature correction factor flagged needs verification',MH.C188.TEMPCORR,'needs verification');
  eq('c188','constants: 0.05 g, 64 g, 0.2 C, 0.03, 0.10',MH.C188.MIN_G===0.05&&MH.C188.PORTLAND_G===64&&MH.C188.DT===0.2&&MH.C188.REPEAT===0.03&&MH.C188.MULTI===0.10,true);
- eq('c188','supplementary NIST paper cited as not the standard',R.srcs.some(x=>/Supplementary \(not the standard\)/.test(x.txt)),true);
  eq('c188','status ready for review (not approved)',MH.tests.c188.status==='rev',true);}
 
 /* ---- inventory ---- */

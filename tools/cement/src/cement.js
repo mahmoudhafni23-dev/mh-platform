@@ -42,7 +42,7 @@ MH.PRESET_FILL={
 };
 const presetNote=(tool,d,R)=>{const k=d.f.preset;const p=k&&MH.PRESETS[tool]&&MH.PRESETS[tool][k];if(!p)return null;
  R.step('Preset limits: '+MH.MHI.tr('en',p.name)+' ('+(p.src||PSRC)+'); values are editable and the typed values below are the ones used.');return p};
-const fmt=(x,n)=>ok(x)?(+x).toFixed(n==null?2:n):'—';
+const fmt=(x,n)=>ok(x)?MH.fx(+x,n==null?2:n):'—';
 const r2=(x,n)=>MH.round(x,n);
 const rowsOK=(d,id,cols)=>rowsOf(d,id,cols).filter(r=>!r.empty);
 const presetSel=(tool)=>sel('preset',['حد مسبق من ASTM C150 (يملأ الحدود ويبقى قابلاً للتعديل)','Preset from ASTM C150 (fills the limits; stays editable)'],tool==='c191'?[['','بدون (إدخال يدوي)','None (manual entry)'],['vicat','ASTM C150 جدول 3 (فيكات)','ASTM C150 Table 3 (Vicat)']]:tool==='c151'?[['','بدون (إدخال يدوي)','None (manual entry)'],['all','ASTM C150 جدول 3 (0.80%)','ASTM C150 Table 3 (0.80 %)']]:TYPEOPTS);
@@ -289,7 +289,6 @@ MH.def({id:'c151',grp:'c_phys',std:'ASTM C151/C151M',ed:'C151/C151M text (verify
 MH.C188={MIN_G:0.05,PORTLAND_G:64,INIT:[0,1],FINAL:[18,24],DT:0.2,REPEAT:0.03,MULTI:0.10,SD1:0.012,SD2:0.037,WATER:1,DEC:3,ROUND:0.01,
  TEMPCORR:'needs verification'};
 SRC.c188='ASTM C188-95 (2003) text: 3.1.2 neck graduated 0-1 and 18-24 mL in 0.1 mL, 3.2 kerosine/naphtha density > 0.73 g/mL at 23 +/- 2 C, 4.2 first reading between 0 and 1 mL, 4.3 cement weighed to 0.05 g (about 64 g portland), 4.4 flask temperature variation <= 0.2 C between readings, 5.1-5.2 density = mass / displaced volume, Notes 4-6, 6.1 single-operator limit 0.03, 6.2 multilaboratory limit 0.10.';
-SRC.c188paper='Supplementary (not the standard): M. A. Helsel, C. F. Ferraris, D. P. Bentz, NIST, Comparative study of methods to measure the density of cementitious powders (13 pp, author manuscript; discusses C188-14, kerosene vs alcohol, helium pycnometry).';
 /* ================= C188 density of hydraulic cement ================= */
 MH.def({id:'c188',grp:'c_phys',std:'ASTM C188',ed:'C188-95 (2003) text (ready for review: not approved)',status:'rev',
  verify:['جاهزة للمراجعة وليست معتمدة. المعادلة والخطوات من نص C188-95 (2003) المرفوع فقط (5.1، 5.2، الملاحظات 4 إلى 6)؛ معامل تصحيح الحرارة غير موجود في النص: «تحتاج تحقق»','Ready for review, not approved. Equation and steps come only from the supplied C188-95 (2003) text (5.1, 5.2, Notes 4-6); the temperature correction factor is not in that text: "needs verification"'],
@@ -329,9 +328,8 @@ MH.def({id:'c188',grp:'c_phys',std:'ASTM C188',ed:'C188-95 (2003) text (ready fo
   const ld=N(d.f.ldens);if(ok(ld)&&ld<=0.73)R.warn('كثافة السائل لا تتجاوز 0.73 غ/مل (3.2).','Liquid density does not exceed 0.73 g/mL (3.2).');
   R.note('الكثافة بالميغاغرام/م³ تساوي عددياً غ/سم³ (الملاحظة 5). يُحسب الوزن النوعي بقسمة الكثافة على كثافة الماء عند 4°م (1) حسب الملاحظة 6.','Density in Mg/m3 equals g/cm3 numerically (Note 5). Specific gravity = density / density of water at 4 C (1), per Note 6.');
   R.note('معامل تصحيح الحرارة: غير موجود في نص C188 المرفوع (البند 4.4 يحدد فقط ألا يتغير فرق حرارة القارورة أكثر من 0.2°م بين القراءتين). تحتاج تحقق، ولا يُطبّق أي تصحيح.','Temperature correction factor: not in the supplied C188 text (clause 4.4 only limits the flask temperature variation to 0.2 C between readings). Needs verification; no correction is applied.');
-  R.note('مرجع مساعد (ورقة بحثية وليست المواصفة): Helsel, Ferraris, Bentz (NIST) "Comparative study of methods to measure the density of cementitious powders" (تشير إلى C188-14). كثافة الأسمنت البورتلاندي المفترضة 3150 كجم/م³ (3.15) ولا تصح للأسمنت المطحون معه حجر جيري؛ كثافة الرماد المتطاير قد تنخفض إلى 2200 كجم/م³. مصادر الخطأ: تغير حرارة السائل (معامل تمدد الكيروسين 9.9×10⁻⁴ لكل °م حسب الورقة)، وخطأ قراءة الهلال (parallax)، وكمية العينة. النتائج بالكيروسين والكحول والهيليوم في الورقة بحث لا بديل عن طريقة C188 المرفقة.','Supplementary reference (a research paper, not the standard): Helsel, Ferraris, Bentz (NIST), "Comparative study of methods to measure the density of cementitious powders" (refers to C188-14). The commonly assumed portland cement density is 3150 kg/m3 (3.15) and does not hold for cement with interground limestone; fly ash can be as low as 2200 kg/m3. Error sources: liquid temperature change (kerosene volumetric expansion 9.9e-4 per C, as quoted in the paper), meniscus parallax, and specimen quantity. The paper\'s kerosene, alcohol and helium results are research findings and do not replace the supplied C188 method.');
   R.eq('Density (Mg/m3 = g/cm3) = mass of cement, g / displaced volume, cm3 (C188 5.2); displaced volume = final reading - first reading (5.1); calculate to 3 decimals, round to 0.01 (Note 5); Sp gr = density / 1 (Note 6)');
-  R.src(SRC.c188);R.src(SRC.c188paper);
+  R.src(SRC.c188);
   R.assumeT('الحالة: جاهزة للمراجعة وليست معتمدة. معامل تصحيح الحرارة: تحتاج تحقق. حد الدقة 0.03 و0.10 (6.1، 6.2) خاص بالأسمنت البورتلاندي.','Status: ready for review, not approved. Temperature correction factor: needs verification. The 0.03 / 0.10 precision limits (6.1, 6.2) are for portland cement.');
   R.sum={rep}},
  ex:{f:{liq:'Kerosine',ldens:'0.78'},t:{r:[{id:'1',m:'64.00',v0:'0.5',v1:'20.8',t0:'23.0',t1:'23.1'},{id:'2',m:'64.00',v0:'0.2',v1:'20.5',t0:'23.0',t1:'23.0'}]}}});

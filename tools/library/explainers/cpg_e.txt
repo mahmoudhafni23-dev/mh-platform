@@ -6,7 +6,7 @@
 
 تقييم المخاطر هو العملية الكلية لتحديد المخاطر وتحليلها وتقييمها (Risk identification + Risk analysis + Risk evaluation).
 
-{fig}<img class="src" src="assets/cpg/fig_rabox.png" style="width:55%">|تقييم المخاطر = تحديد المخاطر + تحليل المخاطر + تقييم المخاطر — الشكل من العرض الأصلي{/fig}
+{fig}<img class="src" src="assets/cpg/fig_rabox.png" style="width:55%">|شكل (من المصدر): تقييم المخاطر = تحديد المخاطر + تحليل المخاطر + تقييم المخاطر{/fig}
 
 {ul}
 المخاطر ممكن تتقيم على مستوى المنظمة، أو القسم، أو لمشروعات، أو لأنشطة فردية، أو لمخاطر محددة|
@@ -77,7 +77,7 @@
 أنهي مسار من عدد من المسارات المفروض يتبع
 {/ul}
 
-{fig}<img class="src" src="assets/cpg/fig_decisions.png" style="width:100%">|قرارات تقييم المخاطر — الشكل من العرض الأصلي (شريحة 52){/fig}
+{fig}<img class="src" src="assets/cpg/fig_decisions.png" style="width:100%">|شكل (من المصدر): قرارات تقييم المخاطر (شريحة 52){/fig}
 
 النهج الشائع هو تقسيم المخاطر لثلاث نطاقات (شريحة 53):
 {ul}

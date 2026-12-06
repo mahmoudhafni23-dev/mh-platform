@@ -180,6 +180,7 @@ const E=(k,p)=>({k,p:p||{}});
 const mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
 const sd=a=>{if(a.length<2)return NaN;const m=mean(a);return Math.sqrt(a.reduce((s,x)=>s+(x-m)**2,0)/(a.length-1))};
 const round=(x,n)=>{const f=Math.pow(10,n||0);return Math.round((x+Number.EPSILON*Math.sign(x))*f)/f};
+MH.fx=(x,d)=>round(x,d).toFixed(d);
 const roundTo=(x,step)=>Math.round(x/step+1e-9)*step;
 const RHO=[[10,.99970],[11,.99961],[12,.99950],[13,.99938],[14,.99924],[15,.99910],[16,.99894],[17,.99878],[18,.99860],[19,.99841],[20,.99821],[21,.99799],[22,.99777],[23,.99754],[24,.99730],[25,.99705],[26,.99679],[27,.99652],[28,.99624],[29,.99595],[30,.99565],[31,.99534],[32,.99503],[33,.99470],[34,.99437],[35,.99403]];
 function lin(tab,x){if(x<tab[0][0]||x>tab[tab.length-1][0])return NaN;for(let i=0;i<tab.length-1;i++){const a=tab[i],b=tab[i+1];if(x>=a[0]&&x<=b[0])return a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0])}return NaN}
@@ -217,7 +218,7 @@ function Res(){
     const lo=N(min),hi=N(max);
     let st='—';
     if(ok(val)&&(ok(lo)||ok(hi)))st=((!ok(lo)||val>=lo-1e-9)&&(!ok(hi)||val<=hi+1e-9))?'PASS':'FAIL';
-    R.checks.push([L(ar,en),ok(val)?val.toFixed(dec==null?1:dec):'—',ok(lo)?lo:'—',ok(hi)?hi:'—',unit||'',st]);
+    R.checks.push([L(ar,en),ok(val)?round(val,dec==null?1:dec).toFixed(dec==null?1:dec):'—',ok(lo)?lo:'—',ok(hi)?hi:'—',unit||'',st]);
     return st};
   R.chartXY=(c)=>{R.chart=Object.assign({type:'xy'},c);return R};
   return R;
@@ -251,7 +252,7 @@ MH.run=function(id,d0,meta){
     if(skip(x.type))return;
     if(blank(v)){if(x.req===1)errs.push(E(L('الحقل مطلوب: {f}','Required: {f}'),{f:MHI.tr('ar',x.label)+' / '+MHI.tr('en',x.label)}));return}
     const n=N(v);if(!ok(n)){errs.push(E(L('قيمة غير رقمية في {f}','Not a number: {f}'),{f:MHI.tr('ar',x.label)}));return}
-    if(x.min!==undefined&&n<x.min)errs.push(E(L('{f} أقل من {v}','{f} is below {v}'),{f:MHI.tr('ar',x.label),v:x.min}));
+    if(x.pos&&n<=0)errs.push(E(L('{f} يجب أن يكون أكبر من صفر','{f} must be greater than zero'),{f:MHI.tr('ar',x.label)}));else if(x.min!==undefined&&n<x.min)errs.push(E(L('{f} أقل من {v}','{f} is below {v}'),{f:MHI.tr('ar',x.label),v:x.min}));
     if(x.max!==undefined&&n>x.max)errs.push(E(L('{f} أكبر من {v}','{f} is above {v}'),{f:MHI.tr('ar',x.label),v:x.max}))});
   t.tables.forEach(tb=>{if(tb.when&&Object.keys(tb.when).some(k=>d.f[k]!==tb.when[k]))return;
     (d.t[tb.id]||[]).forEach((r,i)=>{tb.cols.forEach(c=>{if(skip(c.type))return;const v=r[c.id];if(blank(v))return;const n=N(v);
@@ -361,7 +362,7 @@ MH.PRESET_FILL={
 };
 const presetNote=(tool,d,R)=>{const k=d.f.preset;const p=k&&MH.PRESETS[tool]&&MH.PRESETS[tool][k];if(!p)return null;
  R.step('Preset limits: '+MH.MHI.tr('en',p.name)+' / '+MH.MHI.tr('ar',p.name)+' ('+(p.src||PSRC)+')');return p};
-const fmt=(x,n)=>ok(x)?(+x).toFixed(n==null?2:n):'—';
+const fmt=(x,n)=>ok(x)?MH.fx(+x,n==null?2:n):'—';
 const rowsOK=(d,id,cols)=>rowsOf(d,id,cols).filter(r=>!r.empty);
 
 /* ================= TOOL: sieve (C136 / T27) ================= */
@@ -373,7 +374,7 @@ MH.def({id:'sieve',grp:'m_grad',std:'ASTM C136/C136M · AASHTO T 27',ed:'C136/C1
  about:['أدخل الكتل المحجوزة على كل منخل (أكبر منخل أولاً). إن غُسلت العينة قبل الغربلة (T11) أضف كمية المادة المغسولة إلى صف الصينية حتى يشمل الحساب مار الـ 75 ميكرون.','Enter the mass retained on each sieve (largest first). If the sample was washed first (T 11), add the washed-out amount to the pan row so the minus-75 µm material is included.'],
  steps:[['جفف العينة وزِنها، رتب المناخل، غربل حتى ثبات الكتلة','Dry and weigh the sample, stack the sieves, sieve to constant mass'],['زِن المحجوز على كل منخل وفي الصينية','Weigh the mass retained on each sieve and in the pan'],['تحقق أن مجموع الكتل يطابق الكتلة الأصلية خلال 0.3%','Check the mass sum agrees with the original mass within 0.3 %']],
  fields:[sel('preset',['حدود مسبقة من المواصفة (تملأ خانات الحدود وتبقى قابلة للتعديل)','Preset specification limits (fills the limit cells; stays editable)'],[['','بدون (إدخال يدوي)','None (manual entry)'],['c33fa','C33 ركام ناعم','C33 fine aggregate'],['c33-57','C33 خشن رقم 57','C33 coarse No. 57'],['c33-67','C33 خشن رقم 67','C33 coarse No. 67'],['c33-7','C33 خشن رقم 7','C33 coarse No. 7'],['c33-8','C33 خشن رقم 8','C33 coarse No. 8'],['c33-467','C33 خشن رقم 467','C33 coarse No. 467']]),
-  f('m0',['الكتلة الجافة الأصلية قبل الغربلة (اختياري، لفحص 0.3%)','Original dry mass before sieving (optional, for the 0.3 % check)'],'g',{min:0}),
+  f('m0',['الكتلة الجافة الأصلية قبل الغربلة (اختياري، لفحص 0.3%)','Original dry mass before sieving (optional, for the 0.3 % check)'],'g',{min:0,pos:1}),
   f('limlo',['حد أدنى عام للمار % (اختياري، لعرض المقارنة)','Global min passing % (optional, for comparison)'],'%',{min:0,max:100}),f('limhi',['حد أقصى عام للمار % (اختياري)','Global max passing % (optional)'],'%',{min:0,max:100})],
  tables:[{id:'s',title:['المناخل والمحجوز (من الأكبر للأصغر)','Sieves and retained mass (largest first)'],cols:[ncol('size',['فتحة المنخل','Sieve opening'],'mm',{min:0.001}),ncol('m',['الكتلة المحجوزة','Mass retained'],'g',{min:0}),ncol('lo',['حد أدنى مار %','Min passing %'],'%',{min:0,max:100}),ncol('hi',['حد أقصى مار %','Max passing %'],'%',{min:0,max:100})],rows:8}],
  calc(d,R){
@@ -428,7 +429,7 @@ MH.def({id:'c117',grp:'m_grad',std:'ASTM C117 · AASHTO T 11',ed:'C117-17 (verif
  desc:['نسبة المار من منخل 75 ميكرون بالغسل بالماء.','Percent finer than the 75 µm sieve by washing.'],
  about:['تُغسل العينة الجافة على منخل 75 ميكرون حتى صفاء ماء الغسل، ثم تُجفف وتُوزن.','The dry sample is washed over the 75 µm sieve until the wash water is clear, then dried and weighed.'],
  steps:[['جفف العينة وزِنها (W1)','Dry the sample and weigh it (W1)'],['اغسل على منخل 75 ميكرون حتى صفاء الماء','Wash over the 75 µm sieve until the water runs clear'],['جفف المتبقي وزِن (W2)','Dry the residue and weigh (W2)']],
- fields:[f('w1',['الكتلة الجافة قبل الغسل W1','Dry mass before washing W1'],'g',{req:1,min:0}),f('w2',['الكتلة الجافة بعد الغسل W2','Dry mass after washing W2'],'g',{req:1,min:0}),
+ fields:[f('w1',['الكتلة الجافة قبل الغسل W1','Dry mass before washing W1'],'g',{req:1,min:0}),f('w2',['الكتلة الجافة بعد الغسل W2','Dry mass after washing W2'],'g',{req:1,min:0,pos:1}),
   sel('preset',['حد مسبق من المواصفة (يملأ الحد الأقصى ويبقى قابلاً للتعديل)','Preset specification limit (fills the max; stays editable)'],[['','بدون','None'],['fa-abr','C33 ناعم — خرسانة معرضة للاحتكاك: 3%','C33 fine — abrasion: 3 %'],['fa-gen','C33 ناعم — باقي الخرسانة: 5%','C33 fine — other: 5 %'],['fa-ms7','C33 رمل مصنع: 7%','C33 manufactured sand: 7 %'],['ca','C33 خشن: 1%','C33 coarse: 1 %'],['ca-dust','C33 خشن — غبار كسر: 1.5%','C33 coarse — dust of fracture: 1.5 %']]),
   f('lim',['الحد الأقصى للمار % (اختياري، من مواصفة المشروع)','Max passing % (optional, from the project specification)'],'%',{min:0,max:100})],
  tables:[],
@@ -753,7 +754,7 @@ function persist(){try{autoSnap();localStorage.setItem(KEY,JSON.stringify(store)
 const uid=()=>'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const lang=()=>store.lang==='en'?'en':'ar';
 const t=(k,p)=>MHI.tr(lang(),k,p);
-const fmt=(x,d)=>ok(x)?x.toFixed(d==null?1:d):'—';
+const fmt=(x,d)=>ok(x)?MH.fx(x,d==null?1:d):'—';
 const today=()=>new Date().toISOString().slice(0,10);
 let view={n:'home'},CUR={},lastRes=null;
 function toast(m){let e=$('#toast');if(!e){e=document.createElement('div');e.id='toast';e.className='toast noprint';document.body.appendChild(e)}e.textContent=m;e.classList.add('show');clearTimeout(e._h);e._h=setTimeout(()=>e.classList.remove('show'),2800)}
@@ -816,7 +817,7 @@ function _old_charts(testId,c){
 function th(h){if(Array.isArray(h))return t(h[0])+(h[1]?' <small>('+esc(h[1])+')</small>':'');return t(h)}
 function _old_tableHTML(tb){
   let s='<div class="tw"><table class="calc"><tr>'+tb.head.map(h=>'<th>'+th(h)+'</th>').join('')+'</tr>';
-  tb.rows.forEach(r=>{s+='<tr>'+r.map((c,i)=>{let v=c;if(typeof c==='number'&&isFinite(c))v=c.toFixed(tb.dec&&tb.dec[i]!=null?tb.dec[i]:2);else if(c==='PASS')return '<td class="ok">'+t('lg.pass')+'</td>';else if(c==='FAIL')return '<td class="bad">'+t('lg.fail')+'</td>';return '<td class="num">'+esc(v)+'</td>'}).join('')+'</tr>'});
+  tb.rows.forEach(r=>{s+='<tr>'+r.map((c,i)=>{let v=c;if(typeof c==='number'&&isFinite(c))v=MH.fx(c,tb.dec&&tb.dec[i]!=null?tb.dec[i]:2);else if(c==='PASS')return '<td class="ok">'+t('lg.pass')+'</td>';else if(c==='FAIL')return '<td class="bad">'+t('lg.fail')+'</td>';return '<td class="num">'+esc(v)+'</td>'}).join('')+'</tr>'});
   return s+'</table></div>';
 }
 function kpiHTML(k){const val=k.txt!=null?esc(k.txt):fmt(k.v,k.dec);return '<div class="kpi'+(k.hi?' y':'')+'"><span>'+esc(t(k.k,k.p))+'</span><b>'+val+'</b>'+(k.u&&k.txt==null?'<small>'+esc(k.u)+'</small>':'')+'</div>'}
@@ -1067,7 +1068,7 @@ MH.link=(pn,sn)=>{const p=store.projects.find(p=>p.name.toLowerCase()===String(p
 /* ---- tables / results ---- */
 function cellHTML(c,tb,i){
   if(c&&typeof c==='object'&&c.k)return '<td>'+esc(t(c.k))+'</td>';
-  if(typeof c==='number'&&isFinite(c))return '<td class="num">'+c.toFixed(tb.dec&&tb.dec[i]!=null?tb.dec[i]:2)+'</td>';
+  if(typeof c==='number'&&isFinite(c))return '<td class="num">'+MH.fx(c,tb.dec&&tb.dec[i]!=null?tb.dec[i]:2)+'</td>';
   if(c==='PASS')return '<td class="ok">'+t('lg.pass')+'</td>';
   if(c==='FAIL')return '<td class="bad">'+t('lg.fail')+'</td>';
   if(c==='DISCARD')return '<td class="bad">'+t('lg.discard')+'</td>';
@@ -1406,4 +1407,39 @@ MH.ui={go,store:()=>store,run:(id,d,m)=>MH.run(id,d,m),rpt:{key:KEY,list:()=>sto
 const h=location.hash.match(/t=(\w+)/);
 if(h&&MH.tests[h[1]])go('test',h[1]);else if(['#projects','#inventory','#data','#library','#refs'].includes(location.hash))go(location.hash.slice(1));else go('home');
 })();
-</script><script></script></body></html>
+</script><script></script><script>
+/* MH a11y: gives every unlabeled form control and icon-only button an accessible name (aria-label), re-run on every render. */
+(function(){
+  var busy=false;
+  function txt(n){return (n&&n.textContent||'').replace(/\s+/g,' ').trim()}
+  function nameFor(e){
+    var t=e.getAttribute('title'); if(t) return t;
+    var p=e.getAttribute('placeholder'); if(p) return p;
+    var td=e.closest('td');
+    if(td){var tr=td.parentElement,idx=Array.prototype.indexOf.call(tr.children,td),tb=e.closest('table'),th=tb&&tb.querySelectorAll('thead th')[idx];
+      var h=txt(th);if(h){var rows=tb.querySelectorAll('tbody tr'),ri=Array.prototype.indexOf.call(rows,tr)+1;return h+(ri>0?' #'+ri:'')}}
+    var w=e.closest('.fld,.field,.f,.row,.g,div,label');
+    for(var i=0;i<3&&w;i++,w=w.parentElement){
+      var l=w.querySelector('label,.lbl,.lab,b,strong,span');
+      if(l&&!l.contains(e)){var s=txt(l);if(s&&s.length<120)return s}
+    }
+    var pv=e.previousElementSibling; if(pv&&txt(pv)&&txt(pv).length<120) return txt(pv);
+    return '';
+  }
+  function run(){
+    if(busy)return;busy=true;
+    try{document.querySelectorAll('input:not([type=hidden]),select,textarea,button,[role=button]').forEach(function(e){
+      if(e.getAttribute('aria-label')||e.getAttribute('aria-labelledby'))return;
+      if(e.labels&&e.labels.length)return;
+      if(/^(BUTTON|A)$/.test(e.tagName)&&txt(e))return;
+      var n=nameFor(e)||(e.tagName==='BUTTON'?(e.getAttribute('data-act')||e.className||''):'');
+      if(n)e.setAttribute('aria-label',n);
+    })}catch(x){}
+    busy=false;
+  }
+  var tm;function later(){clearTimeout(tm);tm=setTimeout(run,80)}
+  function start(){run();try{new MutationObserver(later).observe(document.body,{childList:true,subtree:true})}catch(x){}}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+</script>
+</body></html>

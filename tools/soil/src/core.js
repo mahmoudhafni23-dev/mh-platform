@@ -7,6 +7,7 @@ const N=v=>{if(typeof v==='number')return isFinite(v)?v:NaN;v=String(v==null?'':
 const ok=x=>typeof x==='number'&&isFinite(x);
 const blank=v=>String(v==null?'':v).trim()==='';
 MH.N=N;MH.ok=ok;
+MH.fx=(x,d)=>{const f=Math.pow(10,d||0);return (Math.round((x+Number.EPSILON*Math.sign(x))*f)/f).toFixed(d)};
 const E=(k,p)=>({k,p:p||{}});
 /* ---- water properties ---- */
 // density of water g/cm3 (CRC), 10..35 C
@@ -70,7 +71,7 @@ MH.tests.sieve={id:'sieve',std:'ASTM D6913/D6913M',edition:'D6913/D6913M-17 (202
   R.tables.push({k:'tb.sieve',head:[['c.sieveSize','mm'],'c.sieveName',['c.massRet','g'],['c.pctRet','%'],['c.cumRet','%'],['c.pctPass','%']],
     rows:S.map((s,i)=>[s,MH.sieveName(s)||'-',M[i],ret[i],cr[i],P[i]]).concat([['-','Pan',pan,pan/tot*100,100,0]]),dec:[3,0,1,2,2,2]});
   const init=N(d.f.init),tol=N(d.f.tol);let loss=NaN;
-  if(ok(init)){if(!(init>0))R.errors.push(E('err.negOrNaN',{row:'-'}));else{loss=(init-tot)/init*100;if(Math.abs(loss)>(ok(tol)?tol:1))R.warns.push(E('warn.massLoss',{loss:loss.toFixed(2),tol:ok(tol)?tol:1}))}}
+  if(ok(init)){if(!(init>0))R.errors.push(E('err.negOrNaN',{row:'-'}));else{loss=(init-tot)/init*100;if(Math.abs(loss)>(ok(tol)?tol:1))R.warns.push(E('warn.massLoss',{loss:MH.fx(loss,2),tol:ok(tol)?tol:1}))}}
   const p475=pAt(S,P,4.75),p075=pAt(S,P,0.075);
   const gravel=ok(p475)?100-p475:NaN,fines=p075,sand=ok(p475)&&ok(p075)?p475-p075:NaN;
   if(!ok(p475)||!ok(p075))R.warns.push(E('warn.noBracket'));
@@ -82,11 +83,11 @@ MH.tests.sieve={id:'sieve',std:'ASTM D6913/D6913M',edition:'D6913/D6913M-17 (202
   R.chart={type:'grad',series:[{pts:S.map((s,i)=>[s,P[i]]),color:'#C9A64B',dots:1,lab:'c.pctPass'}],marks:[[D10,10],[D30,30],[D60,60]].filter(p=>ok(p[0])),tick:[75,19,4.75,2,0.425,0.075]};
   // interpretation
   if(ok(fines)){
-    if(fines<5&&ok(Cu)&&ok(Cc)){const g=gravel>sand,need=g?4:6,well=Cu>=need&&Cc>=1&&Cc<=3;R.interp.push(E(well?'i.wellGraded':'i.poorGraded',{need,Cu:Cu.toFixed(2),Cc:Cc.toFixed(2),fr:g?'gravel':'sand'}))}
+    if(fines<5&&ok(Cu)&&ok(Cc)){const g=gravel>sand,need=g?4:6,well=Cu>=need&&Cc>=1&&Cc<=3;R.interp.push(E(well?'i.wellGraded':'i.poorGraded',{need,Cu:MH.fx(Cu,2),Cc:MH.fx(Cc,2),fr:g?'gravel':'sand'}))}
     else if(fines<5)R.interp.push(E('i.needCuCc'));
-    else if(fines<=12)R.interp.push(E('i.dualFines',{f:fines.toFixed(1)}));
-    else R.interp.push(E('i.gradeByFines',{f:fines.toFixed(1)}));
-    R.interp.push(E('i.dominant',{g:gravel.toFixed(1),s:sand.toFixed(1),f:fines.toFixed(1)}));
+    else if(fines<=12)R.interp.push(E('i.dualFines',{f:MH.fx(fines,1)}));
+    else R.interp.push(E('i.gradeByFines',{f:MH.fx(fines,1)}));
+    R.interp.push(E('i.dominant',{g:MH.fx(gravel,1),s:MH.fx(sand,1),f:MH.fx(fines,1)}));
   }
   R.interp.push(E('i.sieveNote'));
   R.sum={P200:fines,Cu,Cc,D60,D10,D30,gravel,sand,fines,P2:pAt(S,P,2),P0425:pAt(S,P,0.425)};
@@ -136,7 +137,7 @@ MH.tests.proctor={id:'proctor',std:'ASTM D698 / D1557',edition:'D698-12 (2021) �
   if(ok(sat))R.kpis.push({k:'k.satOMC',v:sat,u:'Mg/m³',dec:3});
   R.chart={type:'proc',pts,fit,zav,mark:ok(omc)?[omc,mdd]:null};
   R.interp.push(E('i.procMethod',{std:d.f.std,m:d.f.meth}));
-  if(ok(omc))R.interp.push(E('i.procPeak',{omc:omc.toFixed(1),mdd:mdd.toFixed(3)}));
+  if(ok(omc))R.interp.push(E('i.procPeak',{omc:MH.fx(omc,1),mdd:MH.fx(mdd,3)}));
   R.interp.push(E('i.procFit'));
   R.sum={OMC:omc,MDD:mdd};
   return R}};
@@ -168,7 +169,7 @@ MH.tests.cbr={id:'cbr',std:'ASTM D1883',edition:'D1883-21',
   let smax=0,si=-1;for(let i=0;i<pts.length-1;i++){const s=(pts[i+1][1]-pts[i][1])/(pts[i+1][0]-pts[i][0]);if(s>smax){smax=s;si=i}}
   let off=0,tan=null;
   if(si>=0){const x0=pts[si][0]-pts[si][1]/smax;tan={s:smax,x0};if(x0>1e-9){off=x0;}}
-  if(off>2.54)R.warns.push(E('warn.bigOffset',{o:off.toFixed(2)}));
+  if(off>2.54)R.warns.push(E('warn.bigOffset',{o:MH.fx(off,2)}));
   const loadAt=x=>{for(let i=0;i<pts.length-1;i++)if(x>=pts[i][0]-1e-9&&x<=pts[i+1][0]+1e-9)return pts[i][1]+(pts[i+1][1]-pts[i][1])*(x-pts[i][0])/(pts[i+1][0]-pts[i][0]);return NaN};
   const std=[[2.54,6.9],[5.08,10.3]],res=[];
   std.forEach(([x,sd])=>{const L=loadAt(x+off),stress=L*1000/A,cbr=stress/sd*100;res.push({x,sd,L,stress,cbr})});
@@ -185,7 +186,7 @@ MH.tests.cbr={id:'cbr',std:'ASTM D1883',edition:'D1883-21',
   if([V,Mm,Mw,w].every(ok)){if(Mw>Mm){rd=(Mw-Mm)/V/(1+w/100);R.kpis.push({k:'k.molDry',v:rd,u:'Mg/m³',dec:3});const mdd=N(d.f.mdd);if(ok(mdd)&&mdd>0)R.kpis.push({k:'k.molRC',v:rd/mdd*100,u:'%',dec:1})}else R.errors.push(E('err.moldLt',{row:'-'}))}
   const h0=N(d.f.h0),d0=N(d.f.d0),d1=N(d.f.d1);let sw=NaN;
   if([h0,d0,d1].every(ok)){sw=(d1-d0)/h0*100;R.kpis.push({k:'k.swell',v:sw,u:'%',dec:2})}
-  const rq=N(d.f.req);if(ok(rq))R.interp.push(E(sel>=rq?'i.cbrMeets':'i.cbrFails',{c:sel.toFixed(1),r:rq}));
+  const rq=N(d.f.req);if(ok(rq))R.interp.push(E(sel>=rq?'i.cbrMeets':'i.cbrFails',{c:MH.fx(sel,1),r:rq}));
   R.interp.push(E('i.cbrRule'));R.interp.push(E('i.cbrNoLimit'));
   R.chart={type:'cbr',pts,off,tan,res};
   R.sum={CBR:sel,CBR254:c1,CBR508:c2};
@@ -199,7 +200,7 @@ MH.tests.sandcone={id:'sandcone',std:'ASTM D1556/D1556M',edition:'D1556/D1556M-1
  calc(d){
   const R={errors:[],warns:[],kpis:[],tables:[],charts:[],interp:[],eqs:[]};
   let rs=N(d.f.rhoS);const mc=N(d.f.mCal),vc=N(d.f.vCal),cone=N(d.f.cone),mdd=N(d.f.mdd),omc=N(d.f.omc),spec=N(d.f.spec);
-  if(ok(mc)&&ok(vc)&&vc>0){const r=mc/vc;if(ok(rs)&&Math.abs(r-rs)>0.01)R.warns.push(E('warn.sandMismatch',{a:r.toFixed(3),b:rs}));if(!ok(rs))rs=r;R.sandCalc=r}
+  if(ok(mc)&&ok(vc)&&vc>0){const r=mc/vc;if(ok(rs)&&Math.abs(r-rs)>0.01)R.warns.push(E('warn.sandMismatch',{a:MH.fx(r,3),b:rs}));if(!ok(rs))rs=r;R.sandCalc=r}
   if(!ok(rs)){R.errors.push(E('err.needSand'));return R}
   if(!ok(cone)){R.errors.push(E('err.needCone'));return R}
   const rows=rowsOf(d,'f',['loc','m1','m2','wet','can','cw','cd']).filter(r=>!r.empty);const tab=[],sums=[];
@@ -210,7 +211,7 @@ MH.tests.sandcone={id:'sandcone',std:'ASTM D1556/D1556M',edition:'D1556/D1556M-1
     if(!(hole>0)){R.errors.push(E('err.holeSand',{row:r.i+1}));return}
     const V=hole/rs,rw=wet/V,rd=rw/(1+m.w/100),rc=ok(mdd)?rd/mdd*100:NaN;
     let pass=null;if(ok(rc)&&ok(spec))pass=rc>=spec;
-    if(rd<0.8||rd>2.6)R.warns.push(E('warn.densRange',{row:r.i+1,d:rd.toFixed(3)}));
+    if(rd<0.8||rd>2.6)R.warns.push(E('warn.densRange',{row:r.i+1,d:MH.fx(rd,3)}));
     tab.push([r.raw.loc||k+1,used,hole,V,rw,m.w,rd,ok(rc)?rc:'-',ok(omc)?m.w-omc:'-',pass===null?'-':(pass?'PASS':'FAIL')]);sums.push({rd,rc,pass,w:m.w,loc:r.raw.loc||k+1})});
   if(R.errors.length)return R;
   if(!tab.length){R.errors.push(E('err.needFieldRows'));return R}
@@ -254,7 +255,7 @@ MH.tests.atterberg={id:'atterberg',std:'ASTM D4318',edition:'D4318-17e1',
     if(!fit){R.errors.push(E('err.sameN'));return R}
     if(fit.b>=0){R.errors.push(E('err.flowSlope'));return R}
     LL=fit.a+fit.b*Math.log10(25);flow=-fit.b;
-    if(fit.r2<0.9)R.warns.push(E('warn.llFit',{r2:fit.r2.toFixed(3)}));
+    if(fit.r2<0.9)R.warns.push(E('warn.llFit',{r2:MH.fx(fit.r2,3)}));
     R.eqs.push('w = a + b·log₁₀(N)  (least squares)','LL = w at N = 25','FI = −b');
   }
   const PL=pl.length?pl.reduce((a,b)=>a+b,0)/pl.length:NaN;
@@ -270,10 +271,10 @@ MH.tests.atterberg={id:'atterberg',std:'ASTM D4318',edition:'D4318-17e1',
   if(ok(LI))R.kpis.push({k:'k.LI',v:LI,dec:2});
   R.kpis.push({k:'k.rep',txt:Math.round(LL)+' / '+Math.round(PL)+' / '+Math.round(PI)});
   const cls=PI<1?'np':PI<=5?'slight':PI<=10?'low':PI<=20?'med':PI<=40?'high':'vhigh';
-  R.interp.push(E('i.plastic',{pi:PI.toFixed(1),c:cls}));
+  R.interp.push(E('i.plastic',{pi:MH.fx(PI,1),c:cls}));
   let chartCls;if(LL<50)chartCls=(PI>=4&&PI<=7&&above)?'CL-ML':(PI<4||!above)?'ML':'CL';else chartCls=above?'CH':'MH';
   R.interp.push(E('i.chartZone',{z:chartCls,lim:LL<50?'<':'≥',a:above?'above':'below'}));
-  if(ok(LI))R.interp.push(E('i.li',{li:LI.toFixed(2),s:LI<0?'solid':LI<=1?'plastic':'liquid'}));
+  if(ok(LI))R.interp.push(E('i.li',{li:MH.fx(LI,2),s:LI<0?'solid':LI<=1?'plastic':'liquid'}));
   R.interp.push(E('i.attNote'));
   R.chart={type:'atter',pts:llpts,fit,LL,PI};R.sum={LL,PL,PI,zone:chartCls};
   return R}};
@@ -327,7 +328,7 @@ MH.tests.hydrometer={id:'hydrometer',std:'ASTM D7928',edition:'D7928-21e1',
   R.kpis.push({k:'k.clay',v:clay,u:'%',dec:1,hi:1},{k:'k.P005',v:p005,u:'%',dec:1});
   if(ok(p0075))R.kpis.push({k:'k.P0075',v:p0075,u:'%',dec:1});
   if(!ok(clay))R.warns.push(E('warn.noClay'));
-  R.interp.push(E('i.hydNote'));if(ok(clay))R.interp.push(E('i.clay',{c:clay.toFixed(1)}));
+  R.interp.push(E('i.hydNote'));if(ok(clay))R.interp.push(E('i.clay',{c:MH.fx(clay,1)}));
   R.chart={type:'grad',series:[{pts:pts.map(p=>[p.D,p.Pt]),color:'#4aa3ff',dots:1,lab:'c.Ptot'}],marks:[],xmin:0.0005,xmax:0.5,tick:[0.5,0.1,0.05,0.01,0.005,0.002,0.001,0.0005]};
   R.sum={clay,P005:p005,P075:p0075};
   return R}};
@@ -345,14 +346,14 @@ MH.tests.gs={id:'gs',std:'ASTM D854',edition:'D854-14',
     const rT=MH.rhoW(T);if(!ok(rT)){R.errors.push(E('err.tempRange',{row:r.i+1}));return}
     const den=Ms+Mpw-Mpws;if(!(den>0)){R.errors.push(E('err.gsDen',{row:r.i+1}));return}
     const GT=Ms/den,K=rT/MH.rhoW(20),G20=K*GT;
-    if(G20<2.0||G20>3.6)R.warns.push(E('warn.gsRange',{row:r.i+1,g:G20.toFixed(3)}));
+    if(G20<2.0||G20>3.6)R.warns.push(E('warn.gsRange',{row:r.i+1,g:MH.fx(G20,3)}));
     vals.push(G20);tab.push([r.raw.id||k+1,T,Ms,Mpw,Mpws,den,rT,GT,K,G20])});
   if(R.errors.length)return R;
   if(!vals.length){R.errors.push(E('err.needGs'));return R}
   R.tables.push({k:'tb.gs',head:['c.pycId',['c.temp','°C'],['c.Ms','g'],['c.Mpw','g'],['c.Mpws','g'],['c.den','g'],['c.rhoW','g/cm³'],'c.GsT','c.K','c.Gs20'],rows:tab,dec:[0,1,3,3,3,3,5,4,4,3]});
   const avg=vals.reduce((a,b)=>a+b,0)/vals.length,rg=Math.max(...vals)-Math.min(...vals),tol=N(d.f.tol);
   if(vals.length<2)R.warns.push(E('warn.gsOne'));
-  if(vals.length>=2&&ok(tol)&&rg>tol)R.warns.push(E('warn.gsSpread',{r:rg.toFixed(3),t:tol}));
+  if(vals.length>=2&&ok(tol)&&rg>tol)R.warns.push(E('warn.gsSpread',{r:MH.fx(rg,3),t:tol}));
   R.eqs=['G_T = M_s / (M_s + M_pw,T − M_pws,T)','K = ρ_w,T / ρ_w,20°C','G_s(20°C) = K × G_T'];
   R.kpis=[{k:'k.Gs',v:avg,dec:3,hi:1},{k:'k.GsRange',v:rg,dec:3},{k:'k.GsN',v:vals.length,dec:0}];
   R.interp.push(E('i.gsTypical'));R.interp.push(E('i.gsMethod'));

@@ -94,7 +94,7 @@ MH.PRESET_FILL={
 };
 const presetNote=(tool,d,R)=>{const k=d.f.preset;const p=k&&MH.PRESETS[tool]&&MH.PRESETS[tool][k];if(!p)return null;
  R.step('Preset limits: '+MH.MHI.tr('en',p.name)+' / '+MH.MHI.tr('ar',p.name)+' ('+(p.src||PSRC)+')');return p};
-const fmt=(x,n)=>ok(x)?(+x).toFixed(n==null?2:n):'—';
+const fmt=(x,n)=>ok(x)?MH.fx(+x,n==null?2:n):'—';
 const rowsOK=(d,id,cols)=>rowsOf(d,id,cols).filter(r=>!r.empty);
 
 /* ================= TOOL: sieve (C136 / T27) ================= */
@@ -106,7 +106,7 @@ MH.def({id:'sieve',grp:'m_grad',std:'ASTM C136/C136M · AASHTO T 27',ed:'C136/C1
  about:['أدخل الكتل المحجوزة على كل منخل (أكبر منخل أولاً). إن غُسلت العينة قبل الغربلة (T11) أضف كمية المادة المغسولة إلى صف الصينية حتى يشمل الحساب مار الـ 75 ميكرون.','Enter the mass retained on each sieve (largest first). If the sample was washed first (T 11), add the washed-out amount to the pan row so the minus-75 µm material is included.'],
  steps:[['جفف العينة وزِنها، رتب المناخل، غربل حتى ثبات الكتلة','Dry and weigh the sample, stack the sieves, sieve to constant mass'],['زِن المحجوز على كل منخل وفي الصينية','Weigh the mass retained on each sieve and in the pan'],['تحقق أن مجموع الكتل يطابق الكتلة الأصلية خلال 0.3%','Check the mass sum agrees with the original mass within 0.3 %']],
  fields:[sel('preset',['حدود مسبقة من المواصفة (تملأ خانات الحدود وتبقى قابلة للتعديل)','Preset specification limits (fills the limit cells; stays editable)'],[['','بدون (إدخال يدوي)','None (manual entry)'],['c33fa','C33 ركام ناعم','C33 fine aggregate'],['c33-57','C33 خشن رقم 57','C33 coarse No. 57'],['c33-67','C33 خشن رقم 67','C33 coarse No. 67'],['c33-7','C33 خشن رقم 7','C33 coarse No. 7'],['c33-8','C33 خشن رقم 8','C33 coarse No. 8'],['c33-467','C33 خشن رقم 467','C33 coarse No. 467']]),
-  f('m0',['الكتلة الجافة الأصلية قبل الغربلة (اختياري، لفحص 0.3%)','Original dry mass before sieving (optional, for the 0.3 % check)'],'g',{min:0}),
+  f('m0',['الكتلة الجافة الأصلية قبل الغربلة (اختياري، لفحص 0.3%)','Original dry mass before sieving (optional, for the 0.3 % check)'],'g',{min:0,pos:1}),
   f('limlo',['حد أدنى عام للمار % (اختياري، لعرض المقارنة)','Global min passing % (optional, for comparison)'],'%',{min:0,max:100}),f('limhi',['حد أقصى عام للمار % (اختياري)','Global max passing % (optional)'],'%',{min:0,max:100})],
  tables:[{id:'s',title:['المناخل والمحجوز (من الأكبر للأصغر)','Sieves and retained mass (largest first)'],cols:[ncol('size',['فتحة المنخل','Sieve opening'],'mm',{min:0.001}),ncol('m',['الكتلة المحجوزة','Mass retained'],'g',{min:0}),ncol('lo',['حد أدنى مار %','Min passing %'],'%',{min:0,max:100}),ncol('hi',['حد أقصى مار %','Max passing %'],'%',{min:0,max:100})],rows:8}],
  calc(d,R){
@@ -161,7 +161,7 @@ MH.def({id:'c117',grp:'m_grad',std:'ASTM C117 · AASHTO T 11',ed:'C117-17 (verif
  desc:['نسبة المار من منخل 75 ميكرون بالغسل بالماء.','Percent finer than the 75 µm sieve by washing.'],
  about:['تُغسل العينة الجافة على منخل 75 ميكرون حتى صفاء ماء الغسل، ثم تُجفف وتُوزن.','The dry sample is washed over the 75 µm sieve until the wash water is clear, then dried and weighed.'],
  steps:[['جفف العينة وزِنها (W1)','Dry the sample and weigh it (W1)'],['اغسل على منخل 75 ميكرون حتى صفاء الماء','Wash over the 75 µm sieve until the water runs clear'],['جفف المتبقي وزِن (W2)','Dry the residue and weigh (W2)']],
- fields:[f('w1',['الكتلة الجافة قبل الغسل W1','Dry mass before washing W1'],'g',{req:1,min:0}),f('w2',['الكتلة الجافة بعد الغسل W2','Dry mass after washing W2'],'g',{req:1,min:0}),
+ fields:[f('w1',['الكتلة الجافة قبل الغسل W1','Dry mass before washing W1'],'g',{req:1,min:0}),f('w2',['الكتلة الجافة بعد الغسل W2','Dry mass after washing W2'],'g',{req:1,min:0,pos:1}),
   sel('preset',['حد مسبق من المواصفة (يملأ الحد الأقصى ويبقى قابلاً للتعديل)','Preset specification limit (fills the max; stays editable)'],[['','بدون','None'],['fa-abr','C33 ناعم — خرسانة معرضة للاحتكاك: 3%','C33 fine — abrasion: 3 %'],['fa-gen','C33 ناعم — باقي الخرسانة: 5%','C33 fine — other: 5 %'],['fa-ms7','C33 رمل مصنع: 7%','C33 manufactured sand: 7 %'],['ca','C33 خشن: 1%','C33 coarse: 1 %'],['ca-dust','C33 خشن — غبار كسر: 1.5%','C33 coarse — dust of fracture: 1.5 %']]),
   f('lim',['الحد الأقصى للمار % (اختياري، من مواصفة المشروع)','Max passing % (optional, from the project specification)'],'%',{min:0,max:100})],
  tables:[],
