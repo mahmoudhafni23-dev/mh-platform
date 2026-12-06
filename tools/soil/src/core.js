@@ -119,14 +119,14 @@ MH.tests.proctor={id:'proctor',std:'ASTM D698 / D1557',edition:'D698-12 (2021) Â
   const xs=pts.map(p=>p[0]),mn=Math.min(...xs),mx=Math.max(...xs);
   const best=pts.reduce((a,b)=>b[1]>a[1]?b:a);
   if(c&&c[2]<0){omc=-c[1]/(2*c[2]);mdd=c[0]+c[1]*omc+c[2]*omc*omc;
-    for(let x=mn-1;x<=mx+1;x+=0.1)fit.push([x,c[0]+c[1]*x+c[2]*x*x]);
+    const fstep=Math.max(0.1,(mx-mn+2)/5000);for(let x=mn-1;x<=mx+1;x+=fstep)fit.push([x,c[0]+c[1]*x+c[2]*x*x]);
     if(omc<mn||omc>mx){R.warns.push(E('warn.peakOutside'));omc=NaN;mdd=NaN}
   }else R.warns.push(E('warn.noPeak'));
   const sorted=pts.slice().sort((a,b)=>a[0]-b[0]);const bi=sorted.findIndex(p=>p===best);
   if(bi===0||bi===sorted.length-1)R.warns.push(E('warn.maxAtEdge'));
   // ZAV
   let zav=[],sat=NaN;
-  if(ok(Gs)){for(let w=Math.max(0,mn-3);w<=mx+4;w+=0.5)zav.push([w,Gs/(1+w/100*Gs)]);
+  if(ok(Gs)){const zstep=Math.max(0.5,(mx-mn+7)/2000);for(let w=Math.max(0,mn-3);w<=mx+4;w+=zstep)zav.push([w,Gs/(1+w/100*Gs)]);
     if(pts.some(p=>p[1]>Gs/(1+p[0]/100*Gs)+1e-9))R.warns.push(E('warn.aboveZav'));
     if(ok(omc))sat=Gs/(1+omc/100*Gs)}
   const target=ok(mdd)&&ok(spec)?mdd*spec/100:NaN;
@@ -375,7 +375,8 @@ MH.run=function(id,d0){
       if(!ok(x))errs.push(E('err.cellNan',{row:i+1,c:c.label,tb:tb.label}));
       else{if(c.min!==undefined&&x<c.min)errs.push(E('err.cellMin',{row:i+1,c:c.label,v:c.min}));if(c.max!==undefined&&x>c.max)errs.push(E('err.cellMax',{row:i+1,c:c.label,v:c.max}))}})})});
   if(errs.length)return {errors:errs,warns:[],kpis:[],tables:[],interp:[],eqs:[],invalid:1};
-  const r=t.calc(d);r.data=d;return r;
+  let r;try{r=t.calc(d)}catch(e){return {errors:[E('err.calc')],warns:[],kpis:[],tables:[],interp:[],eqs:[],invalid:1}}
+  r.data=d;return r;
 };
 /* ================= H/I. Classification (USCS / AASHTO) ================= */
 function uscsCalc(a){
