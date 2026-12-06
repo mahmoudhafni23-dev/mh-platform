@@ -1,5 +1,5 @@
 import { S, t, esc, L, num, fdate, fsize, $, $$, ic, api, toast, errMsg, stars, logoUrl, share, asset, fileUrl } from './core.js';
-import { CHANNEL_URL, VIDEOS_FULL, VIDEOS_HOME } from './videos-data.js';
+import { CHANNEL_URL, VIDEOS_FULL } from './videos-data.js';
 const ST = () => !!window.MH_STATIC;
 const wnum = n => new Intl.NumberFormat('en-US').format(n ?? 0);
 const PAL = ['#C9A64B', '#E0C477', '#80672F', '#8d8a7e', '#b5543c', '#4f8a8b', '#6b7fb8', '#9b6bb0'];
@@ -92,8 +92,10 @@ export async function home(el) {
    ${latest.length ? `<div class="grid g3" id="latestGrid"></div>` : emptyLib()}</div></section>
   <section class="sec"><div class="wrap"><h2>${t('services')}<a class="more" href="#/tools">${t('view_all')}</a></h2>
    <div class="grid g3">${tools.slice(0, 6).map(toolCard).join('')}</div></div></section>
-  <section class="sec"><div class="wrap"><h2>${t('videos')}<a class="more" href="#/videos">${t('view_all')}</a></h2>
-   <div class="vgrid">${VIDEOS_HOME.map(vcard).join('')}</div></div></section>
+  <section class="sec"><div class="wrap"><h2>${t('videos')}</h2>
+   <div class="grid g3"><article class="card pcard"><div class="pban"><img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/KixMB4rjXIo/hqdefault.jpg" alt=""><div class="badge gold">${VIDEOS_FULL.length} ${t('videos_unit')}</div></div>
+   <div class="pbody"><h3>${t('videos')}</h3><p>${esc(t('videos_d'))}</p>
+   <a class="plink" href="#/videos">${t('videos_enter')}<span class="parr">←</span></a></div></article></div></div></section>
   ${news.length ? `<section class="sec"><div class="wrap"><h2>${t('news')}<a class="more" href="#/news">${t('view_all')}</a></h2><div class="grid g3">${news.slice(0, 3).map(n => `<article class="card"><small>${fdate(n.created)}</small><h3 style="margin:.3rem 0">${esc(L(n, 'title'))}</h3><p style="color:var(--tx2);margin:0">${esc(L(n, 'body').slice(0, 160))}</p></article>`).join('')}</div></div></section>` : ''}
   <section class="sec"><div class="wrap"><div class="card" style="display:flex;gap:20px;align-items:center;flex-wrap:wrap">
    ${id.avatar ? `<img class="avatar" src="${asset('media/' + esc(id.avatar))}" alt="">` : `<img class="avatar" src="${logoUrl()}" alt="">`}
