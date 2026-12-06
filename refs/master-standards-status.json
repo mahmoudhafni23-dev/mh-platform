@@ -1,0 +1,1245 @@
+{
+ "date": "2026-12-06",
+ "library_size": 88,
+ "totals": {
+  "listed": 176,
+  "unique": 174,
+  "present": 33,
+  "missing_listed": 143,
+  "missing_unique": 141
+ },
+ "items": [
+  {
+   "section": "الخرسانة — ASTM C",
+   "code": "C150",
+   "title": "الأسمنت البورتلاندي",
+   "status": "present",
+   "need": ""
+  },
+  {
+   "section": "الخرسانة — ASTM C",
+   "code": "C33",
+   "title": "الركام للخرسانة",
+   "status": "present",
+   "need": ""
+  },
+  {
+   "section": "الخرسانة — ASTM C",
+   "code": "C172",
+   "title": "أخذ عينات الخرسانة الطازجة",
+   "status": "present",
+   "need": ""
+  },
+  {
+   "section": "الخرسانة — ASTM C",
+   "code": "C143",
+   "title": "الهبوط (سلامب)",
+   "status": "present",
+   "need": ""
+  },
+  {
+   "section": "الخرسانة — ASTM C",
+   "code": "C231",
+   "title": "محتوى الهواء بالضغط",
+   "status": "present",
+   "need": ""
+  },
+  {
+   "section": "الخرسانة — ASTM C",
+   "code": "C138",
+   "title": "الكثافة والمحصول ونسبة الهواء",
+   "status": "present",
+   "need": ""
+  },
+  {
+   "section": "الخرسانة — ASTM C",
+   "code": "C1064",
+   "title": "حرارة الخرسانة الطازجة",
+   "status": "present",
+   "need": ""
+  },
+  {
+   "section": "الخرسانة — ASTM C",
+   "code": "C31",
+   "title": "تجهيز ومعالجة العينات بالموقع",
+   "status": "present",
+   "need": ""
+  },
+  {
+   "section": "الخرسانة — ASTM C",
+   "code": "C39",
+   "title": "مقاومة الضغط للأسطوانات",
+   "status": "present",
+   "need": ""
+  },
+  {
+   "section": "الخرسانة — ASTM C",
+   "code": "C1611",
+   "title": "انسياب الخرسانة ذاتية الدمك",
+   "status": "present",
+   "need": ""
+  },
+  {
+   "section": "الخرسانة — ASTM C",
+   "code": "C94",
+   "title": "الخرسانة الجاهزة",
+   "status": "missing",
+   "need": "عندنا preview (15 صفحة) فقط — يحتاج النص الكامل"
+  },
+  {
+   "section": "الخرسانة — ASTM C",
+   "code": "C173",
+   "title": "محتوى الهواء بالحجم",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "الخرسانة — ASTM C",
+   "code": "C192",
+   "title": "تجهيز ومعالجة العينات بالمعمل",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "الخرسانة — ASTM C",
+   "code": "C496",
+   "title": "الشد بالانقسام",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "الخرسانة — ASTM C",
+   "code": "C78",
+   "title": "الانحناء — ثلثي البحر",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "الخرسانة — ASTM C",
+   "code": "C293",
+   "title": "الانحناء — منتصف البحر",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "الخرسانة — ASTM C",
+   "code": "C469",
+   "title": "معامل المرونة وبواسون",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "الخرسانة — ASTM C",
+   "code": "C157",
+   "title": "التغير في الطول",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "الخرسانة — ASTM C",
+   "code": "C403",
+   "title": "زمن الشك",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "الخرسانة — ASTM C",
+   "code": "C642",
+   "title": "الكثافة والامتصاص والفراغات للمتصلدة",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "الخرسانة — ASTM C",
+   "code": "C1202",
+   "title": "النفاذية السريعة لأيون الكلوريد",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "الخرسانة — ASTM C",
+   "code": "C1585",
+   "title": "الامتصاص الشعري",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "الخرسانة — ASTM C",
+   "code": "C597",
+   "title": "الموجات فوق الصوتية UPV",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "الخرسانة — ASTM C",
+   "code": "C805",
+   "title": "مطرقة الارتداد",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "الخرسانة — ASTM C",
+   "code": "C803",
+   "title": "اختراق Windsor Probe",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "الخرسانة — ASTM C",
+   "code": "C494",
+   "title": "مواصفة الإضافات الكيميائية",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "الخرسانة — ASTM C",
+   "code": "C260",
+   "title": "مواصفة الإضافات الهوائية",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "الخرسانة — ASTM C",
+   "code": "C618",
+   "title": "الرماد المتطاير والبوزولانا",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "الخرسانة — ASTM C",
+   "code": "C666",
+   "title": "التجمد والذوبان",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "الخرسانة — ASTM C",
+   "code": "C457",
+   "title": "الفراغات الهوائية بالميكروسكوب",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "الأسفلت — ASTM D",
+   "code": "D6307",
+   "title": "محتوى الأسفلت بطريقة الحرق",
+   "status": "present",
+   "need": ""
+  },
+  {
+   "section": "الأسفلت — ASTM D",
+   "code": "D2419",
+   "title": "المكافئ الرملي",
+   "status": "present",
+   "need": ""
+  },
+  {
+   "section": "الأسفلت — ASTM D",
+   "code": "D5",
+   "title": "الاختراق للبيتومين",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "الأسفلت — ASTM D",
+   "code": "D36",
+   "title": "نقطة التليين",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "الأسفلت — ASTM D",
+   "code": "D92",
+   "title": "نقطة الوميض",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "الأسفلت — ASTM D",
+   "code": "D113",
+   "title": "الممطولية",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "الأسفلت — ASTM D",
+   "code": "D70",
+   "title": "الوزن النوعي للبيتومين",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "الأسفلت — ASTM D",
+   "code": "D140",
+   "title": "أخذ عينات بيتومينية",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "الأسفلت — ASTM D",
+   "code": "D2042",
+   "title": "الذوبانية",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "الأسفلت — ASTM D",
+   "code": "D2872",
+   "title": "فرن RTFO",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "الأسفلت — ASTM D",
+   "code": "D6521",
+   "title": "وعاء PAV",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "الأسفلت — ASTM D",
+   "code": "D4402",
+   "title": "اللزوجة الدوارة",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "الأسفلت — ASTM D",
+   "code": "D7175",
+   "title": "مقياس DSR (درجة الأداء PG)",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "الأسفلت — ASTM D",
+   "code": "D6648",
+   "title": "مقياس BBR",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "الأسفلت — ASTM D",
+   "code": "D979",
+   "title": "أخذ عينات الخلطة الساخنة",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "الأسفلت — ASTM D",
+   "code": "D2172",
+   "title": "استخلاص البيتومين الكمي",
+   "status": "missing",
+   "need": "عندنا النسخة المصورة ناقصها صفحة 1 — يحتاج صفحة 1 فقط"
+  },
+  {
+   "section": "الأسفلت — ASTM D",
+   "code": "D2041",
+   "title": "الكثافة القصوى النظرية Rice",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "الأسفلت — ASTM D",
+   "code": "D2726",
+   "title": "الكثافة الظاهرية Gmb",
+   "status": "missing",
+   "need": "عندنا النسخة المصورة ناقصها صفحة 4 — يحتاج صفحة 4 فقط"
+  },
+  {
+   "section": "الأسفلت — ASTM D",
+   "code": "D6926",
+   "title": "تجهيز عينات مارشال",
+   "status": "missing",
+   "need": "عندنا النسخة المصورة ناقصها صفحة 7 — يحتاج صفحة 7 فقط"
+  },
+  {
+   "section": "الأسفلت — ASTM D",
+   "code": "D6927",
+   "title": "ثبات وانسياب مارشال",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "الأسفلت — ASTM D",
+   "code": "D6925",
+   "title": "مكبس سوبربيف الدوار",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "الأسفلت — ASTM D",
+   "code": "D4867",
+   "title": "الحساسية للرطوبة",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "الأسفلت — ASTM D",
+   "code": "D6931",
+   "title": "الشد غير المباشر",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "الأسفلت — ASTM D",
+   "code": "D3549",
+   "title": "سمك عينات الخلطة",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "الأسفلت — ASTM D",
+   "code": "D5821",
+   "title": "نسبة الكسر في الركام الخشن",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "التربة — ASTM D",
+   "code": "D2487",
+   "title": "تصنيف USCS",
+   "status": "present",
+   "need": ""
+  },
+  {
+   "section": "التربة — ASTM D",
+   "code": "D2488",
+   "title": "الوصف البصري اليدوي",
+   "status": "present",
+   "need": ""
+  },
+  {
+   "section": "التربة — ASTM D",
+   "code": "D3282",
+   "title": "تصنيف AASHTO",
+   "status": "present",
+   "need": ""
+  },
+  {
+   "section": "التربة — ASTM D",
+   "code": "D2216",
+   "title": "محتوى الرطوبة",
+   "status": "present",
+   "need": ""
+  },
+  {
+   "section": "التربة — ASTM D",
+   "code": "D854",
+   "title": "الوزن النوعي",
+   "status": "present",
+   "need": ""
+  },
+  {
+   "section": "التربة — ASTM D",
+   "code": "D422",
+   "title": "التحليل الحبيبي",
+   "status": "present",
+   "need": ""
+  },
+  {
+   "section": "التربة — ASTM D",
+   "code": "D4318",
+   "title": "حدود أتربرج",
+   "status": "present",
+   "need": ""
+  },
+  {
+   "section": "التربة — ASTM D",
+   "code": "D698",
+   "title": "بروكتور القياسي",
+   "status": "present",
+   "need": ""
+  },
+  {
+   "section": "التربة — ASTM D",
+   "code": "D1556",
+   "title": "المخروط الرملي",
+   "status": "present",
+   "need": ""
+  },
+  {
+   "section": "التربة — ASTM D",
+   "code": "D1883",
+   "title": "CBR",
+   "status": "present",
+   "need": ""
+  },
+  {
+   "section": "التربة — ASTM D",
+   "code": "D2166",
+   "title": "الضغط غير المحصور",
+   "status": "present",
+   "need": ""
+  },
+  {
+   "section": "التربة — ASTM D",
+   "code": "D3080",
+   "title": "القص المباشر",
+   "status": "present",
+   "need": ""
+  },
+  {
+   "section": "التربة — ASTM D",
+   "code": "D2850",
+   "title": "ثلاثي المحاور UU",
+   "status": "present",
+   "need": ""
+  },
+  {
+   "section": "التربة — ASTM D",
+   "code": "D2435",
+   "title": "الانضغاط",
+   "status": "present",
+   "need": ""
+  },
+  {
+   "section": "التربة — ASTM D",
+   "code": "D1586",
+   "title": "الاختراق القياسي SPT",
+   "status": "present",
+   "need": ""
+  },
+  {
+   "section": "التربة — ASTM D",
+   "code": "D1587",
+   "title": "أنبوبة شيلبي",
+   "status": "present",
+   "need": ""
+  },
+  {
+   "section": "التربة — ASTM D",
+   "code": "D420",
+   "title": "استكشاف المواقع",
+   "status": "present",
+   "need": ""
+  },
+  {
+   "section": "التربة — ASTM D",
+   "code": "D7263",
+   "title": "الكثافة والوزن الحجمي للتربة",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "التربة — ASTM D",
+   "code": "D1557",
+   "title": "بروكتور المعدل",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "التربة — ASTM D",
+   "code": "D2922",
+   "title": "الكثافة بالجهاز النووي",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "التربة — ASTM D",
+   "code": "D4767",
+   "title": "ثلاثي المحاور CU",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "التربة — ASTM D",
+   "code": "D2434",
+   "title": "النفاذية للتربة الحبيبية",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "التربة — ASTM D",
+   "code": "D5084",
+   "title": "النفاذية للتربة الناعمة",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "الإضافات — ASTM C",
+   "code": "C494",
+   "title": "الإضافات الكيميائية (مذكورة أيضًا في قسم الخرسانة)",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "الإضافات — ASTM C",
+   "code": "C1017",
+   "title": "إضافات الخرسانة الانسيابية",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "الإضافات — ASTM C",
+   "code": "C260",
+   "title": "الإضافات الهوائية (مذكورة أيضًا في قسم الخرسانة)",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "الإضافات — ASTM C",
+   "code": "C233",
+   "title": "اختبار أداء الإضافات الهوائية",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "الإضافات — ASTM C",
+   "code": "C1059",
+   "title": "إضافات اللاتكس للربط",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "الإضافات — ASTM C",
+   "code": "C309",
+   "title": "مركبات المعالجة السائلة",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "الإضافات — ASTM C",
+   "code": "C1315",
+   "title": "مركبات معالجة بخصائص خاصة",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "الإضافات — ASTM C",
+   "code": "C156",
+   "title": "فقد الماء من مركبات المعالجة",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "الإضافات — ASTM C",
+   "code": "C1582",
+   "title": "حد الكلوريد في الإضافات",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "الإضافات — ASTM C",
+   "code": "C1240",
+   "title": "السيليكا فيوم",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "الإضافات — ASTM C",
+   "code": "C989",
+   "title": "خبث الأفران",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "المياه — ASTM",
+   "code": "D1293",
+   "title": "قياس pH للمياه",
+   "status": "present",
+   "need": ""
+  },
+  {
+   "section": "المياه — ASTM",
+   "code": "C1602",
+   "title": "مياه الخلط للخرسانة",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "المياه — ASTM",
+   "code": "C1603",
+   "title": "المواد الصلبة في مياه الخلط",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "المياه — ASTM",
+   "code": "D1193",
+   "title": "المياه الكاشفة للمعمل",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "المياه — ASTM",
+   "code": "D1125",
+   "title": "التوصيل الكهربائي للمياه",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "الأملاح: كلوريدات وكبريتات — ASTM",
+   "code": "C88",
+   "title": "متانة الركام ضد الكبريتات",
+   "status": "present",
+   "need": ""
+  },
+  {
+   "section": "الأملاح: كلوريدات وكبريتات — ASTM",
+   "code": "C1218",
+   "title": "الكلوريد الذائب في الماء",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "الأملاح: كلوريدات وكبريتات — ASTM",
+   "code": "C1152",
+   "title": "الكلوريد الذائب في الحمض",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "الأملاح: كلوريدات وكبريتات — ASTM",
+   "code": "C1524",
+   "title": "الكلوريد القابل للاستخلاص من الركام",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "الأملاح: كلوريدات وكبريتات — ASTM",
+   "code": "D512",
+   "title": "الكلوريد في المياه",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "الأملاح: كلوريدات وكبريتات — ASTM",
+   "code": "D516",
+   "title": "الكبريتات في المياه",
+   "status": "missing",
+   "need": "عندنا النسخة المصورة ناقصها صفحة 6 — يحتاج صفحة 6 فقط"
+  },
+  {
+   "section": "الأملاح: كلوريدات وكبريتات — ASTM",
+   "code": "C1012",
+   "title": "مقاومة هجوم الكبريتات",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "الأملاح: كلوريدات وكبريتات — ASTM",
+   "code": "C452",
+   "title": "التمدد لمونة الأسمنت بالكبريتات",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "أدلة وأكواد ACI",
+   "code": "ACI 301",
+   "title": "مواصفات إنشاء الخرسانة — موجود بصيغة ACI 301M-20 المترية",
+   "status": "present",
+   "need": ""
+  },
+  {
+   "section": "أدلة وأكواد ACI",
+   "code": "ACI 211",
+   "title": "تصميم الخلطات — موجود بصيغة ACI PRC-211.1-22",
+   "status": "present",
+   "need": ""
+  },
+  {
+   "section": "أدلة وأكواد ACI",
+   "code": "ACI 318",
+   "title": "كود الخرسانة الإنشائية",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "أدلة وأكواد ACI",
+   "code": "ACI 302.1",
+   "title": "أرضيات وبلاطات الخرسانة",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "أدلة وأكواد ACI",
+   "code": "ACI 304",
+   "title": "قياس وخلط ونقل وصب الخرسانة",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "أدلة وأكواد ACI",
+   "code": "ACI 214",
+   "title": "تقييم نتائج اختبارات المقاومة",
+   "status": "missing",
+   "need": "أُرسل 214R-11 يوم 4 ديسمبر كمرجع — يحتاج إعادة إرسال لبناء الشرح"
+  },
+  {
+   "section": "أدلة وأكواد ACI",
+   "code": "ACI 305",
+   "title": "الصب في الجو الحار",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "أدلة وأكواد ACI",
+   "code": "ACI 306",
+   "title": "الصب في الجو البارد",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "أدلة وأكواد ACI",
+   "code": "ACI 308",
+   "title": "المعالجة",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "أدلة وأكواد ACI",
+   "code": "ACI 309",
+   "title": "الدمك",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "أدلة وأكواد ACI",
+   "code": "ACI 207",
+   "title": "الخرسانة الكتلية",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "أدلة وأكواد ACI",
+   "code": "ACI 332",
+   "title": "الخرسانة السكنية",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "أدلة وأكواد ACI",
+   "code": "ACI 350",
+   "title": "المنشآت البيئية والخزانات",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "أدلة وأكواد ACI",
+   "code": "ACI 351",
+   "title": "أساسات المعدات",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "أدلة وأكواد ACI",
+   "code": "ACI 360",
+   "title": "البلاطات على الأرض",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "أدلة وأكواد ACI",
+   "code": "ACI 440",
+   "title": "تسليح FRP",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "أدلة وأكواد ACI",
+   "code": "ACI 562",
+   "title": "إصلاح الخرسانة",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "أدلة وأكواد ACI",
+   "code": "ACI 212",
+   "title": "استخدام الإضافات",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "أدلة وأكواد ACI",
+   "code": "ACI 221",
+   "title": "الركام للخرسانة",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "أدلة وأكواد ACI",
+   "code": "ACI 222",
+   "title": "حماية التسليح من التآكل",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "أدلة وأكواد ACI",
+   "code": "ACI 232",
+   "title": "الرماد المتطاير",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "أدلة وأكواد ACI",
+   "code": "ACI 233",
+   "title": "خبث الأفران",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "أدلة وأكواد ACI",
+   "code": "ACI 234",
+   "title": "السيليكا فيوم",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "أدلة وأكواد ACI",
+   "code": "ACI 237",
+   "title": "الخرسانة ذاتية الدمك SCC",
+   "status": "missing",
+   "need": "أُرسل 237R-07 يوم 4 ديسمبر كمرجع — يحتاج إعادة إرسال لبناء الشرح"
+  },
+  {
+   "section": "أدلة وأكواد ACI",
+   "code": "ACI 544",
+   "title": "الخرسانة بالألياف",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "أدلة وأكواد ACI",
+   "code": "ACI 548",
+   "title": "البوليمرات في الخرسانة",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "أدلة وأكواد ACI",
+   "code": "ACI 230",
+   "title": "التربة الأسمنتية",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "أدلة وأكواد ACI",
+   "code": "ACI 229",
+   "title": "المواد منخفضة المقاومة CLSM",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "المواصفات البريطانية BS / BS EN",
+   "code": "BS 1377-1",
+   "title": "التربة: معلومات عامة وأخذ عينات",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "المواصفات البريطانية BS / BS EN",
+   "code": "BS 1377-2",
+   "title": "التربة: اختبارات التصنيف",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "المواصفات البريطانية BS / BS EN",
+   "code": "BS 1377-3",
+   "title": "التربة: اختبارات كيميائية",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "المواصفات البريطانية BS / BS EN",
+   "code": "BS 1377-4",
+   "title": "التربة: انضغاط ودمك ونفاذية",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "المواصفات البريطانية BS / BS EN",
+   "code": "BS 1377-5",
+   "title": "التربة: انضغاطية ونفاذية ومتانة",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "المواصفات البريطانية BS / BS EN",
+   "code": "BS 1377-7",
+   "title": "التربة: اختبارات القص",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "المواصفات البريطانية BS / BS EN",
+   "code": "BS 1377-8",
+   "title": "التربة: انتفاخ وهبوط بالموقع",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "المواصفات البريطانية BS / BS EN",
+   "code": "BS 1377-9",
+   "title": "التربة: اختبارات معملية بالموقع",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "المواصفات البريطانية BS / BS EN",
+   "code": "BS 5930",
+   "title": "استكشاف المواقع",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "المواصفات البريطانية BS / BS EN",
+   "code": "BS EN ISO 14688-1",
+   "title": "تسمية ووصف التربة",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "المواصفات البريطانية BS / BS EN",
+   "code": "BS EN ISO 17892-4",
+   "title": "توزيع حجم الحبيبات",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "المواصفات البريطانية BS / BS EN",
+   "code": "BS EN ISO 22476-2",
+   "title": "الاختراق الديناميكي SPT",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "المواصفات البريطانية BS / BS EN",
+   "code": "BS EN 12697-1",
+   "title": "أسفلت: محتوى البيتومين الذائب",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "المواصفات البريطانية BS / BS EN",
+   "code": "BS EN 12697-5",
+   "title": "أسفلت: الكثافة القصوى",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "المواصفات البريطانية BS / BS EN",
+   "code": "BS EN 12697-6",
+   "title": "أسفلت: الكثافة الظاهرية",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "المواصفات البريطانية BS / BS EN",
+   "code": "BS EN 12697-8",
+   "title": "أسفلت: الفراغات الهوائية",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "المواصفات البريطانية BS / BS EN",
+   "code": "BS EN 12697-30",
+   "title": "أسفلت: تجهيز عينات مارشال",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "المواصفات البريطانية BS / BS EN",
+   "code": "BS EN 12697-34",
+   "title": "أسفلت: اختبار مارشال",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "المواصفات البريطانية BS / BS EN",
+   "code": "BS EN 12697-22",
+   "title": "أسفلت: التخدد",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "المواصفات البريطانية BS / BS EN",
+   "code": "BS EN 13108-1",
+   "title": "أسفلت: مواصفة الخلطات",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "المواصفات البريطانية BS / BS EN",
+   "code": "BS 594987",
+   "title": "الأسفلت المدحول الساخن",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "المواصفات البريطانية BS / BS EN",
+   "code": "BS EN 1426",
+   "title": "اختراق البيتومين",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "المواصفات البريطانية BS / BS EN",
+   "code": "BS EN 1427",
+   "title": "نقطة التليين",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "المواصفات البريطانية BS / BS EN",
+   "code": "BS EN 12591",
+   "title": "مواصفة البيتومين",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "المواصفات البريطانية BS / BS EN",
+   "code": "BS EN 206",
+   "title": "مواصفة الخرسانة",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "المواصفات البريطانية BS / BS EN",
+   "code": "BS 8500-1",
+   "title": "تحديد الخرسانة — جزء 1",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "المواصفات البريطانية BS / BS EN",
+   "code": "BS 8500-2",
+   "title": "مواد الخرسانة — جزء 2",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "المواصفات البريطانية BS / BS EN",
+   "code": "BS EN 12350-2",
+   "title": "الهبوط",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "المواصفات البريطانية BS / BS EN",
+   "code": "BS EN 12350-6",
+   "title": "الكثافة الطازجة",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "المواصفات البريطانية BS / BS EN",
+   "code": "BS EN 12350-7",
+   "title": "محتوى الهواء بالضغط",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "المواصفات البريطانية BS / BS EN",
+   "code": "BS EN 12390-1",
+   "title": "أبعاد العينات",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "المواصفات البريطانية BS / BS EN",
+   "code": "BS EN 12390-3",
+   "title": "مقاومة الضغط",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "المواصفات البريطانية BS / BS EN",
+   "code": "BS EN 12390-5",
+   "title": "مقاومة الانحناء",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "المواصفات البريطانية BS / BS EN",
+   "code": "BS EN 12390-6",
+   "title": "الشد بالانقسام",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "المواصفات البريطانية BS / BS EN",
+   "code": "BS EN 12390-8",
+   "title": "اختراق الماء تحت الضغط",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "المواصفات البريطانية BS / BS EN",
+   "code": "BS EN 197-1",
+   "title": "مواصفة الأسمنت",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "المواصفات البريطانية BS / BS EN",
+   "code": "BS EN 12620",
+   "title": "مواصفة الركام",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "المواصفات البريطانية BS / BS EN",
+   "code": "BS EN 934-2",
+   "title": "الإضافات الكيميائية",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "المواصفات البريطانية BS / BS EN",
+   "code": "BS EN 934-3",
+   "title": "إضافات الملاط الجاهز",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "المواصفات البريطانية BS / BS EN",
+   "code": "BS EN 934-4",
+   "title": "إضافات ملاط الحقن",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "المواصفات البريطانية BS / BS EN",
+   "code": "BS EN 480-1",
+   "title": "اختبارات الإضافات — المرجعية",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "المواصفات البريطانية BS / BS EN",
+   "code": "BS EN 480-2",
+   "title": "زمن الشك للإضافات",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "المواصفات البريطانية BS / BS EN",
+   "code": "BS EN 480-10",
+   "title": "الكلوريد في الإضافات",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "المواصفات البريطانية BS / BS EN",
+   "code": "BS EN 1008",
+   "title": "مياه الخلط",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "المواصفات البريطانية BS / BS EN",
+   "code": "BS EN 1744-1",
+   "title": "التحليل الكيميائي للركام",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  },
+  {
+   "section": "المواصفات البريطانية BS / BS EN",
+   "code": "BS EN 196-2",
+   "title": "التحليل الكيميائي للأسمنت",
+   "status": "missing",
+   "need": "يحتاج نص المواصفة كاملًا"
+  }
+ ]
+}
