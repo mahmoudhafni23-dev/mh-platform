@@ -35,7 +35,7 @@ function greeting() {
 }
 function shell() {
   const id = S.cfg.identity, r = (location.hash.slice(1) || '/').split('?')[0].split('/')[1] || '';
-  const nav = [['', 'home'], ['library', 'library'], ['tools', 'tools'], ['news', 'news'], ['about', 'about_h_short']];
+  const nav = [['', 'home'], ['library', 'library'], ['videos', 'videos'], ['tools', 'tools'], ['news', 'news'], ['about', 'about_h_short']];
   const themes = [['light', 'sun'], ['dark', 'moon'], ['gold', 'gold']];
   return `<header class="hdr"><div class="wrap">
   <a class="brand" href="#/"><img src="${logoUrl()}" alt="${esc(id.short)}"><span>${esc(L(id, 'name'))}<small>${esc(S.lang === 'ar' ? id.name_en : id.name_ar)}</small></span></a>
@@ -52,7 +52,7 @@ function shell() {
 function footer() {
   const id = S.cfg.identity;
   return `<footer class="foot"><div class="wrap"><div><div style="display:flex;gap:10px;align-items:center;color:#fff;font-weight:800"><img src="${logoUrl()}" width="40" height="40" style="border-radius:10px" alt="">${esc(L(id, 'name'))}</div><p style="font-size:.9rem">${esc(L(id, 'official'))}</p></div>
-  <div><h4>${t('links')}</h4><a href="#/library">${t('library')}</a><a href="#/tools">${t('tools')}</a><a href="#/news">${t('news')}</a><a href="#/about">${t('about_h_short')}</a></div>
+  <div><h4>${t('links')}</h4><a href="#/library">${t('library')}</a><a href="#/videos">${t('videos')}</a><a href="#/tools">${t('tools')}</a><a href="#/news">${t('news')}</a><a href="#/about">${t('about_h_short')}</a></div>
   <div><h4>${t('contact')}</h4>${id.email ? `<a href="mailto:${esc(id.email)}">${esc(id.email)}</a>` : ''}${id.whatsapp ? `<a target="_blank" rel="noopener" href="https://wa.me/${esc(id.whatsapp.replace(/\D/g, ''))}">WhatsApp</a>` : ''}
    ${[['linkedin', 'LinkedIn'], ['facebook', 'Facebook'], ['youtube', 'YouTube'], ['telegram', 'Telegram']].filter(x => id[x[0]]).map(x => `<a target="_blank" rel="noopener" href="${esc(id[x[0]])}">${x[1]}</a>`).join('')}
    ${!id.email && !id.whatsapp && !id.linkedin && !id.facebook && !id.youtube && !id.telegram ? `<span style="color:#9a9684;font-size:.85rem">${t('contact_unset')}</span>` : ''}</div>
@@ -68,6 +68,7 @@ async function route() {
     switch (p[0]) {
       case undefined: return await P.home(v);
       case 'library': return await P.library(v, q);
+      case 'videos': return await P.videos(v);
       case 'standard': return p[2] === 'view' ? await P.viewer(v, +p[1]) : await P.standard(v, +p[1]);
       case 'tools': return p[1] ? await P.tool(v, p[1]) : await P.tools(v);
       case 'news': return await P.news(v);
@@ -116,6 +117,13 @@ document.addEventListener('click', async e => {
     $$(`[data-fav="${id}"]`).forEach(x => { x.setAttribute('aria-pressed', String(!on)); x.classList.toggle('on', !on); const sp = $('span', x); if (sp) sp.textContent = t(on ? 'add_fav' : 'in_fav'); });
     toast(t(on ? 'removed_fav' : 'added_fav'));
   } catch (er) { toast(t('err.server')); }
+});
+// videos: click a card to swap its thumbnail for the YouTube player (lite embed)
+document.addEventListener('click', e => {
+  const c = e.target.closest('.vcard'); if (!c) return;
+  if (e.target.closest('a')) return;
+  const th = c.querySelector('.vthumb'); if (!th || th.querySelector('iframe')) return;
+  th.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${c.dataset.vid}?autoplay=1&rel=0" title="${c.dataset.title || 'video'}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
 });
 window.addEventListener('hashchange', route);
 window.addEventListener('mh-refresh', async () => { const [c, me] = await Promise.all([api('/api/config'), api('/api/me')]); S.cfg = c; S.user = me.user && window.MH_STATIC ? { ...me.user, name: t('st_local_user') } : me.user; const st = await api('/api/setup/status'); S.needsSetup = st.needsSetup; render(); });
