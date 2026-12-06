@@ -9,14 +9,14 @@ ENTRIES.append(dict(
  desc_en="Colloquial Egyptian-Arabic explainer of the cylinder compressive strength test: machine and bearing blocks, specimen preparation, loading rates, strength calculation and L/D factors, fracture types, precision. Educational explainer, not a literal translation.",
  keywords="ASTM C39 مقاومة ضغط اسطوانات خرسانة كسر compressive strength cylinders",
  official_url="https://www.astm.org/c0039_c0039m-01.html",
- source_ar="الشرح مبني على نسخة المستخدم من C39/C39M-01 وكل رقم فيه منسوب لبند المواصفة. الملف PDF يتضمن الرسومات (مرسومة من جديد) والجداول.",
+ source_ar="الشرح مبني على نسخة المستخدم من C39/C39M-01 وكل رقم فيه منسوب لبند المواصفة. الملف PDF يتضمن الشكلين 1 و2 من المصدر (مقصوصان من الأصل) والجداول.",
  importance=5,
  explain=[{"h":"محتوى الشرح","items":["حدود التطبيق وأهمية الاختبار.","الماكينة ومعايرتها والبلوكات الكروية (جدول الأبعاد).","شروط العينة: الأقطار والاستواء والتعامد.","عمر الاختبار والتفاوتات المسموحة ومعدل التحميل.","حساب المقاومة ومعاملات L/D، أنواع الكسر الخمسة، وبيانات التقرير والدقة.","أخطاء شائعة في المعمل."]}],
 ))
 
 def _e(code,org,topic,edition,title_ar,title_en,desc_ar,desc_en,kw,url,items):
     ENTRIES.append(dict(code=code,org=org,topic=topic,edition=edition,title_ar=title_ar,title_en=title_en,desc_ar=desc_ar,desc_en=desc_en,keywords=kw,official_url=url,
-     source_ar="الشرح مبني على نسخة المستخدم من "+edition+" وكل رقم فيه منسوب لبند المواصفة. ملف PDF يتضمن الجداول والرسومات (مرسومة من جديد).",importance=4,
+     source_ar="الشرح مبني على نسخة المستخدم من "+edition+" وكل رقم فيه منسوب لبند المواصفة. ملف PDF يتضمن الجداول والشكلين 1 و2 من المصدر (مقصوصان من الأصل).",importance=4,
      explain=[{"h":"محتوى الشرح","items":items}]))
 _e("ASTM C109/C109M-01","ASTM","cement","C109/C109M-01","مقاومة الضغط لمونة الأسمنت (مكعبات 50 مم) (ASTM C109)","Compressive Strength of Hydraulic Cement Mortars, 50-mm Cubes (ASTM C109)",
  "شرح تعليمي بالعامية المصرية لاختبار مكعبات المونة: الأجهزة وأبعاد القوالب، نسب الخلطة، الدك، المعالجة، الكسر، الدقة. شرح من إعداد محمود حفني وليس ترجمة حرفية ولا بديلاً عن النص الرسمي.",

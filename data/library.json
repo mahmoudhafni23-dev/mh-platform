@@ -1977,7 +1977,7 @@
    "desc_en": "Colloquial Egyptian-Arabic explainer of the cylinder compressive strength test: machine and bearing blocks, specimen preparation, loading rates, strength calculation and L/D factors, fracture types, precision. Educational explainer, not a literal translation.",
    "keywords": "ASTM C39 مقاومة ضغط اسطوانات خرسانة كسر compressive strength cylinders",
    "official_url": "https://www.astm.org/c0039_c0039m-01.html",
-   "source_ar": "الشرح مبني على نسخة المستخدم من C39/C39M-01 وكل رقم فيه منسوب لبند المواصفة. الملف PDF يتضمن الرسومات (مرسومة من جديد) والجداول.",
+   "source_ar": "الشرح مبني على نسخة المستخدم من C39/C39M-01 وكل رقم فيه منسوب لبند المواصفة. الملف PDF يتضمن الشكلين 1 و2 من المصدر (مقصوصان من الأصل) والجداول.",
    "importance": 5,
    "explain": [
     {
@@ -1998,7 +1998,7 @@
    "published": true,
    "file": "pdfs/c39-explainer-ar.pdf",
    "pages": 8,
-   "file_size": 340922
+   "file_size": 386824
   },
   {
    "code": "ASTM C109/C109M-01",
@@ -2011,7 +2011,7 @@
    "desc_en": "Colloquial Egyptian-Arabic explainer of the 50-mm cement mortar cube strength test: apparatus, mold tolerances, batch proportions, tamping, curing, testing, precision.",
    "keywords": "ASTM C109 مكعبات مونة أسمنت مقاومة ضغط cube mortar",
    "official_url": "https://www.astm.org/c0109_c0109m-01.html",
-   "source_ar": "الشرح مبني على نسخة المستخدم من C109/C109M-01 وكل رقم فيه منسوب لبند المواصفة. ملف PDF يتضمن الجداول والرسومات (مرسومة من جديد).",
+   "source_ar": "الشرح مبني على نسخة المستخدم من C109/C109M-01 وكل رقم فيه منسوب لبند المواصفة. ملف PDF يتضمن الجداول والشكلين 1 و2 من المصدر (مقصوصان من الأصل).",
    "importance": 4,
    "explain": [
     {
@@ -2031,7 +2031,7 @@
    "published": true,
    "file": "pdfs/c109-explainer-ar.pdf",
    "pages": 9,
-   "file_size": 353362
+   "file_size": 353282
   },
   {
    "code": "ASTM C127-01",
@@ -2110,7 +2110,7 @@
    "desc_en": "Colloquial Egyptian-Arabic explainer of the Los Angeles abrasion test for small-size coarse aggregate: machine, charge, sample gradings, 500 revolutions, percent loss, precision, shelf maintenance.",
    "keywords": "ASTM C131 لوس انجلوس تآكل صدم ركام Los Angeles abrasion",
    "official_url": "https://www.astm.org/c0131_c0131m-14.html",
-   "source_ar": "الشرح مبني على نسخة المستخدم من C131-01 (مع ملاحظات من معاينة C131/C131M-14 الجزئية) وكل رقم فيه منسوب لبند المواصفة. ملف PDF يتضمن الجداول والرسومات (مرسومة من جديد).",
+   "source_ar": "الشرح مبني على نسخة المستخدم من C131-01 (مع ملاحظات من معاينة C131/C131M-14 الجزئية) وكل رقم فيه منسوب لبند المواصفة. ملف PDF يتضمن الجداول والشكلين 1 و2 من المصدر (مقصوصان من الأصل).",
    "importance": 4,
    "explain": [
     {
@@ -2130,7 +2130,7 @@
    "published": true,
    "file": "pdfs/c131-explainer-ar.pdf",
    "pages": 6,
-   "file_size": 335345
+   "file_size": 406067
   },
   {
    "code": "ASTM C136-01",
@@ -2242,13 +2242,13 @@
    "desc_en": "Colloquial Egyptian-Arabic explainer of the slump test: mold dimensions and annual checks, three-layer filling and 25-stroke rodding, 5-second lift, measurement and report, precision table.",
    "keywords": "ASTM C143 سلامب هبوط خرسانة قوام slump cone consistency",
    "official_url": "https://www.astm.org/c0143_c0143m-15a.html",
-   "source_ar": "الشرح مبني على نسخة المستخدم من C143/C143M-15a (مع ملاحظات من C143/C143M-00) وكل رقم فيه منسوب لبند المواصفة. ملف PDF يتضمن شكل القالب مرسوماً من جديد وجدول الدقة معاد بناؤه.",
+   "source_ar": "الشرح مبني على نسخة المستخدم من C143/C143M-15a (مع ملاحظات من C143/C143M-00) وكل رقم فيه منسوب لبند المواصفة. ملف PDF يتضمن شكل القالب (شكل 1) مقصوصاً من المصدر وجدول الدقة معاد بناؤه.",
    "importance": 4,
    "explain": [
     {
      "h": "محتوى الشرح",
      "items": [
-      "القالب: قاعدة 200 mm وقمة 100 mm وارتفاع 300 mm، مع شكل مرسوم من جديد. (5.1)",
+      "القالب: قاعدة 200 mm وقمة 100 mm وارتفاع 300 mm، مع شكل 1 من المصدر. (5.1)",
       "3 طبقات × 25 ضربة دك. (7.1، 7.2)",
       "رفع القالب 300 mm رأسياً في 5 ± 2 s، والاختبار كله خلال 2½ min. (7.3)",
       "التقرير لأقرب 5 mm [¼ in.]. (8.1)",
@@ -2262,7 +2262,7 @@
    "published": true,
    "file": "pdfs/c143-explainer-ar.pdf",
    "pages": 5,
-   "file_size": 324269
+   "file_size": 368027
   },
   {
    "code": "ASTM C117-17",
@@ -2304,17 +2304,17 @@
    "edition": "C231-97e1",
    "title_ar": "نسبة الهواء في الخرسانة الطازجة بطريقة الضغط (ASTM C231)",
    "title_en": "Air Content of Freshly Mixed Concrete by the Pressure Method (ASTM C231)",
-   "desc_ar": "شرح تعليمي بالعامية المصرية لاختبار الهواء بالضغط: النوعان A وB بشكلين مرسومين من جديد، تفاصيل الأجهزة، المعايرة الكاملة من الملحق A1، معامل تصحيح الركام، إجراء كل نوع بالخطوات، معادلات الحساب، والدقة. شرح من إعداد محمود حفني وليس ترجمة حرفية ولا بديلاً عن النص الرسمي.",
-   "desc_en": "Colloquial Egyptian-Arabic explainer of the pressure-method air content test: Type A and Type B meters with redrawn figures, apparatus details, full A1 calibration, aggregate correction factor, step-by-step procedures, calculation equations, precision.",
+   "desc_ar": "شرح تعليمي بالعامية المصرية لاختبار الهواء بالضغط: النوعان A وB بالشكلين 1 و2 من المصدر (مقصوصين من الأصل)، تفاصيل الأجهزة، المعايرة الكاملة من الملحق A1، معامل تصحيح الركام، إجراء كل نوع بالخطوات، معادلات الحساب، والدقة. شرح من إعداد محمود حفني وليس ترجمة حرفية ولا بديلاً عن النص الرسمي.",
+   "desc_en": "Colloquial Egyptian-Arabic explainer of the pressure-method air content test: Type A and Type B meters with the original Figs 1-2 cropped from the source, apparatus details, full A1 calibration, aggregate correction factor, step-by-step procedures, calculation equations, precision.",
    "keywords": "ASTM C231 هواء خرسانة طازجة طريقة الضغط air content pressure meter type A type B",
    "official_url": "https://www.astm.org/c0231_c0231m-97e01.html",
-   "source_ar": "الشرح مبني على نسخة المستخدم من C231-97e1 وكل رقم فيه منسوب لبند المواصفة. ملف PDF يتضمن الشكلين وجداول الأجهزة والمعايرة معاد رسمها وبناؤها.",
+   "source_ar": "الشرح مبني على نسخة المستخدم من C231-97e1 وكل رقم فيه منسوب لبند المواصفة. ملف PDF يتضمن الشكلين 1 و2 مقصوصين من المصدر وجداول الأجهزة والمعايرة معاد بناؤها.",
    "importance": 4,
    "explain": [
     {
      "h": "محتوى الشرح",
      "items": [
-      "الفرق بين جهازي النوع A (عمود مدرج) والنوع B (عداد ضغط) مع شكلين مرسومين من جديد. (4.1.1)",
+      "الفرق بين جهازي النوع A (عمود مدرج) والنوع B (عداد ضغط) مع الشكلين 1 و2 من المصدر. (4.1.1)",
       "المعايرة: ثبات الحجم A1.6 إلى A1.9 وحساب الحجم الفعال R والقراءة K لكل نوع. (الملحق A1)",
       "معامل تصحيح الركام G ومعادلتاه (1) و(2). (8.1)",
       "إجراء النوع A بقراءتين h1 وh2 ومعادلاته (3) و(4)، وإجراء النوع B. (8.2، 8.3)",
@@ -2328,7 +2328,7 @@
    "published": true,
    "file": "pdfs/c231-explainer-ar.pdf",
    "pages": 8,
-   "file_size": 362048
+   "file_size": 428598
   },
   {
    "code": "ASTM C511-98",
@@ -2467,17 +2467,17 @@
    "edition": "WSDOT FOP C1621 (2017)",
    "title_ar": "اختبار قابلية مرور الخرسانة ذاتية الدمك بحلقة J-Ring (WSDOT C1621)",
    "title_en": "Passing Ability of Self-Consolidating Concrete by J-Ring (WSDOT FOP for ASTM C1621)",
-   "desc_ar": "شرح تعليمي بالعامية المصرية لإجراء WSDOT الميداني لاختبار قابلية المرور بحلقة J-Ring: أبعاد الحلقة و16 سيخاً بشكل مرسوم من جديد مع جدول الأبعاد وملحوظة عن أخطاء التحويل المطبوعة في الأصل، إجراء B المقلوب، الاختباران خلال 6 دقائق، فرق الانتشارين وجدول تقييم الانسداد، وكشف تقييم الأداء. شرح من إعداد محمود حفني وليس ترجمة حرفية ولا بديلاً عن النص الرسمي.",
-   "desc_en": "Colloquial Egyptian-Arabic explainer of the WSDOT field procedure for the J-Ring passing-ability test: ring dimensions and 16 rods with a redrawn figure and dimension table including a note on the printed conversion errors in the source, inverted Procedure B, both tests within 6 minutes, flow difference and the blocking assessment table, performance exam checklist.",
+   "desc_ar": "شرح تعليمي بالعامية المصرية لإجراء WSDOT الميداني لاختبار قابلية المرور بحلقة J-Ring: أبعاد الحلقة و16 سيخاً مع الأشكال 1 إلى 3 من المصدر وملحوظة عن أخطاء التحويل المطبوعة في الأصل، إجراء B المقلوب، الاختباران خلال 6 دقائق، فرق الانتشارين وجدول تقييم الانسداد، وكشف تقييم الأداء. شرح من إعداد محمود حفني وليس ترجمة حرفية ولا بديلاً عن النص الرسمي.",
+   "desc_en": "Colloquial Egyptian-Arabic explainer of the WSDOT field procedure for the J-Ring passing-ability test: ring dimensions and 16 rods with the original Figs 1-3 cropped from the source and dimension table including a note on the printed conversion errors in the source, inverted Procedure B, both tests within 6 minutes, flow difference and the blocking assessment table, performance exam checklist.",
    "keywords": "WSDOT ASTM C1621 حلقة J-Ring قابلية مرور خرسانة ذاتية الدمك passing ability SCC",
    "official_url": "https://wsdot.wa.gov/engineering-standards/all-manuals-and-standards/manuals/materials-manual",
-   "source_ar": "الشرح مبني على نسخة المستخدم من WSDOT FOP for ASTM C1621/C1621M (M 46-01.27، إبريل 2017) — وثيقة حكومية عامة — وكل رقم فيه منسوب لبند المواصفة. ملف PDF يتضمن الأشكال الثلاثة معاد رسمها.",
+   "source_ar": "الشرح مبني على نسخة المستخدم من WSDOT FOP for ASTM C1621/C1621M (M 46-01.27، إبريل 2017) — وثيقة حكومية عامة — وكل رقم فيه منسوب لبند المواصفة. ملف PDF يتضمن الأشكال الثلاثة مقصوصة من المصدر.",
    "importance": 4,
    "explain": [
     {
      "h": "محتوى الشرح",
      "items": [
-      "الحلقة قطر 12 in. و16 سيخاً قطر 5/8 in. طول 4 in. بشكل مرسوم من جديد. (3.2.2، 6.1، شكل 1)",
+      "الحلقة قطر 12 in. و16 سيخاً قطر 5/8 in. طول 4 in. مع شكل 1 من المصدر. (3.2.2، 6.1، شكل 1)",
       "فرق أقل من 1 in. مرور كويس وأكتر من 2 in. ضعيف مع نفس وضع القالب. (5.1)",
       "الاختباران مع الحلقة ومن غيرها خلال 6 دقائق بنفس إجراء الملء. (8.5)",
       "جدول تقييم الانسداد الثلاثي والإبلاغ لأقرب 1/2 in. (10، 11)"
@@ -2490,7 +2490,7 @@
    "published": true,
    "file": "pdfs/c1621-explainer-ar.pdf",
    "pages": 7,
-   "file_size": 350672
+   "file_size": 565827
   },
   {
    "code": "BS EN 12350-9:2010",
