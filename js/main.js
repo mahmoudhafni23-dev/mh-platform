@@ -68,7 +68,7 @@ async function route() {
     switch (p[0]) {
       case undefined: return await P.home(v);
       case 'library': return await P.library(v, q);
-      case 'videos': return await P.videos(v);
+      case 'videos': return p[1] === 'nrmca' ? await P.videosSeries(v) : await P.videos(v);
       case 'standard': return p[2] === 'view' ? await P.viewer(v, +p[1]) : await P.standard(v, +p[1]);
       case 'tools': return p[1] ? await P.tool(v, p[1]) : await P.tools(v);
       case 'news': return await P.news(v);
