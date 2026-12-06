@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-06",
+ "updated": "2026-12-07",
  "identity": {
   "name_ar": "منصة محمود حفني - للمواصفات الهندسية وشرح الأكواد",
   "name_en": "Mahmoud Hefny Platform - Engineering Standards & Codes",
@@ -4746,6 +4746,40 @@
    "file": "pdfs/aci237-explainer-ar.pdf",
    "pages": 56,
    "file_size": 3329582
+  },
+  {
+   "code": "ASTM D6706-01 (2013)",
+   "org": "ASTM",
+   "topic": "soil",
+   "edition": "D6706-01 (R2013)",
+   "title_ar": "مقاومة سحب الـ geosynthetic من التربة (ASTM D6706)",
+   "title_en": "Measuring Geosynthetic Pullout Resistance in Soil (ASTM D6706-01, R2013)",
+   "desc_ar": "شرح تعليمي بالعامية المصرية لـ ASTM D6706-01 (إعادة اعتماد 2013) بند بند (1 إلى 13): صندوق السحب وأبعاده وجلبة نقل الحمل، تحميل الإجهاد العمودي والسحب، مؤشرات الإزاحة والمشابك، أخذ العينات والتهيئة، الإجراء، المعادلات 1 إلى 3، التقرير، الدقة والانحياز، ومعاه الملحوظات 1 إلى 6 وملخص أرقام. الأشكال 1 إلى 6 مقصوصة من المصدر. مبني على نسخة المستخدم، الأصل غير مستضاف. شرح من إعداد محمود حفني وليس بديلاً عن النص الرسمي.",
+   "desc_en": "Colloquial Egyptian-Arabic full-coverage explainer of ASTM D6706-01 (R2013), clauses 1-13, Notes 1-6, Eq 1-3 and the report list, with Figs 1-6 as cropped source images. Based on the user's copy; the original is not hosted. Not a substitute for the official text.",
+   "keywords": "ASTM D6706 geosynthetic pullout resistance pullout box geogrid geotextile soil interface مقاومة السحب جيوسنثتيك",
+   "official_url": "",
+   "source_ar": "الشرح مبني على نسخة المستخدم من ASTM D6706-01 (R2013) (8 صفحات كاملة). الأصل غير مستضاف. الأشكال 1 إلى 6 مقصوصة من المصدر.",
+   "importance": 4,
+   "explain": [
+    {
+     "h": "محتوى الشرح",
+     "items": [
+      "صندوق السحب: أقل أبعاد 610 × 460 × 305 mm (أو عرض 760 mm لو الاحتكاك الجانبي مش متقلل) ونسبة طول/عرض ≥ 2 (6.1.1)",
+      "جلبة نقل الحمل: لوحين ≤ 13 mm وبتدق لـ ≤ 3 mm عند نقطة التطبيق (6.1.2)",
+      "الإجهاد العمودي ±2% لحد 250 kPa، ومعدل السحب 1 mm/min ±10% (6.2، 6.3)",
+      "Eq 1: σN = σs + σa، وEq 2: Pr = Fp/Wg، وEq 3: Pr = Fp×ng/Ng (10.2، 10.3)",
+      "3 عينات على الأقل، العينة 610 × 305 mm وخمس عناصر شد، والتشبع 24 h للحالة المبلولة (7.3، 8.2)",
+      "الأشكال 1 إلى 6 من المصدر والوحدات المختلطة فيها متنبّه عليها"
+     ]
+    }
+   ],
+   "id": 107,
+   "created": "2026-12-07",
+   "updated": "2026-12-07",
+   "published": true,
+   "file": "pdfs/d6706-explainer-ar.pdf",
+   "pages": 14,
+   "file_size": 864333
   }
  ]
 }
