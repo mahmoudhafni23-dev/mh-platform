@@ -70,7 +70,7 @@ const scol=(id,lab,opts,o)=>Object.assign({id,type:'select',label:L(lab[0],lab[1
 MH.f=f;MH.sel=sel;MH.txt=txt;MH.tcol=tcol;MH.ncol=ncol;MH.scol=scol;
 MH.def=function(o){
   const T={id:o.id,grp:o.grp,std:o.std,edition:o.ed,fields:o.fields||[],tables:(o.tables||[]).map(t=>({id:t.id,label:L(t.title[0],t.title[1]),cols:t.cols,rows:t.rows==null?3:t.rows,add:t.add===0?0:1,when:t.when})),calc:o.calc,ex:o.ex,
-    name:o.name,desc:o.desc,about:o.about,steps:o.steps,verify:o.verify||'',kind:o.kind||'calc',link:o.link};
+    name:o.name,status:o.status,desc:o.desc,about:o.about,steps:o.steps,verify:o.verify||'',kind:o.kind||'calc',link:o.link};
   MH.tests[o.id]=T;MH.order.push(o.id);
   let g=MH.groups.find(x=>x.id===o.grp);if(!g){return T}
   g.tools.push(o.id);return T;

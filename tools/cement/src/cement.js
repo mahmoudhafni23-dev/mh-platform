@@ -1,4 +1,4 @@
-/* MODULE 4 - Cement testing (ASTM C187, C191, C109, C204, C151, C114; acceptance presets from ASTM C150).
+/* MODULE 4 - Cement testing (ASTM C187, C191, C109, C204, C151, C188, C114; acceptance presets from ASTM C150).
    Rules: no invented formulas/limits. Every equation cites its source; acceptance limits are presets that the user selects and edits. */
 (function(root){
 const MH=root.MH||require('./eng.js');
@@ -282,6 +282,59 @@ MH.def({id:'c151',grp:'c_phys',std:'ASTM C151/C151M',ed:'C151/C151M text (verify
   R.assumeT('الطول الفعال الافتراضي 250 مم من C490 (غير مذكور في نص C151): تأكد من مقياس الجهاز. مستوى التحقق: قيد مراجعة الخبير.','Default effective gage length 250 mm comes from C490 (it is not stated in the C151 text): confirm on your comparator. Verification level: pending expert review.');
   R.sum={rep}},
  ex:{f:{G:'250',cem:'650',wp:'26',pr:'2.0',hr:'3.2',preset:'all',lim:'0.8'},t:{b:[{id:'1',l0:'10.000',l1:'10.175'},{id:'2',l0:'9.980',l1:'10.105'}]}}});
+
+/* ================= C188 density of hydraulic cement (Le Chatelier flask) - READY FOR REVIEW, not approved =================
+   Source: ASTM C188-95 (Reapproved 2003) text supplied by the owner (Dec 6, 2026). Nothing here is taken from memory:
+   clauses are cited. Items the text does not give are flagged "needs verification" and are not computed. */
+MH.C188={MIN_G:0.05,PORTLAND_G:64,INIT:[0,1],FINAL:[18,24],DT:0.2,REPEAT:0.03,MULTI:0.10,SD1:0.012,SD2:0.037,WATER:1,DEC:3,ROUND:0.01,
+ TEMPCORR:'needs verification'};
+SRC.c188='ASTM C188-95 (2003) text: 3.1.2 neck graduated 0-1 and 18-24 mL in 0.1 mL, 3.2 kerosine/naphtha density > 0.73 g/mL at 23 +/- 2 C, 4.2 first reading between 0 and 1 mL, 4.3 cement weighed to 0.05 g (about 64 g portland), 4.4 flask temperature variation <= 0.2 C between readings, 5.1-5.2 density = mass / displaced volume, Notes 4-6, 6.1 single-operator limit 0.03, 6.2 multilaboratory limit 0.10.';
+SRC.c188paper='Supplementary (not the standard): M. A. Helsel, C. F. Ferraris, D. P. Bentz, NIST, Comparative study of methods to measure the density of cementitious powders (13 pp, author manuscript; discusses C188-14, kerosene vs alcohol, helium pycnometry).';
+/* ================= C188 density of hydraulic cement ================= */
+MH.def({id:'c188',grp:'c_phys',std:'ASTM C188',ed:'C188-95 (2003) text (ready for review: not approved)',status:'rev',
+ verify:['جاهزة للمراجعة وليست معتمدة. المعادلة والخطوات من نص C188-95 (2003) المرفوع فقط (5.1، 5.2، الملاحظات 4 إلى 6)؛ معامل تصحيح الحرارة غير موجود في النص: «تحتاج تحقق»','Ready for review, not approved. Equation and steps come only from the supplied C188-95 (2003) text (5.1, 5.2, Notes 4-6); the temperature correction factor is not in that text: "needs verification"'],
+ name:['كثافة الأسمنت (قارورة لو شاتيليه)','Density of hydraulic cement (Le Chatelier flask)'],
+ desc:['كتلة الأسمنت مقسومة على حجم السائل المزاح في قارورة لو شاتيليه، والوزن النوعي للأسمنت.','Mass of cement divided by the volume of liquid it displaces in a Le Chatelier flask, and the specific gravity.'],
+ about:['تُملأ القارورة بكيروسين خالٍ من الماء أو نافثا حتى نقطة بين 0 و1 مل، وتُسجل القراءة الأولى بعد غمر القارورة في حمام مائي ثابت الحرارة. يُضاف نحو 64 غ من الأسمنت البورتلاندي (بدقة 0.05 غ) على دفعات صغيرة، وتُدار القارورة حتى تزول الفقاعات، ثم تُؤخذ القراءة النهائية في الحمام نفسه بحيث لا يتغير الفرق في حرارة القارورة أكثر من 0.2°م بين القراءتين. الكثافة = الكتلة ÷ الحجم المزاح، والوزن النوعي = الكثافة ÷ كثافة الماء (1 عند 4°م). معامل تصحيح الحرارة غير مذكور في نص C188: تحتاج تحقق.','The flask is filled with water-free kerosine or naphtha to a point between 0 and 1 mL and the first reading is taken after immersion in a constant-temperature bath. About 64 g of portland cement (weighed to 0.05 g) is added in small increments and the flask is rolled until no more air rises; the final reading is taken in the same bath so the flask temperature differs by no more than 0.2 C between readings. Density = mass / displaced volume; specific gravity = density / density of water (1 at 4 C). A temperature correction factor is not given in the C188 text: needs verification.'],
+ steps:[['املأ القارورة بالسائل حتى نقطة بين 0 و1 مل (C188 4.2)','Fill the flask with the liquid to a point between 0 and 1 mL (C188 4.2)'],['اغمر في الحمام المائي وسجل القراءة الأولى (4.2، 4.4)','Immerse in the water bath and record the first reading (4.2, 4.4)'],['أضف نحو 64 غ أسمنت بدقة 0.05 غ على دفعات صغيرة (4.3)','Add about 64 g cement weighed to 0.05 g in small increments (4.3)'],['أزل الفقاعات بالتدوير ثم اغمر وسجل القراءة النهائية (4.3، 4.4)','Remove air by rolling, immerse and record the final reading (4.3, 4.4)'],['الكثافة = الكتلة ÷ (القراءة النهائية − الأولى) (5.2)','Density = mass / (final - first reading) (5.2)']],
+ fields:[txt('liq',['السائل المستخدم (3.2: كيروسين خالٍ من الماء أو نافثا، كثافته أكبر من 0.73 غ/مل عند 23 ± 2°م)','Liquid used (3.2: water-free kerosine or naphtha, density above 0.73 g/mL at 23 +/- 2 C)'],{}),f('ldens',['كثافة السائل (اختياري، يجب أن تتجاوز 0.73)','Liquid density (optional, must exceed 0.73)'],'g/mL',{})],
+ tables:[{id:'r',title:['الاختبارات','Tests'],cols:[tcol('id',['الاختبار','Test']),ncol('m',['كتلة الأسمنت','Cement mass'],'g',{}),ncol('v0',['القراءة الأولى','First reading'],'mL',{}),ncol('v1',['القراءة النهائية','Final reading'],'mL',{}),ncol('t0',['حرارة القارورة عند القراءة الأولى','Flask temp at first reading'],'°C',{}),ncol('t1',['حرارة القارورة عند القراءة النهائية','Flask temp at final reading'],'°C',{})],rows:2}],
+ calc(d,R){
+  const C=MH.C188;
+  const rows=rowsOK(d,'r',['m','v0','v1','t0','t1']);if(!rows.length)return R.err('أدخل اختباراً واحداً على الأقل (الكتلة والقراءتان)','Enter at least one test (mass and both readings)');
+  const out=[];let bad=0;
+  rows.forEach(r=>{const n=r.i+1,raw=r.raw;
+   if(blank(raw.m)||blank(raw.v0)||blank(raw.v1)){R.err('الصف {row}: الكتلة والقراءة الأولى والنهائية مطلوبة (خانة فارغة)','Row {row}: mass, first reading and final reading are required (empty field)',{row:n});bad=1;return}
+   const m=N(raw.m),v0=N(raw.v0),v1=N(raw.v1);
+   if(![m,v0,v1].every(ok)){R.err('الصف {row}: قيمة غير رقمية','Row {row}: a value is not a number',{row:n});bad=1;return}
+   if(m===0){R.err('الصف {row}: كتلة الأسمنت صفر','Row {row}: cement mass is zero',{row:n});bad=1;return}
+   if(m<0){R.err('الصف {row}: كتلة الأسمنت سالبة','Row {row}: cement mass is negative',{row:n});bad=1;return}
+   if(v0<0||v1<0){R.err('الصف {row}: القراءة لا يمكن أن تكون سالبة','Row {row}: a reading cannot be negative',{row:n});bad=1;return}
+   if(v1<v0){R.err('الصف {row}: القراءة النهائية أقل من الأولى؛ يجب أن تكون النهائية أكبر','Row {row}: the final reading is lower than the first reading; the final reading must be larger',{row:n});bad=1;return}
+   if(v1===v0){R.err('الصف {row}: القراءتان متساويتان (حجم مزاح صفر)','Row {row}: the readings are equal (zero displaced volume)',{row:n});bad=1;return}
+   const V=v1-v0,rho=m/V,rho3=r2(rho,C.DEC),rep=r2(Math.round(rho3/C.ROUND+1e-9)*C.ROUND,2);
+   R.step('Test '+(raw.id||n)+': V = final - first = '+fmt(v1,2)+' - '+fmt(v0,2)+' = '+fmt(V,2)+' mL (C188 5.1); density = '+fmt(m,2)+' / '+fmt(V,2)+' = '+fmt(rho3,3)+' g/cm3 -> '+fmt(rep,2)+' Mg/m3 (5.2, Note 5)');
+   if(Math.abs(m/C.MIN_G-Math.round(m/C.MIN_G))>1e-6)R.warn('الصف {row}: الكتلة ليست من مضاعفات 0.05 غ (4.3: تُوزن لأقرب 0.05 غ).','Row {row}: mass is not a multiple of 0.05 g (4.3: weigh to the nearest 0.05 g).',{row:n});
+   if(v0>C.INIT[1])R.warn('الصف {row}: القراءة الأولى فوق 1 مل (4.2: بين 0 و1 مل).','Row {row}: first reading is above 1 mL (4.2: between 0 and 1 mL).',{row:n});
+   if(v1<C.FINAL[0]||v1>C.FINAL[1])R.warn('الصف {row}: القراءة النهائية خارج التدريج 18 إلى 24 مل (4.3، 3.1.2): راجع كمية الأسمنت.','Row {row}: final reading is outside the 18-24 mL graduations (4.3, 3.1.2): check the cement quantity.',{row:n});
+   const t0=N(raw.t0),t1=N(raw.t1);
+   if(ok(t0)&&ok(t1)&&Math.abs(t1-t0)>C.DT+1e-9)R.warn('الصف {row}: تغير حرارة القارورة بين القراءتين أكبر من 0.2°م (4.4).','Row {row}: flask temperature changed by more than 0.2 C between readings (4.4).',{row:n});
+   out.push({id:raw.id||n,m,v0,v1,V,rho3,rep})});
+  if(bad)return;
+  R.tab('النتائج','Results',[['الاختبار','Test'],['الكتلة','Mass','g'],['الأولى','First','mL'],['النهائية','Final','mL'],['الحجم المزاح','Displaced volume','mL'],['الكثافة (3 منازل)','Density (3 dp)','Mg/m3'],['الكثافة المقرّبة (0.01)','Density (0.01)','Mg/m3']],out.map(o=>[o.id,o.m,o.v0,o.v1,r2(o.V,2),o.rho3,o.rep]),[0,2,2,2,2,3,2]);
+  const mn=mean(out.map(o=>o.rho3)),rep=r2(Math.round(r2(mn,3)/C.ROUND+1e-9)*C.ROUND,2);
+  R.kpi('الكثافة','Density',rep,'Mg/m³ (g/cm³)',2,1).kpi('الوزن النوعي (الكثافة ÷ 1)','Specific gravity (density / 1)',rep,'',2);
+  if(out.length>1){const rg=Math.max(...out.map(o=>o.rho3))-Math.min(...out.map(o=>o.rho3));R.step('Difference between tests = '+fmt(rg,3)+' (C188 6.1: single operator, portland cement, should not exceed 0.03)');
+   if(rg>C.REPEAT+1e-9)R.warn('الفرق بين الاختبارين يتجاوز 0.03 (C188 6.1).','The two tests differ by more than 0.03 (C188 6.1).')}
+  const ld=N(d.f.ldens);if(ok(ld)&&ld<=0.73)R.warn('كثافة السائل لا تتجاوز 0.73 غ/مل (3.2).','Liquid density does not exceed 0.73 g/mL (3.2).');
+  R.note('الكثافة بالميغاغرام/م³ تساوي عددياً غ/سم³ (الملاحظة 5). يُحسب الوزن النوعي بقسمة الكثافة على كثافة الماء عند 4°م (1) حسب الملاحظة 6.','Density in Mg/m3 equals g/cm3 numerically (Note 5). Specific gravity = density / density of water at 4 C (1), per Note 6.');
+  R.note('معامل تصحيح الحرارة: غير موجود في نص C188 المرفوع (البند 4.4 يحدد فقط ألا يتغير فرق حرارة القارورة أكثر من 0.2°م بين القراءتين). تحتاج تحقق، ولا يُطبّق أي تصحيح.','Temperature correction factor: not in the supplied C188 text (clause 4.4 only limits the flask temperature variation to 0.2 C between readings). Needs verification; no correction is applied.');
+  R.note('مرجع مساعد (ورقة بحثية وليست المواصفة): Helsel, Ferraris, Bentz (NIST) "Comparative study of methods to measure the density of cementitious powders" (تشير إلى C188-14). كثافة الأسمنت البورتلاندي المفترضة 3150 كجم/م³ (3.15) ولا تصح للأسمنت المطحون معه حجر جيري؛ كثافة الرماد المتطاير قد تنخفض إلى 2200 كجم/م³. مصادر الخطأ: تغير حرارة السائل (معامل تمدد الكيروسين 9.9×10⁻⁴ لكل °م حسب الورقة)، وخطأ قراءة الهلال (parallax)، وكمية العينة. النتائج بالكيروسين والكحول والهيليوم في الورقة بحث لا بديل عن طريقة C188 المرفقة.','Supplementary reference (a research paper, not the standard): Helsel, Ferraris, Bentz (NIST), "Comparative study of methods to measure the density of cementitious powders" (refers to C188-14). The commonly assumed portland cement density is 3150 kg/m3 (3.15) and does not hold for cement with interground limestone; fly ash can be as low as 2200 kg/m3. Error sources: liquid temperature change (kerosene volumetric expansion 9.9e-4 per C, as quoted in the paper), meniscus parallax, and specimen quantity. The paper\'s kerosene, alcohol and helium results are research findings and do not replace the supplied C188 method.');
+  R.eq('Density (Mg/m3 = g/cm3) = mass of cement, g / displaced volume, cm3 (C188 5.2); displaced volume = final reading - first reading (5.1); calculate to 3 decimals, round to 0.01 (Note 5); Sp gr = density / 1 (Note 6)');
+  R.src(SRC.c188);R.src(SRC.c188paper);
+  R.assumeT('الحالة: جاهزة للمراجعة وليست معتمدة. معامل تصحيح الحرارة: تحتاج تحقق. حد الدقة 0.03 و0.10 (6.1، 6.2) خاص بالأسمنت البورتلاندي.','Status: ready for review, not approved. Temperature correction factor: needs verification. The 0.03 / 0.10 precision limits (6.1, 6.2) are for portland cement.');
+  R.sum={rep}},
+ ex:{f:{liq:'Kerosine',ldens:'0.78'},t:{r:[{id:'1',m:'64.00',v0:'0.5',v1:'20.8',t0:'23.0',t1:'23.1'},{id:'2',m:'64.00',v0:'0.2',v1:'20.5',t0:'23.0',t1:'23.0'}]}}});
 
 /* ================= C114 chemical analysis ================= */
 const DEC={SiO2:1,Al2O3:1,Fe2O3:2,CaO:1,MgO:1,SO3:2,LOI:1,Na2O:2,K2O:2,SrO:2,TiO2:2,P2O5:2,ZnO:2,Mn2O3:3,S:2,Cl:3,IR:2,FL:1,CO2:1,WSA:2,ORG:3};
