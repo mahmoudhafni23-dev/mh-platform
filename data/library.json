@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-05",
+ "updated": "2026-12-06",
  "identity": {
   "name_ar": "منصة محمود حفني - للمواصفات الهندسية وشرح الأكواد",
   "name_en": "Mahmoud Hefny Platform - Engineering Standards & Codes",
@@ -703,9 +703,12 @@
     }
    ],
    "id": 2,
-   "published": true,
    "created": "2026-12-05",
-   "updated": "2026-12-05"
+   "updated": "2026-12-05",
+   "published": true,
+   "file": "pdfs/aci211-1-explainer-ar.pdf",
+   "pages": 60,
+   "file_size": 1006692
   },
   {
    "code": "ASTM C31/C31M-23",
@@ -806,9 +809,9 @@
     }
    ],
    "id": 3,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/c31-explainer-ar.pdf",
    "pages": 8,
    "file_size": 353305
@@ -885,9 +888,12 @@
     }
    ],
    "id": 4,
-   "published": true,
    "created": "2026-12-05",
-   "updated": "2026-12-05"
+   "updated": "2026-12-05",
+   "published": true,
+   "file": "pdfs/c172-explainer-ar.pdf",
+   "pages": 5,
+   "file_size": 303895
   },
   {
    "code": "ASTM C33/C33M-24a",
@@ -1086,9 +1092,9 @@
     }
    ],
    "id": 5,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/c33-explainer-ar.pdf",
    "pages": 16,
    "file_size": 526691
@@ -1352,9 +1358,12 @@
     }
    ],
    "id": 6,
-   "published": true,
    "created": "2026-12-05",
-   "updated": "2026-12-05"
+   "updated": "2026-12-05",
+   "published": true,
+   "file": "pdfs/c150-explainer-ar.pdf",
+   "pages": 9,
+   "file_size": 361922
   },
   {
    "code": "ASTM C232/C232M-20",
@@ -1425,9 +1434,9 @@
     }
    ],
    "id": 7,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/c232-explainer-ar.pdf",
    "pages": 5,
    "file_size": 318878
@@ -1644,9 +1653,9 @@
     }
    ],
    "id": 8,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/c595-explainer-ar.pdf",
    "pages": 10,
    "file_size": 372226
@@ -1747,9 +1756,9 @@
     }
    ],
    "id": 9,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/d2419-explainer-ar.pdf",
    "pages": 12,
    "file_size": 409662
@@ -1874,182 +1883,12 @@
     }
    ],
    "id": 10,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/d6307-explainer-ar.pdf",
    "pages": 6,
    "file_size": 322957
-  },
-  {
-   "code": "MS-2 (7th Ed.)",
-   "org": "OTHER",
-   "topic": "asphalt",
-   "edition": "Asphalt Institute MS-2, 7th Edition",
-   "title_ar": "طرق تصميم الخلطات الأسفلتية — MS-2 (طريقة مارشال)",
-   "title_en": "Asphalt Mix Design Methods — MS-2 (Marshall Method)",
-   "desc_ar": "مرجع معهد الأسفلت (Asphalt Institute) لتصميم الخلطات الأسفلتية. نشرح هنا طريقة مارشال: تحضير العينات، الاختبار، معايير القبول (الجدول 7.2) وVMA (الجدول 7.3).",
-   "desc_en": "Asphalt Institute reference for asphalt mix design. Here we explain the Marshall method: specimen preparation, testing, acceptance criteria (Table 7.2) and VMA (Table 7.3).",
-   "keywords": "MS-2 Asphalt Institute Marshall مارشال تصميم خلطة أسفلتية VMA VFA stability flow",
-   "official_url": "https://www.asphaltinstitute.org/technical-resources/ms-2-mix-design-methods/",
-   "source_ar": "الشرح من نسخة المستخدم من MS-2 (الطبعة السابعة). الكتاب مرجع مدفوع من معهد الأسفلت فلا نرفعه، والأرقام من الجدولين 7.2 و7.3 والفصل السابع.",
-   "importance": 5,
-   "explain": [
-    {
-     "h": "ما هي الوثيقة؟",
-     "p": [
-      "كتاب MS-2 من معهد الأسفلت يغطي طرق تصميم الخلطات الأسفلتية الساخنة، منها طريقة مارشال التي تُستخدم كثيرًا في المختبرات. ما يلي شرح لطريقة مارشال من الفصل السابع بأسلوبنا."
-     ]
-    },
-    {
-     "h": "تحضير العينات",
-     "items": [
-      "العينة قرص قطره 101.6 mm (4 in.) وارتفاعه نحو 63.5 mm (2.5 in.)، ارتفاعها المقبول 63.5 ± 1.27 mm.",
-      "تُجهَّز مجموعات عينات بنسب بيتومين مختلفة، بزيادة 0.5% بين كل مجموعة وأخرى، ويوصى بتجهيز عينتين إلى ثلاث لكل نسبة.",
-      "تُسخَّن الركام والبيتومين والأدوات إلى درجات الخلط (تُحدد من علاقة اللزوجة بالحرارة)، والركام لا يتجاوز درجة الخلط بأكثر من 28°C. لا يُحفظ البيتومين في درجة الخلط أكثر من ساعة.",
-      "اخلط بسرعة لتوزيع منتظم. بعد وضع الخلطة في القالب مع القرص الورقي: دسّ بالملعقة الساخنة 15 مرة على المحيط و10 مرات في الداخل، ثم سوّ السطح. تُرفض الخلطة إن خرجت حرارتها عن حدود الدمك، ولا يُعاد تسخينها.",
-      "الدمك بمطرقة مارشال بسقوط حر 457 mm (18 in.)، 35 أو 50 أو 75 ضربة على كل وجه حسب فئة المرور، ثم قلب العينة ودمك الوجه الآخر بنفس العدد. تُبرَّد العينات عادة ليلة كاملة قبل الاستخراج.",
-      "يوصي المعهد بالمطارق الميكانيكية لتصميم الخلطة والتحقق الحقلي."
-     ]
-    },
-    {
-     "h": "اختبار الثبات والانسياب",
-     "items": [
-      "قِس ارتفاع العينة، وانقعها في حمام مائي 60 ± 1°C لمدة 30 إلى 40 دقيقة (أو في فرن 120 إلى 130 دقيقة) قبل الاختبار.",
-      "اضغط العينة في فكَّي مارشال بمعدل تشوه 51 mm (2 in.) في الدقيقة حتى الانهيار. أقصى حمل = الثبات (Stability) بوحدة N (أو lb)، وتشوه العينة عند أقصى حمل = الانسياب (Flow) بوحدة 0.25 mm (0.01 in.).",
-      "صحّح الثبات إن كان ارتفاع العينة مختلفًا عن 63.5 mm بمعامل التصحيح في الكتاب."
-     ]
-    },
-    {
-     "h": "معايير مارشال (الجدول 7.2)",
-     "table": {
-      "head": [
-       "المعيار",
-       "مرور خفيف",
-       "مرور متوسط",
-       "مرور ثقيل"
-      ],
-      "rows": [
-       [
-        "عدد ضربات الدمك لكل وجه",
-        "35",
-        "50",
-        "75"
-       ],
-       [
-        "الثبات الأدنى",
-        "3336 N (750 lb)",
-        "5338 N (1200 lb)",
-        "8006 N (1800 lb)"
-       ],
-       [
-        "الانسياب (0.25 mm / 0.01 in.)",
-        "8 إلى 18",
-        "8 إلى 16",
-        "8 إلى 14"
-       ],
-       [
-        "نسبة الفراغات الهوائية %",
-        "3 إلى 5",
-        "3 إلى 5",
-        "3 إلى 5"
-       ],
-       [
-        "VMA % (الأدنى)",
-        "حسب الجدول 7.3",
-        "حسب الجدول 7.3",
-        "حسب الجدول 7.3"
-       ],
-       [
-        "VFA %",
-        "70 إلى 80",
-        "65 إلى 78",
-        "65 إلى 75"
-       ]
-      ]
-     },
-     "note": "فئات المرور حسب ESAL التصميمي لـ 20 سنة: خفيف أقل من 10⁴، متوسط بين 10⁴ و10⁶، ثقيل أكبر من 10⁶. المعايير تطبق على الطبقات السطحية والأساس. الانسياب وُضع للأسفلت غير المعدّل؛ ويجوز التنازل عن حده الأعلى مع البيتومين المعدّل بالبوليمر أو المطاط. هدف الفراغات الهوائية 4% ويجوز تعديله قليلًا لتحقيق باقي المعايير."
-    },
-    {
-     "h": "VMA الأدنى (الجدول 7.3) % حسب المقاس الاسمي الأقصى وفراغات التصميم",
-     "table": {
-      "head": [
-       "المقاس الاسمي",
-       "فراغات 3.0%",
-       "فراغات 4.0%",
-       "فراغات 5.0%"
-      ],
-      "rows": [
-       [
-        "1.18 mm (No. 16)",
-        "21.5",
-        "22.5",
-        "23.5"
-       ],
-       [
-        "2.36 mm (No. 8)",
-        "19.0",
-        "20.0",
-        "21.0"
-       ],
-       [
-        "4.75 mm (No. 4)",
-        "16.0",
-        "17.0",
-        "18.0"
-       ],
-       [
-        "9.5 mm (3/8 in.)",
-        "14.0",
-        "15.0",
-        "16.0"
-       ],
-       [
-        "12.5 mm (1/2 in.)",
-        "13.0",
-        "14.0",
-        "15.0"
-       ],
-       [
-        "19.0 mm (3/4 in.)",
-        "12.0",
-        "13.0",
-        "14.0"
-       ],
-       [
-        "25.0 mm (1 in.)",
-        "11.0",
-        "12.0",
-        "13.0"
-       ],
-       [
-        "37.5 mm (1.5 in.)",
-        "10.0",
-        "11.0",
-        "12.0"
-       ],
-       [
-        "50 mm (2 in.)",
-        "9.5",
-        "10.5",
-        "11.5"
-       ]
-      ]
-     },
-     "note": "VMA يُحسب على أساس الوزن النوعي الظاهري للركام (ASTM) كما في الفصل الخامس من الكتاب."
-    },
-    {
-     "h": "اختيار نسبة البيتومين التصميمية",
-     "p": [
-      "يوصي المعهد باختيار الخلطة التي تعطي 4% فراغات هوائية عند عدد الضربات التصميمي وتحقق كل المعايير الأخرى في الجدول 7.2، وبأعلى نسبة بيتومين ممكنة لتعظيم المتانة. ترسم منحنيات: الفراغات الهوائية والثبات والانسياب وVMA وVFA ووزن الوحدة مقابل نسبة البيتومين، وتُقرأ النسبة عند 4% فراغات ثم يُتحقق من باقي المعايير. أي تجاوز عن المعايير يجب أن يُنص عليه في وثائق المشروع.",
-      "الكتاب يغطي أيضًا طريقة Superpave بمضغوط الدوران (SGC) في فصول أخرى."
-     ]
-    }
-   ],
-   "id": 11,
-   "published": true,
-   "created": "2026-12-05",
-   "updated": "2026-12-05"
   },
   {
    "code": "Gaziantep Lab Manual",
@@ -2120,9 +1959,12 @@
     }
    ],
    "id": 12,
-   "published": true,
    "created": "2026-12-05",
-   "updated": "2026-12-05"
+   "updated": "2026-12-05",
+   "published": true,
+   "file": "pdfs/gaziantep-ce499-explainer-ar.pdf",
+   "pages": 29,
+   "file_size": 6252665
   },
   {
    "code": "ASTM C39/C39M-01",
@@ -2151,9 +1993,9 @@
     }
    ],
    "id": 13,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/c39-explainer-ar.pdf",
    "pages": 8,
    "file_size": 340922
@@ -2184,9 +2026,9 @@
     }
    ],
    "id": 14,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/c109-explainer-ar.pdf",
    "pages": 9,
    "file_size": 353362
@@ -2217,9 +2059,9 @@
     }
    ],
    "id": 15,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/c127-explainer-ar.pdf",
    "pages": 9,
    "file_size": 350645
@@ -2250,9 +2092,9 @@
     }
    ],
    "id": 16,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/c128-explainer-ar.pdf",
    "pages": 8,
    "file_size": 354555
@@ -2283,9 +2125,9 @@
     }
    ],
    "id": 17,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/c131-explainer-ar.pdf",
    "pages": 6,
    "file_size": 335345
@@ -2316,9 +2158,9 @@
     }
    ],
    "id": 18,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/c136-explainer-ar.pdf",
    "pages": 9,
    "file_size": 348803
@@ -2349,9 +2191,9 @@
     }
    ],
    "id": 19,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/c138-explainer-ar.pdf",
    "pages": 9,
    "file_size": 367383
@@ -2382,9 +2224,9 @@
     }
    ],
    "id": 20,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/c142-explainer-ar.pdf",
    "pages": 4,
    "file_size": 292705
@@ -2415,45 +2257,12 @@
     }
    ],
    "id": 21,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/c143-explainer-ar.pdf",
    "pages": 5,
    "file_size": 324269
-  },
-  {
-   "code": "ASTM C172/C172M-14a",
-   "org": "ASTM",
-   "topic": "concrete",
-   "edition": "C172/C172M-14a (مع ملاحظات من C172-08)",
-   "title_ar": "أخذ عينات الخرسانة الطازجة (ASTM C172)",
-   "title_en": "Sampling Freshly Mixed Concrete (ASTM C172)",
-   "desc_ar": "شرح تعليمي بالعامية المصرية لممارسة أخذ العينات: المواعيد الزمنية، حجم العينة، الأخذ من كل أنواع الخلاطات، والتنخيل الرطب للركام الكبير. شرح من إعداد محمود حفني وليس ترجمة حرفية ولا بديلاً عن النص الرسمي.",
-   "desc_en": "Colloquial Egyptian-Arabic explainer of the fresh concrete sampling practice: time limits, sample size, sampling from every mixer type, wet-sieving of large aggregate.",
-   "keywords": "ASTM C172 أخذ عينات خرسانة طازجة تنخيل رطب sampling composite",
-   "official_url": "https://www.astm.org/c0172_c0172m-14a.html",
-   "source_ar": "الشرح مبني على نسخة المستخدم من C172/C172M-14a (مع ملاحظات من C172-08) وكل رقم فيه منسوب لبند المواصفة.",
-   "importance": 4,
-   "explain": [
-    {
-     "h": "محتوى الشرح",
-     "items": [
-      "15 min كحد أقصى بين أول وآخر جزء من العينة المركبة. (4.1)",
-      "بدء الهبوط والحرارة والهواء خلال 5 min من آخر جزء. (4.1.2)",
-      "لا عينات قبل صرف 10% أو بعد 90% من الخلطة. (ملحوظة 3)",
-      "الخلاطات المستمرة: بعد صرف 140 L وانتظار 2 إلى 5 min. (5.2.4)",
-      "التنخيل الرطب للركام الكبير بطبقة حبة واحدة. (6.4)"
-     ]
-    }
-   ],
-   "id": 22,
-   "published": true,
-   "created": "2026-12-05",
-   "updated": "2026-12-05",
-   "file": "pdfs/c172-explainer-ar.pdf",
-   "pages": 5,
-   "file_size": 303895
   },
   {
    "code": "ASTM C117-17",
@@ -2481,9 +2290,9 @@
     }
    ],
    "id": 23,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/c117-explainer-ar.pdf",
    "pages": 5,
    "file_size": 320100
@@ -2514,9 +2323,9 @@
     }
    ],
    "id": 24,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/c231-explainer-ar.pdf",
    "pages": 8,
    "file_size": 362048
@@ -2547,9 +2356,9 @@
     }
    ],
    "id": 25,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/c511-explainer-ar.pdf",
    "pages": 5,
    "file_size": 314985
@@ -2580,177 +2389,12 @@
     }
    ],
    "id": 26,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/c1064-explainer-ar.pdf",
    "pages": 4,
    "file_size": 287546
-  },
-  {
-   "code": "ASTM D2419-02",
-   "org": "ASTM",
-   "topic": "aggregates",
-   "edition": "D2419-02 (يغطي D2419-95)",
-   "title_ar": "قيمة مكافئ الرمل للترب والركام الناعم (ASTM D2419)",
-   "title_en": "Sand Equivalent Value of Soils and Fine Aggregate (ASTM D2419)",
-   "desc_ar": "شرح تعليمي بالعامية المصرية لاختبار مكافئ الرمل: التداخلات والمحاليل الثلاثة، الأجهزة العشرة أشكال مرسومة من جديد، تجهيز العينة بإجرائي A وB، الرجة بثلاث طرق، الري والقراءتين، الحساب والتقريب للأعلى، والدقة. شرح من إعداد محمود حفني وليس ترجمة حرفية ولا بديلاً عن النص الرسمي.",
-   "desc_en": "Colloquial Egyptian-Arabic explainer of the sand equivalent test: interferences and the three stock solutions, all ten figures redrawn, specimen prep procedures A and B, three shaking methods, irrigation and both readings, round-up calculation, precision.",
-   "keywords": "ASTM D2419 مكافئ الرمل طين غرين ركام ناعم sand equivalent clay fines T176",
-   "official_url": "https://www.astm.org/d2419-02.html",
-   "source_ar": "الشرح مبني على نسخة المستخدم من D2419-02 (يغطي D2419-95؛ نفس الطريقة وإصدار 02 جعل وحدات SI قياسية) وكل رقم فيه منسوب لبند المواصفة. ملف PDF يتضمن الأشكال العشرة معاد رسمها والجداول معاد بناؤها.",
-   "importance": 4,
-   "explain": [
-    {
-     "h": "محتوى الشرح",
-     "items": [
-      "حرارة المحلول الشغال 22 ± 3°C وعمره أسبوعان كحد أقصى. (6.1، 6.6)",
-      "ثلاث وصفات للمحلول المخزون: فورمالدهيد أو جلوتارالدهيد أو Kathon CG/ICP. (8.1)",
-      "الرجة: ميكانيكي 45 ± 1 s، أو رجاج يدوي 100 قذفة، أو يدوي 90 دورة في 30 s. (11.6)",
-      "الري لتدريج 15 in. وترسيب 20 min ± 15 s ثم قراءة الطين فالرمل (طرف المؤشر ناقص 10 in.). (11.8 إلى 11.11)",
-      "SE = (رمل/طين) × 100 ويُرفع للصحيح الأعلى، والملحق A1 لجهاز 1969. (12، A1)"
-     ]
-    }
-   ],
-   "id": 27,
-   "published": true,
-   "created": "2026-12-05",
-   "updated": "2026-12-05",
-   "file": "pdfs/d2419-explainer-ar.pdf",
-   "pages": 12,
-   "file_size": 409662
-  },
-  {
-   "code": "ASTM C150/C150M-07",
-   "org": "ASTM",
-   "topic": "cement",
-   "edition": "C150-07",
-   "title_ar": "مواصفة الأسمنت البورتلاندي: الأنواع والشروط الكيميائية والفيزيائية (ASTM C150)",
-   "title_en": "Standard Specification for Portland Cement (ASTM C150)",
-   "desc_ar": "شرح تعليمي بالعامية المصرية لمواصفة الأسمنت البورتلاندي: الأنواع الثمانية، المكونات المسموحة، جداول الشروط الكيميائية والفيزيائية معاد بناؤها بكل حواشيها، معادلات حساب المركبات (Bogue) من الملحق A1، حساب نسبة الحجر الجيري من الملحق A2 مع مثال، السحب والاختبار والرفض، ونموذج شهادة المطحنة X1.1 معاد بناؤه. شرح من إعداد محمود حفني وليس ترجمة حرفية ولا بديلاً عن النص الرسمي.",
-   "desc_en": "Colloquial Egyptian-Arabic explainer of the portland cement specification: the eight types, permitted ingredients, chemical and physical requirement tables rebuilt with all footnotes, Bogue compound equations from Annex A1, limestone content calculation from Annex A2 with example, sampling/testing/rejection, rebuilt X1.1 mill test report.",
-   "keywords": "ASTM C150 أسمنت بورتلاندي أنواع Bogue C3S C3A حرارة الإماهة portland cement types",
-   "official_url": "https://www.astm.org/c0150_c0150m-07.html",
-   "source_ar": "الشرح مبني على نسخة المستخدم من C150-07 وكل رقم فيه منسوب لبند المواصفة. ملف PDF يتضمن الجداول (معاد بناؤها).",
-   "importance": 4,
-   "explain": [
-    {
-     "h": "محتوى الشرح",
-     "items": [
-      "الأنواع الثمانية I وIA وII وIIA وIII وIIIA وIV وV واستخدام كل نوع. (4.1)",
-      "جدول 1 الكيميائي: حدود SO3 حسب C3A والقلويات الاختيارية 0.60%. (جدول 1)",
-      "معادلات Bogue الست A1.1 إلى A1.6 بحالتي A/F. (الملحق A1)",
-      "نسبة الحجر الجيري: CO2 x 2.274 وحالة 3.5% محسوبة كاملة. (الملحق A2)",
-      "الرفض: سائب بعد 6 شهور وشكاير ناقصة 2% أو متوسط 50 شيكارة. (11.2، 11.3)"
-     ]
-    }
-   ],
-   "id": 28,
-   "published": true,
-   "created": "2026-12-05",
-   "updated": "2026-12-05",
-   "file": "pdfs/c150-explainer-ar.pdf",
-   "pages": 9,
-   "file_size": 361922
-  },
-  {
-   "code": "ASTM C232/C232M-20",
-   "org": "ASTM",
-   "topic": "concrete",
-   "edition": "C232/C232M-20",
-   "title_ar": "اختبار النزف المائي للخرسانة (ASTM C232)",
-   "title_en": "Bleeding of Concrete (ASTM C232)",
-   "desc_ar": "شرح تعليمي بالعامية المصرية لاختبار النزف المائي: الوعاء وأبعاده وعدة الاختبار، تجهيز العينة لارتفاع 255 mm، خطوات السحب بمواعيدها والإمالة، معادلتا حجم النزف لكل مساحة والنسبة من مية الخلط الصافية مع مثال محسوب، والدقة. شرح من إعداد محمود حفني وليس ترجمة حرفية ولا بديلاً عن النص الرسمي.",
-   "desc_en": "Colloquial Egyptian-Arabic explainer of the concrete bleeding test: container dimensions and apparatus, 255 mm fill height, withdrawal schedule and tilting, the bleed-volume and bleeding-percentage equations with a worked example, precision.",
-   "keywords": "ASTM C232 نزف خرسانة مية سطح bleeding fresh concrete",
-   "official_url": "https://www.astm.org/c0232_c0232m-20.html",
-   "source_ar": "الشرح مبني على نسخة المستخدم من C232/C232M-20 وكل رقم فيه منسوب لبند المواصفة. ملف PDF يتضمن الجداول (معاد بناؤها).",
-   "importance": 4,
-   "explain": [
-    {
-     "h": "محتوى الشرح",
-     "items": [
-      "الوعاء 14 L قطره 255 mm وارتفاعه 280 mm والامتلاء لحد 255 mm. (5.1، 6.3)",
-      "السحب كل 10 min أول 40 min ثم كل 30 min والإمالة بطوبة 50 mm قبل السحب بدقيقتين. (7.1)",
-      "ركام أكبر من 50 mm يتغربل رطباً على 37.5 mm. (6.1)",
-      "المعادلتان V = V1/A و Bleeding% = (D/C) x 100 مع مثال محسوب بأرقام افتراضية موسومة. (8.1، 8.2)",
-      "الدقة: d2s يتراوح 2.0 إلى 5.0% حسب مدى النزف. (10.1.2)"
-     ]
-    }
-   ],
-   "id": 29,
-   "published": true,
-   "created": "2026-12-05",
-   "updated": "2026-12-05",
-   "file": "pdfs/c232-explainer-ar.pdf",
-   "pages": 5,
-   "file_size": 318878
-  },
-  {
-   "code": "ASTM C595/C595M-23",
-   "org": "ASTM",
-   "topic": "cement",
-   "edition": "C595/C595M-23",
-   "title_ar": "مواصفة الأسمنت الهيدروليكي المخلوط (ASTM C595)",
-   "title_en": "Blended Hydraulic Cements (ASTM C595)",
-   "desc_ar": "شرح تعليمي بالعامية المصرية لمواصفة الأسمنت المخلوط: الأنواع IS وIP وIL وIT وطريقة التسمية بالنسب مع أمثلتها، الخواص الخاصة باللواحق، حدود المكونات، جداول الشروط الكيميائية والفيزيائية والخواص الخاصة وشروط البوزولانا والخبث معاد بناؤها، السحب والرفض والشهادات وسماحيات جدول 5، وملحق مؤشر النشاط A1 بخطواته. صاحب المكتبة يملك أيضاً إصدار C595-08a كاملاً؛ الشرح مبني على الأحدث -23 والإصدار القديم فيه نوعا IS وIP فقط. شرح من إعداد محمود حفني وليس ترجمة حرفية ولا بديلاً عن النص الرسمي.",
-   "desc_en": "Colloquial Egyptian-Arabic explainer of the blended cement specification: IS/IP/IL/IT types and percentage naming with examples, special-property suffixes, constituent limits, rebuilt chemical/physical/special-property/pozzolan tables, sampling/rejection/certification with Table 5 tolerances, Annex A1 activity index procedure.",
-   "keywords": "ASTM C595 أسمنت مخلوط خبث بوزولانا حجر جيري IS IP IL IT blended cement slag pozzolan limestone",
-   "official_url": "https://www.astm.org/c0595_c0595m-23.html",
-   "source_ar": "الشرح مبني على نسخة المستخدم من C595/C595M-23 وكل رقم فيه منسوب لبند المواصفة. ملف PDF يتضمن الجداول (معاد بناؤها).",
-   "importance": 4,
-   "explain": [
-    {
-     "h": "محتوى الشرح",
-     "items": [
-      "التسمية بالنسبة بين قوسين: IS(20) وIT(S20)(P10) وأمثلة المواصفة كاملة. (4.2، ملحوظة 3)",
-      "حدود المكونات: خبث لـ 95% وبوزولانا لـ 40% وحجر جيري من 5% لـ 15%. (7.1، 7.2)",
-      "جدول 3 للخواص الخاصة: A وMS وHS وMH وLH وHE بكل قيمها معاد بناؤه. (جدول 3)",
-      "سماحيات النسب +/-2.5% و+/-5.0% باحتمالية 99% مع مثالي IP(5) وIP(20). (15.3، ملحوظة 12)",
-      "مؤشر النشاط: خلطات 162.5/75 g والتخزين المغلق 27 يوم عند 38°C والحد الأدنى 75%. (الملحق A1)"
-     ]
-    }
-   ],
-   "id": 30,
-   "published": true,
-   "created": "2026-12-05",
-   "updated": "2026-12-05",
-   "file": "pdfs/c595-explainer-ar.pdf",
-   "pages": 10,
-   "file_size": 372226
-  },
-  {
-   "code": "ASTM C33/C33M-24a",
-   "org": "ASTM",
-   "topic": "aggregates",
-   "edition": "C33/C33M-24a",
-   "title_ar": "مواصفة الركام للخرسانة (ASTM C33)",
-   "title_en": "Standard Specification for Concrete Aggregates (ASTM C33)",
-   "desc_ar": "شرح تعليمي بالعامية المصرية لمواصفة ركام الخرسانة ASTM C33/C33M-24a بالكامل بند ببند: النطاق والمستندات المرجعية كلها (ASTM وAASHTO T 330 وACI 318 وACI 332)، المصطلحات وتعريف الركام المعاد تدويره، بيانات الطلب والتحديد كاملة (4.1 لـ 4.3.5)، الركام الصغير: الخواص العامة والتدرج بجدول 1 كامل ومعامل النعومة وقاعدة الـ45% والمواد الضارة بجدول 2 والشوائب العضوية باستثناءاتها والمتانة، والركام الكبير: الخواص وجدول التدرج 3 كاملاً لكل أرقام المقاسات الخمسة عشر والاحتكاك 50% وكثافة الخبث 1120 كجم/م³ والمتانة 12/18% وسجل الخدمة، وفئات المواد الضارة A إلى E بجدول 4، وطرق أخذ العينات والاختبار 13.1.1 لـ 13.1.13، والكلمات الدالة، وكل الملاحظات 1 لـ 13، وملخص التغييرات كاملاً (إصدارا 2024 و2023)، مع رسم بياني لنطاق تدرج الرمل من إعدادنا لأن الأصل بلا أشكال. شرح من إعداد محمود حفني وليس ترجمة حرفية ولا بديلاً عن النص الرسمي.",
-   "desc_en": "Colloquial Egyptian-Arabic explainer of ASTM C33/C33M-24a concrete aggregates, clause by clause: scope, all referenced documents, terminology with the recycled aggregate definition, full ordering/specifying information (4.1-4.3.5), fine aggregate (general characteristics, Table 1 grading, the 45% rule, fineness modulus 2.3-3.1 and 0.20 drift, Table 2 deleterious limits, organic impurities exceptions, soundness 10/15%), coarse aggregate (general characteristics, the full fifteen-size grading Table 3, abrasion 50%, slag bulk density 1120 kg/m³, soundness 12/18%, service record), deleterious classes A-E with Table 4, sampling and testing methods 13.1.1-13.1.13, keywords, all Notes 1-13, and the complete Summary of Changes (2024 and 2023 sets), plus an authored fine-grading band chart since the source has no figures.",
-   "keywords": "ASTM C33 ركام خرسانة رمل زلط تدرج معامل نعومة متانة concrete aggregates grading fineness modulus soundness",
-   "official_url": "https://www.astm.org/c0033_c0033m-24a.html",
-   "source_ar": "الشرح مبني على نسخة المستخدم من C33/C33M-24a وكل رقم فيه منسوب لبند المواصفة. ملف PDF يتضمن الجداول (معاد بناؤها).",
-   "importance": 4,
-   "explain": [
-    {
-     "h": "محتوى الشرح",
-     "items": [
-      "تدرج الرمل بجدول 1 كامل وحدود 75 um الافتراضية 3.0% والاستثناءات. (6.1، جدول 1)",
-      "معامل النعومة 2.3 لـ 3.1 وتغير الشحنات لحد 0.20. (6.2، 6.4)",
-      "جدول 3 لتدرج الركام الكبير لكل المقاسات من 1 إلى 9 معاد بناؤه بالكامل. (10.1، جدول 3)",
-      "المتانة: رمل 10/15% وركام كبير 12/18% صوديوم/ماغنسيوم. (8.1، 11.2.1)",
-      "فئات المواد الضارة A إلى E والافتراضية A مع إخطار المشتري. (12.1، جدول 4)"
-     ]
-    }
-   ],
-   "id": 31,
-   "published": true,
-   "created": "2026-12-05",
-   "updated": "2026-12-05",
-   "file": "pdfs/c33-explainer-ar.pdf",
-   "pages": 16,
-   "file_size": 526691
   },
   {
    "code": "ASTM C1758 (Checklist)",
@@ -2777,9 +2421,9 @@
     }
    ],
    "id": 32,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/c1758-explainer-ar.pdf",
    "pages": 3,
    "file_size": 270138
@@ -2809,9 +2453,9 @@
     }
    ],
    "id": 33,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/c1611-explainer-ar.pdf",
    "pages": 4,
    "file_size": 297297
@@ -2841,9 +2485,9 @@
     }
    ],
    "id": 34,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/c1621-explainer-ar.pdf",
    "pages": 7,
    "file_size": 350672
@@ -2873,111 +2517,12 @@
     }
    ],
    "id": 35,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/en12350-9-explainer-ar.pdf",
    "pages": 5,
    "file_size": 301605
-  },
-  {
-   "code": "ACI PRC-211.1-22",
-   "org": "ACI",
-   "topic": "concrete",
-   "edition": "ACI PRC-211.1-22",
-   "title_ar": "دليل اختيار نسب خلط الخرسانة العادية وعالية الكثافة (ACI 211.1)",
-   "title_en": "Selecting Proportions for Normal-Density and High-Density Concrete (ACI 211.1-22)",
-   "desc_ar": "شرح تعليمي بالعامية المصرية لدليل تصميم الخلطات الخرسانية: الخطوات التسع بطريقة الحجوم المطلقة، جداول الهبوط ومية الخلط والهواء وتعديلات المية وعلاقة w/cm بالمقاومة وحجم الركام الكبير معاد بناؤها، جداول فئات التعرض S وF وW وC وحدود الهواء والمواد التكميلية والكبريتات، هامش مقاومة التصميم بالانحراف المعياري أو بدونه، معادلة تصحيح رطوبة الركام، قواعد التعديل بعد الخلطة التجريبية، تأثير الإضافات الكيميائية والمواد الأسمنتية التكميلية، الأمثلة الأربعة المحسوبة، جدول خلطات الوظائف الصغيرة، وملحق الخرسانة عالية الكثافة. شرح من إعداد محمود حفني وليس ترجمة حرفية ولا بديلاً عن النص الرسمي.",
-   "desc_en": "Colloquial Egyptian-Arabic explainer of the concrete mixture proportioning guide: the nine-step absolute-volume procedure, rebuilt slump/mixing-water/air/water-adjustment/wcm-strength/coarse-aggregate-volume tables, S/F/W/C exposure-class tables with air/SCM/sulfate limits, required average strength with and without standard deviation, aggregate moisture correction equation, trial-batch adjustment rules, chemical admixture and SCM effects, the guide's four worked examples, small-job mixture table, high-density concrete appendix.",
-   "keywords": "ACI 211.1 تصميم خلطات خرسانية نسب خلط حجوم مطلقة مية اسمنت ركام mixture proportioning absolute volume w/cm",
-   "official_url": "https://www.concrete.org/store/productdetail.aspx?ItemID=211122",
-   "source_ar": "الشرح مبني على نسخة المستخدم من ACI PRC-211.1-22 وكل رقم فيه منسوب لبند الدليل. ملف PDF يتضمن الجداول (معاد بناؤها).",
-   "importance": 5,
-   "explain": [
-    {
-     "h": "محتوى الشرح",
-     "items": [
-      "الخطوات التسع من الهبوط حتى الخلطة التجريبية وقواعد أكبر مقاس ركام 1/5 و1/3 و3/4. (5.3، 5.3.2)",
-      "جدول 5.3.3 لمية الخلط والهواء لكل المقاسات السبعة وجدول 5.3.3.1 لتعديلات المية معاد بناؤهما كاملين.",
-      "علاقة w/cm بالمقاومة (جدول 5.3.4) وجداول التعرض 4.7.3a-d وهامش fcr' (4.7.4.1، 4.7.4.3، 4.7.4.4).",
-      "معادلة تصحيح الرطوبة w_batched = (1+MC)/(1+A) x w_SSD وقواعد التعديل 10 lb لكل بوصة هبوط و5 lb لكل 1% هواء. (5.3.9.1، 5.3.10)",
-      "الأمثلة الأربعة المحسوبة بأرقام الدليل نفسه وجدول A.7.1 لخلطات الوظائف الصغيرة وملحق B للخرسانة عالية الكثافة."
-     ]
-    }
-   ],
-   "id": 36,
-   "published": true,
-   "created": "2026-12-05",
-   "updated": "2026-12-05",
-   "file": "pdfs/aci211-1-explainer-ar.pdf",
-   "pages": 60,
-   "file_size": 1006692
-  },
-  {
-   "code": "ASTM D6307-98",
-   "org": "ASTM",
-   "topic": "asphalt",
-   "edition": "D6307-98",
-   "title_ar": "محتوى البيتومين في الخلطة الأسفلتية بطريقة الحرق (ASTM D6307)",
-   "title_en": "Asphalt Content of Hot-Mix Asphalt by Ignition Method (ASTM D6307)",
-   "desc_ar": "شرح تعليمي بالعامية المصرية لاختبار محتوى البيتومين بالحرق عند 540°C: الطريقتان A وB وأجهزة كل منهما وحجم العينة بجدول 1، معايرة معامل CF بثلاث عينات ومعادلاته الأربع، الإجراء الكامل لكل طريقة وشرط ثبات الوزن 0.01%، التقرير، والدقة. مع مثال محسوب بأرقام مفترضة موسومة. شرح من إعداد محمود حفني وليس ترجمة حرفية ولا بديلاً عن النص الرسمي.",
-   "desc_en": "Colloquial Egyptian-Arabic explainer of the ignition-method asphalt content test at 540 C: Methods A and B, apparatus, Table 1 sample sizes, three-sample calibration factor CF with all four equations, full procedure for each method with the 0.01% constant-mass rule, report and precision, plus a labeled worked example with assumed numbers.",
-   "keywords": "ASTM D6307 محتوى البيتومين طريقة الحرق ignition furnace asphalt content HMA",
-   "official_url": "https://www.astm.org/d6307-98.html",
-   "source_ar": "الشرح مبني على نسخة المستخدم من D6307-98 وكل رقم فيه منسوب لبند المواصفة. ملف PDF يتضمن الجداول والمعادلات.",
-   "importance": 4,
-   "explain": [
-    {
-     "h": "محتوى الشرح",
-     "items": [
-      "الطريقة A بفرن بميزان داخلي والطريقة B بدونه ودرجة الحرق 540±5°C. (3.1، 10.3)",
-      "معايرة CF بثلاث عينات لكل نوع خلطة بمعادلتي CF والمتوسط. (9، 12)",
-      "ثبات الوزن 0.01% لثلاث فترات متتالية كل 1 min (أ) أو بالتسخين المتكرر 15 min (ب). (10.7، 13.14)",
-      "المعادلة %AC = (MB-MA)/MB x 100 - CF مع مثال بأرقام مفترضة موسومة. (10.9، 13.16)",
-      "الدقة: انحراف 0.04% داخل المعمل و0.06% بين المعامل. (15.1، 15.2)"
-     ]
-    }
-   ],
-   "id": 37,
-   "published": true,
-   "created": "2026-12-05",
-   "updated": "2026-12-05",
-   "file": "pdfs/d6307-explainer-ar.pdf",
-   "pages": 6,
-   "file_size": 322957
-  },
-  {
-   "code": "Gaziantep Univ. CE499 (2020)",
-   "org": "University",
-   "topic": "concrete",
-   "edition": "CE499 2020",
-   "title_ar": "اختبارات الخرسانة الطازجة والمتصلبة - دليل معمل جامعة غازي عنتاب (CE499)",
-   "title_en": "Fresh and Hardened Concrete Tests - Gaziantep University CE499 lab manual (2020)",
-   "desc_ar": "شرح تعليمي بالعامية المصرية لدليل معمل طلابي: ضغط المكعبات ومقاومة الانحناء والشد بالانشطار ومطرقة الارتداد وسرعة الموجات فوق الصوتية، بالإجراءات والمعادلات وجداول الجودة، مع تنبيهات على أخطاء ومنقولات في المصدر. شرح من إعداد محمود حفني وليس بديلاً عن المواصفات الرسمية.",
-   "desc_en": "Colloquial Egyptian-Arabic explainer of a university concrete lab manual: cube compression, flexure, splitting tensile, rebound hammer and UPV, with procedures, formulas and quality tables, plus notes on source oddities. Not a substitute for the official standards.",
-   "keywords": "غازي عنتاب CE499 دليل معمل خرسانة ضغط انحناء انشطار مطرقة شميدت UPV concrete lab manual rebound hammer",
-   "official_url": "",
-   "source_ar": "الشرح مبني على ملف دليل المعمل الذي أرسله المستخدم، ولم يُرفع الملف الأصلي لأنه ورقة طلابية. الأرقام منسوبة لأقسام الملف.",
-   "importance": 4,
-   "explain": [
-    {
-     "h": "محتوى الشرح",
-     "items": [
-      "ضغط المكعبات: العمر والأجهزة والإجراء (12 خطوة) ونسبة المقاومة بالعمر وجدول الرتب C15 حتى C45. (1.2 إلى 1.6.1)",
-      "الانحناء: حالات الحساب الثلاث (داخل الثلث الأوسط، خارجه بحد 5%، أو إلغاء النتيجة) ومعدلات التحميل. (2.4، 2.5)",
-      "الشد بالانشطار: شرائح بليوود 3.175 مم وعرض 25 مم ومعدل 689 إلى 1380 kPa/min و T = 2P/πLd. (3.4، 3.5)",
-      "مطرقة الارتداد: الإجراء وحد 6 وحدات عن المتوسط وجداول الطاقة والجودة. (4.4، جدول 4.1، 4.3)",
-      "الموجات فوق الصوتية: طرق ترتيب المحولات والمعايرة وقياس السرعة وعمق الشرخ وجدول الجودة. (5.2 إلى 5.5، جدول 5.2)"
-     ]
-    }
-   ],
-   "id": 38,
-   "published": true,
-   "created": "2026-12-05",
-   "updated": "2026-12-05",
-   "file": "pdfs/gaziantep-ce499-explainer-ar.pdf",
-   "pages": 29,
-   "file_size": 6252665
   },
   {
    "code": "ISO/IEC 17065:2012",
@@ -3006,9 +2551,9 @@
     }
    ],
    "id": 39,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/iso17065-explainer-ar.pdf",
    "pages": 22,
    "file_size": 567859
@@ -3039,9 +2584,9 @@
     }
    ],
    "id": 40,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/iso10010-explainer-ar.pdf",
    "pages": 15,
    "file_size": 457870
@@ -3072,9 +2617,9 @@
     }
    ],
    "id": 41,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/iso30405-explainer-ar.pdf",
    "pages": 16,
    "file_size": 471558
@@ -3105,9 +2650,9 @@
     }
    ],
    "id": 42,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/iso17025-explainer-ar.pdf",
    "pages": 25,
    "file_size": 616173
@@ -3138,9 +2683,9 @@
     }
    ],
    "id": 43,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/iso9001-explainer-ar.pdf",
    "pages": 23,
    "file_size": 565439
@@ -3171,9 +2716,9 @@
     }
    ],
    "id": 44,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/iso10005-explainer-ar.pdf",
    "pages": 31,
    "file_size": 569829
@@ -3204,9 +2749,9 @@
     }
    ],
    "id": 45,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/c566-explainer-ar.pdf",
    "pages": 6,
    "file_size": 310024
@@ -3237,9 +2782,9 @@
     }
    ],
    "id": 46,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/c40-explainer-ar.pdf",
    "pages": 4,
    "file_size": 285395
@@ -3270,9 +2815,9 @@
     }
    ],
    "id": 47,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/c88-explainer-ar.pdf",
    "pages": 11,
    "file_size": 381618
@@ -3303,9 +2848,9 @@
     }
    ],
    "id": 48,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/c29-explainer-ar.pdf",
    "pages": 8,
    "file_size": 374132
@@ -3336,9 +2881,9 @@
     }
    ],
    "id": 49,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/d2487-explainer-ar.pdf",
    "pages": 19,
    "file_size": 496145
@@ -3369,9 +2914,9 @@
     }
    ],
    "id": 50,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/d2488-explainer-ar.pdf",
    "pages": 19,
    "file_size": 492673
@@ -3402,9 +2947,9 @@
     }
    ],
    "id": 51,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/d2216-explainer-ar.pdf",
    "pages": 8,
    "file_size": 356420
@@ -3435,9 +2980,9 @@
     }
    ],
    "id": 52,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/d3282-explainer-ar.pdf",
    "pages": 10,
    "file_size": 431626
@@ -3468,9 +3013,9 @@
     }
    ],
    "id": 53,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/d854-explainer-ar.pdf",
    "pages": 14,
    "file_size": 434918
@@ -3501,9 +3046,9 @@
     }
    ],
    "id": 54,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/d420-explainer-ar.pdf",
    "pages": 8,
    "file_size": 317397
@@ -3534,9 +3079,9 @@
     }
    ],
    "id": 55,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/d422-explainer-ar.pdf",
    "pages": 16,
    "file_size": 614114
@@ -3567,9 +3112,9 @@
     }
    ],
    "id": 56,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/d1140-explainer-ar.pdf",
    "pages": 8,
    "file_size": 353655
@@ -3600,9 +3145,9 @@
     }
    ],
    "id": 57,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/d1586-explainer-ar.pdf",
    "pages": 9,
    "file_size": 473036
@@ -3633,9 +3178,9 @@
     }
    ],
    "id": 58,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/d1587-explainer-ar.pdf",
    "pages": 8,
    "file_size": 442440
@@ -3666,9 +3211,9 @@
     }
    ],
    "id": 59,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/d2573-explainer-ar.pdf",
    "pages": 14,
    "file_size": 546385
@@ -3700,9 +3245,9 @@
     }
    ],
    "id": 60,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/d2850-explainer-ar.pdf",
    "pages": 11,
    "file_size": 402387
@@ -3734,9 +3279,9 @@
     }
    ],
    "id": 61,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/d4318-explainer-ar.pdf",
    "pages": 21,
    "file_size": 1528784
@@ -3768,9 +3313,9 @@
     }
    ],
    "id": 62,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/d1883-explainer-ar.pdf",
    "pages": 16,
    "file_size": 1665504
@@ -3802,9 +3347,9 @@
     }
    ],
    "id": 63,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/d698-explainer-ar.pdf",
    "pages": 19,
    "file_size": 865850
@@ -3836,9 +3381,9 @@
     }
    ],
    "id": 64,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/d2166-explainer-ar.pdf",
    "pages": 10,
    "file_size": 447261
@@ -3870,9 +3415,9 @@
     }
    ],
    "id": 65,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/d2435-explainer-ar.pdf",
    "pages": 20,
    "file_size": 1715956
@@ -3904,9 +3449,9 @@
     }
    ],
    "id": 66,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/d3080-explainer-ar.pdf",
    "pages": 17,
    "file_size": 531928
@@ -3937,9 +3482,9 @@
     }
    ],
    "id": 67,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/d421-explainer-ar.pdf",
    "pages": 4,
    "file_size": 276807
@@ -3970,9 +3515,9 @@
     }
    ],
    "id": 68,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/d5550-explainer-ar.pdf",
    "pages": 9,
    "file_size": 413016
@@ -4003,9 +3548,9 @@
     }
    ],
    "id": 69,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/d1195-explainer-ar.pdf",
    "pages": 6,
    "file_size": 364200
@@ -4036,9 +3581,9 @@
     }
    ],
    "id": 70,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/d1196-explainer-ar.pdf",
    "pages": 6,
    "file_size": 390990
@@ -4069,9 +3614,9 @@
     }
    ],
    "id": 71,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/d4253-explainer-ar.pdf",
    "pages": 22,
    "file_size": 1124553
@@ -4102,9 +3647,9 @@
     }
    ],
    "id": 72,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/d4254-explainer-ar.pdf",
    "pages": 15,
    "file_size": 702250
@@ -4135,9 +3680,9 @@
     }
    ],
    "id": 73,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/d7382-explainer-ar.pdf",
    "pages": 20,
    "file_size": 749470
@@ -4168,9 +3713,9 @@
     }
    ],
    "id": 74,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/d1556-explainer-ar.pdf",
    "pages": 13,
    "file_size": 472903
@@ -4201,9 +3746,9 @@
     }
    ],
    "id": 75,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/iso17021-3-explainer-ar.pdf",
    "pages": 7,
    "file_size": 341071
@@ -4234,9 +3779,9 @@
     }
    ],
    "id": 76,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/iso10013-explainer-ar.pdf",
    "pages": 14,
    "file_size": 443658
@@ -4267,9 +3812,9 @@
     }
    ],
    "id": 77,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/iso9000-explainer-ar.pdf",
    "pages": 40,
    "file_size": 2392500
@@ -4300,9 +3845,9 @@
     }
    ],
    "id": 78,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/iso14001-explainer-ar.pdf",
    "pages": 36,
    "file_size": 765568
@@ -4333,9 +3878,9 @@
     }
    ],
    "id": 79,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/iso45001-explainer-ar.pdf",
    "pages": 39,
    "file_size": 881941
@@ -4366,9 +3911,9 @@
     }
    ],
    "id": 80,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/iso19011-explainer-ar.pdf",
    "pages": 43,
    "file_size": 1002445
@@ -4399,9 +3944,9 @@
     }
    ],
    "id": 81,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/iso17021-1-explainer-ar.pdf",
    "pages": 46,
    "file_size": 1178320
@@ -4432,45 +3977,12 @@
     }
    ],
    "id": 82,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/iec31010-explainer-ar.pdf",
    "pages": 107,
    "file_size": 4822299
-  },
-  {
-   "code": "ACI 301M-20",
-   "org": "ACI",
-   "topic": "concrete",
-   "edition": "2020 (SI)",
-   "title_ar": "مواصفات إنشاء الخرسانة (ACI 301M-20)",
-   "title_en": "ACI 301M-20: Specifications for Concrete Construction (SI)",
-   "desc_ar": "شرح تعليمي بالعامية المصرية لـ ACI 301M-20 بالكامل (الطبعة الدولية بالوحدات المترية): صفحة العنوان والتمهيد وبنود التوافق، القسم 1 المتطلبات العامة (النطاق والتفسير وكل التعريفات بملاحظاتها والمواصفات المرجعية ACI/ASTM/AASHTO/AWS/CRSI والتقديمات واجتماع ما قبل التنفيذ وضبط الجودة)، القسم 2 القوالب والتعشيقات، القسم 3 التسليح (بجداول الغطاء الخرساني 3.3.2.3(a)(b)(c) وجدول أقطار الثني 3.3.2.8)، القسم 4 الخرسانة (فئات التعرض F/S/W/C وجداول 4.2.2.6(b) و(b)1 و(c) و(c)1 و(d) و(e) وحدود المواد الأسمنتية 4.2.1.1(b) وجداول مقاومة الضغط المطلوبة f'cr)، القسم 5 المتطلبات المعماري والتشطيبات SF-1/2/3، القسم 6 الخرسانة المعمارية، القسم 7 الخفيفة، القسم 8 الكتلية، القسم 9 سابقة الإجهاد اللاحق (المجاري والشد والجراوت وجدول 9.3.7.1)، القسم 10 البلاطات المسلحة بالكابلات، القسم 11 البلاطات، القسم 12 الخرسانة المرشوشة، القسم 13 مسبقة الصب، القسم 14 المعمارية مسبقة الصب، وملاحق ملاحظات للمحدد G1 لـ G5 وقائمة المتطلبات الإلزامية وقائمة المتطلبات الاختيارية كاملة بكل بنودها، والمراجع المعيارية والمؤلفة. مبني على نص ACI 301M-20 (الأصل غير مستضاف). شرح من إعداد محمود حفني وليس بديلاً عن النص الرسمي.",
-   "desc_en": "Colloquial Egyptian-Arabic explainer of ACI 301M-20 (SI edition), based on the ACI standard text (original not hosted): title page, foreword and compliance notes, Section 1 general requirements (scope, interpretation, all definitions with notes, ACI/ASTM/AASHTO/AWS/CRSI referenced standards, submittals, preconstruction conference, quality assurance), Section 2 formwork and embedments, Section 3 reinforcement (concrete cover tables 3.3.2.3(a)(b)(c), bend diameter table 3.3.2.8), Section 4 concrete (exposure classes F/S/W/C with tables 4.2.2.6(b), (b)1, (c), (c)1, (d), (e), SCM limits 4.2.1.1(b), required average strength f'cr tables), Section 5 architectural and SF-1/2/3 finishes, Section 6 architectural concrete, Section 7 lightweight, Section 8 mass concrete, Section 9 post-tensioned (ducts, stressing, grouting, Table 9.3.7.1), Section 10 post-tensioned slabs, Section 11 slabs, Section 12 shotcrete, Section 13 precast, Section 14 architectural precast, the Notes to Specifier G1-G5, the complete Mandatory Requirements and Optional Checklists with every row, and cited and authored references.",
-   "keywords": "ACI 301 301M-20 concrete construction specifications غطاء خرساني قوالب تسليح خرسانة سابقة الإجهاد مسبقة الصب مرشوشة كتلية معمارية فئات التعرض ACI 318 CRSI PT",
-   "official_url": "https://www.concrete.org/publications/internationalconcreteabstractsportal.aspx?id=51734180&m=details",
-   "source_ar": "الشرح مبني على نص ACI 301M-20 (الأصل غير مستضاف).",
-   "importance": 4,
-   "explain": [
-    {
-     "h": "محتوى الشرح",
-     "items": [
-      "تحديد فئات التعرض F/S/W/C وتطبيق متطلبات w/cm والمقاومة ونوع الأسمنت والكلوريدات لكل فئة (جداول 4.2.2.6)",
-      "قيم الغطاء الخرساني لكل ظروف التعرض وأنواع الأعضاء مصبوبة في الموقع أو مسبقة الصب (جداول 3.3.2.3)",
-      "قواعد التقديمات والتوثيق وضبط وضمان الجودة والتفتيش في القسم 1",
-      "متطلبات الإجهاد اللاحق: المجاري والتثبيتات والشد والحقن بالجراوت (القسم 9)",
-      "قوائم التحقق الإلزامية والاختيارية لمراجعة وثائق العقد بند ببند"
-     ]
-    }
-   ],
-   "id": 83,
-   "published": true,
-   "created": "2026-12-05",
-   "updated": "2026-12-05",
-   "file": "pdfs/aci301-explainer-ar.pdf",
-   "pages": 115,
-   "file_size": 1765187
   },
   {
    "code": "CPG Risk Management",
@@ -4498,9 +4010,9 @@
     }
    ],
    "id": 84,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/cpg-risk-explainer-ar.pdf",
    "pages": 24,
    "file_size": 4196017
@@ -4531,9 +4043,9 @@
     }
    ],
    "id": 85,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/ms2p1-explainer-ar.pdf",
    "pages": 17,
    "file_size": 4019525
@@ -4565,9 +4077,9 @@
     }
    ],
    "id": 86,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/ms2p2-explainer-ar.pdf",
    "pages": 34,
    "file_size": 5868184
@@ -4599,9 +4111,9 @@
     }
    ],
    "id": 87,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/ms2p3-explainer-ar.pdf",
    "pages": 23,
    "file_size": 1609707
@@ -4633,9 +4145,9 @@
     }
    ],
    "id": 88,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/ms2p4-explainer-ar.pdf",
    "pages": 16,
    "file_size": 1204936
@@ -4667,9 +4179,9 @@
     }
    ],
    "id": 89,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/ms2p5-explainer-ar.pdf",
    "pages": 42,
    "file_size": 6174923
@@ -4701,9 +4213,9 @@
     }
    ],
    "id": 90,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/ms2p6-explainer-ar.pdf",
    "pages": 33,
    "file_size": 9308522
@@ -4735,9 +4247,9 @@
     }
    ],
    "id": 91,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/ms2p7-explainer-ar.pdf",
    "pages": 59,
    "file_size": 3176811
@@ -4768,9 +4280,9 @@
     }
    ],
    "id": 92,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/ctme1-explainer-ar.pdf",
    "pages": 50,
    "file_size": 3751359
@@ -4801,9 +4313,9 @@
     }
    ],
    "id": 93,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/ctme2-explainer-ar.pdf",
    "pages": 31,
    "file_size": 3580780
@@ -4834,9 +4346,9 @@
     }
    ],
    "id": 94,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/ctme3-explainer-ar.pdf",
    "pages": 37,
    "file_size": 1545749
@@ -4867,9 +4379,9 @@
     }
    ],
    "id": 95,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/ctme4-explainer-ar.pdf",
    "pages": 41,
    "file_size": 1565382
@@ -4900,9 +4412,9 @@
     }
    ],
    "id": 96,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/ctme5-explainer-ar.pdf",
    "pages": 30,
    "file_size": 3532014
@@ -4933,9 +4445,9 @@
     }
    ],
    "id": 97,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/ctme6-explainer-ar.pdf",
    "pages": 60,
    "file_size": 4828029
@@ -4966,12 +4478,47 @@
     }
    ],
    "id": 98,
-   "published": true,
    "created": "2026-12-05",
    "updated": "2026-12-05",
+   "published": true,
    "file": "pdfs/ctme7-explainer-ar.pdf",
    "pages": 34,
    "file_size": 2099963
+  },
+  {
+   "code": "ASTM D1293-12",
+   "org": "ASTM",
+   "topic": "water",
+   "edition": "D1293-12",
+   "title_ar": "رقم الهيدروجين (pH) في المياه (ASTM D1293)",
+   "title_en": "Standard Test Methods for pH of Water (ASTM D1293)",
+   "desc_ar": "شرح تعليمي بالعامية المصرية لمواصفة قياس pH المياه بالقطب الزجاجي: الطريقة A المعملية الدقيقة والطريقة B الروتينية والمستمرة، معادلة الحساب وعامل الميل عند درجات الحرارة (جدول 1)، محاليل المعايرة السبعة بقيمها من 0 لـ 95°C (جدول 2) ومواد NIST (جدول 3) وتحضير كل محلول، المعايرة والإجراء خطوة خطوة، التقرير والدقة والانحياز (جدول 4)، وأجهزة القياس المستمر، وملاحظات الملحق X1 عن أعطال الأقطاب وتنظيفها وتخزينها. شرح من إعداد محمود حفني وليس ترجمة حرفية ولا بديلاً عن النص الرسمي.",
+   "desc_en": "Colloquial Egyptian-Arabic explainer of ASTM D1293-12 pH of water by glass electrode: Method A (precise lab) and Method B (routine/continuous), the calculation equation and slope factors (Table 1), the seven reference buffer solutions with values 0-95 C (Table 2), NIST materials (Table 3) and preparation of each buffer, step-by-step standardization and procedure, report, precision and bias (Table 4), process measurement apparatus, and the Appendix X1 practical notes on faulty electrodes, cleaning and storage.",
+   "keywords": "ASTM D1293 pH المياه قطب زجاجي glass electrode محاليل معايرة buffer بوراكس فثالات فوسفات water",
+   "official_url": "https://www.astm.org/d1293-12.html",
+   "explain": [
+    {
+     "h": "محتوى الشرح",
+     "items": [
+      "طريقتان: A معملية دقيقة (البنود 8-15) وB روتينية أو مستمرة (البنود 16-24) (1.2، 1.3)",
+      "المعادلة pH = pHs + (E−Es)F/2.3026RT وعامل الميل من 0 لـ 95°C بجدول 1 (3.2.1.1)",
+      "سبع محاليل معايرة مرجعية بقيم pHs وتحضيرها (11.1، جدولان 2 و3)",
+      "معايرة بمحلولين يحصران العينة وسماحية ±0.02 وحدة (12)، وإجراء القياس (13)",
+      "التقرير لأقرب 0.01 وحدة بين 1.0 و12.0 (14.2)، والدقة والانحياز من دراسة 1973 وجدول 4 (15)",
+      "الطريقة B: معايرة مباشرة وغير مباشرة للأنظمة الانسيابية ودقة 0.1 وحدة (21، 24)",
+      "ملاحظات X1: كشف القطب البايظ وتنظيفه (بما فيه HCl 1+9 والهيبوكلوريت) وأخطاء القلوية والتقليب"
+     ]
+    }
+   ],
+   "importance": 4,
+   "source_ar": "الشرح مبني على نسخة المستخدم وكل رقم فيه منسوب لبند المواصفة. ملف PDF يتضمن الجداول والمعادلات.",
+   "id": 99,
+   "created": "2026-12-06",
+   "updated": "2026-12-06",
+   "published": true,
+   "file": "pdfs/d1293-explainer-ar.pdf",
+   "pages": 10,
+   "file_size": 383670
   }
  ]
 }
