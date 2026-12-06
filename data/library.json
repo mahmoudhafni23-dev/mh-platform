@@ -4682,6 +4682,38 @@
    "file": "pdfs/aci506-explainer-ar.pdf",
    "pages": 13,
    "file_size": 704032
+  },
+  {
+   "code": "ACI 211.1-91 (R2002)",
+   "org": "ACI",
+   "topic": "concrete",
+   "edition": "211.1-91 (R2002)",
+   "title_ar": "اختيار نسب الخرسانة العادية والثقيلة والكتلية (ACI 211.1-91)",
+   "title_en": "Standard Practice for Selecting Proportions for Normal, Heavyweight, and Mass Concrete (ACI 211.1-91, R2002)",
+   "desc_ar": "شرح تعليمي بالعامية المصرية لـ ACI 211.1-91 (إعادة اعتماد 2002) كامل بملاحقه 1 إلى 5 (خرسانة ثقيلة وكتلية)، بالنص الكامل وكل الجداول والمعادلات والأمثلة، مع الشكل الأصلي A5.3 كصورة من المصدر. الأخطاء المطبعية والمواضع غير الواضحة معلّمة تحتاج تحقق. ملحوظة: نسخة 2022 (ACI PRC-211.1-22) موجودة منفصلة في المكتبة.",
+   "desc_en": "Colloquial Egyptian-Arabic full-coverage explainer of ACI 211.1-91 (R2002) including Appendices 1-5, with original Fig. A5.3 as a cropped source image. Source typos and unclear spots are flagged. The 2022 edition (PRC-211.1-22) is a separate library entry.",
+   "keywords": "ACI 211.1-91 mix proportioning normal heavyweight mass concrete نسب الخلطة خرسانة ثقيلة كتلية",
+   "official_url": "https://www.concrete.org",
+   "explain": [
+    {
+     "h": "محتوى الشرح",
+     "items": [
+      "كل المتن والملاحق 1 إلى 5 بجداولها ومعادلاتها وأمثلتها",
+      "الشكل الأصلي A5.3 كصورة من المصدر",
+      "مقارنة مع PRC-211.1-22 في ملحوظة المقارنة",
+      "أخطاء مطبعية ومواضع غير واضحة معلّمة تحتاج تحقق"
+     ]
+    }
+   ],
+   "importance": 4,
+   "source_ar": "الشرح مبني على نسخة المستخدم من ACI 211.1-91 (R2002). النص الأصلي غير منشور.",
+   "id": 105,
+   "created": "2026-12-06",
+   "updated": "2026-12-06",
+   "published": true,
+   "file": "pdfs/aci211-91-explainer-ar.pdf",
+   "pages": 67,
+   "file_size": 1228656
   }
  ]
 }
