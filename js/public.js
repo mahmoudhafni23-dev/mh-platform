@@ -1,4 +1,5 @@
 import { S, t, esc, L, num, fdate, fsize, $, $$, ic, api, toast, errMsg, stars, logoUrl, share, asset, fileUrl } from './core.js';
+import { CHANNEL_URL, VIDEOS_FULL, VIDEOS_SHORT, VIDEOS_HOME } from './videos-data.js';
 const ST = () => !!window.MH_STATIC;
 const wnum = n => new Intl.NumberFormat('en-US').format(n ?? 0);
 const PAL = ['#C9A64B', '#E0C477', '#80672F', '#8d8a7e', '#b5543c', '#4f8a8b', '#6b7fb8', '#9b6bb0'];
@@ -91,6 +92,8 @@ export async function home(el) {
    ${latest.length ? `<div class="grid g3" id="latestGrid"></div>` : emptyLib()}</div></section>
   <section class="sec"><div class="wrap"><h2>${t('services')}<a class="more" href="#/tools">${t('view_all')}</a></h2>
    <div class="grid g3">${tools.slice(0, 6).map(toolCard).join('')}</div></div></section>
+  <section class="sec"><div class="wrap"><h2>${t('videos')}<a class="more" href="#/videos">${t('view_all')}</a></h2>
+   <div class="vgrid">${VIDEOS_HOME.map(vcard).join('')}</div></div></section>
   ${news.length ? `<section class="sec"><div class="wrap"><h2>${t('news')}<a class="more" href="#/news">${t('view_all')}</a></h2><div class="grid g3">${news.slice(0, 3).map(n => `<article class="card"><small>${fdate(n.created)}</small><h3 style="margin:.3rem 0">${esc(L(n, 'title'))}</h3><p style="color:var(--tx2);margin:0">${esc(L(n, 'body').slice(0, 160))}</p></article>`).join('')}</div></div></section>` : ''}
   <section class="sec"><div class="wrap"><div class="card" style="display:flex;gap:20px;align-items:center;flex-wrap:wrap">
    ${id.avatar ? `<img class="avatar" src="${asset('media/' + esc(id.avatar))}" alt="">` : `<img class="avatar" src="${logoUrl()}" alt="">`}
@@ -99,6 +102,21 @@ export async function home(el) {
   $('#hs', el).addEventListener('submit', e => { e.preventDefault(); location.hash = '#/library?q=' + encodeURIComponent($('input', e.target).value); });
   const ix = $('#instx', el); if (ix) ix.onclick = () => { try { localStorage.setItem('mh-inst-hide', '1'); } catch (_) { } ix.closest('.inst').parentElement.parentElement.remove(); };
   const ig = $('#instgo', el); if (ig) { if (window.__bip) ig.style.display = ''; ig.onclick = async () => { if (window.__bip) { window.__bip.prompt(); try { await window.__bip.userChoice; } catch (_) { } window.__bip = null; ig.style.display = 'none'; } } };
+}
+const vfmt = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+const vcard = v => `<article class="card vcard" data-vid="${v.id}" data-title="${esc(v.t)}">
+ <div class="vthumb"><img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt=""><span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="vdur">${vfmt(v.d)}</span></div>
+ <div class="vbody"><span class="badge gold">${esc(v.badge)}</span><h3 dir="auto">${esc(v.t)}</h3>
+ <a class="vyoutube" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">${t('watch_yt')}</a></div></article>`;
+export async function videos(el) {
+  el.innerHTML = `<div class="wrap sec">
+  <div class="vhead"><h1 style="margin:0">${t('videos')}</h1><a class="btn sm" href="${CHANNEL_URL}" target="_blank" rel="noopener">YouTube @Geo_MH23</a></div>
+  <p style="color:var(--tx2);margin-top:8px">${t('videos_d')}</p>
+  <h2 style="margin-top:20px">${t('videos_full')} <small style="color:var(--tx2);font-weight:400">(${VIDEOS_FULL.length})</small></h2>
+  <div class="vgrid">${VIDEOS_FULL.map(vcard).join('')}</div>
+  <h2 style="margin-top:28px">${t('videos_short')} <small style="color:var(--tx2);font-weight:400">(${VIDEOS_SHORT.length})</small></h2>
+  <div class="vgrid">${VIDEOS_SHORT.map(vcard).join('')}</div>
+  <p class="vnote">${t('videos_note')}</p></div>`;
 }
 export const toolCard = tl => {
   const badge = `<div class="badge ${tl.status === 'ready' ? 'gold' : tl.status === 'preview' ? 'prev' : ''}">${t('tool_' + tl.status)}</div>`;
