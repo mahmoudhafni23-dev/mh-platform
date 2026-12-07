@@ -1,12 +1,12 @@
 {
- "date": "2026-12-06",
- "library_size": 88,
+ "date": "2026-12-07",
+ "library_size": 96,
  "totals": {
   "listed": 176,
   "unique": 174,
-  "present": 33,
-  "missing_listed": 143,
-  "missing_unique": 141
+  "present": 35,
+  "missing_listed": 141,
+  "missing_unique": 139
  },
  "items": [
   {
@@ -762,8 +762,8 @@
    "section": "أدلة وأكواد ACI",
    "code": "ACI 214",
    "title": "تقييم نتائج اختبارات المقاومة",
-   "status": "missing",
-   "need": "أُرسل 214R-11 يوم 4 ديسمبر كمرجع — يحتاج إعادة إرسال لبناء الشرح"
+   "status": "present",
+   "need": ""
   },
   {
    "section": "أدلة وأكواد ACI",
@@ -888,8 +888,8 @@
    "section": "أدلة وأكواد ACI",
    "code": "ACI 237",
    "title": "الخرسانة ذاتية الدمك SCC",
-   "status": "missing",
-   "need": "أُرسل 237R-07 يوم 4 ديسمبر كمرجع — يحتاج إعادة إرسال لبناء الشرح"
+   "status": "present",
+   "need": ""
   },
   {
    "section": "أدلة وأكواد ACI",
@@ -1242,5 +1242,5 @@
    "need": "يحتاج نص المواصفة كاملًا"
   }
  ],
- "note": "Snapshot taken when the library had 88 standards (now 95). Counts were not recomputed."
+ "note": "Regenerated 2026-12-07 from the current library (96 standards). Counts only; approval states are not stored here."
 }
