@@ -3389,17 +3389,17 @@
    "file_size": 447261
   },
   {
-   "code": "ASTM D2435/D2435M-11",
+   "code": "ASTM D2435/D2435M-25e1",
    "org": "ASTM",
    "topic": "soil",
-   "edition": "D2435/D2435M-11",
+   "edition": "D2435/D2435M-25e1",
    "title_ar": "خواص التماسك أحادي البعد للتربة بالتحميل التزايدي (ASTM D2435)",
-   "title_en": "One-Dimensional Consolidation Properties of Soils Using Incremental Loading (ASTM D2435/D2435M-11)",
-   "desc_ar": "شرح تعليمي بالعامية المصرية لاختبار التماسك أحادي البعد (الأودوميتر): النطاق والطريقتان A وB، المصطلحات، الأجهزة وتصحيح انضغاطية الجهاز، تجهيز العينة، الإجراء وجدول خطوات الحمل ومدة 24 ساعة، الحسابات (المعادلات 1 إلى 17: نسبة الفراغات والتشبع والانفعال)، طريقتا لوغاريتم الزمن والجذر التربيعي للزمن، معامل التماسك cv، إجهاد الانضغاط السابق بطريقة Casagrande، والتقرير وجدول 1. الأشكال 1 إلى 4 مقصوصة من المصدر. مبني على نص المواصفة ASTM D2435/D2435M-11 (المصدر: تجميعة معمل جامعية، الأصل غير مستضاف). شرح من إعداد محمود حفني وليس بديلاً عن النص الرسمي.",
-   "desc_en": "Colloquial Egyptian-Arabic explainer of ASTM D2435/D2435M-11, based on the ASTM standard text (source: a university lab compilation, original not hosted): Methods A and B, apparatus, specimen preparation, load increments and 24 h duration, equations 1-17, log-time and root-time methods, cv, Casagrande preconsolidation stress, report and Table 1. Figures 1-4 cropped from the source.",
-   "keywords": "ASTM D2435 one-dimensional consolidation oedometer cv preconsolidation Casagrande التماسك الأودوميتر",
-   "official_url": "https://www.astm.org/d2435_d2435m-11.html",
-   "source_ar": "الشرح مبني على نص المواصفة ASTM D2435/D2435M-11 (المصدر: تجميعة معمل جامعية، صفحات 80 إلى 93). الأصل غير مستضاف. الأشكال والجدول مقصوصة أو معادة الكتابة من المصدر.",
+   "title_en": "One-Dimensional Consolidation Properties of Soils Using Incremental Loading (ASTM D2435/D2435M-25e1)",
+   "desc_ar": "شرح تعليمي بالعامية المصرية لاختبار التماسك أحادي البعد (الأودوميتر): النطاق والطريقتان A وB، المصطلحات، الأجهزة وتصحيح انضغاطية الجهاز، تجهيز العينة، الإجراء وجدول خطوات الحمل ومدة 24 ساعة، الحسابات (المعادلات 1 إلى 17: نسبة الفراغات والتشبع والانفعال)، طريقتا لوغاريتم الزمن والجذر التربيعي للزمن، معامل التماسك cv، ملخص التغييرات عن -11 (19 بنداً)، والتقرير وجدول 1. الأشكال 1 إلى 4 مقصوصة من المصدر. مبني على نص المواصفة ASTM D2435/D2435M-25e1 (المصدر: تجميعة معمل جامعية، الأصل غير مستضاف). شرح من إعداد محمود حفني وليس بديلاً عن النص الرسمي.",
+   "desc_en": "Colloquial Egyptian-Arabic explainer of ASTM D2435/D2435M-25e1, based on the ASTM standard text (source: a university lab compilation, original not hosted): Methods A and B, apparatus, specimen preparation, load increments and 24 h duration, equations 1-17, log-time and root-time methods, cv, summary of changes vs -11 (19 items), report and Table 1. Figures 1-4 cropped from the source.",
+   "keywords": "ASTM D2435 one-dimensional consolidation oedometer cv preconsolidation التماسك الأودوميتر",
+   "official_url": "https://www.astm.org/d2435_d2435m-25e01.html",
+   "source_ar": "الشرح مبني على نص المواصفة ASTM D2435/D2435M-25e1 (المصدر: تجميعة معمل جامعية، نسخة ممسوحة، تم التحقق من الأرقام على صور الصفحات). الأصل غير مستضاف. الأشكال والجدول مقصوصة أو معادة الكتابة من المصدر.",
    "importance": 4,
    "explain": [
     {
@@ -3409,7 +3409,7 @@
       "الطريقة A مدة الخطوة حوالي 24 ساعة، والطريقة B أطول من نهاية التماسك الابتدائي (11.5)",
       "cv = T·H²D50/t مع T50 = 0.197 وT90 = 0.848 (12.5.3)",
       "طريقة لوغاريتم الزمن لإيجاد ε100 وt50، والجذر التربيعي للزمن بعامل 1.15 لإيجاد t90 (12.5.1، 12.5.2)",
-      "إجهاد الانضغاط السابق بطريقة Casagrande (12.6.3)",
+      "إجهاد الانضغاط السابق: النص يقول التقييم الإضافي مش إلزامي (12.6.3)",
       "أقصى إجهاد 8 أضعاف إجهاد الانضغاط السابق المُقدّر عند الحاجة (11.4.2)"
      ]
     }
@@ -3419,8 +3419,8 @@
    "updated": "2026-12-05",
    "published": true,
    "file": "pdfs/d2435-explainer-ar.pdf",
-   "pages": 20,
-   "file_size": 1715956
+   "pages": 23,
+   "file_size": 2577085
   },
   {
    "code": "ASTM D3080/D3080M-11",
