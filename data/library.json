@@ -5000,6 +5000,36 @@
    "file": "pdfs/spec-cement-screed-explainer-ar.pdf",
    "pages": 7,
    "file_size": 344297
+  },
+  {
+   "code": "الكود المصري: المواصفات الفنية للخرسانة الجاهزة ومحطات الخلط (قرار 360/2007)",
+   "org": "OTHER",
+   "topic": "concrete",
+   "edition": "قرار وزاري 360 لسنة 2007 (طبعة 2015)",
+   "title_ar": "الكود المصري للخرسانة الجاهزة عادية الوزن والاشتراطات الفنية والبيئية لمحطات الخلط (شرح فني كامل)",
+   "title_en": "Egyptian Code: Ready-Mixed Concrete Specification and Batching Plant Requirements (Decree 360/2007)",
+   "desc_ar": "شرح فني كامل بالعامية المصرية للكود المصري للخرسانة الجاهزة عادية الوزن: المواد، التصميم، الإنتاج، النقل، ضبط الجودة، القبول، المراجع الإحصائية، ملاحق اشتراطات المحطة والبيئة والمعمل والشدات. مع أشكال وجداول المصدر.",
+   "desc_en": "Full Egyptian-Arabic explainer of the Egyptian ready-mixed concrete code (materials, mix design, production, transport, quality control, acceptance, statistics, plant, environmental, lab and formwork annexes). Source figures included.",
+   "keywords": [
+    "ready mixed concrete",
+    "batching plant",
+    "Egyptian code",
+    "خرسانة جاهزة",
+    "محطة خلط",
+    "الكود المصري",
+    "ضبط الجودة"
+   ],
+   "official_url": "",
+   "source_ar": "شرح مبني على نص الكود المصري للخرسانة الجاهزة (قرار وزاري 360/2007، طبعة 2015). الأصل نسخة ممسوحة وبعض الأرقام معلّمة «تحتاج تحقق». المصدر الأصلي غير مستضاف هنا.",
+   "importance": 4,
+   "explain": [],
+   "id": 118,
+   "created": "2026-12-07",
+   "updated": "2026-12-07",
+   "published": true,
+   "file": "pdfs/ec-rmc-explainer-ar.pdf",
+   "pages": 68,
+   "file_size": 3607503
   }
  ]
 }
