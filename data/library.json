@@ -4846,6 +4846,28 @@
    "file": "pdfs/ecp-roads-part8-equipment-1998.pdf",
    "pages": 99,
    "file_size": 3706170
+  },
+  {
+   "code": "مواصفة مشروع: الخرسانة المصبوبة في الموقع (القسم 1)",
+   "org": "OTHER",
+   "topic": "concrete",
+   "edition": "مواصفة مشروع (نص أجنبي)",
+   "title_ar": "مواصفة مشروع: الخرسانة المصبوبة في الموقع (شرح فني كامل)",
+   "title_en": "Project Specification: Cast-in-Place Concrete (full technical explainer)",
+   "desc_ar": "شرح بالعامية المصرية لمواصفة مشروع للخرسانة المصبوبة في الموقع: الشدات والتسليح والمواد وتصميم الخلطات وفئات الخرسانة والنفاذية والصب في الطقس الحار والبارد والتشطيب والمعالجة والإصلاح والحماية والجراوت واختبار منشآت المياه ومراقبة الجودة. مبني على نص مواصفة مشروع (بدون ذكر المشروع أو الجهات أو الشروط التجارية). البنود الغامضة معلّمة «تحتاج تحقق».",
+   "desc_en": "Egyptian-colloquial Arabic explainer of a project cast-in-place concrete specification (formwork, reinforcement, materials, mix classes, permeability, hot/cold weather, finishing, curing, repair, protection, grouting, water-tightness test, QC). Project, client and commercial terms omitted. Unclear items flagged for verification.",
+   "keywords": "مواصفة خرسانة مصبوبة في الموقع شدات تسليح خلطات نفاذية معالجة cast-in-place concrete specification project spec",
+   "official_url": "",
+   "source_ar": "شرح مبني على نص مواصفة مشروع للخرسانة المصبوبة في الموقع (عامة). المصدر الأصلي غير مستضاف هنا.",
+   "importance": 4,
+   "explain": [],
+   "id": 111,
+   "created": "2026-12-07",
+   "updated": "2026-12-07",
+   "published": true,
+   "file": "pdfs/spec-cip-concrete-explainer-ar.pdf",
+   "pages": 35,
+   "file_size": 757808
   }
  ]
 }
