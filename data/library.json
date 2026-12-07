@@ -5030,6 +5030,37 @@
    "file": "pdfs/ec-rmc-explainer-ar.pdf",
    "pages": 68,
    "file_size": 3607503
+  },
+  {
+   "code": "مواصفة مشروع: الخرسانة المصبوبة في الموقع (نسخة مراجعة لاحقة)",
+   "org": "OTHER",
+   "topic": "concrete",
+   "edition": "مراجعة لاحقة (سبتمبر 2021)",
+   "title_ar": "مواصفة مشروع: الخرسانة المصبوبة في الموقع (نسخة مراجعة لاحقة)",
+   "title_en": "Project Spec: Cast-in-Place Concrete (later revision)",
+   "desc_ar": "شرح كامل بالعامية المصرية لقسم الخرسانة المصبوبة في الموقع من مواصفات مشروع عام (مراجعة لاحقة من القسم 1 المنشور، وبها فروق جوهرية: حدود كيمياء السيليكا فيوم، فئات الأسطح، طبقات الصب، متطلبات المقاول). كل المتطلبات الفنية محفوظة، ومواضع «تحتاج تحقق» معلّمة.",
+   "desc_en": "Full Egyptian-Arabic explainer of a generic project cast-in-place concrete spec section (a later revision of the one already listed, with material differences).",
+   "keywords": [
+    "cast-in-place",
+    "concrete",
+    "spec",
+    "project",
+    "قسم",
+    "خرسانة مصبوبة",
+    "مواصفات",
+    "مراجعة"
+   ],
+   "official_url": "",
+   "source_ar": "شرح مبني على نص قسم مواصفات مشروع عام للخرسانة المصبوبة في الموقع (مراجعة لاحقة من القسم المنشور برقم 111). المصدر الأصلي غير مستضاف هنا.",
+   "importance": 4,
+   "explain": [],
+   "id": 119,
+   "created": "2026-12-07",
+   "updated": "2026-12-07",
+   "published": true,
+   "file": "pdfs/spec-cip-rev2-explainer-ar.pdf",
+   "pages": 27,
+   "file_size": 667916
   }
  ]
 }
