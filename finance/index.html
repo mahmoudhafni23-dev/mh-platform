@@ -1,0 +1,80 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="مديري المالي">
+<meta name="theme-color" content="#1F2A44"><link rel="manifest" href="manifest.webmanifest"><title>مديري المالي</title>
+<style>
+:root{--n:#1F2A44;--g:#C9A227;--bg:#f4f5f9;--r:#c0392b;--ok:#1e8449}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;background:var(--bg);color:#1b1f2a;padding-bottom:70px}
+header{background:var(--n);color:#fff;padding:calc(env(safe-area-inset-top) + 12px) 16px 12px;position:sticky;top:0;z-index:5}
+header h1{margin:0;font-size:18px}header small{opacity:.8}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #ccd;padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav button{flex:1;border:0;background:none;padding:10px 2px;font:inherit;font-size:12px;color:#556}nav button.on{color:var(--n);font-weight:700;border-top:3px solid var(--g)}
+main{padding:12px;max-width:760px;margin:auto}.card{background:#fff;border-radius:12px;padding:12px;margin-bottom:12px;box-shadow:0 1px 3px #0001}
+.card h2{margin:0 0 8px;font-size:15px;color:var(--n)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.k{background:#f3f5fa;border-right:4px solid var(--g);padding:8px 10px;border-radius:6px}.k b{display:block;font-size:17px;color:var(--n)}.k span{font-size:12px;color:#556}
+select,button.b,input{font:inherit;padding:8px 10px;border-radius:8px;border:1px solid #bbc}button.b{background:var(--n);color:#fff;border:0}button.b.s{background:#fff;color:var(--n);border:1px solid var(--n)}
+.row{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:13px}.row .l{width:34%}.row .bar{flex:1;background:#e6e9f2;height:10px;border-radius:5px;overflow:hidden}.row .bar i{display:block;height:100%;background:var(--n)}.row .v{width:70px;text-align:left;direction:ltr}
+.chart{display:flex;align-items:flex-end;direction:ltr;height:120px;gap:2px;overflow-x:auto;padding-bottom:2px}.chart div{flex:0 0 14px;background:var(--n);border-radius:2px 2px 0 0;position:relative}.chart div.cur{background:var(--g)}
+.warn{background:#fff7e0;border-right:4px solid var(--g);padding:8px 10px;border-radius:6px;margin:8px 0;font-size:13px}
+.item{border-bottom:1px solid #eee;padding:8px 0;font-size:13px}.item .t{display:flex;justify-content:space-between;gap:8px}.item small{color:#667}
+.pill{background:#fff2cc;border-radius:10px;padding:1px 8px;font-size:11px}.out{color:var(--r)}.in{color:var(--ok)}
+.empty{text-align:center;padding:30px 10px}li{margin-bottom:6px;font-size:14px}
+</style></head><body>
+<header><h1>مديري المالي</h1><small id="sub">لا توجد بيانات بعد</small></header>
+<main id="main"></main>
+<nav><button data-p="home">الرئيسية</button><button data-p="fc">التوقع</button><button data-p="plan">الخطة</button><button data-p="rev">للمراجعة</button><button data-p="data">البيانات</button></nav>
+<script>
+const CATS=["طعام ومشروبات","محافظ ودفع إلكتروني","عناية شخصية","سيارة","أقساط (تابي/تمارا)","طعام","وقود","فواتير","إيجار","تسوق","صحة","ترفيه","تعليم","عمل","تحويلات أسرة","مدخرات","نقد (صراف)","رسوم بنكية","استرداد","تحويل داخلي","غير مصنف","أخرى"];
+const INC=["إيداع","تحويل وارد"];
+let DB=null,OV={},page="home",month=null;
+const $=s=>document.querySelector(s),fm=n=>Math.round(n).toLocaleString('en-US'),sum=a=>a.reduce((x,y)=>x+y,0);
+function load(){try{DB=JSON.parse(localStorage.getItem('mhf_db')||'null');OV=JSON.parse(localStorage.getItem('mhf_ov')||'{}')}catch(e){}if(window.__TEST_DATA__)DB=window.__TEST_DATA__}
+function save(){localStorage.setItem('mhf_ov',JSON.stringify(OV))}
+const rows=()=>(DB?DB.rows:[]).map(r=>OV[r.id]?{...r,c:OV[r.id].c,f:OV[r.id].done?"":r.f}:r);
+const mo=r=>r.d.slice(0,7);
+function agg(R){const m={};R.forEach(r=>{const k=mo(r);m[k]=m[k]||{inc:0,sp:0,out:0,cat:{}};const o=m[k];if(INC.includes(r.t))o.inc+=r.a;else if(r.t=="مصروف"){o.sp+=r.a;o.cat[r.c]=(o.cat[r.c]||0)+r.a}else if(r.t=="تحويل صادر")o.out+=r.a});return m}
+const med=a=>{const s=[...a].sort((x,y)=>x-y),n=s.length;return n?(n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2):0};
+const qt=(a,p)=>{const s=[...a].sort((x,y)=>x-y);if(!s.length)return 0;const i=(s.length-1)*p,l=Math.floor(i);return s[l]+(s[Math.min(l+1,s.length-1)]-s[l])*(i-l)};
+function bars(M,ms,cur){const mx=Math.max(1,...ms.map(k=>M[k].sp));return `<div class="chart">${ms.map(k=>`<div class="${k==cur?'cur':''}" title="${k}" style="height:${M[k].sp/mx*100}%"></div>`).join('')}</div><small style="color:#667">آخر ${ms.length} شهر، ارتفاع العمود = المشتريات</small>`}
+function view(){
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.p==page));
+ const R=rows();$('#sub').textContent=R.length?`${R.length} عملية، ${R[0].d} إلى ${R[R.length-1].d}`:'لا توجد بيانات بعد';
+ if(!R.length&&page!='data'){$('#main').innerHTML=`<div class="card empty"><h2>ابدأ من هنا</h2><p>التطبيق فاضي. افتح تبويب «البيانات» وحمّل الملف اللي بعتهولك. البيانات تبقى على جهازك فقط.</p><button class="b" onclick="page='data';view()">فتح البيانات</button></div>`;return}
+ const M=agg(R),ms=Object.keys(M).sort();month=month&&M[month]?month:ms[ms.length-1];
+ ({home,fc,plan,rev,data})[page](R,M,ms);
+}
+function home(R,M,ms){const o=M[month],i=ms.indexOf(month),p=i>0?M[ms[i-1]]:null,tot=Object.entries(o.cat).sort((a,b)=>b[1]-a[1]);
+ const d=p?(o.sp-p.sp):0;
+ $('#main').innerHTML=`<div class="card"><select id="mm" style="width:100%">${[...ms].reverse().map(k=>`<option ${k==month?'selected':''}>${k}</option>`).join('')}</select></div>
+ <div class="card"><h2>${month}</h2><div class="grid"><div class="k"><b class="in">${fm(o.inc)}</b><span>دخل</span></div><div class="k"><b class="out">${fm(o.sp)}</b><span>مشتريات وفواتير ${p?`(${d>=0?'+':''}${fm(d)} عن الشهر اللي قبله)`:''}</span></div><div class="k"><b>${fm(o.out)}</b><span>تحويلات صادرة</span></div><div class="k"><b>${fm(o.inc-o.sp-o.out)}</b><span>الصافي</span></div></div></div>
+ <div class="card"><h2>المشتريات حسب النوع</h2>${tot.length?tot.map(([k,v])=>`<div class="row"><span class="l">${k}</span><span class="bar"><i style="width:${v/tot[0][1]*100}%"></i></span><span class="v">${fm(v)}</span></div>`).join(''):'<p>لا مشتريات مسجلة هذا الشهر.</p>'}
+ ${(o.cat["غير مصنف"]||0)+(o.cat["محافظ ودفع إلكتروني"]||0)>0.3*o.sp?'<div class="warn">جزء كبير من الشهر غير واضح (غير مصنف أو محافظ). راجع تبويب «للمراجعة».</div>':''}</div>
+ <div class="card"><h2>المشتريات الشهرية</h2>${bars(M,ms.slice(-26),month)}</div>`;
+ $('#mm').onchange=e=>{month=e.target.value;view()}}
+function fcData(M,ms){const all=ms.slice(0,-1).slice(-18),m0=med(all.map(k=>M[k].sp)),use=all.filter(k=>M[k].sp>=.4*m0),v=use.map(k=>M[k].sp),m=med(v),last2=ms.slice(-3,-1).map(k=>M[k].sp);return{use,skipped:all.length-use.length,m,lo:qt(v,.25),hi:qt(v,.75),low:last2.length&&sum(last2)/last2.length<.4*m,
+ inc:med(ms.slice(-7,-1).map(k=>M[k].inc)),out:med(ms.slice(-7,-1).map(k=>M[k].out))}}
+function fc(R,M,ms){const f=fcData(M,ms),nx=(()=>{let[y,m]=ms[ms.length-1].split('-').map(Number);m++;if(m>12){m=1;y++}return y+'-'+String(m).padStart(2,'0')})();
+ $('#main').innerHTML=`<div class="card"><h2>المتوقع لشهر ${nx}</h2><div class="grid"><div class="k"><b>${fm(f.m)}</b><span>مشتريات وفواتير (وسيط ${f.use.length} شهر${f.skipped?`، بدون ${f.skipped} شهر غير معتاد`:''})</span></div><div class="k"><b>${fm(f.lo)} إلى ${fm(f.hi)}</b><span>المدى المعتاد</span></div><div class="k"><b>${fm(f.inc)}</b><span>دخل معتاد (وسيط آخر 6 أشهر)</span></div><div class="k"><b>${fm(f.out)}</b><span>تحويلات صادرة (وسيط آخر 6 أشهر)</span></div></div>
+ ${f.low?'<div class="warn">آخر شهرين المشتريات فيهم أقل بكثير من المعتاد. غالباً الصرف انتقل لحساب أو بطاقة ثانية، فالتوقع ممكن يكون أقل من الحقيقي.</div>':''}
+ <div class="warn">هذا تقدير من أرقامك السابقة، مش ضمان. التحويلات الصادرة تتغير جداً من شهر لشهر.</div></div>`}
+function plan(R,M,ms){const f=fcData(M,ms),cap=Math.round(f.m*.85/100)*100,sv=Math.round(f.inc*.1/10)*10,P=R.filter(r=>r.t=="مصروف"),tot=sum(P.map(r=>r.a)),small=P.filter(r=>r.a<=50),unk=sum(P.filter(r=>["غير مصنف","محافظ ودفع إلكتروني"].includes(r.c)).map(r=>r.a)),tb=sum(P.filter(r=>r.c.startsWith("أقساط")).map(r=>r.a)),food=sum(P.filter(r=>r.c=="طعام ومشروبات").map(r=>r.a)),fm12=food/Math.max(1,ms.length);
+ $('#main').innerHTML=`<div class="card"><h2>خطة مقترحة (اقتراحات، مش أوامر)</h2><ol>
+ <li><b>سقف شهري للمشتريات: ${fm(cap)}</b> (أقل من الوسيط ${fm(f.m)} بحوالي 15%).</li>
+ <li><b>ادخار: ${fm(sv)} في الشهر</b> أول ما يوصل الدخل المعتاد (10% من ${fm(f.inc)}). النسبة اقتراح وتقدر تغيرها.</li>
+ <li><b>المشتريات الصغيرة:</b> ${fm(small.length)} عملية بقيمة 50 أو أقل، مجموعها ${fm(sum(small.map(r=>r.a)))} (${Math.round(sum(small.map(r=>r.a))/tot*100)}% من المشتريات). تقليلها 20% يوفر حوالي ${fm(sum(small.map(r=>r.a))*.2/Math.max(1,ms.length))} في الشهر.</li>
+ <li><b>الأكل والمشروبات:</b> متوسط ${fm(fm12)} في الشهر.</li>
+ <li><b>تابي وتمارا:</b> ${fm(tb)} إجمالاً. سجّل الأقساط الباقية قبل أي قسط جديد.</li>
+ <li><b>غير واضح الغرض:</b> ${fm(unk)} (غير مصنف ومحافظ). صنّفها من تبويب «للمراجعة».</li></ol></div>`}
+function rev(R){const F=R.filter(r=>r.f).sort((a,b)=>b.a-a.a).slice(0,60),n=R.filter(r=>r.f).length;
+ $('#main').innerHTML=`<div class="card"><h2>عمليات للمراجعة (${n})</h2><p style="font-size:13px;margin:0 0 6px">الأكبر مبلغاً أولاً. غيّر النوع أو اضغط «تمت»، وبيتحفظ على جهازك.</p>${F.map(r=>`<div class="item"><div class="t"><b class="${r.t.includes('صادر')||r.t=='مصروف'?'out':'in'}">${fm(r.a)}</b><span>${r.d}</span></div><div>${r.t} <span class="pill">${r.c}</span></div><small>${r.m.slice(0,70)}</small><div style="font-size:12px;color:#8a6d00">${r.f}</div><div style="margin-top:4px;display:flex;gap:6px"><select data-id="${r.id}" style="flex:1">${CATS.map(c=>`<option ${c==r.c?'selected':''}>${c}</option>`).join('')}</select><button class="b s" data-done="${r.id}">تمت</button></div></div>`).join('')||'<p>مفيش حاجة للمراجعة.</p>'}</div>`;
+ document.querySelectorAll('select[data-id]').forEach(s=>s.onchange=e=>{const id=s.dataset.id;OV[id]={...(OV[id]||{}),c:s.value};save()});
+ document.querySelectorAll('[data-done]').forEach(b=>b.onclick=()=>{const id=b.dataset.done,sl=document.querySelector(`select[data-id="${id}"]`);OV[id]={c:sl.value,done:1};save();view()})}
+function data(){const R=rows();$('#main').innerHTML=`<div class="card"><h2>تحميل البيانات</h2><p style="font-size:13px">اختر ملف <b>mh-finance-data.json</b> من جهازك. الملف يُقرأ داخل المتصفح فقط ولا يُرسل لأي مكان.</p><input type="file" id="fi" accept=".json,application/json"><p id="msg"></p></div>
+ <div class="card"><h2>حالة التطبيق</h2><p>${R.length?`${R.length} عملية محمّلة. تعديلاتك: ${Object.keys(OV).length}.`:'لا توجد بيانات.'}</p><button class="b s" id="ex">حفظ نسخة محدّثة</button> <button class="b s" id="cl" style="color:#c0392b;border-color:#c0392b">مسح كل البيانات من الجهاز</button></div>`;
+ $('#fi').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const j=JSON.parse(t);if(!j.rows||!j.rows.length)throw 0;DB=j;localStorage.setItem('mhf_db',JSON.stringify(j));$('#msg').textContent='تم تحميل '+j.rows.length+' عملية.';setTimeout(()=>{page='home';view()},600)}catch(x){$('#msg').textContent='الملف غير صالح.'}})};
+ $('#ex').onclick=()=>{if(!DB)return;const j={...DB,rows:rows().map(r=>({...r}))};const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(j)],{type:'application/json'}));a.download='mh-finance-data.json';a.click()};
+ $('#cl').onclick=()=>{if(confirm('مسح كل البيانات من هذا الجهاز؟')){localStorage.removeItem('mhf_db');localStorage.removeItem('mhf_ov');DB=null;OV={};view()}}}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{page=b.dataset.p;view();scrollTo(0,0)});
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+load();view();
+</script></body></html>
