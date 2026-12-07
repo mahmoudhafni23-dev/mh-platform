@@ -1,6 +1,5 @@
 # -*- coding: utf-8 -*-
 from pspec import *
-import s1_a as S
 B=[]
 B.append(H('١. الجزء الأول: عام (PART 1)'))
 B.append(H3('١-١ الوثائق المرتبطة (1.1) والملخص (1.2)'))
