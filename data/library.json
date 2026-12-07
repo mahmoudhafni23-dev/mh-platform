@@ -4934,6 +4934,28 @@
    "file": "pdfs/spec-shotcrete-explainer-ar.pdf",
    "pages": 8,
    "file_size": 357058
+  },
+  {
+   "code": "مواصفة مشروع: الخرسانة الإنشائية سابقة الصب (القسم 5)",
+   "org": "OTHER",
+   "topic": "concrete",
+   "edition": "مواصفة مشروع (نص أجنبي)",
+   "title_ar": "مواصفة مشروع: الخرسانة الإنشائية سابقة الصب (شرح فني كامل)",
+   "title_en": "Project Specification: Precast Structural Concrete",
+   "desc_ar": "شرح بالعامية المصرية لمواصفة مشروع للخرسانة الإنشائية سابقة الصب: التأهيل والعينات والنماذج، مواد الصلب والجراوت ووسائد التحميل، الخلطات، التصنيع والشد المسبق، التشطيبات، اختبار الكور ومعايير القبول، التركيب واللحام والجراوت والسماحات والإصلاح. مبني على نص مواصفة مشروع بدون ذكر المشروع أو الجهات أو الشروط التجارية.",
+   "desc_en": "Explainer of a project precast structural concrete specification: qualifications, samples and mockups, steel/grout/bearing pad materials, mixes, fabrication and prestressing, finishes, core acceptance, erection, welding, grouting, tolerances, repairs.",
+   "keywords": "مواصفة خرسانة سابقة الصب precast prestressed hollow-core double tee PCI",
+   "official_url": "",
+   "source_ar": "شرح مبني على نص مواصفة مشروع عامة. المصدر الأصلي غير مستضاف هنا.",
+   "importance": 4,
+   "explain": [],
+   "id": 115,
+   "created": "2026-12-07",
+   "updated": "2026-12-07",
+   "published": true,
+   "file": "pdfs/spec-precast-structural-explainer-ar.pdf",
+   "pages": 14,
+   "file_size": 445089
   }
  ]
 }
