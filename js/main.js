@@ -18,7 +18,7 @@ function greeting() {
   const ov = document.createElement('div');
   ov.className = 'greet';
   ov.innerHTML = `<div class="greet-card" role="dialog" aria-label="${esc(t('greet_dua'))}">
-    <div class="greet-logo"><img src="${asset('media/logo-full.jpg?v=3')}" alt=""></div>
+    <div class="greet-logo"><img src="${asset('media/logo-full.jpg?v=4')}" alt=""></div>
     <p class="greet-bism">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</p>
     <hr class="greet-hr">
     <p class="greet-dua">اللَّهُمَّ انْفَعْنَا بِمَا عَلَّمْتَنَا<br>وَعَلِّمْنَا مَا يَنْفَعُنَا<br>وَزِدْنَا عِلْمًا وَعَمَلًا وَتَوْفِيقًا</p>
