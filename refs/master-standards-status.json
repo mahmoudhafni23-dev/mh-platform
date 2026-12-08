@@ -1,6 +1,6 @@
 {
- "date": "2026-12-07",
- "library_size": 96,
+ "date": "2026-12-08",
+ "library_size": 108,
  "totals": {
   "listed": 176,
   "unique": 174,
@@ -1242,5 +1242,5 @@
    "need": "يحتاج نص المواصفة كاملًا"
   }
  ],
- "note": "Regenerated 2026-12-07 from the current library (96 standards). Counts only; approval states are not stored here."
+ "note": "Regenerated 2026-12-08 from the current library (108 standards). Counts only; approval states are not stored here."
 }
