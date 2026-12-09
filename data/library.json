@@ -5261,6 +5261,28 @@
    "file": "pdfs/ecp202-part20-technical-terms-original-2005.pdf",
    "pages": 70,
    "file_size": 3122865
+  },
+  {
+   "code": "اختبارات الطوب (عملي): وحدة تدريبية - نسخة أصلية بدون شرح",
+   "org": "OTHER",
+   "topic": "concrete",
+   "edition": "وحدة «خواص واختبارات المواد - عملي»، الوحدة الخامسة (ص 153) - نسخة أصلية",
+   "title_ar": "خواص واختبارات المواد (عملي): اختبارات الطوب - النسخة الأصلية بدون شرح",
+   "title_en": "Properties and Testing of Materials (Practical): Brick Tests - original, without explanation",
+   "desc_ar": "النسخة الأصلية، كما وردت بدون شرح (8 صفحات): وحدة تدريبية عملية من مقرر تقنية مدنية، تشمل اختبارات الطوب: قياس الأبعاد، امتصاص الماء، مقاومة الضغط للطوب الطيني المحروق والطوب الخرساني.",
+   "desc_en": "Original 8-page practical training unit on brick tests (dimensions, water absorption, compressive strength), published as received, no explanation.",
+   "keywords": "اختبارات الطوب امتصاص الماء مقاومة الضغط قياس الأبعاد تقنية مدنية brick tests absorption compressive strength",
+   "official_url": "",
+   "source_ar": "ملف PDF أصلي مرفوع كما هو بدون شرح. لا يوجد إشعار حقوق على صفحاته.",
+   "importance": 3,
+   "explain": [],
+   "id": 135,
+   "created": "2026-12-09",
+   "updated": "2026-12-09",
+   "published": true,
+   "file": "pdfs/brick-tests-vocational-original-ar.pdf",
+   "pages": 8,
+   "file_size": 321805
   }
  ]
 }
