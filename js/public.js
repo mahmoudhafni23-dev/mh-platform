@@ -48,8 +48,9 @@ export async function home(el) {
     return { visits: v.n || 0, downloads: get('mh_dls').n || 0, fresh };
   })();
   // Global counters: the same-origin snapshot (data/gc-stats.json) applies as soon as it arrives,
-  // then the live GoatCounter counter overrides it if reachable (4s timeout) and higher.
-  // The two chains are independent so a blocked/hung analytics domain never holds the static fallback.
+  // then live GoatCounter totals override it if reachable (4s timeout) and higher. TOTAL includes
+  // event hits too, so subtract the download event count before using it as the visits total.
+  // The static chain is independent so a blocked/hung analytics domain never holds the fallback.
   const gcSeen = { '.s-visits': -1, '.s-dls': -1 };
   const gcApply = (sel, subKey, n) => {
     const card = el.querySelector(sel);
@@ -64,8 +65,16 @@ export async function home(el) {
       if (j && j.count != null) gcApply(sel, subKey, +j.count);
     }).catch(() => {}).finally(() => clearTimeout(to));
   };
-  gcLive('.s-visits', 'https://mahmoudhefni.goatcounter.com/counter/%2Fmh-platform%2F.json', 'stat_visits_g');
-  gcLive('.s-dls', 'https://mahmoudhefni.goatcounter.com/counter/download.json', 'stat_downloads_g');
+  const gcTotal = 'https://mahmoudhefni.goatcounter.com/counter/TOTAL.json';
+  const gcDownloads = 'https://mahmoudhefni.goatcounter.com/counter/download.json';
+  const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 4000);
+  Promise.all([
+    fetch(gcTotal, { signal: ctl.signal }).then(r => r.ok ? r.json() : null),
+    fetch(gcDownloads, { signal: ctl.signal }).then(r => r.ok ? r.json() : null)
+  ]).then(([total, downloads]) => {
+    if (total && total.count != null && downloads && downloads.count != null) gcApply('.s-visits', 'stat_visits_g', +total.count - +downloads.count);
+  }).catch(() => {}).finally(() => clearTimeout(to));
+  gcLive('.s-dls', gcDownloads, 'stat_downloads_g');
   el.innerHTML = `
   <section class="hero">${id.cover ? `<div class="cover" style="background-image:url(${asset('media/' + esc(id.cover))})"></div>` : ''}
    <div class="wrap"><div>

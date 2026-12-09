@@ -1,0 +1,35 @@
+name: Refresh visitor counter
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-visitor-counter
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    name: Refresh GoatCounter snapshot
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refresh data/gc-stats.json
+        env:
+          GC_TOKEN: ${{ secrets.GOATCOUNTER_API_TOKEN }}
+        run: python3 tools/gc_refresh.py
+      - name: Commit when the count changed
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if git diff --quiet -- data/gc-stats.json; then
+            echo 'Counter unchanged.'
+            exit 0
+          fi
+          git add data/gc-stats.json
+          git commit -m 'Refresh visitor counter snapshot'
+          git push
