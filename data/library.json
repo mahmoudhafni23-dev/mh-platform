@@ -5701,6 +5701,35 @@
    "file": "pdfs/slab-panel-drawings-site-photos-original-ar.pdf",
    "pages": 9,
    "file_size": 1587072
+  },
+  {
+   "code": "ASTM C90-16a",
+   "org": "ASTM",
+   "topic": "concrete",
+   "edition": "ASTM C90-16a (Dec 2016)",
+   "title_ar": "وحدات البناء الخرسانية الحاملة (ASTM C90-16a)",
+   "title_en": "Standard Specification for Loadbearing Concrete Masonry Units (ASTM C90-16a)",
+   "desc_ar": "شرح تعليمي بالعامية المصرية لمواصفة ASTM C90-16a كاملة (5 صفحات): النطاق، المواد، المتطلبات الفيزيائية، جداول 1 و2، التفاوتات، التشطيب، الاختبار، المطابقة، والملحقات.",
+   "desc_en": "Colloquial Egyptian-Arabic full explainer of ASTM C90-16a (all clauses 1-10, Tables 1-2, appendices X1-X2).",
+   "keywords": "ASTM C90 وحدات البناء الخرسانية بلوك خرساني loadbearing concrete masonry units",
+   "official_url": "",
+   "source_ar": "أُعد الشرح من نسخة المستخدم (5 صفحات). ملف ASTM الأصلي غير منشور (حقوق ASTM).",
+   "importance": 4,
+   "explain": [
+    {
+     "h": "ما هذه الوثيقة؟",
+     "p": [
+      "مواصفة ASTM لوحدات البناء الخرسانية المفرغة والمصمتة (بلوك خرساني). الشرح الكامل في ملف PDF المرفق."
+     ]
+    }
+   ],
+   "created": "2026-12-09",
+   "updated": "2026-12-09",
+   "published": true,
+   "file": "pdfs/c90-explainer-ar.pdf",
+   "pages": 10,
+   "file_size": 383656,
+   "id": 155
   }
  ]
 }
