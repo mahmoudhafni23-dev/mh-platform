@@ -5730,6 +5730,64 @@
    "pages": 10,
    "file_size": 383656,
    "id": 155
+  },
+  {
+   "code": "SBC 304-AR (2018)",
+   "org": "OTHER",
+   "topic": "concrete",
+   "edition": "SBC 304-AR-18 (2018)",
+   "title_ar": "الكود السعودي للمنشآت الخرسانية SBC 304-AR (2018) - شرح كامل بالعامية",
+   "title_en": "Saudi Building Code for Concrete Structures SBC 304-AR (2018) - full colloquial explainer",
+   "desc_ar": "شرح تعليمي كامل بالعامية المصرية للكود السعودي للمنشآت الخرسانية SBC 304-AR-18 (27 باباً، 148 صفحة شرح، تغطية 1404/1404 بنداً). المواضع التي لا تطبع فيها النسخة العربية معادلات أو جداول معلّمة «تحتاج تحقق» مع الإحالة للنسخة الإنجليزية/ACI 318-19. مسرد الباب الثاني مضمّن كصور من المصدر.",
+   "desc_en": "Full colloquial Egyptian-Arabic explainer of SBC 304-AR-18 (27 chapters, 148 pages, 1404/1404 clauses). Spots where the Arabic edition prints no equations/tables are flagged with pointers to English SBC 304/ACI 318-19. Chapter 2 glossary embedded as source page images.",
+   "keywords": "SBC 304 الكود السعودي المنشآت الخرسانية شرح Saudi Building Code concrete structures ACI 318",
+   "official_url": "",
+   "source_ar": "أُعد الشرح من النسخة العربية الأصلية SBC 304-AR-18 (197 صفحة). النسخة الأصلية منشورة كما هي في المكتبة (المدخل 152) بقرار صاحب المكتبة.",
+   "importance": 5,
+   "explain": [
+    {
+     "h": "ما هذه الوثيقة؟",
+     "p": [
+      "الكود السعودي للمنشآت الخرسانية SBC 304-AR (2018) مشروح كاملاً بالعامية المصرية، 27 باباً في 148 صفحة. الشرح الكامل في ملف PDF المرفق."
+     ]
+    }
+   ],
+   "created": "2026-12-09",
+   "updated": "2026-12-09",
+   "published": true,
+   "file": "pdfs/sbc304-explainer-ar.pdf",
+   "pages": 148,
+   "file_size": 4522534,
+   "id": 158
+  },
+  {
+   "code": "ACI 211.4R-08",
+   "org": "ACI",
+   "topic": "concrete",
+   "edition": "ACI 211.4R-08 (Dec 2008)",
+   "title_ar": "اختيار نسب الخلطة للخرسانة عالية المقاومة بالأسمنت البورتلاندي ومواد أسمنتية أخرى (ACI 211.4R-08)",
+   "title_en": "Guide for Selecting Proportions for High-Strength Concrete Using Portland Cement and Other Cementitious Materials (ACI 211.4R-08)",
+   "desc_ar": "شرح تعليمي بالعامية المصرية لدليل ACI 211.4R-08 كامل (29 صفحة): الفصول 1 لـ 9 بنص الدليل، جداول 6.1 لـ 8.3، المعادلات، الأمثلة الحسابية بالرماد المتطاير ودخان السيليكا والأسمنت الخبثي، والأشكال 8.1 لـ 8.5 مقصوصة من الأصل. الاختلافات داخل المصدر نفسه معلّمة تحتاج تحقق.",
+   "desc_en": "Colloquial Egyptian-Arabic full-coverage explainer of ACI 211.4R-08 (chapters 1-9, all tables, equations and worked examples for fly ash, silica fume and slag cement). Figures 8.1-8.5 are cropped from the source. Source inconsistencies are flagged, not fixed.",
+   "keywords": "ACI 211.4R خرسانة عالية المقاومة نسب الخلطة رماد متطاير دخان سيليكا أسمنت خبثي high-strength concrete mix proportioning",
+   "official_url": "",
+   "source_ar": "أُعد الشرح من نسخة المستخدم من الدليل (29 صفحة، ديسمبر 2008). الجداول والأرقام اتراجعت على صور الصفحات. ملف ACI الأصلي غير منشور (حقوق ACI).",
+   "importance": 5,
+   "id": 156,
+   "created": "2026-12-09",
+   "updated": "2026-12-09",
+   "published": true,
+   "file": "pdfs/aci211-4-explainer-ar.pdf",
+   "pages": 87,
+   "file_size": 1300519,
+   "explain": [
+    {
+     "h": "ما هذه الوثيقة؟",
+     "p": [
+      "دليل من لجنة ACI 211 لاختيار نسب الخلطة للخرسانة عالية المقاومة (أكبر من 6000 psi) بالرماد المتطاير أو دخان السيليكا أو الأسمنت الخبثي، ويكمّل ACI 211.1. الشرح الكامل في ملف PDF المرفق."
+     ]
+    }
+   ]
   }
  ]
 }
