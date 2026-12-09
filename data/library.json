@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-08",
+ "updated": "2026-12-09",
  "identity": {
   "name_ar": "منصة محمود حفني - للمواصفات الهندسية وشرح الأكواد",
   "name_en": "Mahmoud Hefny Platform - Engineering Standards & Codes",
@@ -4997,6 +4997,50 @@
    "file": "pdfs/neom-cc-reservoirs-c2-civil-spec-explainer-ar.pdf",
    "pages": 178,
    "file_size": 7142453
+  },
+  {
+   "code": "الكود المصري لميكانيكا التربة وتصميم وتنفيذ الأساسات، كود رقم 202 لسنة 2001، الجزء 1: دراسة الموقع",
+   "org": "OTHER",
+   "topic": "soil",
+   "edition": "ECP 202-2001، الجزء الأول (طبعة 2007)",
+   "title_ar": "الكود المصري لميكانيكا التربة وتصميم وتنفيذ الأساسات (ECP 202-2001)، الجزء 1: دراسة الموقع",
+   "title_en": "Egyptian Code for Soil Mechanics and Design and Construction of Foundations (ECP 202-2001), Part 1: Site Investigation",
+   "desc_ar": "النسخة الأصلية من الجزء الأول (دراسة الموقع) من الكود المصري ECP 202-2001، كما وردت بدون ترجمة أو شرح. نسخة ممسوحة ضوئياً (صور).",
+   "desc_en": "Original, unexplained scan of Part 1 (Site Investigation) of the Egyptian Code ECP 202-2001. Image-only scan, no text layer.",
+   "keywords": "الكود المصري ميكانيكا التربة الأساسات دراسة الموقع ECP 202 2001 Egyptian code soil mechanics foundations site investigation",
+   "official_url": "",
+   "source_ar": "ملف PDF أصلي ممسوح ضوئياً مرفوع كما هو بدون ترجمة.",
+   "importance": 4,
+   "explain": [],
+   "id": 123,
+   "created": "2026-12-09",
+   "updated": "2026-12-09",
+   "published": true,
+   "file": "pdfs/ecp202-part1-site-investigation-2001.pdf",
+   "pages": 178,
+   "file_size": 9985814
+  },
+  {
+   "code": "الكود المصري لتصميم وتنفيذ المنشآت الخرسانية ECP 203-2025 (التحديث السادس): النسخة الأصلية",
+   "org": "OTHER",
+   "topic": "concrete",
+   "edition": "ECP 203-2025، التحديث السادس (نسخة أصلية)",
+   "title_ar": "الكود المصري لتصميم وتنفيذ المنشآت الخرسانية (ECP 203-2025): النسخة الأصلية بدون شرح",
+   "title_en": "Egyptian Code for Design and Construction of Concrete Structures (ECP 203-2025, 6th update): Original, without explanation",
+   "desc_ar": "النسخة الأصلية من الكود كما وردت، بدون شرح وبدون أي تعديل منا. ممسوحة ضوئياً (صور). نسخة الشرح الخاصة بنا تُضاف كمدخل منفصل.",
+   "desc_en": "The original code as received, without our explanation and unmodified. Image-only scan. Our explained version will be a separate entry.",
+   "keywords": "الكود المصري المنشآت الخرسانية ECP 203 2025 النسخة الأصلية Egyptian code concrete structures original",
+   "official_url": "",
+   "source_ar": "ملف PDF أصلي ممسوح ضوئياً مرفوع كما هو، هذه هي النسخة الأصلية بدون شرح.",
+   "importance": 5,
+   "explain": [],
+   "id": 124,
+   "created": "2026-12-09",
+   "updated": "2026-12-09",
+   "published": true,
+   "file": "pdfs/ecp203-2025-original-scan.pdf",
+   "pages": 445,
+   "file_size": 18271869
   }
  ]
 }
