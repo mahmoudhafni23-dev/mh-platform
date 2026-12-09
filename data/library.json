@@ -5173,6 +5173,28 @@
    "file": "pdfs/ecp202-part7-retaining-structures-2001.pdf",
    "pages": 187,
    "file_size": 7620738
+  },
+  {
+   "code": "الكود المصري لميكانيكا التربة وتصميم وتنفيذ الأساسات، كود رقم 202 لسنة 2001، الجزء 8: ثبات الميول",
+   "org": "OTHER",
+   "topic": "soil",
+   "edition": "ECP 202-2001، الجزء الثامن (طبعة 2007)",
+   "title_ar": "الكود المصري لميكانيكا التربة وتصميم وتنفيذ الأساسات (ECP 202-2001)، الجزء 8: ثبات الميول",
+   "title_en": "Egyptian Code for Soil Mechanics and Design and Construction of Foundations (ECP 202-2001), Part 8: Slope Stability",
+   "desc_ar": "النسخة الأصلية من الجزء الثامن (ثبات الميول) من الكود المصري ECP 202-2001، كما وردت بدون ترجمة أو شرح. نسخة ممسوحة ضوئياً (صور).",
+   "desc_en": "Original, unexplained scan of Part 8 (Slope Stability) of the Egyptian Code ECP 202-2001. Image-only scan, no text layer.",
+   "keywords": "الكود المصري ميكانيكا التربة الأساسات ثبات الميول ECP 202 2001 Egyptian code soil mechanics slope stability",
+   "official_url": "",
+   "source_ar": "ملف PDF أصلي ممسوح ضوئياً مرفوع كما هو بدون ترجمة.",
+   "importance": 4,
+   "explain": [],
+   "id": 131,
+   "created": "2026-12-09",
+   "updated": "2026-12-09",
+   "published": true,
+   "file": "pdfs/ecp202-part8-slope-stability-2001.pdf",
+   "pages": 113,
+   "file_size": 6386224
   }
  ]
 }
