@@ -5063,6 +5063,28 @@
    "file": "pdfs/ecp202-part2-laboratory-tests-2001.pdf",
    "pages": 319,
    "file_size": 16724811
+  },
+  {
+   "code": "الكود المصري لميكانيكا التربة وتصميم وتنفيذ الأساسات، كود رقم 202 لسنة 2001، الجزء 3: الأساسات الضحلة",
+   "org": "OTHER",
+   "topic": "soil",
+   "edition": "ECP 202-2001، الجزء الثالث (طبعة 2007)",
+   "title_ar": "الكود المصري لميكانيكا التربة وتصميم وتنفيذ الأساسات (ECP 202-2001)، الجزء 3: الأساسات الضحلة",
+   "title_en": "Egyptian Code for Soil Mechanics and Design and Construction of Foundations (ECP 202-2001), Part 3: Shallow Foundations",
+   "desc_ar": "النسخة الأصلية من الجزء الثالث (الأساسات الضحلة) من الكود المصري ECP 202-2001، كما وردت بدون ترجمة أو شرح. نسخة ممسوحة ضوئياً (صور).",
+   "desc_en": "Original, unexplained scan of Part 3 (Shallow Foundations) of the Egyptian Code ECP 202-2001. Image-only scan, no text layer.",
+   "keywords": "الكود المصري ميكانيكا التربة الأساسات الضحلة ECP 202 2001 Egyptian code soil mechanics shallow foundations",
+   "official_url": "",
+   "source_ar": "ملف PDF أصلي ممسوح ضوئياً مرفوع كما هو بدون ترجمة.",
+   "importance": 4,
+   "explain": [],
+   "id": 126,
+   "created": "2026-12-09",
+   "updated": "2026-12-09",
+   "published": true,
+   "file": "pdfs/ecp202-part3-shallow-foundations-2001.pdf",
+   "pages": 177,
+   "file_size": 8495686
   }
  ]
 }
