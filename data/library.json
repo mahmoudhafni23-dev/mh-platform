@@ -5844,8 +5844,8 @@
    "updated": "2026-12-10",
    "published": true,
    "file": "pdfs/cmb-repair-explainer-ar.pdf",
-   "pages": 78,
-   "file_size": 4557326
+   "pages": 79,
+   "file_size": 4567038
   },
   {
    "code": "لوحات ألواح البلاطات الخرسانية (2023)",
@@ -5875,6 +5875,35 @@
    "file": "pdfs/slab-panels-explainer-ar.pdf",
    "pages": 21,
    "file_size": 2726594
-  }
+  },
+ {
+  "code": "Neville Properties of Concrete 5th ed (2011)",
+  "org": "OTHER",
+  "topic": "concrete",
+  "edition": "Neville 5th ed (2011)",
+  "title_ar": "خواص الخرسانة (نيفيل) - الفصل الأول: أسمنت بورتلاند - ترجمة وشرح كامل بالعامية",
+  "title_en": "Neville Properties of Concrete 5th ed - Chapter 1 Portland Cement - faithful Arabic translation + colloquial explainer",
+  "desc_ar": "ترجمة عربية أمينة مع شرح بالعامية المصرية للفصل الأول (أسمنت بورتلاند) من كتاب نيفيل Properties of Concrete الطبعة الخامسة (2011) — 52 صفحة بدون نقل النص الإنجليزي الأصلي: النبذة التاريخية، تصنيع أسمنت بورتلاند، التركيب الكيميائي، الإماهة، بنية العجينة المتصلبة، حرارة الإماهة، تأثير التركيب على الخواص، القلويات، واختبارات الأسمنت. كل أقسام الفصل وأرقامه وجداوله منقولة، والأشكال الـ27 مقصوصة من الكتاب ومعلَّمة «(من المصدر)»، وقائمة المراجع الـ97 منقولة كاملة.",
+  "desc_en": "Faithful Arabic translation with a colloquial Egyptian-Arabic explainer of Chapter 1 (Portland Cement) of Neville's Properties of Concrete, 5th edition (2011) - 52 pages, no English original text. Every section, number and table carried over; the 27 figures are cropped from the book and marked; the 97 references are listed in full.",
+  "keywords": "نيفيل خواص الخرسانة أسمنت بورتلاند ترجمة شرح إماهة تركيب كيميائي حرارة الإماهة اختبارات الأسمنت Neville Properties of Concrete Portland cement explainer",
+  "official_url": "",
+  "source_ar": "أُعدت الترجمة والشرح من نسخة المستخدم من الكتاب (Neville, A. M., Properties of Concrete, 5th edition, Pearson 2011, Chapter 1). الكتاب الأصلي غير منشور في المكتبة.",
+  "importance": 4,
+  "explain": [
+   {
+    "h": "ما هذه الوثيقة؟",
+    "p": [
+     "الفصل الأول من كتاب نيفيل (أسمنت بورتلاند) مترجم ترجمة أمينة للعربي ومشروح بالعامية المصرية، من تصنيع الأسمنت حتى اختباراته. الترجمة والشرح الكاملان في ملف PDF المرفق."
+    ]
+   }
+  ],
+  "id": 161,
+  "created": "2026-12-10",
+  "updated": "2026-12-10",
+  "published": true,
+  "file": "pdfs/neville-ch1-portland-cement-explainer-ar.pdf",
+  "pages": 52,
+  "file_size": 1815442
+ }
  ]
 }
