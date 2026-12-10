@@ -5904,6 +5904,35 @@
   "file": "pdfs/neville-ch1-portland-cement-explainer-ar.pdf",
   "pages": 52,
   "file_size": 1815442
+ },
+ {
+  "code": "ECP 202-2001 | الجزء 20: المصطلحات الفنية | شرح بالعامية المصرية",
+  "org": "OTHER",
+  "topic": "soil",
+  "edition": "شرح للجزء العشرين من طبعة 2005",
+  "title_ar": "الجزء ٢٠ من الكود المصري للأساسات: شرح المصطلحات الفنية لميكانيكا التربة والأساسات",
+  "title_en": "Egyptian Code ECP 202-2001, Part 20: Soil mechanics and foundation terms explained in Egyptian Arabic",
+  "desc_ar": "شرح بالعامية المصرية لـ١٨٤٥ بند مقروء مع البحث بالمصطلح الإنجليزي وفهرس الحروف وإحالة لمكان كل بند. تنبيه: عند أسفل صفحة ٥٨ من ملف الأصل يظهر أثر سطر مقطوع لا يمكن قراءته، فلم يدخل في الشرح. موضعه محدد في صفحة ٩٨ من ملف الشرح.",
+  "desc_en": "Egyptian Arabic explanations of 1,845 readable glossary rows with searchable English terms, an alphabet index and exact source references. A partly visible row is cropped at the bottom of source PDF page 58. It is unreadable and excluded, with its position marked on explainer page 98.",
+  "keywords": "ECP 202 الجزء 20 المصطلحات الفنية ميكانيكا التربة الأساسات قاموس glossary geotechnical soil mechanics foundations",
+  "official_url": "",
+  "source_ar": "المركز القومي لبحوث الإسكان والبناء، الكود المصري ECP 202-2001، الجزء العشرون، طبعة ٢٠٠٥. نسخة الأصل منفصلة في المكتبة (١٣٤).",
+  "importance": 4,
+  "explain": [
+   {
+    "h": "تنبيه عن نسخة المصدر",
+    "p": [
+     "آخر صفحة ٥٨ من ملف الأصل فيها أثر سطر مقطوع بعد مصطلح soft ground (tunnelling). المصطلح والمقابل العربي مش مقروءين؛ موضعه معلّم في صفحة ٩٨ من الشرح، والسطر مش داخل عدّ البنود المشروحة."
+    ]
+   }
+  ],
+  "id": 162,
+  "created": "2026-12-10",
+  "updated": "2026-12-10",
+  "published": true,
+  "file": "pdfs/ecp202-part20-glossary-explainer-ar.pdf",
+  "pages": 118,
+  "file_size": 1339168
  }
  ]
 }
