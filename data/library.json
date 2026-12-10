@@ -5846,6 +5846,35 @@
    "file": "pdfs/cmb-repair-explainer-ar.pdf",
    "pages": 78,
    "file_size": 4557326
+  },
+  {
+   "code": "لوحات ألواح البلاطات الخرسانية (2023)",
+   "org": "OTHER",
+   "topic": "concrete",
+   "edition": "لوحات موقع (2023)",
+   "title_ar": "لوحات وصور موقع لألواح بلاطات خرسانية - شرح كامل بالعامية",
+   "title_en": "Slab panel drawings and site photos - full colloquial explainer",
+   "desc_ar": "شرح تعليمي بالعامية المصرية للملف كامل (9 صفحات أصل، 21 صفحة شرح): إعداد اللوحات، تجهيز الحديد، اعتماد محطة الخرسانة، ضبط الجودة على التشوينات والإضافات، الأعمال المساحية، تجهيز القطاع للصب، تجهيز الشدة الخرسانية، توريد الخرسانة وفرشها، أسياك الربط وأوتاد نقل الحركة، الدمك، الفرمجة والتمشيط، المعالجة، تقطيع وتنضيف الفواصل والشنفرة، وتركيب الفواصل الطولية والعرضية. صور الموقع مقصوصة من المصدر.",
+   "desc_en": "Colloquial Egyptian-Arabic full-coverage explainer of the 9-page slab panel file (21 explainer pages): rebar prep, batching plant approval, QC, surveying, formwork, concrete placement, dowels, compaction, texturing, curing, and joint sealing. Site photos cropped from the source.",
+   "keywords": "ألواح بلاطات خرسانية شرح رصف خرساني فواصل دمك معالجة شدة slab panels concrete pavement joints explainer",
+   "official_url": "",
+   "source_ar": "أُعد الشرح من ملف المستخدم (9 صفحات لوحات وصور موقع مؤرخة 2023). الملف الأصلي منشور كما هو في المكتبة (المدخل 154) بقرار صاحب المكتبة.",
+   "importance": 3,
+   "explain": [
+    {
+     "h": "ما هذه الوثيقة؟",
+     "p": [
+      "لوحات وصور موقع لتنفيذ ألواح بلاطات خرسانية مشروحة خطوة بخطوة بالعامية المصرية، من تجهيز الحديد حتى تركيب الفواصل. الشرح الكامل في ملف PDF المرفق."
+     ]
+    }
+   ],
+   "id": 160,
+   "created": "2026-12-10",
+   "updated": "2026-12-10",
+   "published": true,
+   "file": "pdfs/slab-panels-explainer-ar.pdf",
+   "pages": 21,
+   "file_size": 2726594
   }
  ]
 }
