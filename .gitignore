@@ -1,2 +1,4 @@
-__pycache__/
-*.pyc
+# Explainer build artifacts (regenerated locally from source scans)
+tools/library/explainers/assets/
+tools/library/explainers/**/assets/
+tools/library/explainers/out_*.pdf
