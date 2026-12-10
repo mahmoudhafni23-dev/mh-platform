@@ -12,8 +12,11 @@ for s in stds:
     codes[c] = 1
     f = s.get('file')
     if f:
-        p = os.path.join(ROOT, f.replace('/', os.sep))
-        if not os.path.isfile(p): errs.append(f'missing file for {c}: {f}')
+        if f.startswith('http://') or f.startswith('https://'):
+            pass  # externally hosted (GitHub Release asset); existence checked at publish time
+        else:
+            p = os.path.join(ROOT, f.replace('/', os.sep))
+            if not os.path.isfile(p): errs.append(f'missing file for {c}: {f}')
         if not s.get('pages'): errs.append(f'missing pages for {c}')
         if not s.get('file_size'): errs.append(f'missing file_size for {c}')
     else:
