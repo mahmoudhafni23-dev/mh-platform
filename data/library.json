@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "identity": {
     "name_ar": "منصة محمود حفني - للمواصفات الهندسية وشرح الأكواد",
     "name_en": "Mahmoud Hefny Platform - Engineering Standards & Codes",
@@ -5904,6 +5904,35 @@
       "file": "pdfs/neville-ch1-portland-cement-explainer-ar.pdf",
       "pages": 52,
       "file_size": 1815442
+    },
+    {
+      "code": "Neville Properties of Concrete 5th ed (2011) | Chapter 2",
+      "org": "OTHER",
+      "topic": "concrete",
+      "edition": "Neville 5th ed (2011)",
+      "title_ar": "خواص الخرسانة (نيفيل) - الفصل الثاني: أنواع المواد الأسمنتية - ترجمة وشرح بالمصري",
+      "title_en": "Neville Properties of Concrete 5th ed - Chapter 2: Cementitious materials of different types",
+      "desc_ar": "ترجمة عربية مع شرح بالمصري للفصل الثاني من كتاب خواص الخرسانة لنيفيل. ملف واحد من 69 صفحة يشمل أنواع أسمنت بورتلاند والأسمنتات الخاصة وخبث الفرن والمواد البوزولانية والأسمنت عالي الألومينا، مع الأشكال والجداول ومراجع الفصل.",
+      "desc_en": "One 69-page PDF with an Arabic translation and Egyptian-Arabic commentary. Covers Portland and specialty cements, slag, pozzolanas, and high-alumina cement, with figures, tables, and references.",
+      "keywords": "نيفيل خواص الخرسانة أنواع المواد الأسمنتية بورتلاند خبث السيليكا بوزولانا ألومينا Neville Cementitious materials",
+      "official_url": "",
+      "source_ar": "المصدر: A. M. Neville, Properties of Concrete, 5th edition, Pearson (2011), الفصل الثاني. أرقام المواصفات والاختبارات كما وردت في الكتاب، وليست اشتراطات تصميم أو قبول حالية.",
+      "importance": 4,
+      "explain": [
+        {
+          "h": "ما هذه الوثيقة؟",
+          "p": [
+            "الفصل الثاني من كتاب نيفيل في ملف PDF واحد، مترجم للعربي مع شرح بالمصري."
+          ]
+        }
+      ],
+      "id": 164,
+      "created": "2026-12-11",
+      "updated": "2026-12-11",
+      "published": true,
+      "file": "pdfs/neville-ch2-cementitious-materials-explainer-ar.pdf",
+      "pages": 69,
+      "file_size": 3143139
     },
     {
       "code": "ECP 202-2001 | الجزء 20: المصطلحات الفنية | شرح بالعامية المصرية",
