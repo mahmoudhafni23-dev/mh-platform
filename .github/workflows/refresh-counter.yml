@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: refresh-visitor-counter
@@ -23,13 +24,21 @@ jobs:
           GC_TOKEN: ${{ secrets.GOATCOUNTER_API_TOKEN }}
         run: python3 tools/gc_refresh.py
       - name: Commit when the count changed
+        id: commit
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           if git diff --quiet -- data/gc-stats.json; then
             echo 'Counter unchanged.'
+            echo 'pushed=false' >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git add data/gc-stats.json
           git commit -m 'Refresh visitor counter snapshot'
           git push
+          echo 'pushed=true' >> "$GITHUB_OUTPUT"
+      - name: Trigger site deploy
+        if: steps.commit.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run ci.yml --ref main
