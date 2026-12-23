@@ -1,13 +1,15 @@
 {
- "date": "2026-12-08",
- "library_size": 101,
+ "date": "2026-12-22",
+ "library_size": 146,
  "totals": {
-  "listed": 176,
+  "listed": 174,
   "unique": 174,
-  "present": 35,
-  "missing_listed": 141,
-  "missing_unique": 139
+  "present": 36,
+  "partial": 1,
+  "missing_listed": 137,
+  "missing_unique": 137
  },
+ "note": "Regenerated 2026-12-22: removed the duplicate C494/C260 rows (they were listed in both the concrete and the admixtures sections), and synced coverage with the live library (146 entries). Counts only; approval states are not stored here.",
  "items": [
   {
    "section": "الخرسانة — ASTM C",
@@ -557,22 +559,8 @@
   },
   {
    "section": "الإضافات — ASTM C",
-   "code": "C494",
-   "title": "الإضافات الكيميائية (مذكورة أيضًا في قسم الخرسانة)",
-   "status": "missing",
-   "need": "يحتاج نص المواصفة كاملًا"
-  },
-  {
-   "section": "الإضافات — ASTM C",
    "code": "C1017",
    "title": "إضافات الخرسانة الانسيابية",
-   "status": "missing",
-   "need": "يحتاج نص المواصفة كاملًا"
-  },
-  {
-   "section": "الإضافات — ASTM C",
-   "code": "C260",
-   "title": "الإضافات الهوائية (مذكورة أيضًا في قسم الخرسانة)",
    "status": "missing",
    "need": "يحتاج نص المواصفة كاملًا"
   },
@@ -741,8 +729,8 @@
    "section": "أدلة وأكواد ACI",
    "code": "ACI 318",
    "title": "كود الخرسانة الإنشائية",
-   "status": "missing",
-   "need": "يحتاج نص المواصفة كاملًا"
+   "status": "partial",
+   "need": "عندنا مقال عن الشوتكريت في ACI 318-19 فقط — محتاج نص الكود كاملًا"
   },
   {
    "section": "أدلة وأكواد ACI",
@@ -916,8 +904,8 @@
    "section": "أدلة وأكواد ACI",
    "code": "ACI 229",
    "title": "المواد منخفضة المقاومة CLSM",
-   "status": "missing",
-   "need": "يحتاج نص المواصفة كاملًا"
+   "status": "present",
+   "need": ""
   },
   {
    "section": "المواصفات البريطانية BS / BS EN",
@@ -1241,6 +1229,5 @@
    "status": "missing",
    "need": "يحتاج نص المواصفة كاملًا"
   }
- ],
- "note": "Regenerated 2026-12-08 from the current library (101 standards). Counts only; approval states are not stored here."
+ ]
 }
